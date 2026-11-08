@@ -7,5 +7,10 @@
 \setkomafont{chapter}{\sternbilddisplay\huge\MakeUppercase}
 \setkomafont{chapterprefix}{\sternbilddisplay\large\MakeUppercase}
 \setkomafont{part}{\sternbilddisplay\huge\MakeUppercase}
-\setkomafont{title}{\sternbilddisplay\MakeUppercase}
+\setkomafont{title}{\sternbilddisplay}
+% The title is uppercased as text, not through its font setting, so KOMA keeps its line spacing.
+\makeatletter
+\AtBeginDocument{\let\atlas@title\@title\renewcommand*{\@title}{\MakeUppercase{\atlas@title}}}
+\makeatother
+\setkomafont{subtitle}{\rmfamily\itshape\Large}
 \titlehead{\centering\includegraphics[width=42mm]{latex/atlas-mark.png}}
