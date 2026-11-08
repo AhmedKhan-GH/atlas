@@ -1,0 +1,113 @@
+"""The browsable site: every note as a page, with its connections, plus indexes by tag, type and a map."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+from .build import base_config, copy_shared, fresh_dir, write_qmd
+from .notes import TYPES, Note, load_notes
+from .text import figures_relative_to
+
+RELATION_NAMES = {
+    "depends-on": "Depends on",
+    "refines": "Refines",
+    "contradicts": "Contradicts",
+    "example-of": "Example of",
+    "part-of": "Part of",
+    "see-also": "See also",
+}
+
+
+def backlinks(notes: dict[str, Note]) -> dict[str, list[tuple[str, str]]]:
+    """For each note, (source id, relation) of every note that points at it."""
+    back: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for note in notes.values():
+        typed = {l.to for l in note.links}
+        for link in note.links:
+            back[link.to].append((note.id, link.rel))
+        for target in set(note.body_links()) - typed:
+            back[target].append((note.id, "mentions"))
+    return back
+
+
+def connections(note: Note, notes: dict[str, Note], back: list[tuple[str, str]]) -> str:
+    lines = []
+    by_rel: dict[str, list[str]] = defaultdict(list)
+    for link in note.links:
+        by_rel[link.rel].append(link.to)
+    for rel, targets in by_rel.items():
+        refs = ", ".join(f"[{notes[t].title}]({t}.qmd)" for t in targets if t in notes)
+        lines.append(f"- **{RELATION_NAMES.get(rel, rel)}:** {refs}")
+    if back:
+        refs = ", ".join(f"[{notes[s].title}]({s}.qmd)" for s, _ in sorted(set(back)) if s in notes)
+        lines.append(f"- **Linked from:** {refs}")
+    if not lines:
+        return ""
+    return "\n\n## Connections {.unnumbered .atlas-connections}\n\n" + "\n".join(lines) + "\n"
+
+
+def note_page(note: Note, notes: dict[str, Note], back: list[tuple[str, str]]) -> tuple[dict, str]:
+    front = {"title": note.title, "subtitle": note.type.capitalize(), "categories": note.tags}
+    if note.created:
+        front["date"] = note.created
+    front["atlas"] = {"id": note.id, "status": note.status}
+    body = figures_relative_to(note.body, "../") + connections(note, notes, back)
+    return front, body
+
+
+def mermaid_map(notes: dict[str, Note]) -> str:
+    """The typed links as a flowchart; mermaid ids can't hold hyphens, so nodes are numbered."""
+    key = {nid: f"n{i}" for i, nid in enumerate(sorted(notes))}
+    lines = ["flowchart LR"]
+    for nid in sorted(notes):
+        title = notes[nid].title.replace('"', "'")
+        lines.append(f'  {key[nid]}["{title}"]')
+    for note in notes.values():
+        for link in note.links:
+            if link.to in key:
+                lines.append(f"  {key[note.id]} -->|{link.rel}| {key[link.to]}")
+    for nid in sorted(notes):
+        lines.append(f'  click {key[nid]} "notes/{nid}.html"')
+    return "```{mermaid}\n" + "\n".join(lines) + "\n```\n"
+
+
+def assemble(root: Path) -> Path:
+    notes = load_notes(root)
+    dest = fresh_dir(root / "_build" / "site")
+    copy_shared(root, dest)
+    (dest / "_quarto.yml").write_text(yaml.safe_dump(base_config(root, "site"), sort_keys=False), encoding="utf-8")
+
+    back = backlinks(notes)
+    for note in notes.values():
+        front, body = note_page(note, notes, back.get(note.id, []))
+        write_qmd(dest / "notes" / f"{note.id}.qmd", front, body)
+
+    write_qmd(dest / "index.qmd", {
+        "title": "Atlas",
+        "subtitle": f"{len(notes)} notes",
+        "listing": {
+            "contents": "notes/*.qmd",
+            "type": "table",
+            "fields": ["title", "subtitle", "categories", "date"],
+            "field-display-names": {"subtitle": "Type"},
+            "categories": True,
+            "sort-ui": True,
+            "filter-ui": True,
+            "sort": "title",
+        },
+    }, "Every note in Atlas. Filter by tag on the right, or search from the top bar." if notes
+       else "No notes yet. Add one to `notes/`; see the README for the format.")
+
+    sections = []
+    for kind in TYPES:
+        members = sorted((n for n in notes.values() if n.type == kind), key=lambda n: n.title.lower())
+        if members:
+            sections.append(f"## {kind.capitalize()}s\n\n" + "\n".join(f"- [{n.title}](../notes/{n.id}.qmd)" for n in members))
+    write_qmd(dest / "browse" / "types.qmd", {"title": "By type"}, "\n\n".join(sections) or "No notes yet.")
+
+    map_body = ("How the notes build on each other. Click a box to open it.\n\n" + mermaid_map(notes)) if notes else "No notes yet."
+    write_qmd(dest / "browse" / "map.qmd", {"title": "Map", "page-layout": "full"}, map_body)
+    return dest

@@ -1,0 +1,11 @@
+% The Sternbild tome style, added to every volume's preamble.
+% EB Garamond for the text (set in quarto/tome.yml). Sternbild Display, a capitals-only face, for the
+% title and chapter titles, so those are set in capitals. The Atlas mark sits above the title.
+% Paths are relative to the assembled book's folder.
+\newfontfamily\sternbilddisplay{SternbildDisplay-Regular.otf}[Path=latex/fonts/, LetterSpace=6]
+\setkomafont{disposition}{\rmfamily}
+\setkomafont{chapter}{\sternbilddisplay\huge\MakeUppercase}
+\setkomafont{chapterprefix}{\sternbilddisplay\large\MakeUppercase}
+\setkomafont{part}{\sternbilddisplay\huge\MakeUppercase}
+\setkomafont{title}{\sternbilddisplay\MakeUppercase}
+\titlehead{\centering\includegraphics[width=42mm]{latex/atlas-mark.png}}

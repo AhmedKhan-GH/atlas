@@ -1,0 +1,61 @@
+"""The rules every build enforces: stable ids, known types, and no broken links."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from .notes import ID, RELATIONS, TYPES, SourceError, note_paths, read_note, read_volume, volume_paths
+
+
+def check(root: Path) -> list[str]:
+    """Every problem in the sources, as 'file: message'. An empty list means the sources are sound."""
+    problems: list[str] = []
+    notes = {}
+    for path in note_paths(root):
+        try:
+            note = read_note(path)
+        except SourceError as e:
+            problems.append(str(e))
+            continue
+        where = path.relative_to(root)
+        if not ID.match(note.id):
+            problems.append(f"{where}: id '{note.id}' must be lowercase letters, digits and hyphens")
+        elif path.stem != note.id:
+            problems.append(f"{where}: the file must be named after its id ({note.id}.qmd)")
+        if note.id in notes:
+            problems.append(f"{where}: id '{note.id}' is also used by {notes[note.id].path.relative_to(root)}")
+        if not note.title:
+            problems.append(f"{where}: missing title")
+        if note.type not in TYPES:
+            problems.append(f"{where}: type '{note.type}' is not one of {', '.join(TYPES)}")
+        for link in note.links:
+            if link.rel not in RELATIONS:
+                problems.append(f"{where}: link to '{link.to}' has relation '{link.rel}', not one of {', '.join(RELATIONS)}")
+        notes.setdefault(note.id, note)
+
+    for note in notes.values():
+        where = note.path.relative_to(root)
+        for target in [l.to for l in note.links] + note.body_links():
+            if target not in notes:
+                problems.append(f"{where}: links to '{target}', which no note has as its id")
+
+    for path in volume_paths(root):
+        where = path.relative_to(root)
+        try:
+            volume = read_volume(path)
+        except SourceError as e:
+            problems.append(str(e))
+            continue
+        if not volume.chapters:
+            problems.append(f"{where}: has no chapters")
+        seen: set[str] = set()
+        for chapter in volume.chapters:
+            if not chapter.title:
+                problems.append(f"{where}: a chapter has no title")
+            for nid in chapter.notes:
+                if nid not in notes:
+                    problems.append(f"{where}: chapter '{chapter.title}' lists '{nid}', which no note has as its id")
+                if nid in seen:
+                    problems.append(f"{where}: '{nid}' appears twice in the volume")
+                seen.add(nid)
+    return problems

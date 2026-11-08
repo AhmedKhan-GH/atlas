@@ -1,0 +1,42 @@
+from pathlib import Path
+
+from atlas.check import check
+from atlas.text import links_to_anchors, shift_headings
+
+
+def note(root: Path, nid: str, body: str = "", **front) -> None:
+    lines = [f"id: {front.pop('id', nid)}", f"title: {front.pop('title', nid.title())}", f"type: {front.pop('type', 'concept')}"]
+    for key, value in front.items():
+        lines.append(f"{key}: {value}")
+    (root / "notes").mkdir(exist_ok=True)
+    (root / "notes" / f"{nid}.qmd").write_text("---\n" + "\n".join(lines) + "\n---\n\n" + body, encoding="utf-8")
+
+
+def test_sound_sources_pass(tmp_path):
+    note(tmp_path, "loss", "A loss.")
+    note(tmp_path, "descent", "Lowers the [loss](loss.qmd).", links="[{to: loss, rel: depends-on}]")
+    assert check(tmp_path) == []
+
+
+def test_broken_links_and_bad_fields_are_reported(tmp_path):
+    note(tmp_path, "descent", "See [missing](nowhere.qmd).", type="idea", links="[{to: gone, rel: likes}]")
+    note(tmp_path, "renamed", "", id="other")
+    problems = "\n".join(check(tmp_path))
+    assert "type 'idea'" in problems
+    assert "relation 'likes'" in problems
+    assert "'gone'" in problems and "'nowhere'" in problems
+    assert "named after its id" in problems
+
+
+def test_volume_must_list_known_notes_once(tmp_path):
+    note(tmp_path, "loss")
+    (tmp_path / "volumes").mkdir()
+    (tmp_path / "volumes" / "v.yml").write_text(
+        "title: V\nchapters:\n  - title: One\n    notes: [loss, loss, ghost]\n", encoding="utf-8")
+    problems = "\n".join(check(tmp_path))
+    assert "appears twice" in problems and "'ghost'" in problems
+
+
+def test_text_rewrites():
+    assert links_to_anchors("see [loss](loss.qmd) and [x](x.qmd#part)") == "see [loss](#loss) and [x](#x)"
+    assert shift_headings("## A\n```\n## not a heading\n```\n", 1) == "### A\n```\n## not a heading\n```\n"

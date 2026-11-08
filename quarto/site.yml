@@ -1,0 +1,27 @@
+# The site's Quarto settings. `atlas site` copies this to _build/site/_quarto.yml unchanged;
+# the pages it lists (index, browse/types, browse/map, notes/*) are generated.
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: Atlas
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Notes
+      - href: browse/types.qmd
+        text: By type
+      - href: browse/map.qmd
+        text: Map
+
+bibliography: references.bib
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    html-math-method: katex
+    default-image-extension: svg
+    link-citations: true

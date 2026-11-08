@@ -1,0 +1,25 @@
+# The tomes' Quarto settings. `atlas tome` adds the project, book (title, chapters) and bibliography
+# entries and writes the result to _build/tome/<volume>/_quarto.yml.
+format:
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrbook
+    classoption:
+      - paper=170mm:240mm
+      - DIV=11
+      - BCOR=6mm
+      - open=any
+      - headings=standardclasses
+    fontsize: 11pt
+    mainfont: EB Garamond
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    colorlinks: true
+    linkcolor: "Maroon"
+    citecolor: "Maroon"
+    urlcolor: "Maroon"
+    default-image-extension: pdf
+    fig-pos: htbp
+    link-citations: true
+    include-in-header: latex/preamble.tex

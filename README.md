@@ -1,0 +1,84 @@
+# Atlas
+
+Sternbild's knowledge base. Knowledge is written once as notes in Quarto Markdown, one idea per file. From those notes Atlas builds two things:
+
+- a **site** to browse them by tag, by type, on a map of their links, or by full-text search;
+- **tomes**: volumes that put chosen notes in a reading order and render them to PDF through LaTeX.
+
+## Layout
+
+```
+notes/           one .qmd file per idea, named after its id
+volumes/         one .yml file per tome: chapters and the notes in each
+figures/         scripts that draw figures into figures/out (SVG for the site, PDF for the tomes)
+references.bib   the bibliography every note cites from
+latex/           the tome style: preamble, fonts, the Atlas mark
+quarto/          Quarto settings for the site and the tomes
+atlas/           the Python package that checks the sources and assembles both outputs
+_build/          everything generated (ignored by git)
+```
+
+## A note
+
+```markdown
+---
+id: gradient-descent
+title: Gradient descent
+type: method
+tags: [optimization, training]
+links:
+  - to: loss-function
+    rel: depends-on
+status: draft
+created: 2026-11-08
+---
+
+Gradient descent lowers a [loss function](loss-function.qmd) by stepping against its gradient,
+$\theta \leftarrow \theta - \eta \nabla L(\theta)$ [@ruder2016overview].
+
+![The path of gradient descent on a bowl-shaped loss.](/figures/out/gradient-descent-path)
+
+## Choosing the step size
+
+Subsections use `##`; the note's title is its first heading.
+```
+
+- **id**: lowercase letters, digits and hyphens. The file is `notes/<id>.qmd`. An id never changes once other notes link to it.
+- **type**: one of `concept`, `method`, `result`, `person`, `project`, `decision`, `source`.
+- **links**: typed connections, each with `to` (an id) and `rel`: `depends-on`, `refines`, `contradicts`, `example-of`, `part-of` or `see-also`.
+- **In the text**, link another note with a plain relative link: `[loss function](loss-function.qmd)`. It works in any Markdown editor, on the site and, as a cross-reference, in the tome.
+- **Math** is LaTeX: `$...$` inline, `$$...$$` displayed.
+- **Citations** are `[@key]` with the key in `references.bib`.
+- **Figures** are `![Caption](/figures/out/<name>)` with no extension.
+
+## A volume
+
+```yaml
+title: Foundations of Machine Learning
+subtitle: A first volume of Atlas
+author: Sternbild
+preface: |
+  Why this volume exists and how to read it.
+chapters:
+  - title: Learning from data
+    opening: |
+      A paragraph that leads into the chapter.
+    notes: [supervised-learning, loss-function]
+```
+
+Each chapter becomes a LaTeX chapter, and each note one of its sections, anchored at its id. A link between two notes in the same volume becomes a cross-reference. "Depends on" links are printed under the section title. One note can appear in many volumes but only once per volume.
+
+## Commands
+
+```sh
+uv sync
+uv run atlas check            # broken links, unknown types, misnamed notes
+uv run atlas figures          # run figures/*.py
+uv run atlas site             # _build/site/_site/index.html
+uv run atlas site --preview   # serve the site and rebuild on change
+uv run atlas tome foundations # _build/foundations.pdf
+uv run atlas build            # all of the above
+uv run pytest
+```
+
+Building needs [Quarto](https://quarto.org) and a TeX distribution with LuaLaTeX (MacTeX or TinyTeX). `atlas build` stops if `check` finds a problem.
