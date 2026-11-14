@@ -1,0 +1,10 @@
+---
+id: fixture-sets
+title: Sets
+type: concept
+tags: [algebra]
+status: draft
+created: 2026-11-14
+---
+
+A set is a collection of distinct objects.

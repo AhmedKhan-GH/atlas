@@ -1,0 +1,56 @@
+---
+id: fixture-groups
+title: Groups
+type: concept
+tags: [algebra, structures]
+links:
+  - to: fixture-sets
+    rel: depends-on
+status: draft
+created: 2026-11-14
+---
+
+A group is a [set](fixture-sets.qmd) with one operation; @sec-fixture-sets says what a set is.
+
+::: {#def-group}
+## Group
+A **group** is a set $G$ with an associative operation, an identity and inverses.
+:::
+
+## Examples
+
+The integers are the first example, @exm-integers.
+
+::: {#exm-integers}
+The integers $\mathbb{Z}$ under addition form a group.
+:::
+
+::: {#def-abelian name="Abelian group"}
+A group is *abelian* when $a b = b a$ for all $a, b \in G$.
+:::
+
+::: {#thm-identity}
+The identity of a group is unique.
+:::
+
+::: {.proof}
+If $e$ and $e'$ are identities, then $e = e e' = e'$.
+:::
+
+$$
+a (b c) = (a b) c
+$$ {#eq-associative}
+
+## Exercises
+
+::: {#exr-even}
+Show that the even integers form a group under addition, using [-@def-group] and @eq-associative.
+
+(a) Check that the sum of two even integers is even.
+(b) Find the identity and the inverses.
+:::
+
+```
+::: {#def-not-a-block}
+:::
+```

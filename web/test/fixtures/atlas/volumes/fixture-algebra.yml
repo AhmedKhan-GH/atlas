@@ -1,0 +1,30 @@
+title: A Fixture Algebra Book
+author: Sternbild
+preface: A book for the tests. It has *one* part.
+sources:
+- code: FX
+  reference: Fixture, *Groups for Tests* (2026)
+parts:
+- number: I
+  title: Structures
+  purpose: describe the first structures.
+  chapters:
+  - number: 1
+    title: Sets and groups
+    sources: FX 1
+    sections:
+    - id: fixture-sets
+      number: '1.1'
+      title: Sets
+      sources: FX 1
+      status: written
+    - id: fixture-groups
+      number: '1.2'
+      title: Groups
+      sources: FX 1
+      compass: [Groups]
+      status: written
+    - id: fixture-rings
+      number: '1.3'
+      title: Rings
+      status: planned
