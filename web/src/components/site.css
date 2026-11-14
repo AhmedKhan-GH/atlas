@@ -1,0 +1,711 @@
+/*
+ * Atlas in the Sternbild learn theme, set as Compass sets it. Roles only, as in vendor/compass-ui/styles.css: no raw
+ * colour and no --sb-palette-* name. The display face is kept for the ATLAS wordmark; every heading uses the text
+ * face in its own case.
+ */
+
+/* The frame: Compass's window, scrolling as a document. Both bars stay in view. */
+
+.sb-frame.atlas-frame {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.atlas-frame > .sb-command-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.atlas-frame > .sb-frame-main {
+  display: block;
+  overflow: visible;
+}
+
+.atlas-frame > .sb-status-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--sb-app-command-bar) + var(--sb-space-4));
+}
+
+.atlas-nav {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  margin-left: var(--sb-space-5);
+}
+
+.atlas-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--sb-space-3);
+  color: var(--sb-text-muted);
+  text-decoration: none;
+}
+
+.atlas-nav a:hover {
+  color: var(--sb-text);
+}
+
+.atlas-nav a[aria-current="page"] {
+  color: var(--sb-text);
+  text-decoration: underline;
+  text-decoration-color: var(--sb-accent);
+  text-decoration-thickness: var(--sb-rule-width);
+  text-underline-offset: 8px;
+}
+
+/* The page: a reading column, and the contents beside it on wide windows. */
+
+.atlas-page {
+  display: grid;
+  grid-template-columns: minmax(0, 50rem);
+  justify-content: center;
+  column-gap: var(--sb-space-14);
+  padding: var(--sb-space-10) var(--sb-space-7) var(--sb-space-16);
+}
+
+.atlas-page[data-contents] {
+  grid-template-columns: minmax(0, 50rem) 15rem;
+}
+
+@media (max-width: 1100px) {
+  .atlas-page[data-contents] {
+    grid-template-columns: minmax(0, 50rem);
+  }
+
+  .atlas-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .atlas-page {
+    padding: var(--sb-space-6) var(--sb-space-4) var(--sb-space-12);
+  }
+
+  .atlas-nav {
+    margin-left: 0;
+  }
+
+  .atlas-nav a {
+    padding: 0 var(--sb-space-2);
+  }
+}
+
+.atlas-main {
+  min-width: 0;
+  line-height: var(--sb-leading-desc);
+}
+
+.atlas-main a {
+  text-decoration-color: var(--sb-rule);
+  text-decoration-thickness: var(--sb-rule-width);
+  text-underline-offset: 3px;
+}
+
+.atlas-main a:hover {
+  color: var(--sb-accent-hover);
+  text-decoration-color: var(--sb-accent);
+}
+
+.atlas-title {
+  margin-bottom: var(--sb-space-5);
+  color: var(--sb-text);
+  font-family: var(--sb-font-family-text);
+  font-size: var(--sb-font-size-heading-l);
+  line-height: var(--sb-leading-heading);
+}
+
+.atlas-subtitle {
+  margin: calc(var(--sb-space-3) * -1) 0 var(--sb-space-5);
+  color: var(--sb-text-muted);
+}
+
+/* Section headings: the shelf, Sources and the parts of a book. */
+.atlas-heading {
+  margin: var(--sb-space-14) 0 var(--sb-space-4);
+  padding-bottom: var(--sb-space-1);
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+  color: var(--sb-text);
+  font-family: var(--sb-font-family-text);
+  font-size: var(--sb-font-size-heading);
+  line-height: var(--sb-leading-heading);
+}
+
+.atlas-intro + .atlas-shelf > .atlas-heading,
+.atlas-title + .atlas-shelf > .atlas-heading {
+  margin-top: var(--sb-space-5);
+}
+
+.atlas-intro {
+  margin-bottom: var(--sb-space-4);
+  color: var(--sb-text-muted);
+}
+
+.atlas-empty {
+  color: var(--sb-text);
+}
+
+.atlas-mono {
+  font-family: var(--sb-font-family-mono);
+  font-size: var(--sb-app-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Running text: prefaces, openings and notes. */
+
+.atlas-prose {
+  overflow-wrap: break-word;
+}
+
+.atlas-prose > * + * {
+  margin-top: var(--sb-space-3);
+}
+
+.atlas-prose em,
+.atlas-prose i,
+.atlas-sources em {
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.atlas-prose code {
+  padding: 0 0.3em;
+  background: var(--sb-surface);
+  color: var(--sb-text-muted);
+  font-size: var(--sb-app-font-size-ui-small);
+}
+
+.atlas-prose pre {
+  padding: var(--sb-space-2) var(--sb-space-3);
+  border: var(--sb-rule-width) solid var(--sb-rule-faint);
+  background: var(--sb-well);
+  overflow-x: auto;
+  line-height: 20px;
+}
+
+.atlas-prose pre code {
+  padding: 0;
+  background: none;
+  color: var(--sb-text);
+}
+
+.atlas-prose ul,
+.atlas-prose ol {
+  padding-left: var(--sb-space-6);
+}
+
+.atlas-prose li + li {
+  margin-top: var(--sb-space-1);
+}
+
+.atlas-prose blockquote {
+  padding-left: var(--sb-space-3);
+  border-left: var(--sb-rule-width) solid var(--sb-accent);
+  color: var(--sb-text-muted);
+}
+
+.atlas-prose h2,
+.atlas-prose h3,
+.atlas-prose h4 {
+  margin-top: var(--sb-space-8);
+  color: var(--sb-text);
+  font-family: var(--sb-font-family-text);
+  line-height: var(--sb-leading-heading);
+}
+
+.atlas-prose h2 {
+  font-size: var(--sb-font-size-name);
+}
+
+.atlas-prose h3 {
+  font-size: var(--sb-font-size-body);
+}
+
+.atlas-prose h4 {
+  color: var(--sb-text-muted);
+  font-size: var(--sb-app-font-size-ui);
+}
+
+.atlas-prose table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-prose th,
+.atlas-prose td {
+  padding: 2px var(--sb-space-3) 2px 0;
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+  text-align: left;
+  vertical-align: top;
+}
+
+.atlas-prose th {
+  border-top: var(--sb-rule-width) solid var(--sb-text-faint);
+  border-bottom-color: var(--sb-rule);
+  color: var(--sb-text-muted);
+  font-size: var(--sb-font-size-label-s);
+  letter-spacing: var(--sb-tracking-ui-label);
+  text-transform: uppercase;
+}
+
+.atlas-prose hr {
+  height: 0;
+  border: 0;
+  border-top: var(--sb-rule-width) solid var(--sb-rule-faint);
+}
+
+.atlas-prose img {
+  max-width: 100%;
+}
+
+/* Numbered blocks: Definition 1.2.1, Example 1.2.1, Exercise 1.2.1, and proofs. */
+
+.atlas-block {
+  margin: var(--sb-space-5) 0;
+  padding-left: var(--sb-space-3);
+  border-left: var(--sb-rule-width) solid var(--sb-rule);
+}
+
+.atlas-block > * + * {
+  margin-top: var(--sb-space-2);
+}
+
+.atlas-block.atlas-proof {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.atlas-block-label {
+  color: var(--sb-text);
+  font-size: var(--sb-font-size-label);
+  letter-spacing: var(--sb-tracking-ui-label);
+  text-transform: uppercase;
+}
+
+.atlas-qed {
+  float: right;
+  margin-left: var(--sb-space-3);
+}
+
+.atlas-qed-line {
+  text-align: right;
+}
+
+/* Exercise parts keep the letters as written: (a), a. or a). */
+@counter-style atlas-paren-alpha {
+  system: extends lower-alpha;
+  prefix: "(";
+  suffix: ") ";
+}
+
+@counter-style atlas-bracket-alpha {
+  system: extends lower-alpha;
+  suffix: ") ";
+}
+
+.atlas-lettered {
+  list-style-type: lower-alpha;
+}
+
+.atlas-lettered-paren {
+  list-style-type: atlas-paren-alpha;
+}
+
+.atlas-lettered-bracket {
+  list-style-type: atlas-bracket-alpha;
+}
+
+.atlas-equation {
+  position: relative;
+  margin: var(--sb-space-4) 0;
+}
+
+.atlas-equation .katex-display {
+  margin: 0;
+}
+
+.atlas-equation-number {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  color: var(--sb-text-muted);
+}
+
+.atlas-figure {
+  margin: var(--sb-space-5) 0;
+}
+
+.atlas-figure figcaption {
+  margin-top: var(--sb-space-2);
+  color: var(--sb-text-muted);
+  font-size: var(--sb-app-font-size-ui-small);
+}
+
+.atlas-ref {
+  text-decoration: none;
+}
+
+.atlas-ref-missing {
+  color: var(--sb-state-failed);
+}
+
+.atlas-cite {
+  color: var(--sb-text-muted);
+}
+
+.katex {
+  font-size: 1.1em;
+}
+
+/* The shelf: a ruled row per book, as Compass lists courses. */
+
+.atlas-books {
+  border-top: var(--sb-rule-width) solid var(--sb-text-faint);
+}
+
+.atlas-books > li {
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+}
+
+.atlas-books > li:last-child {
+  border-bottom-color: var(--sb-text-faint);
+}
+
+.atlas-book-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sb-space-3);
+  color: var(--sb-text);
+  text-decoration: none;
+  line-height: var(--sb-app-row);
+}
+
+.atlas-main a.atlas-book-row:hover {
+  color: var(--sb-text);
+}
+
+.atlas-book-row:hover .atlas-book-title {
+  text-decoration: underline;
+  text-decoration-thickness: var(--sb-rule-width);
+  text-underline-offset: 3px;
+}
+
+.atlas-book-title {
+  font-size: var(--sb-font-size-desc);
+}
+
+.atlas-book-text {
+  color: var(--sb-text-muted);
+}
+
+.atlas-book-size,
+.atlas-progress-label {
+  color: var(--sb-text-faint);
+  font-family: var(--sb-font-family-mono);
+  font-size: var(--sb-app-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-book-size {
+  padding-top: var(--sb-space-1);
+}
+
+.atlas-progress {
+  display: block;
+  max-width: 24rem;
+  height: 6px;
+  margin-top: var(--sb-space-1);
+  border: var(--sb-rule-width) solid var(--sb-rule);
+  background: var(--sb-rule-faint);
+}
+
+.atlas-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--sb-accent);
+}
+
+/* Sources: the catalog table, a heavy rule over a quiet header and faint rules between rows. */
+
+.atlas-sources {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: var(--sb-app-row);
+}
+
+.atlas-sources th {
+  padding: 6px var(--sb-space-3);
+  border-top: var(--sb-rule-width) solid var(--sb-text-faint);
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule);
+  color: var(--sb-text-muted);
+  font-size: var(--sb-font-size-label-s);
+  letter-spacing: var(--sb-tracking-ui-label);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.atlas-sources td {
+  padding: 6px var(--sb-space-3);
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+  vertical-align: top;
+}
+
+.atlas-sources tbody tr:last-child td {
+  border-bottom-color: var(--sb-text-faint);
+}
+
+.atlas-sources th:first-child,
+.atlas-source-code {
+  width: 8%;
+  white-space: nowrap;
+}
+
+/* A book: parts, then chapters indented past their part, then lessons indented past their chapter. */
+
+.atlas-part-purpose {
+  margin-bottom: var(--sb-space-5);
+  color: var(--sb-text-muted);
+}
+
+.atlas-chapter[data-level="3"] {
+  margin: var(--sb-space-6) 0 0 var(--sb-space-10);
+}
+
+.atlas-chapter[data-level="2"] {
+  margin-top: var(--sb-space-6);
+}
+
+.atlas-chapter-title {
+  margin-bottom: var(--sb-space-1);
+  color: var(--sb-text);
+  font-family: var(--sb-font-family-text);
+  font-size: var(--sb-font-size-body);
+  line-height: var(--sb-app-row);
+}
+
+h2.atlas-chapter-title {
+  font-size: var(--sb-font-size-name);
+}
+
+.atlas-chapter-sources {
+  margin-bottom: var(--sb-space-2);
+  color: var(--sb-text-faint);
+  font-family: var(--sb-font-family-mono);
+  font-size: var(--sb-app-font-size-ui-small);
+}
+
+.atlas-chapter-opening {
+  margin-bottom: var(--sb-space-3);
+}
+
+.atlas-lessons {
+  margin: var(--sb-space-2) 0 var(--sb-space-4);
+  border-top: var(--sb-rule-width) solid var(--sb-text-faint);
+  line-height: var(--sb-app-row);
+}
+
+.atlas-chapter .atlas-lessons {
+  margin-left: var(--sb-space-10);
+}
+
+/* The number stands in its own column, so a row that wraps continues under its title, not under the number. */
+.atlas-lesson {
+  display: flex;
+  align-items: baseline;
+  padding: 3px var(--sb-space-2);
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+}
+
+.atlas-lesson-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.atlas-lesson:last-child {
+  border-bottom-color: var(--sb-text-faint);
+}
+
+.atlas-lesson:hover {
+  background: var(--sb-row-hover);
+}
+
+.atlas-lesson-number {
+  flex: none;
+  width: calc(var(--atlas-number-width, 3ch) + 0.6em);
+  color: var(--sb-text-faint);
+  font-family: var(--sb-font-family-mono);
+  font-size: var(--sb-app-font-size-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-language {
+  display: inline-block;
+  min-width: 2.3em;
+  margin-right: 0.4em;
+  padding: 0 0.35em;
+  border: var(--sb-rule-width) solid currentColor;
+  font-size: var(--sb-font-size-label-s);
+  letter-spacing: var(--sb-tracking-ui-label);
+  line-height: 16px;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+.atlas-language[data-language="v"] {
+  color: var(--sb-text-muted);
+}
+
+.atlas-language[data-language="sv"] {
+  color: var(--sb-accent);
+}
+
+.atlas-lesson-title {
+  margin-left: 0.15em;
+  margin-right: 0.75em;
+  color: var(--sb-text);
+  text-decoration: none;
+}
+
+.atlas-lesson-sources {
+  margin-right: 0.75em;
+  color: var(--sb-text-faint);
+  font-family: var(--sb-font-family-mono);
+  font-size: var(--sb-app-font-size-ui-small);
+}
+
+.atlas-tag {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0 0.5em;
+  background: var(--sb-surface);
+  color: var(--sb-text-muted);
+  font-size: var(--sb-font-size-label-s);
+  letter-spacing: var(--sb-tracking-ui-label);
+  line-height: 18px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.atlas-planned {
+  color: var(--sb-accent);
+  font-size: var(--sb-font-size-label-s);
+  letter-spacing: var(--sb-tracking-ui-label);
+  text-transform: uppercase;
+}
+
+/* A note: where it sits in a book, its facts, its text and its connections. */
+
+.atlas-note-place {
+  margin-bottom: var(--sb-space-2);
+  color: var(--sb-text-muted);
+  font-size: var(--sb-app-font-size-ui-small);
+}
+
+.atlas-note .atlas-title {
+  margin-bottom: var(--sb-space-2);
+}
+
+.atlas-note-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sb-space-2);
+  margin-bottom: var(--sb-space-6);
+  color: var(--sb-text-muted);
+}
+
+.atlas-note-type::first-letter {
+  text-transform: uppercase;
+}
+
+.atlas-connection {
+  display: flex;
+  gap: var(--sb-space-3);
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+}
+
+.atlas-connection dt {
+  min-width: 112px;
+}
+
+.atlas-connection dd {
+  margin: 0;
+}
+
+.atlas-table td a {
+  text-decoration: none;
+}
+
+/* The contents beside the page: parts flush in the text colour, chapters indented and muted beneath them. */
+
+.atlas-aside {
+  min-width: 0;
+}
+
+.atlas-contents {
+  position: sticky;
+  top: calc(var(--sb-app-command-bar) + var(--sb-space-5));
+  max-height: calc(100vh - var(--sb-app-command-bar) - var(--sb-app-status-bar) - var(--sb-space-10));
+  max-height: calc(100dvh - var(--sb-app-command-bar) - var(--sb-app-status-bar) - var(--sb-space-10));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-size: var(--sb-app-font-size-ui-small);
+  line-height: 18px;
+}
+
+.atlas-contents-title {
+  display: block;
+  margin-bottom: var(--sb-space-2);
+  color: var(--sb-text-faint);
+}
+
+.atlas-contents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: var(--sb-rule-width) solid var(--sb-rule-faint);
+}
+
+.atlas-contents a {
+  display: block;
+  margin-left: calc(var(--sb-rule-width) * -1);
+  padding: 2px 0 2px var(--sb-space-3);
+  border-left: var(--sb-rule-width) solid transparent;
+  color: var(--sb-text-muted);
+  text-decoration: none;
+}
+
+.atlas-contents li[data-depth="1"] > a {
+  margin-top: var(--sb-space-2);
+  color: var(--sb-text);
+  font-size: var(--sb-app-font-size-ui);
+}
+
+.atlas-contents li:first-child > a {
+  margin-top: 0;
+}
+
+.atlas-contents li[data-depth="2"] > a {
+  padding-left: var(--sb-space-10);
+}
+
+.atlas-contents a:hover {
+  color: var(--sb-accent-hover);
+}
+
+.atlas-contents a[aria-current="location"] {
+  border-left-color: var(--sb-accent);
+  color: var(--sb-accent);
+}
