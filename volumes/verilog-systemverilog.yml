@@ -2054,26 +2054,26 @@ parts:
   - number: 60
     title: The complete system
     opening: assemble, verify and run the finished system.
-    sources: CS 26
+    sources: CS 9, 11, 26 · HH e9 · SA · RO · OT
     sections:
     - id: hdl-system-integration
       number: '60.1'
       title: System integration
-      sources: CS 26
+      sources: CS 9, 11, HH e9
       status: planned
     - id: hdl-verifying-the-system-with-uvm
       number: '60.2'
       title: Verifying the system with UVM
-      sources: CS 26
+      sources: SA, RO, UG
       sv_only: true
       status: planned
     - id: hdl-building-for-the-fpga
       number: '60.3'
       title: Building for the FPGA
-      sources: CS 26
+      sources: CS 2, OT
       status: planned
     - id: hdl-running-the-finished-system
       number: '60.4'
       title: Running the finished system
-      sources: CS 26
+      sources: CS 10, 26, HH eC
       status: planned
