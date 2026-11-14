@@ -77,7 +77,7 @@ def test_old_format_is_checked_as_before(tmp_path):
 
 
 def test_book_page_structure(tmp_path):
-    volume = read_volume(setup(tmp_path))
+    volume = read_volume(setup(tmp_path, "languages: true\n" + BOOK))
     note(tmp_path, "hdl-two")
     front, body = book_page(volume, {"hdl-two": __import__("atlas.notes", fromlist=["x"]).read_note(tmp_path / "notes" / "hdl-two.qmd")})
     assert front["format"]["html"]["css"] == "../books.css"
@@ -163,3 +163,37 @@ def test_tome_view_skips_planned_only_volumes(tmp_path):
     assert view.chapters[0].notes == ["hdl-one"] and not view.parts
     old = read_volume(setup(tmp_path, "title: V\nchapters:\n  - title: A\n    notes: [x]\n", name="old"))
     assert tome_volume(old) is old
+
+
+PART_PURPOSE = BOOK.replace("    title: Basics\n", "    title: Basics\n    purpose:   Calculate\n      exactly.\n")
+
+
+def test_part_purpose_is_read_and_shown(tmp_path):
+    assert read_volume(setup(tmp_path)).parts[0].purpose == ""
+    volume = read_volume(setup(tmp_path, PART_PURPOSE))
+    assert volume.parts[0].purpose == "Calculate exactly."
+    _, body = book_page(volume, {})
+    assert body.index("## Part I. Basics") < body.index("[Calculate exactly.]{.part-purpose}") < body.index("### 1. First")
+    assert "part-purpose" not in book_page(read_volume(setup(tmp_path)), {})[1]
+
+
+def test_language_badges_are_opt_in(tmp_path):
+    plain = read_volume(setup(tmp_path))
+    assert not plain.languages
+    assert "{.lang" not in book_page(plain, {})[1]
+    marked = read_volume(setup(tmp_path, "languages: true\n" + BOOK))
+    assert marked.languages
+    body = book_page(marked, {})[1]
+    assert "[V]{.lang .lang-v}" in body and "[SV]{.lang .lang-sv}" in body
+
+
+def test_hardware_book_declares_languages_and_maths_shelf_exists():
+    root = Path(__file__).resolve().parent.parent
+    assert read_volume(root / "volumes" / "verilog-systemverilog.yml").languages
+    maths = read_volume(root / "volumes" / "arithmetic-to-tensors.yml")
+    assert not maths.languages and all(p.purpose for p in maths.parts)
+    shelves = read_shelves(root / "volumes" / "shelves.yml")
+    assert [s.title for s in shelves][:2] == ["Hardware", "Mathematics"]
+    book = shelves[1].books[0]
+    assert book.name == "arithmetic-to-tensors"
+    assert book.description == "The mathematics behind engineering and machine learning, from whole numbers to tensors, in one linear path."

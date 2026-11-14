@@ -26,3 +26,4 @@ a.book-title:hover { text-decoration: underline; }
 .book-fill { height: 100%; background: #2c6c9b; border-radius: .2rem; }
 @media (prefers-color-scheme: dark) { .book-fill { background: #6ea8d8; } }
 @media (max-width: 576px) { .shelf { grid-template-columns: 1fr; } }
+.part-purpose { display: block; font-style: italic; color: #6c757d; margin: -.2em 0 1.2em; }

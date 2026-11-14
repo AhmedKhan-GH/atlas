@@ -1,5 +1,6 @@
 title: Digital Design with Verilog and SystemVerilog
 author: Sternbild
+languages: true
 preface: This book teaches you to describe digital hardware in Verilog and SystemVerilog. It starts with the simplest possible
   circuit and ends with a complete system that you test thoroughly. Each chapter builds on the one before it, in the order
   Pong Chu uses in his FPGA books. Where Chu does not cover a part of SystemVerilog, the book draws on the other authors listed

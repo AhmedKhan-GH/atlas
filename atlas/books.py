@@ -28,13 +28,14 @@ def language_badges(sv_only: bool) -> list[str]:
     return [span("lang .lang-sv", "SV")] if sv_only else [span("lang .lang-v", "V"), span("lang .lang-sv", "SV")]
 
 
-def section_line(section: Section, notes: dict[str, Note], chapter_sv_only: bool = False) -> str:
+def section_line(section: Section, notes: dict[str, Note], chapter_sv_only: bool = False, languages: bool = True) -> str:
     """One section as one list line: number, language badges, title, sources, Compass tags and status."""
     title = esc(section.title)
     if section.id in notes:
         title = f"[{title}](../notes/{section.id}.qmd)"
     parts = [span("sec-num", section.number) if section.number else ""]
-    parts += language_badges(section.sv_only or chapter_sv_only)
+    if languages:
+        parts += language_badges(section.sv_only or chapter_sv_only)
     parts.append(title)
     if section.sources:
         parts.append(span("sec-src", esc(section.sources)))
@@ -44,7 +45,7 @@ def section_line(section: Section, notes: dict[str, Note], chapter_sv_only: bool
     return "- " + " ".join(p for p in parts if p)
 
 
-def chapter_block(chapter: Chapter, notes: dict[str, Note], level: int) -> str:
+def chapter_block(chapter: Chapter, notes: dict[str, Note], level: int, languages: bool = True) -> str:
     heading = f"{chapter.number}. {chapter.title}" if chapter.number is not None else chapter.title
     attrs = "{.chapter-sv}" if chapter.sv_only else ""
     out = [f"{'#' * level} {esc(heading)}" + (f" {attrs}" if attrs else "")]
@@ -52,7 +53,7 @@ def chapter_block(chapter: Chapter, notes: dict[str, Note], level: int) -> str:
         out.append(span("chapter-src", esc(chapter.sources)))
     if chapter.opening:
         out.append(chapter.opening)
-    lines = [section_line(s, notes, chapter.sv_only) for s in chapter.sections]
+    lines = [section_line(s, notes, chapter.sv_only, languages) for s in chapter.sections]
     lines += [f"- [{esc(notes[n].title)}](../notes/{n}.qmd)" for n in chapter.notes if n in notes]
     if lines:
         out.append("\n".join(lines))
@@ -83,8 +84,10 @@ def book_page(volume: Volume, notes: dict[str, Note]) -> tuple[dict, str]:
             body.append(f"## Part {part.number}. {esc(part.title)} {{#part-{part.number.lower()}}}")
         else:
             body.append(f"## {esc(part.title)} {{#{re.sub(r'[^a-z0-9]+', '-', part.title.lower()).strip('-')}}}")
-        body += [chapter_block(c, notes, 3) for c in part.chapters]
-    body += [chapter_block(c, notes, 2) for c in volume.chapters]
+        if part.purpose:
+            body.append(span("part-purpose", esc(part.purpose)))
+        body += [chapter_block(c, notes, 3, volume.languages) for c in part.chapters]
+    body += [chapter_block(c, notes, 2, volume.languages) for c in volume.chapters]
     return front, "\n\n".join(body)
 
 
