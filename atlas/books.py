@@ -19,14 +19,19 @@ def span(cls: str, text: str) -> str:
     return f"[{text}]{{.{cls}}}"
 
 
-def section_line(section: Section, notes: dict[str, Note]) -> str:
-    """One section as one list line: number, title, sources, [S] badge, Compass tags and status."""
+def language_badges(sv_only: bool) -> list[str]:
+    """The languages a section covers: SystemVerilog alone, or Verilog with SystemVerilog alongside."""
+    return [span("lang .lang-sv", "SV")] if sv_only else [span("lang .lang-v", "V"), span("lang .lang-sv", "SV")]
+
+
+def section_line(section: Section, notes: dict[str, Note], chapter_sv_only: bool = False) -> str:
+    """One section as one list line: number, language badges, title, sources, Compass tags and status."""
     title = esc(section.title)
     if section.id in notes:
         title = f"[{title}](../notes/{section.id}.qmd)"
-    parts = [span("sec-num", section.number) if section.number else "", title]
-    if section.sv_only:
-        parts.append(span("sec-sv", "S"))
+    parts = [span("sec-num", section.number) if section.number else ""]
+    parts += language_badges(section.sv_only or chapter_sv_only)
+    parts.append(title)
     if section.sources:
         parts.append(span("sec-src", esc(section.sources)))
     parts += [span("sec-tag", esc(t)) for t in section.compass]
@@ -39,13 +44,11 @@ def chapter_block(chapter: Chapter, notes: dict[str, Note], level: int) -> str:
     heading = f"{chapter.number}. {chapter.title}" if chapter.number is not None else chapter.title
     attrs = "{.chapter-sv}" if chapter.sv_only else ""
     out = [f"{'#' * level} {esc(heading)}" + (f" {attrs}" if attrs else "")]
-    if chapter.sv_only:
-        out.append(span("sec-sv", "S") + " SystemVerilog only.")
     if chapter.sources:
         out.append(span("chapter-src", esc(chapter.sources)))
     if chapter.opening:
         out.append(chapter.opening)
-    lines = [section_line(s, notes) for s in chapter.sections]
+    lines = [section_line(s, notes, chapter.sv_only) for s in chapter.sections]
     lines += [f"- [{esc(notes[n].title)}](../notes/{n}.qmd)" for n in chapter.notes if n in notes]
     if lines:
         out.append("\n".join(lines))

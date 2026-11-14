@@ -2,7 +2,9 @@
 .sec-num { font-variant-numeric: tabular-nums; color: #6c757d; margin-right: .15em; }
 .sec-src, .chapter-src { font-size: .8em; color: #6c757d; margin-left: .35em; }
 .chapter-src { margin-left: 0; display: block; margin-bottom: .6em; }
-.sec-sv { font-size: .68em; font-weight: 600; letter-spacing: .04em; padding: .05em .45em; margin: 0 .15em; border: 1px solid currentColor; border-radius: .6em; color: #2c6c9b; }
+.lang { display: inline-block; min-width: 2.1em; text-align: center; font-size: .66em; font-weight: 600; letter-spacing: .04em; padding: .05em .35em; margin-right: .25em; border: 1px solid currentColor; border-radius: .6em; vertical-align: .12em; }
+.lang-v { color: #6c757d; }
+.lang-sv { color: #2c6c9b; }
 .sec-tag { font-size: .72em; padding: .05em .55em; margin-left: .3em; border-radius: .6em; background: #eef1f4; color: #495057; white-space: nowrap; }
 .sec-planned { font-size: .72em; font-style: italic; color: #adb5bd; margin-left: .4em; }
 ul li:has(> .sec-num) { margin-bottom: .12em; }

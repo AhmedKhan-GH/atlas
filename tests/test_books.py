@@ -86,7 +86,7 @@ def test_book_page_structure(tmp_path):
     lines = [l for l in body.splitlines() if l.startswith("- ")]
     assert "[One]" not in lines[0] and "[planned]{.sec-planned}" in lines[0]
     assert "[Words]{.sec-tag}" in lines[0] and "[Selection]{.sec-tag}" in lines[0]
-    assert "(../notes/hdl-two.qmd)" in lines[1] and "[S]{.sec-sv}" in lines[1] and "planned" not in lines[1]
+    assert "(../notes/hdl-two.qmd)" in lines[1] and "[SV]{.lang .lang-sv}" in lines[1] and "[V]{.lang .lang-v}" not in lines[1] and "planned" not in lines[1]
 
 
 def test_books_index_lists_each_volume(tmp_path):

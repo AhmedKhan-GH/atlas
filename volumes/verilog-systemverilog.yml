@@ -4,8 +4,8 @@ preface: The language trunk of Atlas's hardware curriculum. It teaches Verilog a
   Chu's design progression, and uses Springer books for the parts of SystemVerilog that Chu does not teach. General
   digital design, computer arithmetic and processor architecture belong to the branch books.
 reading: '"CV 4" means chapter 4 of that book, and "TM App B" means its appendix B. Pitfall notes throughout draw
-  on GO. Every section covers Verilog, with SystemVerilog''s form alongside it where it differs. A section marked
-  [S] covers SystemVerilog only. A "Compass:" tag names the Verilog course concept whose lessons are that section''s
+  on GO. Every section covers Verilog, with SystemVerilog''s form alongside it where it differs. Each section shows
+  V and SV badges for the languages it covers. A section with SV alone covers SystemVerilog only. A "Compass:" tag names the Verilog course concept whose lessons are that section''s
   labs.'
 sources:
 - code: CV
