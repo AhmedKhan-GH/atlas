@@ -104,7 +104,7 @@ def books_index(volumes: list[Volume]) -> tuple[dict, str]:
     items = []
     for v in volumes:
         items.append(f"- [{esc(v.title)}]({v.name}.qmd) {span('sec-src', counts(v))}")
-    return front, "Each book is a reading order over notes, with the sections still to be written.\n\n" + "\n".join(items)
+    return front, "Each book lists its chapters and sections in the order you read them. A section marked planned has not been written yet.\n\n" + "\n".join(items)
 
 
 def tome_volume(volume: Volume) -> Volume | None:

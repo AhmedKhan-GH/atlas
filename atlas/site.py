@@ -100,7 +100,7 @@ def assemble(root: Path) -> Path:
             "sort": "title",
         },
     }, ("Every note in Atlas. Filter by tag on the right, or search from the top bar. "
-        "The [books](books/index.qmd) put notes in reading order." if notes
+        "The [books](books/index.qmd) arrange these notes into chapters, in the order you read them." if notes
         else "No notes yet. Add one to `notes/`; see the README for the format."))
 
     volumes = [read_volume(p) for p in volume_paths(root)]
