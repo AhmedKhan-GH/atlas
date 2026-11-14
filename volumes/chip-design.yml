@@ -12,7 +12,7 @@ sources:
 - code: BA
   reference: Baker, *CMOS Circuit Design, Layout, and Simulation*, 4th ed. (Wiley-IEEE Press, 2019)
 - code: HA
-  reference: Hastings, *The Art of Analog Layout*, 3rd ed. (2024)
+  reference: Hastings, *The Art of Analog Layout*, 3rd ed. (Pearson, 2024)
 - code: KL
   reference: KLayout documentation, including the user manual and the Python and Ruby scripting reference
 - code: IH
