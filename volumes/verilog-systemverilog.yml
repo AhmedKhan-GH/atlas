@@ -1,29 +1,30 @@
 title: Digital Design with Verilog and SystemVerilog
 author: Sternbild
-preface: The language trunk of Atlas's hardware curriculum. It teaches Verilog and SystemVerilog together, following Chu's
-  design progression, and uses Springer books for the parts of SystemVerilog that Chu does not teach. General digital design,
-  computer arithmetic and processor architecture belong to the branch books.
-reading: Sources are named by author, and the table above lists each book. Pitfall notes throughout draw on Sutherland and
-  Mills. Every section covers Verilog, with SystemVerilog's form alongside it where it differs. A section marked [S] covers
-  SystemVerilog only. A "Compass:" tag names the Verilog course concept whose lessons are that section's labs.
+preface: The language trunk of Atlas's hardware curriculum. It teaches Verilog and SystemVerilog together, following
+  Chu's design progression, and uses Springer books for the parts of SystemVerilog that Chu does not teach. General
+  digital design, computer arithmetic and processor architecture belong to the branch books.
+reading: '"CV 4" means chapter 4 of that book, and "TM App B" means its appendix B. Pitfall notes throughout draw
+  on GO. Every section covers Verilog, with SystemVerilog''s form alongside it where it differs. A section marked
+  [S] covers SystemVerilog only. A "Compass:" tag names the Verilog course concept whose lessons are that section''s
+  labs.'
 sources:
-- code: Chu
+- code: CV
   reference: Pong P. Chu, *FPGA Prototyping by Verilog Examples* (Wiley, 2008)
-- code: Chu
+- code: CS
   reference: Pong P. Chu, *FPGA Prototyping by SystemVerilog Examples* (Wiley, 2018)
-- code: Sutherland
+- code: SU
   reference: Sutherland, Davidmann and Flake, *SystemVerilog for Design*, 2nd ed. (Springer, 2006)
-- code: Spear & Tumbush
+- code: ST
   reference: Spear and Tumbush, *SystemVerilog for Verification*, 3rd ed. (Springer, 2012)
-- code: Mehta
+- code: ME
   reference: Mehta, *SystemVerilog Assertions and Functional Coverage*, 3rd ed. (Springer, 2020)
-- code: Thomas & Moorby
+- code: TM
   reference: Thomas and Moorby, *The Verilog Hardware Description Language*, 5th ed. (Kluwer/Springer, 2002)
-- code: Sutherland
+- code: RM
   reference: Sutherland, *RTL Modeling with SystemVerilog for Simulation and Synthesis* (2017)
-- code: Cerny
+- code: CE
   reference: Cerny, Dudani, Havlicek and Korchemny, *The Power of Assertions in SystemVerilog* (Springer, 2010)
-- code: Sutherland & Mills
+- code: GO
   reference: Sutherland and Mills, *Verilog and SystemVerilog Gotchas* (Springer, 2007)
 parts:
 - number: I
@@ -31,222 +32,222 @@ parts:
   chapters:
   - number: 1
     title: First designs and the tool flow
-    sources: Chu · Thomas & Moorby · Sutherland
+    sources: CV 1–2 · CS 1–2 · TM 1–2, 5–6 · RM 1
     sections:
     - id: hdl-what-a-hardware-description-is
-      number: '1.1'
+      number: "1.1"
       title: What a hardware description is
-      sources: Chu, Thomas & Moorby, Sutherland
+      sources: CV 1, CS 1, TM 1, RM 1
       status: planned
     - id: hdl-a-first-design
-      number: '1.2'
+      number: "1.2"
       title: A first design
-      sources: Chu, Thomas & Moorby
+      sources: CV 1, CS 1, TM 1
       compass:
       - Constants
       status: planned
     - id: hdl-ports-and-connections
-      number: '1.3'
+      number: "1.3"
       title: Ports and connections
-      sources: Chu, Thomas & Moorby
+      sources: CV 1, CS 1, TM 1, 5
       compass:
       - Connections
       status: planned
     - id: hdl-gate-level-description
-      number: '1.4'
+      number: "1.4"
       title: Gate-level description
-      sources: Chu, Thomas & Moorby
+      sources: CV 1, CS 1, TM 6
       compass:
       - Boolean logic
       status: planned
     - id: hdl-simulation-synthesis-and-the-fpga-flow
-      number: '1.5'
+      number: "1.5"
       title: Simulation, synthesis and the FPGA flow
-      sources: Chu, Thomas & Moorby, Sutherland
+      sources: CV 2, CS 2, adapted to open tools, TM 2, RM 1
       status: planned
     - id: hdl-verilog-and-systemverilog-side-by-side
-      number: '1.6'
+      number: "1.6"
       title: Verilog and SystemVerilog side by side
-      sources: Chu, Sutherland
+      sources: CV 1, CS 1, RM 1
       status: planned
   - number: 2
     title: Data types, values and operators
-    sources: Chu · Sutherland · Thomas & Moorby · Sutherland & Mills
+    sources: CV 3, 7 · CS 3, 8 · RM 3, 5 · TM 6, App B–C · SU 3 · GO 2, 4
     sections:
     - id: hdl-logic-values
-      number: '2.1'
+      number: "2.1"
       title: Logic values
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 3, CS 3, SU 3, TM 6
       compass:
       - Unknown and undriven values
       status: planned
     - id: hdl-nets-and-variables
-      number: '2.2'
+      number: "2.2"
       title: Nets and variables
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 3, CS 3, SU 3, TM 6, RM 3
       compass:
       - Explicit nets and drivers
       status: planned
     - id: hdl-vectors-and-literals
-      number: '2.3'
+      number: "2.3"
       title: Vectors and literals
-      sources: Chu, Thomas & Moorby, Sutherland, Sutherland & Mills
+      sources: CV 3, CS 3, TM App B, RM 3, GO 2
       compass:
       - Words
       status: planned
     - id: hdl-built-in-types-in-systemverilog
-      number: '2.4'
+      number: "2.4"
       title: Built-in types in SystemVerilog
-      sources: Chu, Sutherland
+      sources: CS 8, SU 3, RM 3
       sv_only: true
       status: planned
     - id: hdl-bitwise-logical-and-reduction-operators
-      number: '2.5'
+      number: "2.5"
       title: Bitwise, logical and reduction operators
-      sources: Chu, Thomas & Moorby, Sutherland
+      sources: CV 3, CS 3, TM App C, RM 5
       compass:
       - Operate on every bit
       - Reduce a word
       status: planned
     - id: hdl-arithmetic-and-width-rules
-      number: '2.6'
+      number: "2.6"
       title: Arithmetic and width rules
-      sources: Chu, Sutherland, Sutherland & Mills
+      sources: CV 3, 7, CS 3, RM 5, GO 4
       compass:
       - Calculate with unsigned words
       - Preserve numeric width
       status: planned
     - id: hdl-signed-values
-      number: '2.7'
+      number: "2.7"
       title: Signed values
-      sources: Chu, Sutherland, Sutherland & Mills
+      sources: CV 7, CS 3, 8, RM 5, GO 4
       compass:
       - Interpret signed words
       - Expression width and sign
       status: planned
     - id: hdl-shifts-concatenation-and-replication
-      number: '2.8'
+      number: "2.8"
       title: Shifts, concatenation and replication
-      sources: Chu, Sutherland
+      sources: CV 3, CS 3, RM 5
       compass:
       - Shift and scale
       status: planned
   - number: 3
     title: Combinational description
-    sources: Chu · Sutherland · Thomas & Moorby · Sutherland & Mills
+    sources: CV 3, 7 · CS 3 · RM 5–7, 9 · TM 3, 6 · SU 6–7 · GO 3
     sections:
     - id: hdl-continuous-assignment
-      number: '3.1'
+      number: "3.1"
       title: Continuous assignment
-      sources: Chu, Thomas & Moorby, Sutherland
+      sources: CV 3, CS 3, TM 6, RM 7
       status: planned
     - id: hdl-conditional-selection
-      number: '3.2'
+      number: "3.2"
       title: Conditional selection
-      sources: Chu, Sutherland
+      sources: CV 3, CS 3, RM 5, 7
       compass:
       - Selection
       status: planned
     - id: hdl-combinational-always-blocks
-      number: '3.3'
+      number: "3.3"
       title: Combinational always blocks
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 3, CS 3, SU 6, TM 3, RM 7
       compass:
       - Complete conditional decisions
       status: planned
     - id: hdl-if-and-case
-      number: '3.4'
+      number: "3.4"
       title: If and case
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 3, CS 3, SU 7, TM 3, RM 6
       compass:
       - Decode with case
       status: planned
     - id: hdl-wildcard-decisions
-      number: '3.5'
+      number: "3.5"
       title: Wildcard decisions
-      sources: Chu, Sutherland, Sutherland & Mills
+      sources: CV 3, CS 3, SU 7, RM 6, GO 3
       compass:
       - Wildcard decoding
       status: planned
     - id: hdl-decisions-on-unknown-values
-      number: '3.6'
+      number: "3.6"
       title: Decisions on unknown values
-      sources: Chu, Sutherland & Mills
+      sources: CV 7, GO 3
       compass:
       - Four state decisions
       status: planned
     - id: hdl-avoiding-latches
-      number: '3.7'
+      number: "3.7"
       title: Avoiding latches
-      sources: Chu, Sutherland, Sutherland & Mills
+      sources: CV 3, CS 3, RM 9, GO 3
       status: planned
     - id: hdl-multiplexers-decoders-and-encoders
-      number: '3.8'
+      number: "3.8"
       title: Multiplexers, decoders and encoders
-      sources: Chu, Sutherland
+      sources: CV 3, CS 3, RM 7
       status: planned
     - id: hdl-coding-guidelines-for-combinational-logic
-      number: '3.9'
+      number: "3.9"
       title: Coding guidelines for combinational logic
-      sources: Chu, Sutherland, Sutherland & Mills
+      sources: CV 3, CS 3, RM 7, GO 3
       status: planned
   - number: 4
     title: Hierarchy and parameterised design
-    sources: Chu · Sutherland · Thomas & Moorby
+    sources: CV 3, 7 · CS 3, 8 · RM 2, 4 · TM 3, 5 · SU 2, 5–6, 9
     sections:
     - id: hdl-instantiating-modules
-      number: '4.1'
+      number: "4.1"
       title: Instantiating modules
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 3, CS 3, SU 9, TM 5, RM 2
       compass:
       - Connect a supplied module
       status: planned
     - id: hdl-parameters
-      number: '4.2'
+      number: "4.2"
       title: Parameters
-      sources: Chu, Thomas & Moorby, Sutherland
+      sources: CV 3, CS 3, TM 5, RM 2
       compass:
       - Configure a reusable block
       status: planned
     - id: hdl-generate-structures
-      number: '4.3'
+      number: "4.3"
       title: Generate structures
-      sources: Chu
+      sources: CV 7, CS 3
       compass:
       - Generate repeated hardware
       status: planned
     - id: hdl-loops-in-hardware
-      number: '4.4'
+      number: "4.4"
       title: Loops in hardware
-      sources: Chu, Thomas & Moorby
+      sources: CV 7, CS 3, TM 3
       compass:
       - Repeat a bounded calculation
       status: planned
     - id: hdl-functions
-      number: '4.5'
+      number: "4.5"
       title: Functions
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 7, CS 8, SU 6, TM 3
       compass:
       - Name a reusable calculation
       status: planned
     - id: hdl-tasks
-      number: '4.6'
+      number: "4.6"
       title: Tasks
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 7, SU 6, TM 3
       compass:
       - Automatic subprogram lifetime
       status: planned
     - id: hdl-packages-and-source-organisation
-      number: '4.7'
+      number: "4.7"
       title: Packages and source organisation
-      sources: Chu, Sutherland
+      sources: CS 8, SU 2, RM 4
       compass:
       - Source-file organization
       status: planned
     - id: hdl-structures-and-unions
-      number: '4.8'
+      number: "4.8"
       title: Structures and unions
-      sources: Sutherland
+      sources: SU 5, RM 4
       sv_only: true
       status: planned
 - number: II
@@ -254,252 +255,252 @@ parts:
   chapters:
   - number: 5
     title: Registers and sequential circuits
-    sources: Chu · Sutherland · Thomas & Moorby · Sutherland & Mills
+    sources: CV 4, 6–7 · CS 4, 8, 15 · RM 8–9 · TM 8 · SU 6 · GO 3
     sections:
     - id: hdl-latches-and-flip-flops
-      number: '5.1'
+      number: "5.1"
       title: Latches and flip-flops
-      sources: Chu, Sutherland
+      sources: CV 4, CS 4, RM 8–9
       status: planned
     - id: hdl-describing-a-flip-flop
-      number: '5.2'
+      number: "5.2"
       title: Describing a flip-flop
-      sources: Chu, Sutherland
+      sources: CV 4, CS 4, SU 6, RM 8
       compass:
       - Sample on a clock edge
       status: planned
     - id: hdl-nonblocking-assignment
-      number: '5.3'
+      number: "5.3"
       title: Nonblocking assignment
-      sources: Chu, Thomas & Moorby, Sutherland, Sutherland & Mills
+      sources: CV 7, CS 4, 8, TM 8, RM 8, GO 3
       status: planned
     - id: hdl-resets
-      number: '5.4'
+      number: "5.4"
       title: Resets
-      sources: Chu, Sutherland
+      sources: CV 4, CS 4, RM 8
       compass:
       - Reset stored state
       status: planned
     - id: hdl-enables
-      number: '5.5'
+      number: "5.5"
       title: Enables
-      sources: Chu, Sutherland
+      sources: CV 4, CS 4, RM 8
       compass:
       - Update or hold
       status: planned
     - id: hdl-counters
-      number: '5.6'
+      number: "5.6"
       title: Counters
-      sources: Chu, Sutherland
+      sources: CV 4, CS 4, RM 8
       compass:
       - Count and wrap
       status: planned
     - id: hdl-ticks-and-clock-enables
-      number: '5.7'
+      number: "5.7"
       title: Ticks and clock enables
-      sources: Chu, Sutherland
+      sources: CV 4, CS 4, RM 8
       compass:
       - Generate a clock enable
       status: planned
     - id: hdl-shift-registers
-      number: '5.8'
+      number: "5.8"
       title: Shift registers
-      sources: Chu, Sutherland
+      sources: CV 4, CS 4, RM 8
       compass:
       - Shift and load
       status: planned
     - id: hdl-timing-of-synchronous-circuits
-      number: '5.9'
+      number: "5.9"
       title: Timing of synchronous circuits
-      sources: Chu, Thomas & Moorby
+      sources: CV 4, CS 4, TM 8
       status: planned
     - id: hdl-debouncing-and-edge-detection
-      number: '5.10'
+      number: "5.10"
       title: Debouncing and edge detection
-      sources: Chu
+      sources: CV 6, CS 15
       status: planned
   - number: 6
     title: Finite state machines
-    sources: Chu · Sutherland · Thomas & Moorby
+    sources: CV 5 · CS 5 · RM 4, 8 · TM 7 · SU 4, 8
     sections:
     - id: hdl-states-transitions-and-outputs
-      number: '6.1'
+      number: "6.1"
       title: States, transitions and outputs
-      sources: Chu
+      sources: CV 5, CS 5
       compass:
       - Finite State Machines
       status: planned
     - id: hdl-moore-and-mealy-outputs
-      number: '6.2'
+      number: "6.2"
       title: Moore and Mealy outputs
-      sources: Chu
+      sources: CV 5, CS 5
       compass:
       - Output Timing
       status: planned
     - id: hdl-state-diagrams-and-asm-charts
-      number: '6.3'
+      number: "6.3"
       title: State diagrams and ASM charts
-      sources: Chu
+      sources: CV 5, CS 5
       status: planned
     - id: hdl-coding-a-state-machine
-      number: '6.4'
+      number: "6.4"
       title: Coding a state machine
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 5, CS 5, SU 8, TM 7, RM 8
       status: planned
     - id: hdl-enumerated-state-types
-      number: '6.5'
+      number: "6.5"
       title: Enumerated state types
-      sources: Chu, Sutherland
+      sources: CS 5, SU 4, 8, RM 4
       sv_only: true
       status: planned
     - id: hdl-registered-outputs-and-glitches
-      number: '6.6'
+      number: "6.6"
       title: Registered outputs and glitches
-      sources: Chu
+      sources: CV 5, CS 5
       status: planned
     - id: hdl-finite-state-machines-worked-designs
-      number: '6.7'
+      number: "6.7"
       title: Worked designs
-      sources: Chu
+      sources: CV 5, CS 5
       status: planned
   - number: 7
     title: FSMD and register-transfer design
-    sources: Chu · Thomas & Moorby
+    sources: CV 6 · CS 6 · TM 7
     sections:
     - id: hdl-the-register-transfer-method
-      number: '7.1'
+      number: "7.1"
       title: The register-transfer method
-      sources: Chu, Thomas & Moorby
+      sources: CV 6, CS 6, TM 7
       status: planned
     - id: hdl-asmd-charts
-      number: '7.2'
+      number: "7.2"
       title: ASMD charts
-      sources: Chu
+      sources: CV 6, CS 6
       status: planned
     - id: hdl-separating-controller-and-datapath
-      number: '7.3'
+      number: "7.3"
       title: Separating controller and datapath
-      sources: Chu
+      sources: CV 6, CS 6
       compass:
       - Controller Datapath
       status: planned
     - id: hdl-iterative-algorithms-as-fsmds
-      number: '7.4'
+      number: "7.4"
       title: Iterative algorithms as FSMDs
-      sources: Chu
+      sources: CV 6, CS 6
       status: planned
     - id: hdl-timing-and-performance-of-an-fsmd
-      number: '7.5'
+      number: "7.5"
       title: Timing and performance of an FSMD
-      sources: Chu
+      sources: CV 6, CS 6
       status: planned
     - id: hdl-fsmd-and-register-transfer-design-worked-designs
-      number: '7.6'
+      number: "7.6"
       title: Worked designs
-      sources: Chu
+      sources: CV 6, CS 6
       status: planned
   - number: 8
     title: Memories and buffers
-    sources: Chu · Sutherland · Thomas & Moorby
+    sources: CV 4, 7, 11–12 · CS 7 · RM 3 · TM App E · SU 5
     sections:
     - id: hdl-arrays-of-words
-      number: '8.1'
+      number: "8.1"
       title: Arrays of words
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 7, CS 7, SU 5, TM App E, RM 3
       compass:
       - Address an array of words
       status: planned
     - id: hdl-register-files
-      number: '8.2'
+      number: "8.2"
       title: Register files
-      sources: Chu
+      sources: CV 4, CS 7
       status: planned
     - id: hdl-inferring-synchronous-ram
-      number: '8.3'
+      number: "8.3"
       title: Inferring synchronous RAM
-      sources: Chu
+      sources: CV 12, CS 7
       compass:
       - Synchronous Memory
       status: planned
     - id: hdl-rom-and-memory-initialisation
-      number: '8.4'
+      number: "8.4"
       title: ROM and memory initialisation
-      sources: Chu
+      sources: CV 12, CS 7
       status: planned
     - id: hdl-fifo-buffers
-      number: '8.5'
+      number: "8.5"
       title: FIFO buffers
-      sources: Chu
+      sources: CV 4, CS 7
       compass:
       - Queue State
       status: planned
     - id: hdl-handshakes-between-blocks
-      number: '8.6'
+      number: "8.6"
       title: Handshakes between blocks
-      sources: Chu
+      sources: CS 7
       compass:
       - Ready Valid
       status: planned
     - id: hdl-external-memory
-      number: '8.7'
+      number: "8.7"
       title: External memory
-      sources: Chu
+      sources: CV 11
       status: planned
   - number: 9
     title: Simulation semantics and testbenches
-    sources: Chu · Thomas & Moorby · Spear & Tumbush · Sutherland & Mills
+    sources: CV 4, 7 · CS 8 · TM 4, 8 · ST 1, 3–4, 7 · GO 5, plus the testbenches in every Chu chapter
     sections:
     - id: hdl-how-a-simulator-runs-a-design
-      number: '9.1'
+      number: "9.1"
       title: How a simulator runs a design
-      sources: Chu, Spear & Tumbush, Thomas & Moorby
+      sources: CV 7, CS 8, ST 4, TM 4, 8
       status: planned
     - id: hdl-event-ordering-and-races
-      number: '9.2'
+      number: "9.2"
       title: Event ordering and races
-      sources: Chu, Spear & Tumbush, Thomas & Moorby, Sutherland & Mills
+      sources: CV 7, ST 4, TM 4, 8, GO 5
       compass:
       - Simulation ordering
       status: planned
     - id: hdl-time-and-waiting
-      number: '9.3'
+      number: "9.3"
       title: Time and waiting
-      sources: Chu, Spear & Tumbush, Thomas & Moorby
+      sources: CV 7, ST 3–4, TM 4
       compass:
       - Event waits and simulation time
       status: planned
     - id: hdl-self-checking-testbenches
-      number: '9.4'
+      number: "9.4"
       title: Self-checking testbenches
-      sources: Chu, Spear & Tumbush
+      sources: CV 7, ST 1
       compass:
       - Write a self-checking testbench
       status: planned
     - id: hdl-testing-clocked-designs
-      number: '9.5'
+      number: "9.5"
       title: Testing clocked designs
-      sources: Chu, Spear & Tumbush
+      sources: CV 4, ST 4
       compass:
       - Check a clocked block
       status: planned
     - id: hdl-reusable-stimulus-with-tasks
-      number: '9.6'
+      number: "9.6"
       title: Reusable stimulus with tasks
-      sources: Spear & Tumbush
+      sources: ST 3
       compass:
       - Testbench Tasks
       status: planned
     - id: hdl-test-vectors-from-files
-      number: '9.7'
+      number: "9.7"
       title: Test vectors from files
-      sources: Chu, Spear & Tumbush
+      sources: CV 7, ST 3
       compass:
       - Test Vectors
       status: planned
     - id: hdl-concurrent-testbench-processes
-      number: '9.8'
+      number: "9.8"
       title: Concurrent testbench processes
-      sources: Spear & Tumbush, Thomas & Moorby
+      sources: ST 7, TM 4
       compass:
       - Concurrent Testbenches
       status: planned
@@ -508,125 +509,125 @@ parts:
   chapters:
   - number: 10
     title: Serial interfaces
-    sources: Chu
+    sources: CV 8–10 · CS 12, 16–18
     sections:
     - id: hdl-uart-framing-and-baud-generation
-      number: '10.1'
+      number: "10.1"
       title: UART framing and baud generation
-      sources: Chu
+      sources: CV 8, CS 12
       status: planned
     - id: hdl-uart-receiver
-      number: '10.2'
+      number: "10.2"
       title: UART receiver
-      sources: Chu
+      sources: CV 8, CS 12
       status: planned
     - id: hdl-uart-transmitter
-      number: '10.3'
+      number: "10.3"
       title: UART transmitter
-      sources: Chu
+      sources: CV 8, CS 12
       status: planned
     - id: hdl-spi
-      number: '10.4'
+      number: "10.4"
       title: SPI
-      sources: Chu
+      sources: CS 16
       status: planned
     - id: hdl-i-c
-      number: '10.5'
+      number: "10.5"
       title: I²C
-      sources: Chu
+      sources: CS 17
       status: planned
     - id: hdl-ps-2-keyboard-and-mouse
-      number: '10.6'
+      number: "10.6"
       title: PS/2 keyboard and mouse
-      sources: Chu
+      sources: CV 9–10, CS 18
       status: planned
     - id: hdl-testing-interface-cores
-      number: '10.7'
+      number: "10.7"
       title: Testing interface cores
       sources: Chu's testbenches in the chapters above
       status: planned
   - number: 11
     title: Video and sound
-    sources: Chu
+    sources: CV 13–14 · CS 13–15, 19–25
     sections:
     - id: hdl-video-timing-and-synchronisation
-      number: '11.1'
+      number: "11.1"
       title: Video timing and synchronisation
-      sources: Chu
+      sources: CV 13, CS 21–22
       status: planned
     - id: hdl-pixel-generation-and-graphics
-      number: '11.2'
+      number: "11.2"
       title: Pixel generation and graphics
-      sources: Chu
+      sources: CV 13, CS 22
       status: planned
     - id: hdl-text-display
-      number: '11.3'
+      number: "11.3"
       title: Text display
-      sources: Chu
+      sources: CV 14, CS 24
       status: planned
     - id: hdl-sprites
-      number: '11.4'
+      number: "11.4"
       title: Sprites
-      sources: Chu
+      sources: CS 23
       status: planned
     - id: hdl-frame-buffers
-      number: '11.5'
+      number: "11.5"
       title: Frame buffers
-      sources: Chu
+      sources: CS 25
       status: planned
     - id: hdl-pwm-and-led-multiplexing
-      number: '11.6'
+      number: "11.6"
       title: PWM and LED multiplexing
-      sources: Chu
+      sources: CS 14–15
       status: planned
     - id: hdl-tone-synthesis
-      number: '11.7'
+      number: "11.7"
       title: Tone synthesis
-      sources: Chu
+      sources: CS 19
       status: planned
     - id: hdl-envelope-generation
-      number: '11.8'
+      number: "11.8"
       title: Envelope generation
-      sources: Chu
+      sources: CS 20
       status: planned
     - id: hdl-analog-input-with-an-adc
-      number: '11.9'
+      number: "11.9"
       title: Analog input with an ADC
-      sources: Chu
+      sources: CS 13
       status: planned
   - number: 12
     title: A memory-mapped system
-    sources: Chu
+    sources: CS 9, 11–12
     sections:
     - id: hdl-why-systems-use-a-bus
-      number: '12.1'
+      number: "12.1"
       title: Why systems use a bus
-      sources: Chu
+      sources: CS 9
       status: planned
     - id: hdl-a-simple-bus-protocol
-      number: '12.2'
+      number: "12.2"
       title: A simple bus protocol
-      sources: Chu
+      sources: CS 11
       status: planned
     - id: hdl-memory-mapped-i-o-slots
-      number: '12.3'
+      number: "12.3"
       title: Memory-mapped I/O slots
-      sources: Chu
+      sources: CS 11
       status: planned
     - id: hdl-wrapping-a-peripheral-core
-      number: '12.4'
+      number: "12.4"
       title: Wrapping a peripheral core
-      sources: Chu
+      sources: CS 12
       status: planned
     - id: hdl-a-uart-command-bridge-as-the-bus-host
-      number: '12.5'
+      number: "12.5"
       title: A UART command bridge as the bus host
-      sources: Our own design, building on Chu
+      sources: our own design, building on CS 11–12
       status: planned
     - id: hdl-testing-the-system
-      number: '12.6'
+      number: "12.6"
       title: Testing the system
-      sources: Chu
+      sources: CS 11–12
       status: planned
 - number: IV
   title: SystemVerilog in depth
@@ -634,287 +635,287 @@ parts:
   - number: 13
     title: SystemVerilog for design
     sv_only: true
-    sources: Sutherland
+    sources: RM 2–10 · SU 1–11
     sections:
     - id: hdl-declaration-spaces-and-packages
-      number: '13.1'
+      number: "13.1"
       title: Declaration spaces and packages
-      sources: Sutherland
+      sources: SU 2, RM 4
       status: planned
     - id: hdl-built-in-data-types-and-literals
-      number: '13.2'
+      number: "13.2"
       title: Built-in data types and literals
-      sources: Sutherland
+      sources: SU 3, RM 3
       status: planned
     - id: hdl-user-defined-and-enumerated-types
-      number: '13.3'
+      number: "13.3"
       title: User-defined and enumerated types
-      sources: Sutherland
+      sources: SU 4, RM 4
       status: planned
     - id: hdl-arrays-structures-and-unions
-      number: '13.4'
+      number: "13.4"
       title: Arrays, structures and unions
-      sources: Sutherland
+      sources: SU 5, RM 3
       status: planned
     - id: hdl-always-comb-always-ff-and-always-latch
-      number: '13.5'
+      number: "13.5"
       title: always_comb, always_ff and always_latch
-      sources: Sutherland
+      sources: SU 6, RM 7–9
       status: planned
     - id: hdl-procedural-statement-enhancements
-      number: '13.6'
+      number: "13.6"
       title: Procedural statement enhancements
-      sources: Sutherland
+      sources: SU 7, RM 6
       status: planned
     - id: hdl-state-machines-in-systemverilog
-      number: '13.7'
+      number: "13.7"
       title: State machines in SystemVerilog
-      sources: Sutherland
+      sources: SU 8, RM 8
       status: planned
     - id: hdl-design-hierarchy-enhancements
-      number: '13.8'
+      number: "13.8"
       title: Design hierarchy enhancements
-      sources: Sutherland
+      sources: SU 9, RM 2
       status: planned
     - id: hdl-interfaces-and-modports
-      number: '13.9'
+      number: "13.9"
       title: Interfaces and modports
-      sources: Sutherland
+      sources: SU 10, RM 10
       status: planned
     - id: hdl-a-complete-design-in-systemverilog
-      number: '13.10'
+      number: "13.10"
       title: A complete design in SystemVerilog
-      sources: Sutherland
+      sources: SU 11
       status: planned
   - number: 14
     title: The verification language
     sv_only: true
-    sources: Spear & Tumbush · Sutherland & Mills
+    sources: ST 1–8, 10, 12 · GO 6–7
     sections:
     - id: hdl-verification-guidelines-and-testbench-layers
-      number: '14.1'
+      number: "14.1"
       title: Verification guidelines and testbench layers
-      sources: Spear & Tumbush
+      sources: ST 1
       status: planned
     - id: hdl-dynamic-arrays-queues-associative-arrays-and-strings
-      number: '14.2'
+      number: "14.2"
       title: Dynamic arrays, queues, associative arrays and strings
-      sources: Spear & Tumbush
+      sources: ST 2
       status: planned
     - id: hdl-procedural-statements-and-routines-for-testbenches
-      number: '14.3'
+      number: "14.3"
       title: Procedural statements and routines for testbenches
-      sources: Spear & Tumbush
+      sources: ST 3
       status: planned
     - id: hdl-interfaces-clocking-blocks-and-program-blocks
-      number: '14.4'
+      number: "14.4"
       title: Interfaces, clocking blocks and program blocks
-      sources: Spear & Tumbush
+      sources: ST 4, 10
       status: planned
     - id: hdl-classes-and-objects
-      number: '14.5'
+      number: "14.5"
       title: Classes and objects
-      sources: Spear & Tumbush, Sutherland & Mills
+      sources: ST 5, GO 6
       status: planned
     - id: hdl-inheritance-polymorphism-and-virtual-methods
-      number: '14.6'
+      number: "14.6"
       title: Inheritance, polymorphism and virtual methods
-      sources: Spear & Tumbush, Sutherland & Mills
+      sources: ST 8, GO 6
       status: planned
     - id: hdl-randomisation-and-constraints
-      number: '14.7'
+      number: "14.7"
       title: Randomisation and constraints
-      sources: Spear & Tumbush, Sutherland & Mills
+      sources: ST 6, GO 7
       status: planned
     - id: hdl-threads-events-mailboxes-and-semaphores
-      number: '14.8'
+      number: "14.8"
       title: Threads, events, mailboxes and semaphores
-      sources: Spear & Tumbush, Sutherland & Mills
+      sources: ST 7, GO 6
       status: planned
     - id: hdl-calling-c-through-the-dpi
-      number: '14.9'
+      number: "14.9"
       title: Calling C through the DPI
-      sources: Spear & Tumbush
+      sources: ST 12
       status: planned
   - number: 15
     title: Functional coverage
     sv_only: true
-    sources: Spear & Tumbush · Mehta · Cerny · Sutherland & Mills
+    sources: ST 9 · ME 25–28 · CE 18 · GO 7
     sections:
     - id: hdl-why-functional-coverage
-      number: '15.1'
+      number: "15.1"
       title: Why functional coverage
-      sources: Spear & Tumbush, Mehta, Cerny
+      sources: ST 9, ME 25, CE 18
       status: planned
     - id: hdl-covergroups-and-coverpoints
-      number: '15.2'
+      number: "15.2"
       title: Covergroups and coverpoints
-      sources: Spear & Tumbush, Mehta, Cerny
+      sources: ST 9, ME 26, CE 18
       status: planned
     - id: hdl-bins
-      number: '15.3'
+      number: "15.3"
       title: Bins
-      sources: Spear & Tumbush, Mehta
+      sources: ST 9, ME 26
       status: planned
     - id: hdl-cross-coverage
-      number: '15.4'
+      number: "15.4"
       title: Cross coverage
-      sources: Spear & Tumbush, Mehta
+      sources: ST 9, ME 26
       status: planned
     - id: hdl-sampling-and-coverage-options
-      number: '15.5'
+      number: "15.5"
       title: Sampling and coverage options
-      sources: Spear & Tumbush, Mehta
+      sources: ST 9, ME 28
       status: planned
     - id: hdl-coverage-driven-verification
-      number: '15.6'
+      number: "15.6"
       title: Coverage-driven verification
-      sources: Spear & Tumbush, Mehta, Sutherland & Mills
+      sources: ST 9, ME 27, GO 7
       status: planned
   - number: 16
     title: Assertions
     sv_only: true
-    sources: Cerny · Mehta · Spear & Tumbush
+    sources: CE 3–9, 12–18, 21, 23 · ME 2–22 · ST 4
     sections:
     - id: hdl-immediate-assertions
-      number: '16.1'
+      number: "16.1"
       title: Immediate assertions
-      sources: Mehta, Spear & Tumbush, Cerny
+      sources: ME 5, ST 4, CE 3
       status: planned
     - id: hdl-concurrent-assertions
-      number: '16.2'
+      number: "16.2"
       title: Concurrent assertions
-      sources: Mehta, Spear & Tumbush, Cerny
+      sources: ME 6, ST 4, CE 3
       status: planned
     - id: hdl-sequences-and-their-operators
-      number: '16.3'
+      number: "16.3"
       title: Sequences and their operators
-      sources: Mehta, Cerny
+      sources: ME 8, CE 5, 9
       status: planned
     - id: hdl-sampled-value-functions
-      number: '16.4'
+      number: "16.4"
       title: Sampled-value functions
-      sources: Mehta, Cerny
+      sources: ME 7, CE 6
       status: planned
     - id: hdl-properties-and-implication
-      number: '16.5'
+      number: "16.5"
       title: Properties and implication
-      sources: Mehta, Cerny
+      sources: ME 6, 8, CE 4, 8
       status: planned
     - id: hdl-local-variables-and-multiple-clocks
-      number: '16.6'
+      number: "16.6"
       title: Local variables and multiple clocks
-      sources: Mehta, Cerny
+      sources: ME 10–11, CE 12, 15–16
       status: planned
     - id: hdl-cover-assume-and-restrict
-      number: '16.7'
+      number: "16.7"
       title: Cover, assume and restrict
-      sources: Mehta, Cerny
+      sources: ME 3, 15, CE 3, 18
       status: planned
     - id: hdl-assertions-for-fifos-and-clock-domain-crossing
-      number: '16.8'
+      number: "16.8"
       title: Assertions for FIFOs and clock domain crossing
-      sources: Mehta
+      sources: ME 16, 18
       status: planned
     - id: hdl-binding-assertions-let-and-checkers
-      number: '16.9'
+      number: "16.9"
       title: Binding assertions, let and checkers
-      sources: Mehta, Cerny
+      sources: ME 17, 21–22, CE 7, 21, 23
       status: planned
   - number: 17
     title: A complete testbench
     sv_only: true
-    sources: Spear & Tumbush
+    sources: ST 9, 11
     sections:
     - id: hdl-testbench-architecture
-      number: '17.1'
+      number: "17.1"
       title: Testbench architecture
-      sources: Spear & Tumbush
+      sources: ST 11
       status: planned
     - id: hdl-transactions-and-generators
-      number: '17.2'
+      number: "17.2"
       title: Transactions and generators
-      sources: Spear & Tumbush
+      sources: ST 11
       status: planned
     - id: hdl-drivers-and-monitors
-      number: '17.3'
+      number: "17.3"
       title: Drivers and monitors
-      sources: Spear & Tumbush
+      sources: ST 11
       status: planned
     - id: hdl-scoreboards-and-checking
-      number: '17.4'
+      number: "17.4"
       title: Scoreboards and checking
-      sources: Spear & Tumbush
+      sources: ST 11
       status: planned
     - id: hdl-reaching-coverage-goals
-      number: '17.5'
+      number: "17.5"
       title: Reaching coverage goals
-      sources: Spear & Tumbush
+      sources: ST 9, 11
       status: planned
     - id: hdl-running-regressions
-      number: '17.6'
+      number: "17.6"
       title: Running regressions
-      sources: Spear & Tumbush
+      sources: ST 11
       status: planned
 - number: V
   title: Language reference
   chapters:
   - number: 18
     title: Verilog and SystemVerilog reference
-    sources: Thomas & Moorby · Sutherland · Chu · Spear & Tumbush · Sutherland & Mills
+    sources: TM 2–10, App B–E · RM 1–10 · CV 1, 3, 7, Appendix A · CS 8 · SU 1–12, Appendix B · ST 2–4 · GO 2–8
     sections:
     - id: hdl-lexical-rules-and-keywords
-      number: '18.1'
+      number: "18.1"
       title: Lexical rules and keywords
-      sources: Sutherland, Thomas & Moorby
+      sources: SU Appendix B, TM App B
       status: planned
     - id: hdl-data-types-and-declarations
-      number: '18.2'
+      number: "18.2"
       title: Data types and declarations
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 7, SU 3–5, TM App E, RM 3
       status: planned
     - id: hdl-operators-and-expressions
-      number: '18.3'
+      number: "18.3"
       title: Operators and expressions
-      sources: Chu, Thomas & Moorby, Sutherland
+      sources: CV 3, 7, TM App C, RM 5
       status: planned
     - id: hdl-procedural-statements
-      number: '18.4'
+      number: "18.4"
       title: Procedural statements
-      sources: Chu, Sutherland, Thomas & Moorby
+      sources: CV 7, SU 6–7, TM 3
       status: planned
     - id: hdl-system-tasks-and-functions
-      number: '18.5'
+      number: "18.5"
       title: System tasks and functions
-      sources: Chu, Spear & Tumbush
+      sources: CV 7, ST 3
       status: planned
     - id: hdl-compiler-directives
-      number: '18.6'
+      number: "18.6"
       title: Compiler directives
-      sources: Chu
+      sources: CV 7
       status: planned
     - id: hdl-synthesis-guidelines-collected
-      number: '18.7'
+      number: "18.7"
       title: Synthesis guidelines collected
-      sources: Chu, Thomas & Moorby, Sutherland, Sutherland & Mills
+      sources: CV 3–7, CS 8, TM 2, RM 1–9, GO 3
       status: planned
     - id: hdl-older-verilog-features
-      number: '18.8'
+      number: "18.8"
       title: Older Verilog features
-      sources: Chu, Thomas & Moorby
+      sources: CV 1, TM 6, 8–10
       status: planned
     - id: hdl-behavioural-and-transaction-level-modelling
-      number: '18.9'
+      number: "18.9"
       title: Behavioural and transaction-level modelling
-      sources: Sutherland
+      sources: SU 12
       status: planned
     - id: hdl-coding-templates
-      number: '18.10'
+      number: "18.10"
       title: Coding templates
-      sources: Chu
+      sources: CV Appendix A
       status: planned
     - id: hdl-common-pitfalls-collected
-      number: '18.11'
+      number: "18.11"
       title: Common pitfalls collected
-      sources: Sutherland & Mills
+      sources: GO 2–8
       status: planned
