@@ -68,6 +68,21 @@ chapters:
 
 Each chapter becomes a LaTeX chapter, and each note one of its sections, anchored at its id. A link between two notes in the same volume becomes a cross-reference. "Depends on" links are printed under the section title. One note can appear in many volumes but only once per volume.
 
+A book can also be arranged in parts, with sections that have no note yet:
+
+```yaml
+parts:
+  - number: I
+    title: Describing hardware
+    chapters:
+      - number: 1
+        title: First designs
+        sections:
+          - {id: hdl-a-first-design, number: "1.2", title: A first design, sources: CV 1, status: planned}
+```
+
+A planned section needs no note. Once its note exists, the section links to it on the Books pages of the site. Tomes print only the sections that have notes.
+
 ## Commands
 
 ```sh
