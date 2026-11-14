@@ -43,9 +43,9 @@ body.nav-fixed { padding-top: 48px; }
 #title-block-header { margin-bottom: var(--sb-space-5); }
 h1.title { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-heading-l); line-height: 1.2; color: var(--sb-text); margin: var(--sb-space-5) 0 var(--sb-space-3); }
 .quarto-title .subtitle { color: var(--sb-text-muted); font-size: var(--sb-app-font-size-ui); }
-h2, .h2 { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-name); line-height: 1.2; color: var(--sb-text);
-          margin: var(--sb-space-8) 0 var(--sb-space-3); padding: 0; }
-h3, .h3 { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-desc); line-height: var(--sb-app-row); color: var(--sb-text); margin: var(--sb-space-6) 0 var(--sb-space-1); }
+h2, .h2 { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-heading); line-height: 1.2; color: var(--sb-text);
+          margin: var(--sb-space-14) 0 var(--sb-space-4); padding: 0; }
+h3, .h3 { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-body); line-height: var(--sb-app-row); color: var(--sb-text); margin: var(--sb-space-6) 0 var(--sb-space-1); }
 h4, .h4 { font-size: var(--sb-app-font-size-ui); color: var(--sb-text-muted); }
 p { margin: 0 0 var(--sb-space-3); }
 blockquote { border-left: var(--sb-rule-width) solid var(--sb-accent); color: var(--sb-text-muted); }
@@ -60,6 +60,9 @@ hr { border-color: var(--sb-rule); opacity: 1; }
 #TOC .nav-link:hover, #TOC .nav-link.active, .sidebar nav[role=doc-toc] ul > li > a.active { color: var(--sb-accent); }
 .sidebar nav[role=doc-toc] ul > li > a.active, .sidebar nav[role=doc-toc] ul > li > ul > li > a.active { border-left-color: var(--sb-accent); }
 .sidebar nav[role=doc-toc] ul { border-left-color: var(--sb-rule-faint); }
+/* Contents hierarchy: parts sit flush in the full text colour; chapters are indented and muted beneath them. */
+#TOC > ul > li > a.nav-link { color: var(--sb-text); font-size: var(--sb-app-font-size-ui); margin-top: var(--sb-space-2); }
+#TOC ul ul .nav-link { padding-left: var(--sb-space-6); }
 
 /* Tables: the catalog table, a heavy rule over a quiet header, faint rules between rows. */
 table, .table { font-size: var(--sb-app-font-size-ui); color: var(--sb-text); border-color: var(--sb-rule-faint); }
