@@ -13,8 +13,9 @@ volumes/         one .yml file per tome: chapters and the notes in each
 figures/         scripts that draw figures into figures/out (SVG for the site, PDF for the tomes)
 references.bib   the bibliography every note cites from
 latex/           the tome style: preamble, fonts, the Atlas mark
-quarto/          Quarto settings for the site and the tomes
-atlas/           the Python package that checks the sources and assembles both outputs
+quarto/          Quarto settings for the tomes (and the old Quarto site)
+atlas/           the Python package that checks the sources and builds the tomes
+web/             the site: a Next.js app that reads volumes/ and notes/ directly
 _build/          everything generated (ignored by git)
 ```
 
@@ -96,4 +97,15 @@ uv run atlas build            # all of the above
 uv run pytest
 ```
 
-Building needs [Quarto](https://quarto.org) and a TeX distribution with LuaLaTeX (MacTeX or TinyTeX). `atlas build` stops if `check` finds a problem.
+The site is a Next.js app in `web/`, styled like Compass. It reads `volumes/` and `notes/` on every request, so an
+edit shows when you refresh the page; nothing needs rebuilding.
+
+```sh
+cd web
+npm install
+npm run dev     # http://127.0.0.1:4410
+npm run check   # types and tests
+npm run build   # a production build; npm start serves it on the same port
+```
+
+Building the tomes needs [Quarto](https://quarto.org) and a TeX distribution with LuaLaTeX (MacTeX or TinyTeX). `atlas build` stops if `check` finds a problem.

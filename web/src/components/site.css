@@ -350,10 +350,6 @@
   font-size: var(--sb-app-font-size-ui-small);
 }
 
-.atlas-ref {
-  text-decoration: none;
-}
-
 .atlas-ref-missing {
   color: var(--sb-state-failed);
 }

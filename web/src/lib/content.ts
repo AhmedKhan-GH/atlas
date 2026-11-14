@@ -85,9 +85,12 @@ export type Volume = {
 export type ShelfBook = { name: string; description: string };
 export type Shelf = { title: string; books: ShelfBook[] };
 
-/** The Atlas repository: ATLAS_ROOT, or the folder above the web app. */
+/**
+ * The Atlas repository: ATLAS_ROOT, or the folder above the web app. Its files are read while the site runs, never
+ * bundled, so the build is told not to trace them.
+ */
 export function atlasRoot(): string {
-  return path.resolve(process.env.ATLAS_ROOT ?? path.join(process.cwd(), ".."));
+  return path.resolve(/*turbopackIgnore: true*/ process.env.ATLAS_ROOT ?? path.join(process.cwd(), ".."));
 }
 
 type Raw = Record<string, unknown>;
