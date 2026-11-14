@@ -943,10 +943,10 @@ parts:
       title: Decoupling capacitors
       sources: RA 9
       status: planned
-    - id: vlsi-estimating-ir-drop-with-openroad
+    - id: vlsi-simulating-ir-drop-in-a-supply-grid
       number: '26.5'
-      title: Estimating IR drop with OpenROAD
-      sources: LL
+      title: Simulating IR drop in a supply grid with ngspice
+      sources: RA 9, NS
       status: planned
   - number: 27
     title: Electromigration
