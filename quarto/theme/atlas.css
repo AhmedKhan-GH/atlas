@@ -62,7 +62,9 @@ hr { border-color: var(--sb-rule); opacity: 1; }
 .sidebar nav[role=doc-toc] ul { border-left-color: var(--sb-rule-faint); }
 /* Contents hierarchy: parts sit flush in the full text colour; chapters are indented and muted beneath them. */
 #TOC > ul > li > a.nav-link { color: var(--sb-text); font-size: var(--sb-app-font-size-ui); margin-top: var(--sb-space-2); }
-#TOC ul ul .nav-link { padding-left: var(--sb-space-6); }
+#TOC ul ul .nav-link { padding-left: var(--sb-space-10); }
+/* On book pages each chapter is indented under its part. */
+main section.level2 > section.level3:has(.chapter-src) { margin-left: var(--sb-space-10); }
 
 /* Tables: the catalog table, a heavy rule over a quiet header, faint rules between rows. */
 table, .table { font-size: var(--sb-app-font-size-ui); color: var(--sb-text); border-color: var(--sb-rule-faint); }
