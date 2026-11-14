@@ -39,11 +39,11 @@ body.nav-fixed { padding-top: 48px; }
 .nav-fixed [id] { scroll-margin-top: 64px; }
 #quarto-content { min-height: calc(100vh - 48px); }
 
-/* Page headings: the display face for the page and its parts, the text face for the rows beneath. */
+/* Page headings use the text face. The display face is kept for the site title in the top bar. */
 #title-block-header { margin-bottom: var(--sb-space-5); }
-h1.title { font-family: var(--sb-font-family-display); font-size: var(--sb-font-size-heading-l); letter-spacing: var(--sb-tracking-name); line-height: 1.2; text-transform: uppercase; color: var(--sb-text); margin: var(--sb-space-5) 0 var(--sb-space-3); }
+h1.title { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-heading-l); line-height: 1.2; color: var(--sb-text); margin: var(--sb-space-5) 0 var(--sb-space-3); }
 .quarto-title .subtitle { color: var(--sb-text-muted); font-size: var(--sb-app-font-size-ui); }
-h2, .h2 { font-family: var(--sb-font-family-display); font-size: var(--sb-font-size-name); letter-spacing: var(--sb-tracking-name); line-height: 1.2; text-transform: uppercase; color: var(--sb-text);
+h2, .h2 { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-name); line-height: 1.2; color: var(--sb-text);
           margin: var(--sb-space-8) 0 var(--sb-space-3); padding: 0; }
 h3, .h3 { font-family: var(--sb-font-family-text); font-size: var(--sb-font-size-desc); line-height: var(--sb-app-row); color: var(--sb-text); margin: var(--sb-space-6) 0 var(--sb-space-1); }
 h4, .h4 { font-size: var(--sb-app-font-size-ui); color: var(--sb-text-muted); }
