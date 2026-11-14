@@ -1,0 +1,11 @@
+# The shelves of the Books page, in order, and the main textbooks on each. A volume that is not listed
+# here has its own page but no card. A description replaces the start of the volume's preface.
+shelves:
+  - title: Hardware
+    books:
+      - name: verilog-systemverilog
+        description: Learn to describe digital hardware in Verilog and SystemVerilog, from the simplest circuit to a complete, tested system.
+  - title: Mathematics
+    books:
+      - name: mathematics
+        description: Build mathematics from its first notions, one section at a time, each using only what came before it.

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from .books import read_shelves, shelves_path
 from .notes import ID, RELATIONS, SECTION_STATUSES, TYPES, Section, SourceError, note_paths, read_note, read_volume, volume_paths
 
 
@@ -61,6 +62,17 @@ def check(root: Path) -> list[str]:
                 seen.add(nid)
             for section in chapter.sections:
                 problems.extend(check_section(where, chapter.title, section, notes, section_ids))
+
+    try:
+        shelves = read_shelves(shelves_path(root))
+    except SourceError as e:
+        problems.append(str(e))
+        shelves = []
+    names = {p.stem for p in volume_paths(root)}
+    for shelf in shelves:
+        for book in shelf.books:
+            if book.name not in names:
+                problems.append(f"volumes/shelves.yml: shelf '{shelf.title}' lists '{book.name}', which is not a volume")
     return problems
 
 

@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
+from pathlib import Path
 
-from .notes import Chapter, Note, Section, Volume
+import yaml
+
+from .notes import SHELVES, Chapter, Note, Section, SourceError, Volume
 
 BOOKS_CSS = "../books.css"
 SPECIAL = re.compile(r"([\\`*_{}\[\]<>#|])")
@@ -84,27 +88,105 @@ def book_page(volume: Volume, notes: dict[str, Note]) -> tuple[dict, str]:
     return front, "\n\n".join(body)
 
 
-def counts(volume: Volume) -> str:
-    chapters = [c for c in volume.all_chapters if c.number is not None] or volume.all_chapters
+@dataclass
+class ShelfBook:
+    name: str
+    description: str = ""
+
+
+@dataclass
+class Shelf:
+    title: str
+    books: list[ShelfBook] = field(default_factory=list)
+
+
+def read_shelves(path: Path) -> list[Shelf]:
+    """The shelves of the Books page, in order. A book is a volume name, or a mapping with a name and a description."""
+    if not path.exists():
+        return []
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as e:
+        raise SourceError(f"{path}: not valid YAML: {e}") from None
+    if not isinstance(data, dict):
+        raise SourceError(f"{path}: must be a mapping with a 'shelves' list")
+    shelves = []
+    for raw in data.get("shelves") or []:
+        if not isinstance(raw, dict) or not raw.get("title"):
+            raise SourceError(f"{path}: each shelf needs a title")
+        books = []
+        for item in raw.get("books") or []:
+            if isinstance(item, str):
+                books.append(ShelfBook(item))
+            elif isinstance(item, dict) and item.get("name"):
+                books.append(ShelfBook(str(item["name"]), " ".join(str(item.get("description") or "").split())))
+            else:
+                raise SourceError(f"{path}: each book on shelf '{raw['title']}' needs a name")
+        shelves.append(Shelf(title=str(raw["title"]), books=books))
+    return shelves
+
+
+def shelves_path(root: Path) -> Path:
+    return root / "volumes" / f"{SHELVES}.yml"
+
+
+def chapter_count(volume: Volume) -> int:
+    return len([c for c in volume.all_chapters if c.number is not None] or volume.all_chapters)
+
+
+def written_sections(volume: Volume, notes: dict[str, Note]) -> int:
+    """Sections whose note exists."""
+    return sum(1 for s in volume.sections() if s.id in notes)
+
+
+def plural(n: int, word: str) -> str:
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def size_label(volume: Volume) -> str:
     sections = volume.sections()
-    planned = sum(1 for s in sections if s.planned)
-    text = f"{len(chapters)} chapters"
     if sections:
-        text += f", {len(sections)} sections"
-        text += f", {planned} planned" if planned else ""
-    else:
-        text += f", {sum(len(c.notes) for c in chapters)} notes"
-    return text
+        return f"{plural(chapter_count(volume), 'chapter')} \u00b7 {plural(len(sections), 'section')}"
+    chapters = [c for c in volume.all_chapters if c.number is not None] or volume.all_chapters
+    return f"{plural(len(chapters), 'chapter')} \u00b7 {plural(sum(len(c.notes) for c in chapters), 'note')}"
 
 
-def books_index(volumes: list[Volume]) -> tuple[dict, str]:
-    front = {"title": "Books", "format": {"html": {"css": BOOKS_CSS}}}
-    if not volumes:
-        return front, "No books yet. Add one to `volumes/`; see the README for the format."
-    items = []
-    for v in volumes:
-        items.append(f"- [{esc(v.title)}]({v.name}.qmd) {span('sec-src', counts(v))}")
-    return front, "Each book lists its chapters and sections in the order you read them. A section marked planned has not been written yet.\n\n" + "\n".join(items)
+def default_description(volume: Volume) -> str:
+    """The first two sentences of the volume's preface, for a book the shelf file gives no description."""
+    text = " ".join(volume.preface.split())
+    return " ".join(re.split(r"(?<=[.!?])\s+", text)[:2])
+
+
+def book_card(volume: Volume, notes: dict[str, Note], description: str = "") -> str:
+    out = ["::: {.book-card}", f"[{esc(volume.title)}]({volume.name}.qmd){{.book-title}}"]
+    text = description or default_description(volume)
+    if text:
+        out.append(span("book-text", esc(text)))
+    out.append(span("book-size", size_label(volume)))
+    total = len(volume.sections())
+    if total:
+        done = written_sections(volume, notes)
+        out.append(f'::: {{.book-progress role="img" aria-label="{done} of {total} sections written"}}\n'
+                   f'::: {{.book-bar}}\n::: {{.book-fill style="width: {100 * done / total:.1f}%"}}\n:::\n:::\n:::')
+        out.append(span("book-progress-label", f"{done} of {total} sections written"))
+    out.append(":::")
+    return "\n\n".join(out)
+
+
+def books_index(volumes: list[Volume], shelves: list[Shelf] | None = None, notes: dict[str, Note] | None = None) -> tuple[dict, str]:
+    """The shelf page: each shelf as a heading over cards for its books. A volume not on a shelf has its own
+    page but no card."""
+    front = {"title": "Books", "toc": False, "format": {"html": {"css": BOOKS_CSS}}}
+    by_name = {v.name: v for v in volumes}
+    notes = notes or {}
+    blocks = []
+    for shelf in shelves or []:
+        cards = [book_card(by_name[b.name], notes, b.description) for b in shelf.books if b.name in by_name]
+        if cards:
+            blocks.append(f"## {esc(shelf.title)} {{.unnumbered}}\n\n::: {{.shelf}}\n\n" + "\n\n".join(cards) + "\n\n:::")
+    if not blocks:
+        return front, "No books yet. Add a volume to `volumes/` and list it in `volumes/shelves.yml`; see the README for the format."
+    return front, "\n\n".join(blocks)
 
 
 def tome_volume(volume: Volume) -> Volume | None:

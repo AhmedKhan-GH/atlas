@@ -17,6 +17,9 @@ FRONT = re.compile(r"\A---\n(.*?)\n---[ \t]*\n?(.*)\Z", re.S)
 NOTE_LINK = re.compile(r"\]\(([a-z0-9][a-z0-9-]*)\.qmd(#[^)\s]*)?\)")
 
 
+SHELVES = "shelves"
+
+
 class SourceError(ValueError):
     """A note or volume that can't be read."""
 
@@ -193,4 +196,5 @@ def _read_section(raw: dict) -> Section:
 
 
 def volume_paths(root: Path) -> list[Path]:
-    return sorted((root / "volumes").glob("*.yml"))
+    """Every volume file; shelves.yml lists the shelves of the Books page and is not a volume."""
+    return sorted(p for p in (root / "volumes").glob("*.yml") if p.stem != SHELVES)

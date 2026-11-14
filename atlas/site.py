@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 from .build import base_config, copy_shared, fresh_dir, write_qmd
-from .books import book_page, books_index
+from .books import book_page, books_index, read_shelves, shelves_path
 from .notes import TYPES, Note, load_notes, read_volume, volume_paths
 from .text import figures_relative_to
 
@@ -107,7 +107,7 @@ def assemble(root: Path) -> Path:
     for volume in volumes:
         front, body = book_page(volume, notes)
         write_qmd(dest / "books" / f"{volume.name}.qmd", front, body)
-    front, body = books_index(volumes)
+    front, body = books_index(volumes, read_shelves(shelves_path(root)), notes)
     write_qmd(dest / "books" / "index.qmd", front, body)
 
     sections = []

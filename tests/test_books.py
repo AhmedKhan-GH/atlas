@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from atlas.books import book_page, books_index, section_line, tome_volume
+from atlas.books import book_card, book_page, books_index, read_shelves, section_line, size_label, tome_volume, written_sections
 from atlas.check import check
 from atlas.notes import read_volume
 
@@ -89,10 +89,65 @@ def test_book_page_structure(tmp_path):
     assert "(../notes/hdl-two.qmd)" in lines[1] and "[SV]{.lang .lang-sv}" in lines[1] and "[V]{.lang .lang-v}" not in lines[1] and "planned" not in lines[1]
 
 
-def test_books_index_lists_each_volume(tmp_path):
+SHELVES = """\
+shelves:
+  - title: Hardware
+    books:
+      - name: book
+        description: A   short
+          description.
+      - other
+  - title: Maths
+    books: [old]
+"""
+
+
+def test_shelves_are_read_in_order(tmp_path):
+    path = tmp_path / "shelves.yml"
+    path.write_text(SHELVES, encoding="utf-8")
+    shelves = read_shelves(path)
+    assert [s.title for s in shelves] == ["Hardware", "Maths"]
+    assert [(b.name, b.description) for b in shelves[0].books] == [("book", "A short description."), ("other", "")]
+    assert read_shelves(tmp_path / "missing.yml") == []
+
+
+def test_shelves_file_is_not_a_volume_and_is_checked(tmp_path):
+    from atlas.notes import volume_paths
+    setup(tmp_path)
+    (tmp_path / "volumes" / "shelves.yml").write_text(SHELVES, encoding="utf-8")
+    assert [p.stem for p in volume_paths(tmp_path)] == ["book"]
+    problems = "\n".join(check(tmp_path))
+    assert "'other', which is not a volume" in problems and "'old'" in problems
+
+
+def test_progress_counts_sections_with_notes(tmp_path):
+    from atlas.notes import read_note
     volume = read_volume(setup(tmp_path))
-    _, body = books_index([volume])
-    assert "[Book](book.qmd)" in body and "2 sections, 2 planned" in body
+    assert written_sections(volume, {}) == 0
+    note(tmp_path, "hdl-two")
+    notes = {"hdl-two": read_note(tmp_path / "notes" / "hdl-two.qmd")}
+    assert written_sections(volume, notes) == 1
+    card = book_card(volume, notes)
+    assert "1 of 2 sections written" in card and "width: 50.0%" in card
+    assert size_label(volume) == "1 chapter \u00b7 2 sections"
+
+
+def test_card_for_a_volume_without_sections_shows_notes(tmp_path):
+    volume = read_volume(setup(tmp_path, "title: V\nchapters:\n  - title: A\n    notes: [x, y]\n", name="old"))
+    card = book_card(volume, {})
+    assert "2 notes" in card and "book-progress" not in card
+
+
+def test_shelf_page_shows_listed_volumes_only(tmp_path):
+    book = read_volume(setup(tmp_path))
+    hidden = read_volume(setup(tmp_path, "title: Hidden\nchapters:\n  - title: A\n    notes: [x]\n", name="hidden"))
+    (tmp_path / "volumes" / "shelves.yml").write_text(SHELVES, encoding="utf-8")
+    front, body = books_index([book, hidden], read_shelves(tmp_path / "volumes" / "shelves.yml"), {})
+    assert front["format"]["html"]["css"] == "../books.css"
+    assert body.index("## Hardware") < body.index("[Book](book.qmd){.book-title}")
+    assert "A short description." in body and "0 of 2 sections written" in body
+    assert "Hidden" not in body and "## Maths" not in body
+    assert "No books yet" in books_index([book])[1]
 
 
 def test_section_line_escapes_markdown():
