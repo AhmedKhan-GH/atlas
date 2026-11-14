@@ -5,6 +5,8 @@ shelves:
     books:
       - name: verilog-systemverilog
         description: Learn to describe digital hardware in Verilog and SystemVerilog, from the simplest circuit to a complete, tested system.
+      - name: chip-design
+        description: Learn to design, lay out and check chips with open tools, from the first transistor to a design sent for fabrication.
   - title: Mathematics
     books:
       - name: arithmetic-to-tensors
