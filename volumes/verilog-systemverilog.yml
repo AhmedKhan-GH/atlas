@@ -871,15 +871,3 @@ parts:
       sources: SU 12
       sv_only: true
       status: planned
-- number: ''
-  title: Back matter
-  chapters:
-  - number: null
-    title: Appendix A. Coding templates
-    sources: CV Appendix A
-    sections:
-    - id: hdl-coding-templates
-      number: A.1
-      title: Coding templates
-      sources: CV Appendix A
-      status: planned
