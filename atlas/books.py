@@ -53,7 +53,7 @@ def chapter_block(chapter: Chapter, notes: dict[str, Note], level: int) -> str:
 
 
 def sources_table(volume: Volume) -> str:
-    rows = ["| Code | Book |", "|---|---|"] + [f"| {s.code} | {s.reference.replace('|', chr(92) + '|')} |" for s in volume.sources]
+    rows = ["| Author | Book |", "|---|---|"] + [f"| {s.code} | {s.reference.replace('|', chr(92) + '|')} |" for s in volume.sources]
     return "\n".join(rows) + '\n\n: {tbl-colwidths="[8,92]"}'
 
 
