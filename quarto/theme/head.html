@@ -1,0 +1,15 @@
+<script>
+(function () {
+  var root = document.documentElement;
+  var dark = false;
+  try { dark = localStorage.getItem("quarto-color-scheme") === "alternate"; } catch (e) {}
+  root.setAttribute("data-theme", dark ? "dark" : "learn");
+  function sync() {
+    root.setAttribute("data-theme", document.body.classList.contains("quarto-dark") ? "dark" : "learn");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    sync();
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  });
+})();
+</script>

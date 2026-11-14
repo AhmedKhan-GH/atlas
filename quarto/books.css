@@ -1,29 +1,37 @@
-/* Book pages: one line per section, with quiet marks for sources, tags and status. */
-.sec-num { font-variant-numeric: tabular-nums; color: #6c757d; margin-right: .15em; }
-.sec-src, .chapter-src { font-size: .8em; color: #6c757d; margin-left: .35em; }
-.chapter-src { margin-left: 0; display: block; margin-bottom: .6em; }
-.lang { display: inline-block; min-width: 2.1em; text-align: center; font-size: .66em; font-weight: 600; letter-spacing: .04em; padding: .05em .35em; margin-right: .25em; border: 1px solid currentColor; border-radius: .6em; vertical-align: .12em; }
-.lang-v { color: #6c757d; }
-.lang-sv { color: #2c6c9b; }
-.sec-tag { font-size: .72em; padding: .05em .55em; margin-left: .3em; border-radius: .6em; background: #eef1f4; color: #495057; white-space: nowrap; }
-.sec-planned { font-size: .72em; font-style: italic; color: #adb5bd; margin-left: .4em; }
-ul li:has(> .sec-num) { margin-bottom: .12em; }
-.table { font-size: .9rem; }
-.table > :not(caption) > * > * { padding: .3rem .6rem; }
+/* Book pages and the shelf, in the Sternbild roles that quarto/theme/atlas.css and the vendored release define.
+   One ruled row per section; sources, tags and status in muted, small type; bronze for the marks. */
+.sec-num { font-variant-numeric: tabular-nums; color: var(--sb-text-faint, #6b6256); margin-right: .35em; font-family: var(--sb-font-family-mono, monospace); font-size: var(--sb-app-font-size-ui-small, 14px); }
+.sec-src, .chapter-src { font-size: var(--sb-app-font-size-ui-small, 14px); color: var(--sb-text-faint, #6b6256); margin-left: .6em; font-family: var(--sb-font-family-mono, monospace); }
+.chapter-src { margin-left: 0; display: block; margin-bottom: var(--sb-space-2, 8px); }
+.lang { display: inline-block; min-width: 2.3em; text-align: center; font-size: var(--sb-font-size-label-s, 12px); line-height: 16px; letter-spacing: var(--sb-tracking-ui-label, .08em); padding: 0 .35em; margin-right: .3em; border: 1px solid currentColor; border-radius: 0; vertical-align: 1px; }
+.lang-v { color: var(--sb-text-muted, #574f44); }
+.lang-sv { color: var(--sb-accent, #845518); }
+.sec-tag { font-size: var(--sb-font-size-label-s, 12px); letter-spacing: var(--sb-tracking-ui-label, .08em); text-transform: uppercase; padding: 0 .5em; margin-left: .4em; background: var(--sb-surface, #efe9de); color: var(--sb-text-muted, #574f44); white-space: nowrap; border-radius: 0; line-height: 18px; display: inline-block; }
+.sec-planned { font-size: var(--sb-font-size-label-s, 12px); letter-spacing: var(--sb-tracking-ui-label, .08em); text-transform: uppercase; color: var(--sb-accent, #845518); margin-left: .6em; }
 
-/* The shelf page: a heading per subject over a grid of book cards. */
-.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
-.book-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .5rem; background: var(--bs-body-bg, #fff); }
+/* Section lists: no bullets, a faint rule under each row. */
+ul:has(> li > .sec-num), ul:has(> li > .sec-src) { list-style: none; padding: 0; margin: 0 0 var(--sb-space-4, 16px); border-top: 1px solid var(--sb-text-faint, #6b6256); }
+li:has(> .sec-num) { padding: 3px var(--sb-space-2, 8px); border-bottom: 1px solid var(--sb-rule-faint, #e4ddd0); margin: 0; }
+li:has(> .sec-num):hover { background: var(--sb-row-hover, transparent); }
+li:has(> .sec-num):last-child { border-bottom-color: var(--sb-text-faint, #6b6256); }
+li:has(> .sec-num) a { text-decoration: none; }
+li:has(> .sec-num) a:hover { text-decoration: underline; }
+.part-purpose { display: block; color: var(--sb-text-muted, #574f44); margin: 0 0 var(--sb-space-5, 20px); }
+.chapter-sv { }
+
+/* The shelf: a ruled row per book, as the catalog lists courses. */
+.shelf { display: block; margin: var(--sb-space-2, 8px) 0 var(--sb-space-6, 24px); border-top: 1px solid var(--sb-text-faint, #6b6256); }
+.book-card { display: flex; flex-direction: column; gap: 2px; padding: var(--sb-space-3, 12px) var(--sb-space-3, 12px); border-bottom: 1px solid var(--sb-rule-faint, #e4ddd0); }
+.book-card:last-child { border-bottom-color: var(--sb-text-faint, #6b6256); }
 .book-card > p { margin: 0; }
-.book-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.book-card:hover { background: var(--sb-row-hover, transparent); }
+.book-title { font-size: var(--sb-font-size-desc, 16px); line-height: var(--sb-app-row, 22px); }
 a.book-title { text-decoration: none; }
 a.book-title:hover { text-decoration: underline; }
-.book-text { color: var(--bs-body-color, #212529); }
-.book-size, .book-progress-label { font-size: .85rem; color: var(--bs-secondary-color, #6c757d); font-variant-numeric: tabular-nums; }
-.book-size { margin-top: auto; padding-top: .4rem; }
-.book-progress { margin-top: .15rem; }
-.book-bar { height: .35rem; border-radius: .2rem; background: var(--bs-border-color, #dee2e6); overflow: hidden; }
-.book-fill { height: 100%; background: #2c6c9b; border-radius: .2rem; }
-@media (prefers-color-scheme: dark) { .book-fill { background: #6ea8d8; } }
-@media (max-width: 576px) { .shelf { grid-template-columns: 1fr; } }
-.part-purpose { display: block; font-style: italic; color: #6c757d; margin: -.2em 0 1.2em; }
+.book-text { color: var(--sb-text-muted, #574f44); }
+.book-size, .book-progress-label { color: var(--sb-text-faint, #6b6256); font-family: var(--sb-font-family-mono, monospace); font-size: var(--sb-app-font-size-ui-small, 14px); font-variant-numeric: tabular-nums; }
+.book-size { padding-top: var(--sb-space-1, 4px); }
+.book-progress { margin-top: var(--sb-space-1, 4px); max-width: 24rem; }
+.book-bar { height: 4px; background: var(--sb-rule-faint, #e4ddd0); border: 1px solid var(--sb-rule, #cdc3b1); overflow: hidden; }
+.book-fill { height: 100%; background: var(--sb-accent, #845518); }
+.home-intro { color: var(--sb-text-muted, #574f44); margin-bottom: var(--sb-space-4, 16px); }

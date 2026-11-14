@@ -11,6 +11,7 @@ from .build import base_config, copy_shared, fresh_dir, write_qmd
 from .books import book_page, books_index, read_shelves, shelves_path
 from .notes import TYPES, Note, load_notes, read_volume, volume_paths
 from .text import figures_relative_to
+from .theme import apply_theme, install_theme
 
 RELATION_NAMES = {
     "depends-on": "Depends on",
@@ -79,17 +80,25 @@ def assemble(root: Path) -> Path:
     notes = load_notes(root)
     dest = fresh_dir(root / "_build" / "site")
     copy_shared(root, dest)
-    (dest / "_quarto.yml").write_text(yaml.safe_dump(base_config(root, "site"), sort_keys=False), encoding="utf-8")
+    install_theme(root, dest)
+    config = apply_theme(base_config(root, "site"))
+    volumes = [read_volume(p) for p in volume_paths(root)]
+    if not notes:
+        # With no notes the home page is the shelf; the notes listing moves to its own page.
+        navbar = config["website"]["navbar"]
+        navbar["left"] = [{"href": "index.qmd", "text": "Books"}, {"href": "notes.qmd", "text": "Notes"},
+                          {"href": "browse/types.qmd", "text": "By type"}, {"href": "browse/map.qmd", "text": "Map"}]
+    (dest / "_quarto.yml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
 
     back = backlinks(notes)
     for note in notes.values():
         front, body = note_page(note, notes, back.get(note.id, []))
         write_qmd(dest / "notes" / f"{note.id}.qmd", front, body)
 
-    write_qmd(dest / "index.qmd", {
-        "title": "Atlas",
-        "subtitle": f"{len(notes)} notes",
-        "listing": {
+    write_qmd(dest / ("index.qmd" if notes else "notes.qmd"), {
+        "title": "Atlas" if notes else "Notes",
+        **({"subtitle": f"{len(notes)} notes"} if notes else {}),
+        **({"listing": {
             "contents": "notes/*.qmd",
             "type": "table",
             "fields": ["title", "subtitle", "categories", "date"],
@@ -98,16 +107,22 @@ def assemble(root: Path) -> Path:
             "sort-ui": True,
             "filter-ui": True,
             "sort": "title",
-        },
+        }} if notes else {}),
     }, ("Every note in Atlas. Filter by tag on the right, or search from the top bar. "
         "The [books](books/index.qmd) arrange these notes into chapters, in the order you read them." if notes
         else "No notes yet. Add one to `notes/`; see the README for the format."))
 
-    volumes = [read_volume(p) for p in volume_paths(root)]
+    shelves = read_shelves(shelves_path(root))
+    if not notes:
+        front, body = books_index(volumes, shelves, notes, prefix="books/", css="books.css")
+        front["title"] = "Atlas"
+        intro = ("::: {.home-intro}\nAtlas is Sternbild's knowledge base. It holds notes on single ideas and "
+                 "the books that put them in order.\n:::\n\n")
+        write_qmd(dest / "index.qmd", front, intro + body)
     for volume in volumes:
         front, body = book_page(volume, notes)
         write_qmd(dest / "books" / f"{volume.name}.qmd", front, body)
-    front, body = books_index(volumes, read_shelves(shelves_path(root)), notes)
+    front, body = books_index(volumes, shelves, notes)
     write_qmd(dest / "books" / "index.qmd", front, body)
 
     sections = []

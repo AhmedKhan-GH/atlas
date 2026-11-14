@@ -160,8 +160,8 @@ def default_description(volume: Volume) -> str:
     return " ".join(re.split(r"(?<=[.!?])\s+", text)[:2])
 
 
-def book_card(volume: Volume, notes: dict[str, Note], description: str = "") -> str:
-    out = ["::: {.book-card}", f"[{esc(volume.title)}]({volume.name}.qmd){{.book-title}}"]
+def book_card(volume: Volume, notes: dict[str, Note], description: str = "", prefix: str = "") -> str:
+    out = ["::: {.book-card}", f"[{esc(volume.title)}]({prefix}{volume.name}.qmd){{.book-title}}"]
     text = description or default_description(volume)
     if text:
         out.append(span("book-text", esc(text)))
@@ -176,15 +176,16 @@ def book_card(volume: Volume, notes: dict[str, Note], description: str = "") -> 
     return "\n\n".join(out)
 
 
-def books_index(volumes: list[Volume], shelves: list[Shelf] | None = None, notes: dict[str, Note] | None = None) -> tuple[dict, str]:
+def books_index(volumes: list[Volume], shelves: list[Shelf] | None = None, notes: dict[str, Note] | None = None,
+                prefix: str = "", css: str = BOOKS_CSS) -> tuple[dict, str]:
     """The shelf page: each shelf as a heading over cards for its books. A volume not on a shelf has its own
     page but no card."""
-    front = {"title": "Books", "toc": False, "format": {"html": {"css": BOOKS_CSS}}}
+    front = {"title": "Books", "toc": False, "format": {"html": {"css": css}}}
     by_name = {v.name: v for v in volumes}
     notes = notes or {}
     blocks = []
     for shelf in shelves or []:
-        cards = [book_card(by_name[b.name], notes, b.description) for b in shelf.books if b.name in by_name]
+        cards = [book_card(by_name[b.name], notes, b.description, prefix) for b in shelf.books if b.name in by_name]
         if cards:
             blocks.append(f"## {esc(shelf.title)} {{.unnumbered}}\n\n::: {{.shelf}}\n\n" + "\n\n".join(cards) + "\n\n:::")
     if not blocks:
