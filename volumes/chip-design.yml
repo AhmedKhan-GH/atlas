@@ -2,14 +2,12 @@ title: Chip Design from Transistors to Tapeout
 author: Sternbild
 preface: |
   This book teaches you how to design a chip and get it made. It begins with simple circuits and how a transistor works.
-  It then shows how chips are manufactured, how to draw the layout that the factory works from, and how to check that
-  layout for mistakes. Later parts cover digital and analog circuits, and the tools that turn Verilog code into a
-  finished chip. You should read the Atlas Verilog book first.
+  It then covers how chips are manufactured, how to draw and check a chip's layout, digital and analog circuit design,
+  and the flow that turns Verilog into a finished chip. You should read the Atlas Verilog book first.
 
-  Every example uses free, open-source tools and a real manufacturing process from IHP, a German research institute
-  that makes chips. In the second half of the book you build one small chip, a converter that turns a voltage into a
-  number. You design its parts one at a time, join them together, and send the design to be made through Tiny Tapeout,
-  a low-cost service for small chips.
+  The book uses the IHP SG13G2 process and open-source tools: KLayout for layout, xschem for schematics, ngspice for
+  simulation and LibreLane for the digital flow. In the second half of the book you build a small analog-to-digital
+  converter and submit it for manufacture through Tiny Tapeout.
 sources:
 - code: NI
   reference: Nilsson and Riedel, *Electric Circuits*, 12th ed. (Pearson, 2023)
