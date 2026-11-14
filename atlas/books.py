@@ -75,14 +75,17 @@ def book_page(volume: Volume, notes: dict[str, Note]) -> tuple[dict, str]:
     if volume.reading:
         body.append(volume.reading)
     for part in volume.parts:
-        body.append(f"## Part {part.number}. {esc(part.title)} {{#part-{part.number.lower()}}}")
+        if part.number:
+            body.append(f"## Part {part.number}. {esc(part.title)} {{#part-{part.number.lower()}}}")
+        else:
+            body.append(f"## {esc(part.title)} {{#{re.sub(r'[^a-z0-9]+', '-', part.title.lower()).strip('-')}}}")
         body += [chapter_block(c, notes, 3) for c in part.chapters]
     body += [chapter_block(c, notes, 2) for c in volume.chapters]
     return front, "\n\n".join(body)
 
 
 def counts(volume: Volume) -> str:
-    chapters = volume.all_chapters
+    chapters = [c for c in volume.all_chapters if c.number is not None] or volume.all_chapters
     sections = volume.sections()
     planned = sum(1 for s in sections if s.planned)
     text = f"{len(chapters)} chapters"
