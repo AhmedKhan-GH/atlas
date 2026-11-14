@@ -5,11 +5,6 @@ preface: This book teaches you to describe digital hardware in Verilog and Syste
   circuit and ends with a complete system that you test thoroughly. Each chapter builds on the one before it, in the order
   Pong Chu uses in his FPGA books. Where Chu does not cover a part of SystemVerilog, the book draws on the other authors listed
   below.
-reading: Each section lists the books it draws on. "CV 4" means chapter 4 of Chu's Verilog book, and "TM App B" means appendix
-  B of Thomas and Moorby. The V and SV badges show which languages a section covers. Most sections teach Verilog and show
-  the SystemVerilog version beside it. A section with only an SV badge covers something that exists only in SystemVerilog.
-  The grey tags name the Compass lessons that practise a section. The common mistakes noted throughout come from Sutherland
-  and Mills.
 sources:
 - code: CV
   reference: Pong P. Chu, *FPGA Prototyping by Verilog Examples* (Wiley, 2008)

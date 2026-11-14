@@ -3,8 +3,6 @@ author: Sternbild
 preface: This book teaches the mathematics behind engineering and machine learning, from whole numbers to tensors. Each chapter
   builds on the ones before it. Parts I–X give the working mathematics. Parts XI–XII give the general theory of linear algebra
   and its most advanced topics.
-reading: '"LA 4" means chapter 4 of that book, and "GV 12" chapter 12. The AoPS books, Grinfeld and Michałek and Sturmfels
-  are cited by book until their chapters are checked. "ours" marks a section with no direct source.'
 sources:
 - code: PA
   reference: Rusczyk, *Prealgebra* (Art of Problem Solving)
