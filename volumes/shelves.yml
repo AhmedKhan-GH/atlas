@@ -5,7 +5,3 @@ shelves:
     books:
       - name: verilog-systemverilog
         description: Learn to describe digital hardware in Verilog and SystemVerilog, from the simplest circuit to a complete, tested system.
-  - title: Mathematics
-    books:
-      - name: mathematics
-        description: Build mathematics from its first notions, one section at a time, each using only what came before it.
