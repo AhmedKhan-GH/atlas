@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .notes import ID, RELATIONS, TYPES, SourceError, note_paths, read_note, read_volume, volume_paths
+from .notes import ID, RELATIONS, SECTION_STATUSES, TYPES, Section, SourceError, note_paths, read_note, read_volume, volume_paths
 
 
 def check(root: Path) -> list[str]:
@@ -39,6 +39,7 @@ def check(root: Path) -> list[str]:
             if target not in notes:
                 problems.append(f"{where}: links to '{target}', which no note has as its id")
 
+    section_ids: dict[str, Path] = {}
     for path in volume_paths(root):
         where = path.relative_to(root)
         try:
@@ -46,10 +47,10 @@ def check(root: Path) -> list[str]:
         except SourceError as e:
             problems.append(str(e))
             continue
-        if not volume.chapters:
+        if not volume.all_chapters:
             problems.append(f"{where}: has no chapters")
         seen: set[str] = set()
-        for chapter in volume.chapters:
+        for chapter in volume.all_chapters:
             if not chapter.title:
                 problems.append(f"{where}: a chapter has no title")
             for nid in chapter.notes:
@@ -58,4 +59,23 @@ def check(root: Path) -> list[str]:
                 if nid in seen:
                     problems.append(f"{where}: '{nid}' appears twice in the volume")
                 seen.add(nid)
+            for section in chapter.sections:
+                problems.extend(check_section(where, chapter.title, section, notes, section_ids))
     return problems
+
+
+def check_section(where: Path, chapter: str, section: Section, notes: dict, section_ids: dict[str, Path]) -> list[str]:
+    """A section needs a valid id used by no other section in Atlas, and a note unless it is planned."""
+    out = []
+    if not ID.match(section.id):
+        return [f"{where}: section id '{section.id}' in chapter '{chapter}' must be lowercase letters, digits and hyphens"]
+    if not section.title:
+        out.append(f"{where}: section '{section.id}' has no title")
+    if section.id in section_ids:
+        out.append(f"{where}: section id '{section.id}' is also used in {section_ids[section.id]}")
+    section_ids.setdefault(section.id, where)
+    if section.status not in SECTION_STATUSES:
+        out.append(f"{where}: section '{section.id}' has status '{section.status}', not one of {', '.join(SECTION_STATUSES)}")
+    elif not section.planned and section.id not in notes:
+        out.append(f"{where}: section '{section.id}' is not planned but no note has that id")
+    return out
