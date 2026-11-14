@@ -1,0 +1,110 @@
+from pathlib import Path
+
+from atlas.books import book_page, books_index, section_line, tome_volume
+from atlas.check import check
+from atlas.notes import read_volume
+
+BOOK = """\
+title: Book
+preface: Why.
+sources:
+  - {code: CV, reference: "Chu, *FPGA* (2008)"}
+parts:
+  - number: I
+    title: Basics
+    chapters:
+      - number: 1
+        title: First
+        sources: CV 1
+        sections:
+          - {id: hdl-one, number: "1.1", title: One, sources: "CV 1, CS 1", compass: [Words, Selection], status: planned}
+          - {id: hdl-two, number: "1.2", title: Two, sources: CV 1, sv_only: true, status: planned}
+"""
+
+
+def setup(tmp_path: Path, text: str = BOOK, name: str = "book") -> Path:
+    (tmp_path / "volumes").mkdir(exist_ok=True)
+    (tmp_path / "notes").mkdir(exist_ok=True)
+    path = tmp_path / "volumes" / f"{name}.yml"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def note(root: Path, nid: str) -> None:
+    (root / "notes" / f"{nid}.qmd").write_text(f"---\nid: {nid}\ntitle: T\ntype: concept\n---\n\nBody.\n", encoding="utf-8")
+
+
+def test_parts_and_planned_sections_are_read(tmp_path):
+    volume = read_volume(setup(tmp_path))
+    assert [p.number for p in volume.parts] == ["I"]
+    chapter = volume.all_chapters[0]
+    assert chapter.number == 1 and chapter.sources == "CV 1"
+    one, two = chapter.sections
+    assert one.planned and one.compass == ["Words", "Selection"] and one.number == "1.1"
+    assert two.sv_only and not one.sv_only
+    assert volume.sources[0].code == "CV"
+
+
+def test_planned_sections_may_lack_notes(tmp_path):
+    setup(tmp_path)
+    assert check(tmp_path) == []
+
+
+def test_section_rules(tmp_path):
+    setup(tmp_path, BOOK.replace("hdl-two", "Bad_Id").replace("status: planned}\n", "status: planned}\n", 1))
+    assert "Bad_Id" in "\n".join(check(tmp_path))
+    setup(tmp_path, BOOK.replace("hdl-two", "hdl-one"))
+    assert "also used" in "\n".join(check(tmp_path))
+    setup(tmp_path, BOOK.replace("hdl-two", "hdl-three").replace("sv_only: true, status: planned", "status: written"))
+    assert "no note has that id" in "\n".join(check(tmp_path))
+    note(tmp_path, "hdl-three")
+    assert check(tmp_path) == []
+
+
+def test_ids_are_unique_across_volumes(tmp_path):
+    setup(tmp_path)
+    setup(tmp_path, BOOK, name="other")
+    assert "also used" in "\n".join(check(tmp_path))
+
+
+def test_old_format_is_checked_as_before(tmp_path):
+    setup(tmp_path, "title: V\nchapters:\n  - title: One\n    notes: [loss, loss, ghost]\n")
+    note(tmp_path, "loss")
+    problems = "\n".join(check(tmp_path))
+    assert "appears twice" in problems and "'ghost'" in problems
+    setup(tmp_path, "title: V\n")
+    assert "has no chapters" in "\n".join(check(tmp_path))
+
+
+def test_book_page_structure(tmp_path):
+    volume = read_volume(setup(tmp_path))
+    note(tmp_path, "hdl-two")
+    front, body = book_page(volume, {"hdl-two": __import__("atlas.notes", fromlist=["x"]).read_note(tmp_path / "notes" / "hdl-two.qmd")})
+    assert front["format"]["html"]["css"] == "../books.css"
+    assert body.index("## Sources") < body.index("## Part I. Basics") < body.index("### 1. First")
+    assert "| CV | Chu, *FPGA* (2008) |" in body
+    lines = [l for l in body.splitlines() if l.startswith("- ")]
+    assert "[One]" not in lines[0] and "[planned]{.sec-planned}" in lines[0]
+    assert "[Words]{.sec-tag}" in lines[0] and "[Selection]{.sec-tag}" in lines[0]
+    assert "(../notes/hdl-two.qmd)" in lines[1] and "[S]{.sec-sv}" in lines[1] and "planned" not in lines[1]
+
+
+def test_books_index_lists_each_volume(tmp_path):
+    volume = read_volume(setup(tmp_path))
+    _, body = books_index([volume])
+    assert "[Book](book.qmd)" in body and "2 sections, 2 planned" in body
+
+
+def test_section_line_escapes_markdown():
+    from atlas.notes import Section
+    assert "always\\_comb" in section_line(Section(id="x", title="always_comb", number="1.1"), {})
+
+
+def test_tome_view_skips_planned_only_volumes(tmp_path):
+    volume = read_volume(setup(tmp_path))
+    assert tome_volume(volume) is None
+    volume.parts[0].chapters[0].sections[0].status = "written"
+    view = tome_volume(volume)
+    assert view.chapters[0].notes == ["hdl-one"] and not view.parts
+    old = read_volume(setup(tmp_path, "title: V\nchapters:\n  - title: A\n    notes: [x]\n", name="old"))
+    assert tome_volume(old) is old
