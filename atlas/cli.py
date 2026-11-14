@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from . import figures, site, tome
+from .books import tome_volume
 from .build import run_quarto
 from .check import check
 from .notes import volume_paths
@@ -43,7 +44,11 @@ def cmd_tome(root: Path, names: list[str]) -> None:
     if not names:
         print("tome: no volumes in volumes/")
     for name in names:
-        dest = tome.assemble(root, tome.load(root, name))
+        volume = tome_volume(tome.load(root, name))
+        if volume is None:
+            print(f"tome: skipping {name}, none of its sections is written yet")
+            continue
+        dest = tome.assemble(root, volume)
         run_quarto("render", str(dest), "--to", "pdf")
         pdf = dest / "_book" / f"{name}.pdf"
         final = root / "_build" / f"{name}.pdf"

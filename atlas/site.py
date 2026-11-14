@@ -8,7 +8,8 @@ from pathlib import Path
 import yaml
 
 from .build import base_config, copy_shared, fresh_dir, write_qmd
-from .notes import TYPES, Note, load_notes
+from .books import book_page, books_index
+from .notes import TYPES, Note, load_notes, read_volume, volume_paths
 from .text import figures_relative_to
 
 RELATION_NAMES = {
@@ -98,8 +99,16 @@ def assemble(root: Path) -> Path:
             "filter-ui": True,
             "sort": "title",
         },
-    }, "Every note in Atlas. Filter by tag on the right, or search from the top bar." if notes
-       else "No notes yet. Add one to `notes/`; see the README for the format.")
+    }, ("Every note in Atlas. Filter by tag on the right, or search from the top bar. "
+        "The [books](books/index.qmd) put notes in reading order." if notes
+        else "No notes yet. Add one to `notes/`; see the README for the format."))
+
+    volumes = [read_volume(p) for p in volume_paths(root)]
+    for volume in volumes:
+        front, body = book_page(volume, notes)
+        write_qmd(dest / "books" / f"{volume.name}.qmd", front, body)
+    front, body = books_index(volumes)
+    write_qmd(dest / "books" / "index.qmd", front, body)
 
     sections = []
     for kind in TYPES:
