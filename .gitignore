@@ -7,3 +7,9 @@ __pycache__/
 *.pyc
 .DS_Store
 .idea/
+# The web app: dependencies, Next's build output and the Sternbild release copied into public/ by its sync script.
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+web/public/sternbild/
