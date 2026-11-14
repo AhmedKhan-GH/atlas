@@ -5,3 +5,7 @@ shelves:
     books:
       - name: verilog-systemverilog
         description: Learn to describe digital hardware in Verilog and SystemVerilog, from the simplest circuit to a complete, tested system.
+  - title: Mathematics
+    books:
+      - name: arithmetic-to-tensors
+        description: The mathematics behind engineering and machine learning, from whole numbers to tensors, in one linear path.
