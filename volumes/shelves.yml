@@ -8,4 +8,4 @@ shelves:
   - title: Mathematics
     books:
       - name: arithmetic-to-tensors
-        description: The mathematics behind engineering and machine learning, from whole numbers to tensors, in one linear path.
+        description: Learn the mathematics behind engineering and machine learning, starting from whole numbers and ending with tensors.
