@@ -1,15 +1,16 @@
 title: AI Interpretability and Alignment from Circuits to Safety
 author: Sternbild
 preface: |
-  This book teaches you to study what happens inside language models and to make them safe. It starts with the
-  circuits inside a transformer and ends with the safety cases used to argue that a model is safe to deploy. You
-  should read *Algebra from Arithmetic to Tensors* and *Probability and Statistics from Axioms to Causal Inference*
-  first.
+  This book teaches you to study what happens inside language models and to make them safe. It starts with how a
+  transformer language model works and ends with how to argue that a model is safe to deploy. The exercises use small
+  open models with TransformerLens, nnsight, SAELens and Inspect.
 
-  The first half teaches interpretability: probing, causal interventions, sparse dictionaries, circuit tracing and the
-  Jacobian lens. The middle covers post-training, evaluation and the weights of models. The second half teaches
-  alignment: how models become misaligned, how to monitor and audit them, oversight and control, robustness to misuse,
-  and safety cases. The exercises use small open models with TransformerLens, nnsight, SAELens and Inspect.
+  The first half teaches interpretability. You learn to probe what a model's activations encode and to find circuits
+  with causal interventions. You trace a model's computation with sparse autoencoders and attribution graphs. You also
+  use the Jacobian lens to read what a model can put into words. The middle of the book covers how models are trained to
+  follow preferences, how to evaluate them and how to edit their weights. The second half teaches alignment. You study
+  how models become misaligned and how to detect it through monitoring and audits. You also learn to oversee and control
+  models and to defend them against misuse.
 sources:
 - code: Achiam2018
   reference: "Achiam. 2018. *Spinning Up in Deep RL*. OpenAI. https://spinningup.openai.com/en/latest/"

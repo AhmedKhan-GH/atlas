@@ -1,14 +1,14 @@
 title: Set Theory from Proofs to Incompleteness
 author: Sternbild
 preface: |
-  This book teaches you to read and write rigorous mathematics, to work with category theory, and to understand the
-  limits of computation and proof. It starts with how to read a definition and ends with Gödel's incompleteness
-  theorems. You should read *Algebra from Arithmetic to Tensors* first.
+  This book teaches set theory and category theory. It also teaches the theory of computation and mathematical logic. It
+  starts with how to read and write a proof and ends with Gödel's incompleteness theorems.
 
-  The first half teaches proofs, sets, number systems, ordinals and cardinals, and axiomatic set theory, then the
-  lattices, groups, rings, modules and topological spaces that category theory uses, and category theory up to monads.
-  The second half teaches automata, computability, computational complexity, first-order logic and model theory, and
-  ends with the incompleteness theorems and what they mean for set theory.
+  You build sets, relations and functions from the axioms of set theory. Next you construct the number systems from
+  sets. Ordinals and cardinals let you compare the sizes of infinite sets. The book then covers lattices, groups, rings
+  and topological spaces, which supply most of the examples in category theory. Category theory itself runs from
+  functors and natural transformations up to adjunctions and monads. The second half covers automata, computability and
+  computational complexity. It then covers first-order logic and model theory.
 sources:
 - code: ML
   reference: Mac Lane, *Categories for the Working Mathematician*, 2nd ed.

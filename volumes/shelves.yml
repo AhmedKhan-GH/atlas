@@ -4,17 +4,17 @@ shelves:
   - title: Hardware
     books:
       - name: verilog-systemverilog
-        description: Learn to describe digital hardware in Verilog and SystemVerilog, from the simplest circuit to a complete, tested system.
+        description: Learn to describe and verify digital hardware in Verilog and SystemVerilog, starting from the simplest circuit and ending with a system on chip built around your own RISC-V processor.
       - name: chip-design
-        description: Learn how to design a chip with free tools and get it made, starting from a single transistor.
+        description: Learn to design a chip and get it made, starting from how a transistor works and ending with testing the finished chip.
   - title: Mathematics
     books:
       - name: arithmetic-to-tensors
         description: Learn the mathematics behind engineering and machine learning, starting from whole numbers and ending with tensors.
       - name: probability-and-statistics
-        description: Learn to reason about uncertainty and data, starting from the rules of probability and ending with causal inference.
+        description: Learn probability and statistics, starting from the rules of probability and ending with how to tell causes apart from correlations.
       - name: set-theory
-        description: Learn to write rigorous proofs, to work with category theory and to understand the limits of computation, starting from proofs and ending with the incompleteness theorems.
+        description: Learn set theory, category theory, the theory of computation and logic, starting from how to write a proof and ending with Gödel's incompleteness theorems.
   - title: Computer science
     books:
       - name: algorithms
@@ -22,4 +22,4 @@ shelves:
   - title: Machine learning
     books:
       - name: interpretability-and-alignment
-        description: Learn to study what happens inside language models and to make them safe, starting from circuits and ending with safety cases.
+        description: Learn to study what happens inside language models and to make them safe, starting from how a transformer works and ending with how to argue that a model is safe to deploy.

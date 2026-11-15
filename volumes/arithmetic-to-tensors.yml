@@ -1,12 +1,15 @@
 title: Algebra from Arithmetic to Tensors
 author: Sternbild
 preface: |
-  This book teaches the mathematics that engineering and machine learning are built on. It starts with whole numbers and
-  ends with tensors. Each chapter uses only what earlier chapters have taught, so you can begin with no background.
+  This book teaches the mathematics behind engineering and machine learning. It starts with whole numbers and ends with
+  tensors.
 
-  The first nine parts teach the mathematics you will use in practice. They run from arithmetic and algebra through
-  calculus, matrices and optimisation. The last two parts are more advanced. They study linear algebra in general terms
-  and end with duality, forms and tensors.
+  After arithmetic, the book covers algebra, functions, trigonometry and the calculus of one variable. It then turns to
+  vectors and matrices. You learn to solve systems of linear equations and to fit data by least squares. You also learn
+  to break a matrix into simpler parts with eigenvalues and the singular value decomposition. Calculus then extends to
+  several variables. You learn to differentiate functions of vectors and matrices and to find their minima. Near the
+  end, the book proves the results of linear algebra for general vector spaces. It also studies dual spaces and bilinear
+  forms.
 sources:
 - code: PA
   reference: Rusczyk, *Prealgebra* (Art of Problem Solving)

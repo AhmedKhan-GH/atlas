@@ -1,16 +1,15 @@
 title: Algorithms from Euclid to Satisfiability
 author: Sternbild
 preface: |
-  This book teaches you to design, analyse and implement algorithms and data structures. It starts with Euclid's
-  algorithm and ends with modern solvers for satisfiability. It follows Knuth's *The Art of Computer Programming*, and
-  it takes the topics Knuth has not yet written from other standard texts. You should read *Algebra from Arithmetic to
-  Tensors* first.
+  This book teaches you to design and analyse algorithms and data structures. It starts with Euclid's algorithm and ends
+  with satisfiability solvers.
 
-  The first parts teach the mathematics of algorithm analysis, then lists, trees, random numbers, arithmetic, sorting
-  and searching. The middle parts teach strings, geometry, dynamic programming, graphs, flows and linear programming,
-  and parallel, online, streaming and approximation algorithms. The last parts teach Boolean functions, combinatorial
-  generation, backtracking and satisfiability. Algorithms are written in Knuth's step-by-step notation and analysed
-  on an abstract machine.
+  You learn to state an algorithm in numbered steps, to prove that it is correct and to measure what it costs to run.
+  The book first teaches the mathematics this needs, such as sums and recurrences. It then covers lists and trees, and
+  the main methods of sorting and searching. Later parts teach string matching, dynamic programming, graph algorithms
+  and linear programming. You also learn algorithms for parallel machines and for data streams. For hard problems, you
+  learn to find answers that are provably close to the best. The last parts teach Boolean functions, ways to list every
+  permutation and combination, and backtracking search.
 sources:
 - code: TA
   reference: 'Knuth, *The Art of Computer Programming*: Vol. 1, *Fundamental Algorithms*, 3rd ed. (1997); Vol. 2, *Seminumerical

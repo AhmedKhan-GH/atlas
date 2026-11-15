@@ -1,11 +1,15 @@
 title: RTL Design from Gates to Systems
 author: Sternbild
 languages: true
-preface: This book teaches you to describe digital hardware in Verilog and SystemVerilog. It starts with the simplest possible
-  circuit and ends with a complete system that you test thoroughly. The system is a processor that you design yourself. It
-  runs C code and drives the video, sound and serial cores that you build along the way. Each chapter builds on the one before
-  it. The early parts follow the order Pong Chu uses in his FPGA books. Where Chu does not cover a topic, the book draws on
-  the other authors listed below.
+preface: |
+  This book teaches you to describe digital hardware in Verilog and SystemVerilog. It starts with the simplest circuit
+  and ends with a complete system on chip.
+
+  You first build combinational logic and then circuits that store state, such as counters and state machines. You learn
+  to build arithmetic circuits and to make a design meet timing on an FPGA. You build video, sound and serial cores and
+  connect blocks with standard buses. A large part of the book teaches you to verify designs. You learn to write
+  testbenches and assertions in SystemVerilog. You also learn formal verification and UVM. At the end you design a
+  RISC-V processor that runs C programs. You then connect it to the cores you built earlier.
 sources:
 - code: CV
   reference: Pong P. Chu, *FPGA Prototyping by Verilog Examples* (Wiley, 2008)

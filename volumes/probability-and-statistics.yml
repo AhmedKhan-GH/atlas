@@ -2,13 +2,13 @@ title: Probability and Statistics from Axioms to Causal Inference
 author: Sternbild
 preface: |
   This book teaches probability and statistics. It starts with the rules of probability and ends with methods for
-  telling causes apart from correlations. You should read *Algebra from Arithmetic to Tensors* first, because this
-  book uses its calculus and linear algebra.
+  telling causes apart from correlations.
 
-  The first five parts teach probability: random variables, the standard distributions and the limit theorems. The
-  next six parts teach statistics: sampling, estimation, confidence intervals and tests, Bayesian inference, linear
-  models and nonparametric methods. The last two parts cover simulation, random processes, experiments and causal
-  inference.
+  In probability, you learn about random variables, the standard distributions and how the average of many observations
+  behaves. The book then turns to statistics. You learn to estimate unknown quantities from data, to state how uncertain
+  an estimate is and to test hypotheses. You also learn Bayesian inference, linear regression and methods that assume no
+  particular distribution. Near the end, the book covers simulation and random processes such as Markov chains. It also
+  teaches how to design experiments.
 sources:
 - code: DG
   reference: DeGroot and Schervish, *Probability and Statistics*, 4th ed.

@@ -1,13 +1,15 @@
 title: VLSI Design from Transistors to Tapeout
 author: Sternbild
 preface: |
-  This book teaches you how to design a chip and get it made. It begins with simple circuits and how a transistor works.
-  It then covers how chips are manufactured, how to draw and check a chip's layout, digital and analog circuit design,
-  and the flow that turns Verilog into a finished chip. You should read *RTL Design from Gates to Systems* first.
+  This book teaches you to design a chip and get it made. It starts with how a transistor works and ends with testing
+  the finished chip. The book uses the IHP SG13G2 process and the open-source tools KLayout, xschem, ngspice and
+  LibreLane.
 
-  The book uses the IHP SG13G2 process and open-source tools: KLayout for layout, xschem for schematics, ngspice for
-  simulation and LibreLane for the digital flow. In the second half of the book you build a small analog-to-digital
-  converter and submit it for manufacture through Tiny Tapeout.
+  You learn how chips are manufactured and how to draw and check a chip's layout. You design digital logic at the
+  transistor level and build a small library of standard cells. You learn why a correct layout can still fail in silicon
+  and how to prevent it. You then design analog circuits such as amplifiers and lay them out. You also run the flow that
+  turns Verilog into a finished layout. In the last parts you build a small analog-to-digital converter and submit it
+  for manufacture through Tiny Tapeout.
 sources:
 - code: NI
   reference: Nilsson and Riedel, *Electric Circuits*, 12th ed. (Pearson, 2023)
