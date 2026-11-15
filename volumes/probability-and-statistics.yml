@@ -38,9 +38,9 @@ parts:
   - number: 1
     title: Sample spaces, events and the axioms of probability
     opening: describe a random experiment with sets and assign probabilities that obey the axioms.
-    sources: DG 1.1–1.6 · CB 1.1–1.2.2 · WA 1.1–1.4 · YG 1.1–1.3
+    sources: DG 1.3–1.6 · CB 1.1–1.2.2 · WA 1.2–1.4 · YG 1.1–1.3
     sections:
-    - id: stat-set-operations-and-de-morgan-s-laws
+    - id: stat-set-operations-and-de-morgans-laws
       number: '1.1'
       title: Set operations and De Morgan's laws
       sources: DG 1.4 · CB 1.1 · YG 1.1
@@ -70,23 +70,33 @@ parts:
     opening: count outcomes systematically to find probabilities in finite sample spaces.
     sources: DG 1.7–1.10 · CB 1.2.3–1.2.4 · YG 2.2
     sections:
-    - id: stat-ordered-and-unordered-samples
+    - id: stat-permutations-and-the-multiplication-rule
       number: '2.1'
-      title: Ordered and unordered samples
-      sources: DG 1.7–1.8 · CB 1.2.3 · YG 2.2
+      title: Permutations and the multiplication rule
+      sources: DG 1.7 · CB 1.2.3 · YG 2.2
+      status: planned
+    - id: stat-combinations-and-binomial-coefficients
+      number: '2.2'
+      title: Combinations and binomial coefficients
+      sources: DG 1.8 · CB 1.2.3 · YG 2.2
       status: planned
     - id: stat-computing-probabilities-by-counting
-      number: '2.2'
+      number: '2.3'
       title: Computing probabilities by counting
-      sources: DG 1.7 · CB 1.2.4
+      sources: DG 1.7–1.8 · CB 1.2.4
+      status: planned
+    - id: stat-the-birthday-problem
+      number: '2.4'
+      title: The birthday problem
+      sources: DG 1.7
       status: planned
     - id: stat-multinomial-coefficients
-      number: '2.3'
+      number: '2.5'
       title: Multinomial coefficients
       sources: DG 1.9
       status: planned
-    - id: stat-inclusionexclusion
-      number: '2.4'
+    - id: stat-inclusion-exclusion
+      number: '2.6'
       title: Inclusion–exclusion
       sources: DG 1.10
       status: planned
@@ -115,15 +125,10 @@ parts:
       title: Bayes' theorem
       sources: DG 2.3 · CB 1.3 · WA 1.7 · YG 1.5
       status: planned
-    - id: stat-prior-and-posterior-probabilities
-      number: '3.5'
-      title: Prior and posterior probabilities
-      sources: DG 2.3
-      status: planned
   - number: 4
     title: Independence and sequential experiments
     opening: decide when events do not affect each other and analyse experiments that run in stages.
-    sources: DG 2.2, 2.4 · WA 1.5 · YG 1.6, 2.1, 2.3–2.4
+    sources: DG 2.2, 2.4 · WA 1.5 · YG 1.6, 2.1, 2.3
     sections:
     - id: stat-independence-of-two-events
       number: '4.1'
@@ -149,6 +154,11 @@ parts:
       number: '4.5'
       title: Independent trials
       sources: YG 2.3
+      status: planned
+    - id: stat-the-gamblers-ruin-problem
+      number: '4.6'
+      title: The gambler's ruin problem
+      sources: DG 2.4
       status: planned
 - number: II
   title: Random variables
@@ -182,7 +192,7 @@ parts:
   - number: 6
     title: Continuous random variables
     opening: describe a continuous random quantity by its density.
-    sources: DG 3.2–3.3 · WA 2.4 · YG 4.1–4.3, 4.7
+    sources: DG 3.2–3.3 · WA 2.4 · YG 4.2–4.3, 4.7
     sections:
     - id: stat-probability-density-functions
       number: '6.1'
@@ -247,7 +257,7 @@ parts:
   - number: 8
     title: Variance, moments and generating functions
     opening: measure the spread and shape of a distribution.
-    sources: DG 4.3–4.4 · CB 2.3–2.4 · WA 3.3–3.4, 3.6 · YG 3.8, 9.2
+    sources: DG 4.3–4.4 · CB 2.3–2.4 · WA 3.3, 3.6 · YG 3.8, 9.2
     sections:
     - id: stat-variance-and-standard-deviation
       number: '8.1'
@@ -369,8 +379,8 @@ parts:
       sources: DG 5.4
       status: planned
   - number: 12
-    title: The normal distribution
-    opening: use the normal distribution to compute probabilities.
+    title: The normal and lognormal distributions
+    opening: use the normal and lognormal distributions to compute probabilities.
     sources: DG 5.6 · CB 3.3 · WA 2.4 · YG 4.6
     sections:
     - id: stat-the-normal-density
@@ -393,9 +403,14 @@ parts:
       title: Linear combinations of independent normal random variables
       sources: DG 5.6
       status: planned
+    - id: stat-the-lognormal-distribution
+      number: '12.5'
+      title: The lognormal distribution
+      sources: DG 5.6 · CB 3.3
+      status: planned
   - number: 13
-    title: Exponential, gamma and beta distributions
-    opening: model waiting times and proportions with continuous distributions.
+    title: Exponential, gamma, beta and Cauchy distributions
+    opening: model waiting times, proportions and heavy-tailed data with continuous distributions.
     sources: DG 5.7–5.8 · CB 3.3 · WA 2.4 · YG 4.5
     sections:
     - id: stat-the-gamma-function
@@ -406,12 +421,12 @@ parts:
     - id: stat-the-gamma-distribution
       number: '13.2'
       title: The gamma distribution
-      sources: DG 5.7 · CB 3.3 · YG 4.5
+      sources: DG 5.7 · CB 3.3 · WA 2.4 · YG 4.5
       status: planned
     - id: stat-the-exponential-distribution
       number: '13.3'
       title: The exponential distribution
-      sources: DG 5.7 · CB 3.3 · YG 4.5
+      sources: DG 5.7 · CB 3.3 · WA 2.4 · YG 4.5
       status: planned
     - id: stat-life-tests-and-the-relation-to-the-poisson-process
       number: '13.4'
@@ -421,7 +436,12 @@ parts:
     - id: stat-the-beta-distribution
       number: '13.5'
       title: The beta distribution
-      sources: DG 5.8 · CB 3.3 · YG 4.5
+      sources: DG 5.8 · CB 3.3 · WA 2.4 · YG 4.5
+      status: planned
+    - id: stat-the-cauchy-distribution
+      number: '13.6'
+      title: The Cauchy distribution
+      sources: CB 3.3 · WA 2.4
       status: planned
   - number: 14
     title: Exponential families and location-scale families
@@ -482,10 +502,20 @@ parts:
       title: Independent random variables
       sources: DG 3.5 · CB 4.2 · WA 2.7 · YG 5.6
       status: planned
-    - id: stat-conditional-distributions
+    - id: stat-conditioning-a-random-variable-on-an-event
       number: '15.5'
+      title: Conditioning a random variable on an event
+      sources: YG 7.1–7.3
+      status: planned
+    - id: stat-conditional-distributions
+      number: '15.6'
       title: Conditional distributions
       sources: DG 3.6 · CB 4.2 · WA 2.8 · YG 7.4
+      status: planned
+    - id: stat-multivariate-distributions
+      number: '15.7'
+      title: Multivariate distributions
+      sources: DG 3.7 · WA 2.9
       status: planned
   - number: 16
     title: Covariance and correlation
@@ -495,7 +525,7 @@ parts:
     - id: stat-covariance
       number: '16.1'
       title: Covariance
-      sources: DG 4.6 · CB 4.5 · WA 3.3 · YG 5.8
+      sources: DG 4.6 · CB 4.5 · WA 3.3 · YG 5.7–5.8
       status: planned
     - id: stat-correlation
       number: '16.2'
@@ -545,7 +575,7 @@ parts:
   - number: 18
     title: Sums, transformations and order statistics
     opening: find the distribution of sums and ordered values of random variables.
-    sources: DG 3.9 · CB 4.3, 5.4 · WA 2.12 · YG 6.1, 6.4–6.5, 9.1–9.4
+    sources: DG 3.9 · CB 4.3, 5.4 · WA 2.12 · YG 6.1, 6.4–6.5, 9.3–9.4
     sections:
     - id: stat-the-distribution-of-the-sum-of-two-random-variables
       number: '18.1'
@@ -575,7 +605,7 @@ parts:
   - number: 19
     title: Random vectors and the multivariate normal distribution
     opening: work with random vectors and the multivariate normal distribution.
-    sources: DG 5.9–5.10 · CB 4.6 · WA 2.10, 14.1–14.4 · YG 5.9–5.10, 7.6, 8.1–8.5
+    sources: DG 5.9–5.10 · CB 4.6 · WA 2.10, 14.1, 14.3–14.4 · YG 5.9, 7.6, 8.1–8.5
     sections:
     - id: stat-the-multinomial-distribution
       number: '19.1'
@@ -587,23 +617,28 @@ parts:
       title: Random vectors
       sources: WA 14.1 · YG 8.1 · YG 8.2
       status: planned
-    - id: stat-the-expected-value-vector-and-covariance-matrix
+    - id: stat-functions-of-random-vectors
       number: '19.3'
+      title: Functions of random vectors
+      sources: YG 8.3
+      status: planned
+    - id: stat-the-expected-value-vector-and-covariance-matrix
+      number: '19.4'
       title: The expected value vector and covariance matrix
       sources: WA 14.1 · YG 8.4
       status: planned
     - id: stat-the-bivariate-normal-distribution
-      number: '19.4'
+      number: '19.5'
       title: The bivariate normal distribution
       sources: DG 5.10 · WA 2.10 · YG 5.9
       status: planned
     - id: stat-conditional-distributions-of-the-bivariate-normal-distribution
-      number: '19.5'
+      number: '19.6'
       title: Conditional distributions of the bivariate normal distribution
       sources: DG 5.10 · YG 7.6
       status: planned
     - id: stat-the-multivariate-normal-distribution
-      number: '19.6'
+      number: '19.7'
       title: The multivariate normal distribution
       sources: WA 14.3 · YG 8.5
       status: planned
@@ -616,27 +651,27 @@ parts:
     opening: bound the probability of rare deviations without knowing the full distribution.
     sources: CB 3.6, 4.7 · WA 4.1–4.2 · YG 10.2
     sections:
-    - id: stat-markov-s-inequality
+    - id: stat-markovs-inequality
       number: '20.1'
       title: Markov's inequality
       sources: CB 3.6.1 · WA 4.1 · YG 10.2
       status: planned
-    - id: stat-chebyshev-s-inequality
+    - id: stat-chebyshevs-inequality
       number: '20.2'
       title: Chebyshev's inequality
       sources: CB 3.6.1 · WA 4.1 · YG 10.2
       status: planned
-    - id: stat-hoeffding-s-inequality
+    - id: stat-hoeffdings-inequality
       number: '20.3'
       title: Hoeffding's inequality
       sources: WA 4.1
       status: planned
-    - id: stat-the-cauchyschwarz-inequality
+    - id: stat-the-cauchy-schwarz-inequality
       number: '20.4'
       title: The Cauchy–Schwarz inequality
       sources: CB 4.7 · WA 4.2
       status: planned
-    - id: stat-jensen-s-inequality
+    - id: stat-jensens-inequality
       number: '20.5'
       title: Jensen's inequality
       sources: CB 4.7 · WA 4.2
@@ -644,7 +679,7 @@ parts:
   - number: 21
     title: Modes of convergence
     opening: state precisely what it means for a sequence of random variables to converge.
-    sources: CB 5.5.1–5.5.3 · WA 5.1–5.2
+    sources: CB 5.5.1–5.5.3 · WA 5.2
     sections:
     - id: stat-convergence-in-probability
       number: '21.1'
@@ -666,7 +701,7 @@ parts:
       title: Almost sure convergence
       sources: CB 5.5.2
       status: planned
-    - id: stat-slutsky-s-theorem
+    - id: stat-slutskys-theorem
       number: '21.5'
       title: Slutsky's theorem
       sources: CB 5.5.3 · WA 5.2
@@ -674,7 +709,7 @@ parts:
   - number: 22
     title: The law of large numbers
     opening: show that sample averages settle down to the expected value.
-    sources: DG 6.2 · WA 5.3, 5.7.1 · YG 10.1–10.3
+    sources: DG 6.2 · WA 5.3, 5.7.1 · YG 10.1, 10.3
     sections:
     - id: stat-the-expected-value-and-variance-of-the-sample-mean
       number: '22.1'
@@ -686,20 +721,15 @@ parts:
       title: The weak law of large numbers
       sources: DG 6.2 · WA 5.3 · YG 10.3
       status: planned
-    - id: stat-relative-frequency-and-the-frequency-interpretation-of-probability
-      number: '22.3'
-      title: Relative frequency and the frequency interpretation of probability
-      sources: YG 10.3
-      status: planned
     - id: stat-the-strong-law-of-large-numbers
-      number: '22.4'
+      number: '22.3'
       title: The strong law of large numbers
       sources: DG 6.2 · WA 5.3, 5.7.1
       status: planned
   - number: 23
-    title: The central limit theorem
-    opening: approximate the distribution of a sum or an average by a normal distribution.
-    sources: DG 6.3–6.4 · WA 5.4 · YG 9.5
+    title: The central limit theorem and the delta method
+    opening: approximate the distribution of a sum, an average or a function of an average by a normal distribution.
+    sources: DG 6.3–6.4 · CB 5.5.4 · WA 5.4–5.5, 9.9 · YG 9.5
     sections:
     - id: stat-the-central-limit-theorem
       number: '23.1'
@@ -716,296 +746,271 @@ parts:
       title: The normal approximation to the binomial distribution
       sources: DG 6.4 · YG 9.5
       status: planned
-    - id: stat-the-correction-for-continuity
-      number: '23.4'
-      title: The correction for continuity
-      sources: DG 6.4
-      status: planned
-  - number: 24
-    title: The delta method
-    opening: find the approximate distribution of a function of an estimator.
-    sources: CB 5.5.4 · WA 5.5, 9.9
-    sections:
     - id: stat-the-delta-method
-      number: '24.1'
+      number: '23.4'
       title: The delta method
       sources: CB 5.5.4 · WA 5.5
       status: planned
     - id: stat-the-second-order-delta-method
-      number: '24.2'
+      number: '23.5'
       title: The second-order delta method
       sources: CB 5.5.4
       status: planned
     - id: stat-the-multivariate-delta-method
-      number: '24.3'
+      number: '23.6'
       title: The multivariate delta method
-      sources: WA 9.9
-      status: planned
-    - id: stat-standard-errors-by-the-delta-method
-      number: '24.4'
-      title: Standard errors by the delta method
       sources: WA 9.9
       status: planned
 - number: VI
   title: From probability to statistics
   purpose: treat a data set as a sample from a distribution.
   chapters:
-  - number: 25
+  - number: 24
     title: Random samples and sampling distributions
     opening: treat observations as a random sample and describe the distribution of a statistic.
-    sources: DG 8.1 · CB 5.1–5.2 · WA 6.1–6.3
+    sources: DG 8.1 · CB 5.1–5.2 · WA 6.1, 6.3
     sections:
     - id: stat-random-samples
-      number: '25.1'
+      number: '24.1'
       title: Random samples
       sources: CB 5.1 · WA 6.1
       status: planned
     - id: stat-statistics-and-their-sampling-distributions
-      number: '25.2'
+      number: '24.2'
       title: Statistics and their sampling distributions
       sources: DG 8.1 · CB 5.1 · WA 6.3
       status: planned
     - id: stat-the-sample-mean-and-sample-variance
-      number: '25.3'
+      number: '24.3'
       title: The sample mean and sample variance
       sources: CB 5.2
       status: planned
-    - id: stat-sums-of-random-variables-from-a-random-sample
-      number: '25.4'
-      title: Sums of random variables from a random sample
-      sources: CB 5.2
-      status: planned
-  - number: 26
+  - number: 25
     title: The chi-square, t and F distributions
     opening: use the chi-square, t and F distributions for samples from a normal distribution.
     sources: DG 8.2–8.4, 9.7 · CB 5.3
     sections:
     - id: stat-the-chi-square-distribution
-      number: '26.1'
+      number: '25.1'
       title: The chi-square distribution
       sources: DG 8.2 · CB 5.3
       status: planned
     - id: stat-independence-of-the-sample-mean-and-sample-variance
-      number: '26.2'
+      number: '25.2'
       title: Independence of the sample mean and sample variance
       sources: DG 8.3 · CB 5.3.1
       status: planned
-    - id: stat-student-s-t-distribution
-      number: '26.3'
+    - id: stat-students-t-distribution
+      number: '25.3'
       title: Student's t distribution
       sources: DG 8.4 · CB 5.3.2
       status: planned
-    - id: stat-the-t-distribution-and-the-cauchy-distribution
-      number: '26.4'
-      title: The t distribution and the Cauchy distribution
-      sources: DG 8.4
-      status: planned
     - id: stat-the-f-distribution
-      number: '26.5'
+      number: '25.4'
       title: The F distribution
       sources: DG 9.7 · CB 5.3.2
       status: planned
-  - number: 27
+  - number: 26
     title: Sufficient statistics and the likelihood principle
     opening: reduce a sample to the statistics that carry all its information about a parameter.
-    sources: DG 7.7–7.9 · CB 6.1–6.3
+    sources: DG 7.7–7.8 · CB 6.2–6.3
     sections:
     - id: stat-sufficient-statistics
-      number: '27.1'
+      number: '26.1'
       title: Sufficient statistics
       sources: DG 7.7 · CB 6.2.1
       status: planned
     - id: stat-the-factorisation-theorem
-      number: '27.2'
+      number: '26.2'
       title: The factorisation theorem
       sources: DG 7.7 · CB 6.2.1
       status: planned
     - id: stat-minimal-sufficient-statistics
-      number: '27.3'
+      number: '26.3'
       title: Minimal sufficient statistics
       sources: DG 7.8 · CB 6.2.2
       status: planned
-    - id: stat-ancillary-and-complete-statistics
-      number: '27.4'
-      title: Ancillary and complete statistics
-      sources: CB 6.2.3–6.2.4
+    - id: stat-ancillary-statistics
+      number: '26.4'
+      title: Ancillary statistics
+      sources: CB 6.2.3
+      status: planned
+    - id: stat-complete-statistics
+      number: '26.5'
+      title: Complete statistics
+      sources: CB 6.2.4
       status: planned
     - id: stat-the-likelihood-principle
-      number: '27.5'
+      number: '26.6'
       title: The likelihood principle
       sources: CB 6.3.1–6.3.2
       status: planned
-  - number: 28
+  - number: 27
     title: The empirical distribution and the bootstrap
     opening: estimate a distribution and its properties directly from the data and by resampling.
     sources: DG 12.6 · CB 10.1.4 · WA 7, 8 · EH 10
     sections:
     - id: stat-the-empirical-distribution-function
-      number: '28.1'
+      number: '27.1'
       title: The empirical distribution function
       sources: DG 12.6 · WA 7.1
       status: planned
+    - id: stat-the-dvoretzky-kiefer-wolfowitz-inequality
+      number: '27.2'
+      title: The Dvoretzky–Kiefer–Wolfowitz inequality
+      sources: WA 7.1
+      status: planned
     - id: stat-statistical-functionals-and-plug-in-estimators
-      number: '28.2'
+      number: '27.3'
       title: Statistical functionals and plug-in estimators
       sources: WA 7.2 · EH 10.5
       status: planned
     - id: stat-the-jackknife
-      number: '28.3'
+      number: '27.4'
       title: The jackknife
       sources: EH 10.1 · WA 8.5.1
       status: planned
     - id: stat-the-nonparametric-bootstrap
-      number: '28.4'
+      number: '27.5'
       title: The nonparametric bootstrap
-      sources: DG 12.6 · CB 10.1.4 · WA 8.1 · EH 10.2–10.3
-      status: planned
-    - id: stat-bootstrap-standard-errors
-      number: '28.5'
-      title: Bootstrap standard errors
-      sources: DG 12.6 · CB 10.1.4 · WA 8.2 · EH 10.2
+      sources: DG 12.6 · CB 10.1.4 · WA 8.1–8.2 · EH 10.2–10.3
       status: planned
 - number: VII
   title: Estimation
   purpose: estimate unknown quantities from data and judge how good the estimates are.
   chapters:
-  - number: 29
+  - number: 28
     title: Statistical models and the method of moments
     opening: set up a statistical model and estimate its parameters by matching moments.
-    sources: WA 6.2, 9.1–9.2 · CB 7.1, 7.2.1
+    sources: WA 6.2, 9.2 · CB 7.1, 7.2.1
     sections:
     - id: stat-parametric-and-nonparametric-models
-      number: '29.1'
+      number: '28.1'
       title: Parametric and nonparametric models
       sources: WA 6.2
       status: planned
     - id: stat-point-estimators
-      number: '29.2'
+      number: '28.2'
       title: Point estimators
       sources: CB 7.1
       status: planned
     - id: stat-the-method-of-moments
-      number: '29.3'
+      number: '28.3'
       title: The method of moments
       sources: CB 7.2.1 · WA 9.2
       status: planned
     - id: stat-properties-of-method-of-moments-estimators
-      number: '29.4'
+      number: '28.4'
       title: Properties of method of moments estimators
       sources: WA 9.2
       status: planned
-  - number: 30
+  - number: 29
     title: Maximum likelihood estimation
     opening: find the parameter values that make the observed data most probable.
-    sources: DG 7.5–7.6 · CB 7.2.2, 7.2.4 · WA 9.3, 9.6 · YG 10.4, 12.3
+    sources: DG 7.5–7.6 · CB 7.2.2, 7.2.4 · WA 9.3, 9.6, 9.13.4
     sections:
     - id: stat-the-likelihood-function-and-the-maximum-likelihood-estimator
-      number: '30.1'
+      number: '29.1'
       title: The likelihood function and the maximum likelihood estimator
       sources: DG 7.5 · CB 7.2.2 · WA 9.3
       status: planned
     - id: stat-examples-of-maximum-likelihood-estimators
-      number: '30.2'
+      number: '29.2'
       title: Examples of maximum likelihood estimators
       sources: DG 7.5 · CB 7.2.2 · WA 9.3
       status: planned
     - id: stat-invariance-of-maximum-likelihood-estimators
-      number: '30.3'
+      number: '29.3'
       title: Invariance of maximum likelihood estimators
       sources: DG 7.6 · CB 7.2.2 · WA 9.6
       status: planned
+    - id: stat-numerical-computation-of-maximum-likelihood-estimates
+      number: '29.4'
+      title: Numerical computation of maximum likelihood estimates
+      sources: DG 7.6 · WA 9.13.4
+      status: planned
     - id: stat-the-em-algorithm
-      number: '30.4'
+      number: '29.5'
       title: The EM algorithm
       sources: CB 7.2.4
       status: planned
-    - id: stat-consistency-of-maximum-likelihood-estimators
-      number: '30.5'
-      title: Consistency of maximum likelihood estimators
-      sources: DG 7.6 · YG 10.4
-      status: planned
-  - number: 31
+  - number: 30
     title: Bias, variance and mean squared error
     opening: compare estimators by their bias, variance and mean squared error.
     sources: DG 8.7 · CB 7.3.1 · WA 6.3.1
     sections:
     - id: stat-unbiased-estimators
-      number: '31.1'
+      number: '30.1'
       title: Unbiased estimators
       sources: DG 8.7 · CB 7.3.1 · WA 6.3.1
       status: planned
-    - id: stat-mean-squared-error
-      number: '31.2'
-      title: Mean squared error
-      sources: CB 7.3.1 · WA 6.3.1
-      status: planned
-    - id: stat-the-biasvariance-decomposition
-      number: '31.3'
-      title: The bias–variance decomposition
+    - id: stat-mean-squared-error-and-the-bias-variance-decomposition
+      number: '30.2'
+      title: Mean squared error and the bias–variance decomposition
       sources: CB 7.3.1 · WA 6.3.1
       status: planned
     - id: stat-consistent-estimators
-      number: '31.4'
+      number: '30.3'
       title: Consistent estimators
       sources: WA 6.3.1
       status: planned
-  - number: 32
+  - number: 31
     title: Fisher information and best unbiased estimators
     opening: find the best possible variance for an unbiased estimator.
     sources: DG 7.9, 8.8 · CB 7.3.2–7.3.3 · WA 9.8
     sections:
     - id: stat-fisher-information
-      number: '32.1'
+      number: '31.1'
       title: Fisher information
       sources: DG 8.8 · CB 7.3.2
       status: planned
-    - id: stat-the-cramerrao-lower-bound
-      number: '32.2'
+    - id: stat-the-cramer-rao-lower-bound
+      number: '31.2'
       title: The Cramér–Rao lower bound
       sources: DG 8.8 · CB 7.3.2 · WA 9.8
       status: planned
     - id: stat-efficient-estimators
-      number: '32.3'
+      number: '31.3'
       title: Efficient estimators
       sources: DG 8.8 · CB 7.3.2
       status: planned
-    - id: stat-the-raoblackwell-theorem
-      number: '32.4'
+    - id: stat-the-rao-blackwell-theorem
+      number: '31.4'
       title: The Rao–Blackwell theorem
       sources: DG 7.9 · CB 7.3.3
       status: planned
     - id: stat-best-unbiased-estimators
-      number: '32.5'
+      number: '31.5'
       title: Best unbiased estimators
       sources: CB 7.3.3
       status: planned
-  - number: 33
+  - number: 32
     title: Large-sample theory of maximum likelihood
     opening: describe how maximum likelihood estimators behave in large samples.
-    sources: CB 10.1 · WA 9.4–9.5, 9.7, 9.10–9.12
+    sources: DG 7.6 · CB 10.1 · WA 9.4–9.5, 9.7, 9.10–9.11 · YG 10.4
     sections:
     - id: stat-consistency-of-the-maximum-likelihood-estimator
-      number: '33.1'
+      number: '32.1'
       title: Consistency of the maximum likelihood estimator
-      sources: WA 9.4–9.5 · CB 10.1.1
+      sources: DG 7.6 · CB 10.1.1 · WA 9.4–9.5 · YG 10.4
       status: planned
     - id: stat-asymptotic-normality-of-the-maximum-likelihood-estimator
-      number: '33.2'
+      number: '32.2'
       title: Asymptotic normality of the maximum likelihood estimator
       sources: WA 9.7 · CB 10.1.2
       status: planned
     - id: stat-asymptotic-relative-efficiency
-      number: '33.3'
+      number: '32.3'
       title: Asymptotic relative efficiency
       sources: CB 10.1.2–10.1.3
       status: planned
     - id: stat-multiparameter-models-and-the-fisher-information-matrix
-      number: '33.4'
+      number: '32.4'
       title: Multiparameter models and the Fisher information matrix
       sources: WA 9.10
       status: planned
     - id: stat-the-parametric-bootstrap
-      number: '33.5'
+      number: '32.5'
       title: The parametric bootstrap
       sources: WA 9.11
       status: planned
@@ -1013,148 +1018,168 @@ parts:
   title: Confidence intervals and hypothesis tests
   purpose: state how uncertain an estimate is and decide between competing hypotheses.
   chapters:
-  - number: 34
+  - number: 33
     title: Confidence intervals
     opening: give a range of plausible values for a parameter with a stated confidence.
     sources: DG 8.5 · CB 9.1–9.3, 10.4 · WA 6.3.2, 8.3 · YG 10.5 · EH 11
     sections:
     - id: stat-confidence-sets-and-coverage-probability
-      number: '34.1'
+      number: '33.1'
       title: Confidence sets and coverage probability
       sources: DG 8.5 · CB 9.1 · CB 9.3.1 · WA 6.3.2
       status: planned
     - id: stat-pivotal-quantities
-      number: '34.2'
+      number: '33.2'
       title: Pivotal quantities
       sources: CB 9.2.2
       status: planned
     - id: stat-confidence-intervals-for-the-mean-of-a-normal-distribution
-      number: '34.3'
+      number: '33.3'
       title: Confidence intervals for the mean of a normal distribution
       sources: DG 8.5 · CB 9.2.2 · YG 10.5
       status: planned
     - id: stat-confidence-intervals-for-the-variance-of-a-normal-distribution
-      number: '34.4'
+      number: '33.4'
       title: Confidence intervals for the variance of a normal distribution
       sources: DG 8.5 · CB 9.2.2
       status: planned
     - id: stat-large-sample-confidence-intervals
-      number: '34.5'
+      number: '33.5'
       title: Large-sample confidence intervals
       sources: CB 10.4 · WA 6.3.2 · YG 10.5
       status: planned
     - id: stat-bootstrap-confidence-intervals
-      number: '34.6'
+      number: '33.6'
       title: Bootstrap confidence intervals
       sources: WA 8.3 · EH 11.2–11.5
       status: planned
-  - number: 35
+  - number: 34
     title: Hypothesis tests and p-values
     opening: test a hypothesis and report the strength of evidence against it.
-    sources: DG 9.1 · CB 8.1, 8.3.1, 8.3.4 · WA 10.1–10.2 · YG 11.1
+    sources: DG 9.1 · CB 8.1, 8.3.1, 8.3.4, 9.2.1 · WA 10.1–10.2 · YG 11.1
     sections:
     - id: stat-null-and-alternative-hypotheses
-      number: '35.1'
+      number: '34.1'
       title: Null and alternative hypotheses
       sources: DG 9.1 · CB 8.1
       status: planned
     - id: stat-test-statistics-and-critical-regions
-      number: '35.2'
+      number: '34.2'
       title: Test statistics and critical regions
       sources: DG 9.1 · CB 8.1 · YG 11.1
       status: planned
     - id: stat-the-power-function-and-the-two-types-of-error
-      number: '35.3'
+      number: '34.3'
       title: The power function and the two types of error
       sources: DG 9.1 · CB 8.3.1
       status: planned
+    - id: stat-the-size-and-level-of-a-test
+      number: '34.4'
+      title: The size and level of a test
+      sources: DG 9.1 · CB 8.3.1
+      status: planned
     - id: stat-the-wald-test
-      number: '35.4'
+      number: '34.5'
       title: The Wald test
       sources: WA 10.1
       status: planned
     - id: stat-p-values
-      number: '35.5'
+      number: '34.6'
       title: p-values
       sources: DG 9.1 · CB 8.3.4 · WA 10.2 · YG 11.1
       status: planned
-  - number: 36
+    - id: stat-the-duality-of-tests-and-confidence-sets
+      number: '34.7'
+      title: The duality of tests and confidence sets
+      sources: DG 9.1 · CB 9.2.1
+      status: planned
+  - number: 35
     title: Most powerful tests and likelihood-ratio tests
     opening: construct tests with the greatest power and tests based on the likelihood ratio.
-    sources: DG 9.2–9.4 · CB 8.2.1, 8.3.2, 10.3 · WA 10.6 · YG 11.2–11.3
+    sources: DG 9.2–9.4 · CB 8.2.1, 8.3.2, 10.3 · WA 10.6 · YG 11.2
     sections:
     - id: stat-testing-simple-hypotheses
-      number: '36.1'
+      number: '35.1'
       title: Testing simple hypotheses
       sources: DG 9.2 · YG 11.2
       status: planned
-    - id: stat-the-neymanpearson-lemma
-      number: '36.2'
+    - id: stat-the-neyman-pearson-lemma
+      number: '35.2'
       title: The Neyman–Pearson lemma
       sources: DG 9.2 · CB 8.3.2
       status: planned
     - id: stat-uniformly-most-powerful-tests
-      number: '36.3'
+      number: '35.3'
       title: Uniformly most powerful tests
       sources: DG 9.3 · CB 8.3.2
       status: planned
+    - id: stat-two-sided-alternatives
+      number: '35.4'
+      title: Two-sided alternatives
+      sources: DG 9.4
+      status: planned
     - id: stat-likelihood-ratio-tests
-      number: '36.4'
+      number: '35.5'
       title: Likelihood ratio tests
       sources: CB 8.2.1 · WA 10.6
       status: planned
     - id: stat-the-asymptotic-distribution-of-the-likelihood-ratio-statistic
-      number: '36.5'
+      number: '35.6'
       title: The asymptotic distribution of the likelihood ratio statistic
       sources: CB 10.3 · WA 10.6
       status: planned
-  - number: 37
+    - id: stat-the-score-test
+      number: '35.7'
+      title: The score test
+      sources: CB 10.3.2
+      status: planned
+  - number: 36
     title: Tests for means and variances
     opening: compare means and variances of normal populations.
     sources: DG 9.5–9.7 · WA 10.10.2
     sections:
     - id: stat-the-t-test
-      number: '37.1'
+      number: '36.1'
       title: The t test
       sources: DG 9.5 · WA 10.10.2
       status: planned
     - id: stat-the-paired-t-test
-      number: '37.2'
+      number: '36.2'
       title: The paired t test
       sources: DG 9.5
       status: planned
     - id: stat-the-two-sample-t-test
-      number: '37.3'
+      number: '36.3'
       title: The two-sample t test
       sources: DG 9.6
       status: planned
     - id: stat-the-f-test-for-equality-of-variances
-      number: '37.4'
+      number: '36.4'
       title: The F test for equality of variances
       sources: DG 9.7
       status: planned
-  - number: 38
+  - number: 37
     title: Multiple testing
     opening: control errors when many hypotheses are tested at once.
     sources: WA 10.7 · EH 15
     sections:
     - id: stat-the-multiple-testing-problem
-      number: '38.1'
+      number: '37.1'
       title: The multiple testing problem
       sources: WA 10.7 · EH 15.1
       status: planned
     - id: stat-the-bonferroni-method
-      number: '38.2'
+      number: '37.2'
       title: The Bonferroni method
       sources: WA 10.7
       status: planned
     - id: stat-the-false-discovery-rate
-      number: '38.3'
+      number: '37.3'
       title: The false discovery rate
       sources: WA 10.7 · EH 15.2
       status: planned
     - id: stat-local-false-discovery-rates
-      number: '38.4'
+      number: '37.4'
       title: Local false-discovery rates
       sources: EH 15.3–15.4
       status: planned
@@ -1162,342 +1187,392 @@ parts:
   title: Bayesian inference
   purpose: treat unknown quantities as random and update beliefs about them with data.
   chapters:
-  - number: 39
+  - number: 38
     title: Prior and posterior distributions
     opening: describe a parameter by a prior and a posterior distribution.
-    sources: DG 7.2 · WA 11.1–11.3, 11.6 · GE 1, 2.1–2.5, 2.8–2.9
+    sources: DG 7.2 · WA 11.1–11.3, 11.6 · GE 1, 2.1–2.3, 2.5, 2.8–2.9
     sections:
     - id: stat-prior-and-posterior-distributions
-      number: '39.1'
+      number: '38.1'
       title: Prior and posterior distributions
       sources: DG 7.2 · WA 11.1–11.2 · GE 1.2–1.3
       status: planned
-    - id: stat-sequential-updating-and-the-posterior-predictive-distribution
-      number: '39.2'
-      title: Sequential updating and the posterior predictive distribution
+    - id: stat-sequential-updating
+      number: '38.2'
+      title: Sequential updating
+      sources: DG 7.2 · GE 1.3
+      status: planned
+    - id: stat-the-posterior-predictive-distribution
+      number: '38.3'
+      title: The posterior predictive distribution
       sources: DG 7.2 · GE 1.3
       status: planned
     - id: stat-estimating-a-probability-from-binomial-data
-      number: '39.3'
+      number: '38.4'
       title: Estimating a probability from binomial data
       sources: GE 2.1–2.2
       status: planned
     - id: stat-estimating-a-normal-mean-with-known-variance
-      number: '39.4'
+      number: '38.5'
       title: Estimating a normal mean with known variance
       sources: GE 2.5
       status: planned
     - id: stat-summarising-posterior-inference
-      number: '39.5'
+      number: '38.6'
       title: Summarising posterior inference
       sources: WA 11.2–11.3 · GE 2.3
       status: planned
     - id: stat-noninformative-and-weakly-informative-priors
-      number: '39.6'
+      number: '38.7'
       title: Noninformative and weakly informative priors
       sources: WA 11.6 · GE 2.8–2.9
       status: planned
-  - number: 40
+  - number: 39
     title: Conjugate priors and Bayes estimators
     opening: choose priors that make updating simple and derive Bayes estimators.
     sources: DG 7.3–7.4, 8.6 · CB 7.2.3, 9.2.4 · WA 11.5, 11.7 · GE 2.6, 3, 4
     sections:
     - id: stat-conjugate-prior-distributions
-      number: '40.1'
+      number: '39.1'
       title: Conjugate prior distributions
       sources: DG 7.3 · CB 7.2.3 · GE 2.6
       status: planned
     - id: stat-bayes-estimators-and-loss-functions
-      number: '40.2'
+      number: '39.2'
       title: Bayes estimators and loss functions
       sources: DG 7.4 · CB 7.2.3
       status: planned
     - id: stat-bayesian-credible-intervals
-      number: '40.3'
+      number: '39.3'
       title: Bayesian credible intervals
       sources: CB 9.2.4
       status: planned
     - id: stat-averaging-over-nuisance-parameters
-      number: '40.4'
+      number: '39.4'
       title: Averaging over nuisance parameters
       sources: WA 11.7 · GE 3.1
       status: planned
     - id: stat-bayesian-analysis-of-samples-from-a-normal-distribution
-      number: '40.5'
+      number: '39.5'
       title: Bayesian analysis of samples from a normal distribution
       sources: DG 8.6 · GE 3.2–3.3
       status: planned
+    - id: stat-the-multinomial-model-with-a-dirichlet-prior
+      number: '39.6'
+      title: The multinomial model with a Dirichlet prior
+      sources: GE 3.4
+      status: planned
     - id: stat-the-posterior-in-large-samples
-      number: '40.6'
+      number: '39.7'
       title: The posterior in large samples
       sources: DG 7.4 · WA 11.5 · GE 4.1–4.2
       status: planned
-  - number: 41
+  - number: 40
     title: Hierarchical models
     opening: model several related groups of data together.
-    sources: GE 5, 15 · CB 4.4 · EH 6
+    sources: GE 5 · CB 4.4 · EH 6
     sections:
     - id: stat-mixture-distributions-and-hierarchical-models
-      number: '41.1'
+      number: '40.1'
       title: Mixture distributions and hierarchical models
       sources: CB 4.4
       status: planned
     - id: stat-exchangeability
-      number: '41.2'
+      number: '40.2'
       title: Exchangeability
       sources: GE 5.1–5.2
       status: planned
     - id: stat-empirical-bayes-estimation
-      number: '41.3'
+      number: '40.3'
       title: Empirical Bayes estimation
       sources: EH 6.1 · EH 6.3–6.4
       status: planned
     - id: stat-fully-bayesian-analysis-of-conjugate-hierarchical-models
-      number: '41.4'
+      number: '40.4'
       title: Fully Bayesian analysis of conjugate hierarchical models
       sources: GE 5.3
       status: planned
     - id: stat-the-hierarchical-normal-model
-      number: '41.5'
+      number: '40.5'
       title: The hierarchical normal model
       sources: GE 5.4–5.5
       status: planned
     - id: stat-weakly-informative-priors-for-hierarchical-variance-parameters
-      number: '41.6'
+      number: '40.6'
       title: Weakly informative priors for hierarchical variance parameters
       sources: GE 5.7
       status: planned
-  - number: 42
+  - number: 41
     title: Checking and comparing Bayesian models
     opening: test whether a Bayesian model fits and compare competing models.
     sources: GE 6, 7.4–7.5 · DG 9.8 · WA 11.8
     sections:
     - id: stat-checking-that-a-model-makes-sense
-      number: '42.1'
+      number: '41.1'
       title: Checking that a model makes sense
       sources: GE 6.1–6.2
       status: planned
     - id: stat-posterior-predictive-checking
-      number: '42.2'
+      number: '41.2'
       title: Posterior predictive checking
       sources: GE 6.3
       status: planned
     - id: stat-bayesian-hypothesis-tests
-      number: '42.3'
+      number: '41.3'
       title: Bayesian hypothesis tests
       sources: DG 9.8 · WA 11.8
       status: planned
     - id: stat-bayes-factors
-      number: '42.4'
+      number: '41.4'
       title: Bayes factors
       sources: GE 7.4 · WA 11.8
       status: planned
     - id: stat-continuous-model-expansion
-      number: '42.5'
+      number: '41.5'
       title: Continuous model expansion
       sources: GE 7.5
       status: planned
-  - number: 43
+  - number: 42
     title: Statistical decision theory
     opening: choose estimators and decisions by their expected loss.
-    sources: WA 12.1–12.6 · DG 4.8 · CB 7.3.4, 8.3.5, 9.3.4 · GE 9.1
+    sources: DG 4.8 · CB 7.3.4 · WA 12.1–12.6 · GE 9.1
     sections:
     - id: stat-utility-functions
-      number: '43.1'
+      number: '42.1'
       title: Utility functions
       sources: DG 4.8
       status: planned
     - id: stat-loss-functions-and-risk
-      number: '43.2'
+      number: '42.2'
       title: Loss functions and risk
       sources: WA 12.1 · CB 7.3.4
       status: planned
     - id: stat-comparing-risk-functions
-      number: '43.3'
+      number: '42.3'
       title: Comparing risk functions
       sources: WA 12.2
       status: planned
     - id: stat-bayes-rules
-      number: '43.4'
+      number: '42.4'
       title: Bayes rules
       sources: WA 12.3 · GE 9.1
       status: planned
     - id: stat-minimax-rules
-      number: '43.5'
+      number: '42.5'
       title: Minimax rules
       sources: WA 12.4–12.5
+      status: planned
+    - id: stat-admissibility
+      number: '42.6'
+      title: Admissibility
+      sources: WA 12.6
       status: planned
 - number: X
   title: Linear models
   purpose: explain a response with a linear function of predictors.
   chapters:
-  - number: 44
+  - number: 43
     title: Simple linear regression
     opening: fit and interpret a straight line through data.
-    sources: DG 11.1–11.4 · CB 11.3 · WA 13.1–13.4
+    sources: DG 11.1–11.3 · CB 11.3 · WA 13.1–13.4
     sections:
     - id: stat-the-least-squares-line
-      number: '44.1'
+      number: '43.1'
       title: The least-squares line
       sources: DG 11.1 · CB 11.3.1
       status: planned
     - id: stat-the-simple-linear-regression-model
-      number: '44.2'
+      number: '43.2'
       title: The simple linear regression model
       sources: DG 11.2 · CB 11.3.3–11.3.4 · WA 13.1–13.2
       status: planned
     - id: stat-best-linear-unbiased-estimators
-      number: '44.3'
+      number: '43.3'
       title: Best linear unbiased estimators
       sources: CB 11.3.2 · WA 13.3
       status: planned
     - id: stat-tests-and-confidence-intervals-for-the-coefficients
-      number: '44.4'
+      number: '43.4'
       title: Tests and confidence intervals for the coefficients
       sources: DG 11.3 · CB 11.3.4 · WA 13.3
       status: planned
     - id: stat-prediction-and-confidence-bands
-      number: '44.5'
+      number: '43.5'
       title: Prediction and confidence bands
       sources: DG 11.2 · CB 11.3.5–11.3.6 · WA 13.4
       status: planned
-  - number: 45
+    - id: stat-the-analysis-of-residuals
+      number: '43.6'
+      title: The analysis of residuals
+      sources: DG 11.3
+      status: planned
+  - number: 44
     title: Multiple regression
     opening: explain a response with several predictors.
-    sources: DG 11.5 · WA 13.5 · GE 14.1–14.5
+    sources: DG 11.5 · WA 13.5 · GE 14.1–14.2, 14.4–14.5
     sections:
     - id: stat-the-general-linear-model
-      number: '45.1'
+      number: '44.1'
       title: The general linear model
       sources: DG 11.5 · WA 13.5 · GE 14.1
       status: planned
     - id: stat-least-squares-estimators-in-matrix-form
-      number: '45.2'
+      number: '44.2'
       title: Least-squares estimators in matrix form
       sources: DG 11.5 · WA 13.5
       status: planned
     - id: stat-testing-hypotheses-about-the-coefficients
-      number: '45.3'
+      number: '44.3'
       title: Testing hypotheses about the coefficients
       sources: DG 11.5
       status: planned
-    - id: stat-prediction-and-the-multiple-correlation-coefficient
-      number: '45.4'
-      title: Prediction and the multiple correlation coefficient
+    - id: stat-prediction-in-multiple-regression
+      number: '44.4'
+      title: Prediction in multiple regression
+      sources: DG 11.5
+      status: planned
+    - id: stat-the-multiple-correlation-coefficient
+      number: '44.5'
+      title: The multiple correlation coefficient
       sources: DG 11.5
       status: planned
     - id: stat-the-matrix-of-explanatory-variables
-      number: '45.5'
+      number: '44.6'
       title: The matrix of explanatory variables
       sources: GE 14.5
       status: planned
     - id: stat-bayesian-analysis-of-the-classical-regression-model
-      number: '45.6'
+      number: '44.7'
       title: Bayesian analysis of the classical regression model
       sources: GE 14.2 · GE 14.4
       status: planned
-  - number: 46
+  - number: 45
     title: Analysis of variance
     opening: compare the means of several groups.
-    sources: DG 11.6 · CB 11.1–11.2 · GE 15.6
+    sources: DG 11.6–11.8 · CB 11.1–11.2 · GE 15.6
     sections:
     - id: stat-the-one-way-layout
-      number: '46.1'
+      number: '45.1'
       title: The one-way layout
       sources: DG 11.6 · CB 11.1 · CB 11.2.1–11.2.2
       status: planned
     - id: stat-inferences-about-linear-combinations-of-means
-      number: '46.2'
+      number: '45.2'
       title: Inferences about linear combinations of means
       sources: CB 11.2.3
       status: planned
     - id: stat-simultaneous-confidence-intervals-for-contrasts
-      number: '46.3'
+      number: '45.3'
       title: Simultaneous confidence intervals for contrasts
       sources: CB 11.2.5
       status: planned
     - id: stat-partitioning-a-sum-of-squares
-      number: '46.4'
+      number: '45.4'
       title: Partitioning a sum of squares
       sources: DG 11.6 · CB 11.2.6
       status: planned
     - id: stat-the-anova-f-test
-      number: '46.5'
+      number: '45.5'
       title: The ANOVA F test
       sources: DG 11.6 · CB 11.2.4
       status: planned
+    - id: stat-the-two-way-layout
+      number: '45.6'
+      title: The two-way layout
+      sources: DG 11.7
+      status: planned
+    - id: stat-the-two-way-layout-with-replications
+      number: '45.7'
+      title: The two-way layout with replications
+      sources: DG 11.8
+      status: planned
     - id: stat-batching-of-coefficients-in-analysis-of-variance
-      number: '46.6'
+      number: '45.8'
       title: Batching of coefficients in analysis of variance
       sources: GE 15.6
       status: planned
-  - number: 47
+  - number: 46
     title: Logistic regression and generalised linear models
     opening: model a binary or count response.
-    sources: WA 13.7 · CB 12.3 · GE 16.1–16.3
+    sources: WA 13.7 · CB 12.3 · GE 16.1–16.2 · EH 8.2–8.3
     sections:
     - id: stat-the-logistic-regression-model
-      number: '47.1'
+      number: '46.1'
       title: The logistic regression model
       sources: WA 13.7 · CB 12.3.1
       status: planned
     - id: stat-interpreting-the-coefficients-as-log-odds-ratios
-      number: '47.2'
+      number: '46.2'
       title: Interpreting the coefficients as log odds ratios
       sources: WA 13.7
       status: planned
     - id: stat-maximum-likelihood-estimation-for-logistic-regression
-      number: '47.3'
+      number: '46.3'
       title: Maximum likelihood estimation for logistic regression
       sources: WA 13.7 · CB 12.3.2
       status: planned
     - id: stat-generalised-linear-model-likelihoods
-      number: '47.4'
+      number: '46.4'
       title: Generalised linear model likelihoods
       sources: GE 16.1
       status: planned
-    - id: stat-working-with-generalised-linear-models
-      number: '47.5'
-      title: Working with generalised linear models
-      sources: GE 16.2
+    - id: stat-canonical-link-functions
+      number: '46.5'
+      title: Canonical link functions
+      sources: EH 8.2 · GE 16.2
       status: planned
-  - number: 48
+    - id: stat-poisson-regression-and-offsets
+      number: '46.6'
+      title: Poisson regression and offsets
+      sources: EH 8.3 · GE 16.2
+      status: planned
+  - number: 47
     title: Model selection and regularisation
     opening: choose among models and shrink estimates to avoid overfitting.
-    sources: WA 13.6, 12.7 · GE 7.1–7.3, 14.6 · EH 7, 12, 16
+    sources: WA 13.6, 12.7 · GE 7.1–7.2, 14.6 · EH 7, 12, 13.3, 16
     sections:
     - id: stat-underfitting-and-overfitting
-      number: '48.1'
+      number: '47.1'
       title: Underfitting and overfitting
       sources: WA 13.6 · GE 7.1
       status: planned
     - id: stat-cross-validation
-      number: '48.2'
+      number: '47.2'
       title: Cross-validation
       sources: WA 13.6 · GE 7.2 · EH 12.1–12.2
       status: planned
     - id: stat-mallows-cp-and-covariance-penalties
-      number: '48.3'
+      number: '47.3'
       title: Mallows' Cp and covariance penalties
       sources: WA 13.6 · EH 12.3
       status: planned
-    - id: stat-the-akaike-and-bayesian-information-criteria
-      number: '48.4'
-      title: The Akaike and Bayesian information criteria
-      sources: WA 13.6 · GE 7.2–7.3
+    - id: stat-the-akaike-information-criterion
+      number: '47.4'
+      title: The Akaike information criterion
+      sources: WA 13.6 · GE 7.2 · EH 12.3
       status: planned
-    - id: stat-stein-s-paradox-and-the-jamesstein-estimator
-      number: '48.5'
+    - id: stat-the-bayesian-information-criterion
+      number: '47.5'
+      title: The Bayesian information criterion
+      sources: WA 13.6 · EH 13.3
+      status: planned
+    - id: stat-predictive-information-criteria-for-bayesian-models
+      number: '47.6'
+      title: Predictive information criteria for Bayesian models
+      sources: GE 7.2
+      status: planned
+    - id: stat-steins-paradox-and-the-james-stein-estimator
+      number: '47.7'
       title: Stein's paradox and the James–Stein estimator
       sources: WA 12.7 · EH 7.1–7.2
       status: planned
     - id: stat-ridge-regression
-      number: '48.6'
+      number: '47.8'
       title: Ridge regression
       sources: EH 7.3 · GE 14.6
       status: planned
     - id: stat-the-lasso
-      number: '48.7'
+      number: '47.9'
       title: The lasso
       sources: EH 16.2–16.3
       status: planned
@@ -1505,82 +1580,132 @@ parts:
   title: Nonparametric methods
   purpose: draw conclusions without assuming a family of distributions.
   chapters:
-  - number: 49
+  - number: 48
     title: Categorical data and goodness-of-fit tests
     opening: test whether data fit a distribution and whether categories are related.
-    sources: DG 10.1–10.5 · WA 10.4, 10.8, 15.1–15.2
+    sources: DG 10.1–10.5 · WA 10.4, 10.8, 15.1–15.2 · HO 10.2
     sections:
-    - id: stat-pearson-s-chi-square-test-for-multinomial-data
-      number: '49.1'
+    - id: stat-pearsons-chi-square-test-for-multinomial-data
+      number: '48.1'
       title: Pearson's chi-square test for multinomial data
       sources: DG 10.1 · WA 10.4
       status: planned
     - id: stat-goodness-of-fit-for-composite-hypotheses
-      number: '49.2'
+      number: '48.2'
       title: Goodness of fit for composite hypotheses
       sources: DG 10.2
       status: planned
     - id: stat-testing-whether-a-distribution-is-normal
-      number: '49.3'
+      number: '48.3'
       title: Testing whether a distribution is normal
       sources: DG 10.2 · WA 10.8
       status: planned
     - id: stat-contingency-tables-and-the-chi-square-test-of-independence
-      number: '49.4'
+      number: '48.4'
       title: Contingency tables and the chi-square test of independence
       sources: DG 10.3 · WA 15.2
       status: planned
+    - id: stat-tests-of-homogeneity
+      number: '48.5'
+      title: Tests of homogeneity
+      sources: DG 10.4
+      status: planned
     - id: stat-two-binary-variables
-      number: '49.5'
+      number: '48.6'
       title: Two binary variables
       sources: WA 15.1
       status: planned
-    - id: stat-simpson-s-paradox
-      number: '49.6'
+    - id: stat-fishers-exact-test
+      number: '48.7'
+      title: Fisher's exact test
+      sources: HO 10.2
+      status: planned
+    - id: stat-simpsons-paradox
+      number: '48.8'
       title: Simpson's paradox
       sources: DG 10.5
       status: planned
-  - number: 50
-    title: Rank tests and robust estimation
-    opening: compare samples and estimate location without assuming a distribution.
-    sources: DG 10.6–10.8 · CB 10.2, 12.4 · WA 10.5 · GE 17
+  - number: 49
+    title: Distribution-free tests
+    opening: test hypotheses about location, differences between groups and association using signs and ranks instead of a distribution family.
+    sources: DG 10.6, 10.8 · WA 10.5 · HO 3.1–3.4, 4.1–4.3, 5.4, 6.1, 8.1, 8.5
     sections:
-    - id: stat-the-kolmogorovsmirnov-test
-      number: '50.1'
+    - id: stat-the-kolmogorov-smirnov-test
+      number: '49.1'
       title: The Kolmogorov–Smirnov test
-      sources: DG 10.6
+      sources: DG 10.6 · HO 5.4
       status: planned
     - id: stat-the-permutation-test
-      number: '50.2'
+      number: '49.2'
       title: The permutation test
       sources: WA 10.5
       status: planned
+    - id: stat-the-sign-test
+      number: '49.3'
+      title: The sign test
+      sources: DG 10.8 · HO 3.4
+      status: planned
     - id: stat-the-wilcoxon-signed-rank-test
-      number: '50.3'
+      number: '49.4'
       title: The Wilcoxon signed-rank test
-      sources: DG 10.8
+      sources: DG 10.8 · HO 3.1
       status: planned
     - id: stat-the-wilcoxon-rank-sum-test
-      number: '50.4'
+      number: '49.5'
       title: The Wilcoxon rank-sum test
-      sources: DG 10.8
+      sources: DG 10.8 · HO 4.1
       status: planned
+    - id: stat-hodges-lehmann-estimators
+      number: '49.6'
+      title: Hodges–Lehmann estimators
+      sources: HO 3.2–3.3, 4.2–4.3
+      status: planned
+    - id: stat-the-kruskal-wallis-test
+      number: '49.7'
+      title: The Kruskal–Wallis test
+      sources: HO 6.1
+      status: planned
+    - id: stat-spearmans-rank-correlation
+      number: '49.8'
+      title: Spearman's rank correlation
+      sources: HO 8.5
+      status: planned
+    - id: stat-kendalls-tau
+      number: '49.9'
+      title: Kendall's tau
+      sources: HO 8.1
+      status: planned
+  - number: 50
+    title: Robust estimation
+    opening: estimate a location or scale parameter so that outliers have little effect.
+    sources: DG 4.3, 10.7 · CB 10.2 · EH 10.5
+    sections:
     - id: stat-trimmed-means-and-the-median
-      number: '50.5'
+      number: '50.1'
       title: Trimmed means and the median
       sources: DG 10.7 · CB 10.2.1
       status: planned
+    - id: stat-robust-estimation-of-scale
+      number: '50.2'
+      title: Robust estimation of scale
+      sources: DG 4.3, 10.7
+      status: planned
     - id: stat-m-estimators
-      number: '50.6'
+      number: '50.3'
       title: M-estimators
       sources: DG 10.7 · CB 10.2.2
+      status: planned
+    - id: stat-influence-functions
+      number: '50.4'
+      title: Influence functions
+      sources: EH 10.5
       status: planned
   - number: 51
     title: Density estimation and smoothing
     opening: estimate a density or regression function without assuming a form.
     sources: WA 20–21 · GE 20 · HO 12, 14
     sections:
-    - id: stat-the-biasvariance-tradeoff-in-curve-estimation
+    - id: stat-the-bias-variance-tradeoff-in-curve-estimation
       number: '51.1'
       title: The bias–variance tradeoff in curve estimation
       sources: WA 20.1
@@ -1622,7 +1747,7 @@ parts:
   - number: 52
     title: Monte Carlo methods
     opening: compute expectations and probabilities by simulation.
-    sources: DG 12.1–12.4 · CB 5.6 · WA 24.1–24.3 · GE 10
+    sources: DG 12.1–12.4 · CB 5.6 · WA 24.2–24.3 · GE 10
     sections:
     - id: stat-basic-monte-carlo-integration
       number: '52.1'
@@ -1652,12 +1777,12 @@ parts:
   - number: 53
     title: Markov chains
     opening: describe a random system whose next state depends only on its present state.
-    sources: DG 3.10 · WA 23.1–23.2 · RS 2
+    sources: DG 3.10 · WA 23.1–23.2 · YG 13.1–13.3 · RS 2
     sections:
     - id: stat-stochastic-processes
       number: '53.1'
       title: Stochastic processes
-      sources: WA 23.1 · DG 3.10
+      sources: DG 3.10 · WA 23.1 · YG 13.1–13.3
       status: planned
     - id: stat-markov-chains-and-transition-matrices
       number: '53.2'
@@ -1669,27 +1794,37 @@ parts:
       title: The initial distribution and n-step transition probabilities
       sources: DG 3.10 · WA 23.2 · RS 2.3
       status: planned
-    - id: stat-recurrence-transience-and-periodicity
+    - id: stat-communicating-classes-and-the-decomposition-of-the-state-space
       number: '53.4'
-      title: Recurrence, transience and periodicity
-      sources: WA 23.2 · RS 2.4 · RS 2.6–2.7
+      title: Communicating classes and the decomposition of the state space
+      sources: WA 23.2 · RS 2.4
+      status: planned
+    - id: stat-transience-and-recurrence
+      number: '53.5'
+      title: Transience and recurrence
+      sources: WA 23.2 · RS 2.6
+      status: planned
+    - id: stat-periodicity
+      number: '53.6'
+      title: Periodicity
+      sources: WA 23.2 · RS 2.7
       status: planned
     - id: stat-absorption-probabilities
-      number: '53.5'
+      number: '53.7'
       title: Absorption probabilities
       sources: RS 2.11
       status: planned
     - id: stat-stationary-distributions
-      number: '53.6'
+      number: '53.8'
       title: Stationary distributions
       sources: DG 3.10 · WA 23.2 · RS 2.12
       status: planned
   - number: 54
     title: Markov chain Monte Carlo
     opening: draw samples from a distribution by running a Markov chain.
-    sources: DG 12.5 · WA 24.4–24.5 · GE 11, 12.1–12.4
+    sources: DG 12.5 · WA 24.4–24.5 · GE 11, 12.4
     sections:
-    - id: stat-the-metropolishastings-algorithm
+    - id: stat-the-metropolis-hastings-algorithm
       number: '54.1'
       title: The Metropolis–Hastings algorithm
       sources: WA 24.4 · GE 11.2
@@ -1709,55 +1844,55 @@ parts:
       title: Assessing convergence of Markov chains
       sources: DG 12.5 · GE 11.4
       status: planned
-    - id: stat-hamiltonian-monte-carlo
+    - id: stat-effective-sample-size
       number: '54.5'
+      title: Effective sample size
+      sources: GE 11.5
+      status: planned
+    - id: stat-hamiltonian-monte-carlo
+      number: '54.6'
       title: Hamiltonian Monte Carlo
       sources: GE 12.4
       status: planned
   - number: 55
     title: Poisson processes and Brownian motion
     opening: model events that arrive at random times and the random walk of a particle.
-    sources: YG 13.1–13.6 · WA 23.3 · RS 4, 6
+    sources: YG 13.4–13.6 · WA 23.3 · RS 4, 6
     sections:
-    - id: stat-random-processes-and-their-sample-functions
-      number: '55.1'
-      title: Random processes and their sample functions
-      sources: YG 13.1–13.3
-      status: planned
     - id: stat-point-processes
-      number: '55.2'
+      number: '55.1'
       title: Point processes
       sources: RS 4.1
       status: planned
     - id: stat-the-poisson-process
-      number: '55.3'
+      number: '55.2'
       title: The Poisson process
       sources: YG 13.4 · WA 23.3 · RS 4.2
       status: planned
     - id: stat-merging-and-thinning-poisson-processes
-      number: '55.4'
+      number: '55.3'
       title: Merging and thinning Poisson processes
       sources: YG 13.5 · WA 23.3 · RS 4.3–4.4
       status: planned
     - id: stat-brownian-motion
-      number: '55.5'
+      number: '55.4'
       title: Brownian motion
       sources: YG 13.6 · RS 6.1–6.4
       status: planned
     - id: stat-the-reflection-principle
-      number: '55.6'
+      number: '55.5'
       title: The reflection principle
       sources: RS 6.5
       status: planned
     - id: stat-brownian-motion-with-drift
-      number: '55.7'
+      number: '55.6'
       title: Brownian motion with drift
       sources: RS 6.8
       status: planned
   - number: 56
     title: Stationary and Gaussian processes
     opening: describe random signals whose statistics do not change over time.
-    sources: YG 13.7–13.11, 12.4 · BO 2–3 · GE 21.1
+    sources: YG 13.7–13.9, 13.11 · BO 2–3 · GE 21.1
     sections:
     - id: stat-autocovariance-and-autocorrelation-functions
       number: '56.1'
@@ -1801,7 +1936,7 @@ parts:
   - number: 57
     title: Designing experiments
     opening: plan a study so that its data can answer the question asked.
-    sources: DG 11.7–11.8 · HR 2 · GE 8.1–8.5
+    sources: HR 2 · GE 8.1–8.4
     sections:
     - id: stat-data-collection-models-and-ignorability
       number: '57.1'
@@ -1823,15 +1958,10 @@ parts:
       title: Conditional randomisation
       sources: HR 2.2
       status: planned
-    - id: stat-the-two-way-layout
-      number: '57.5'
-      title: The two-way layout
-      sources: DG 11.7
-      status: planned
   - number: 58
     title: Causal effects
     opening: define a causal effect and the conditions under which data can identify it.
-    sources: HR 1, 3–5 · WA 16.1–16.2
+    sources: HR 1, 3–5 · WA 16.1
     sections:
     - id: stat-individual-and-average-causal-effects
       number: '58.1'
@@ -1853,20 +1983,30 @@ parts:
       title: Exchangeability of treatment groups
       sources: HR 3.1–3.2
       status: planned
-    - id: stat-positivity-and-consistency
+    - id: stat-positivity
       number: '58.5'
-      title: Positivity and consistency
-      sources: HR 3.3–3.5
+      title: Positivity
+      sources: HR 3.3
+      status: planned
+    - id: stat-consistency-of-counterfactual-outcomes
+      number: '58.6'
+      title: Consistency of counterfactual outcomes
+      sources: HR 3.4–3.5
       status: planned
     - id: stat-effect-modification
-      number: '58.6'
+      number: '58.7'
       title: Effect modification
       sources: HR 4.1–4.3
+      status: planned
+    - id: stat-interaction
+      number: '58.8'
+      title: Interaction
+      sources: HR 5.1–5.2
       status: planned
   - number: 59
     title: Causal graphs, confounding and selection bias
     opening: use diagrams to find confounding and selection bias.
-    sources: HR 6–9 · WA 16.3–16.4, 17 · GE 8.6
+    sources: HR 6–9 · WA 16.3, 17 · GE 8.6
     sections:
     - id: stat-directed-acyclic-graphs
       number: '59.1'
@@ -1893,38 +2033,73 @@ parts:
       title: Selection bias
       sources: HR 8.1–8.3 · GE 8.6
       status: planned
+    - id: stat-measurement-bias
+      number: '59.6'
+      title: Measurement bias
+      sources: HR 9.1–9.3
+      status: planned
   - number: 60
-    title: Estimating causal effects from observational data
-    opening: estimate causal effects from observational data.
-    sources: HR 10–16 · GE 14.3
+    title: Models, weighting and standardisation
+    opening: estimate causal effects from observational data with models, inverse probability weights and standardisation.
+    sources: HR 10.1–10.2, 11–14, 15.1 · GE 14.3
     sections:
     - id: stat-identification-and-estimation
       number: '60.1'
       title: Identification and estimation
       sources: HR 10.1–10.2
       status: planned
-    - id: stat-outcome-regression
+    - id: stat-parametric-and-nonparametric-estimators
       number: '60.2'
+      title: Parametric and nonparametric estimators
+      sources: HR 11.1–11.5
+      status: planned
+    - id: stat-outcome-regression
+      number: '60.3'
       title: Outcome regression
       sources: HR 15.1 · GE 14.3
       status: planned
     - id: stat-inverse-probability-weighting
-      number: '60.3'
+      number: '60.4'
       title: Inverse probability weighting
-      sources: HR 12.1–12.4
+      sources: HR 12.1–12.3
+      status: planned
+    - id: stat-marginal-structural-models
+      number: '60.5'
+      title: Marginal structural models
+      sources: HR 12.4–12.5
       status: planned
     - id: stat-standardisation-and-the-parametric-g-formula
-      number: '60.4'
+      number: '60.6'
       title: Standardisation and the parametric g-formula
       sources: HR 13.1–13.3
       status: planned
+    - id: stat-g-estimation-of-structural-nested-mean-models
+      number: '60.7'
+      title: G-estimation of structural nested mean models
+      sources: HR 14.1–14.5
+      status: planned
+  - number: 61
+    title: Propensity scores and instrumental variables
+    opening: estimate causal effects with propensity scores and with an instrument when confounders are not all measured.
+    sources: HR 4.5, 15.2–15.4, 16.1–16.4
+    sections:
     - id: stat-propensity-scores
-      number: '60.5'
+      number: '61.1'
       title: Propensity scores
-      sources: HR 15.2–15.4
+      sources: HR 15.2–15.3
+      status: planned
+    - id: stat-propensity-matching
+      number: '61.2'
+      title: Propensity matching
+      sources: HR 4.5, 15.4
       status: planned
     - id: stat-instrumental-variable-estimation
-      number: '60.6'
+      number: '61.3'
       title: Instrumental variable estimation
-      sources: HR 16.1–16.4
+      sources: HR 16.1–16.2
+      status: planned
+    - id: stat-monotonicity-and-local-average-effects
+      number: '61.4'
+      title: Monotonicity and local average effects
+      sources: HR 16.3–16.4
       status: planned
