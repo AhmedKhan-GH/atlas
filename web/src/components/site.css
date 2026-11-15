@@ -705,3 +705,34 @@ h2.atlas-chapter-title {
   border-left-color: var(--sb-accent);
   color: var(--sb-accent);
 }
+
+/* Sources grouped by letter: a closed group per letter, ruled like the catalog table. */
+
+.atlas-source-groups {
+  border-top: var(--sb-rule-width) solid var(--sb-text-faint);
+}
+
+.atlas-source-group {
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+}
+
+.atlas-source-group summary {
+  padding: 6px var(--sb-space-3);
+  color: var(--sb-text-muted);
+  cursor: pointer;
+  line-height: var(--sb-app-row);
+}
+
+.atlas-source-group[open] summary {
+  color: var(--sb-text);
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule);
+}
+
+.atlas-source-group summary:focus-visible {
+  outline: var(--sb-rule-width) solid var(--sb-accent);
+  outline-offset: -1px;
+}
+
+.atlas-source-group .atlas-sources tr:target td {
+  background: var(--sb-row-hover);
+}

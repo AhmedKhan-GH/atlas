@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { StatusItem } from "@compass-ui";
+import { SourceGroups } from "@/components/source-groups";
 import { OnThisPage } from "@/components/on-this-page";
 import { SiteFrame } from "@/components/site-frame";
 import { bookView, type ChapterView, type LessonView } from "@/lib/books";
 import { atlasRoot, chapterCount, findVolume, loadNotes, plural, sections, writtenSections } from "@/lib/content";
 import { renderInline, renderMarkdown } from "@/lib/markdown";
+import { groupSources, sourceAnchor } from "@/lib/sources";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,13 @@ export default async function BookPage({ params }: Props) {
   if (!volume) notFound();
   const notes = loadNotes(root);
   const book = bookView(volume, notes);
+  const rows = volume.sources.map((source) => ({
+    code: source.code,
+    html: renderInline(source.reference),
+    anchor: sourceAnchor(source.code),
+  }));
+  const groups = groupSources(rows);
+  const known = new Set(volume.sources.map((source) => source.code));
   return (
     <SiteFrame
       status={
@@ -46,22 +55,26 @@ export default async function BookPage({ params }: Props) {
               <h2 id="sources" className="atlas-heading">
                 Sources
               </h2>
-              <table className="atlas-sources">
-                <thead>
-                  <tr>
-                    <th scope="col">Code</th>
-                    <th scope="col">Book</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {volume.sources.map((source) => (
-                    <tr key={source.code}>
-                      <td className="atlas-source-code">{source.code}</td>
-                      <td dangerouslySetInnerHTML={{ __html: renderInline(source.reference) }} />
+              {groups ? (
+                <SourceGroups groups={groups} />
+              ) : (
+                <table className="atlas-sources">
+                  <thead>
+                    <tr>
+                      <th scope="col">Code</th>
+                      <th scope="col">Book</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {volume.sources.map((source) => (
+                      <tr key={source.code} id={sourceAnchor(source.code)}>
+                        <td className="atlas-source-code">{source.code}</td>
+                        <td dangerouslySetInnerHTML={{ __html: renderInline(source.reference) }} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
             </section>
           )}
           {volume.reading && (
@@ -74,12 +87,12 @@ export default async function BookPage({ params }: Props) {
               </h2>
               {part.purpose && <p className="atlas-part-purpose">{part.purpose}</p>}
               {part.chapters.map((chapter) => (
-                <ChapterBlock key={chapter.id} chapter={chapter} level={3} />
+                <ChapterBlock key={chapter.id} chapter={chapter} level={3} known={known} />
               ))}
             </section>
           ))}
           {book.chapters.map((chapter) => (
-            <ChapterBlock key={chapter.id} chapter={chapter} level={2} />
+            <ChapterBlock key={chapter.id} chapter={chapter} level={2} known={known} />
           ))}
         </article>
         <aside className="atlas-aside">
@@ -90,21 +103,25 @@ export default async function BookPage({ params }: Props) {
   );
 }
 
-function ChapterBlock({ chapter, level }: { chapter: ChapterView; level: 2 | 3 }) {
+function ChapterBlock({ chapter, level, known }: { chapter: ChapterView; level: 2 | 3; known: Set<string> }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <section className="atlas-chapter" data-level={level}>
       <Heading id={chapter.id} className="atlas-chapter-title">
         {chapter.heading}
       </Heading>
-      {chapter.sources && <p className="atlas-chapter-sources">{chapter.sources}</p>}
+      {chapter.sources && (
+        <p className="atlas-chapter-sources">
+          <SourceCodes text={chapter.sources} known={known} />
+        </p>
+      )}
       {chapter.opening && (
         <div className="atlas-prose atlas-chapter-opening" dangerouslySetInnerHTML={{ __html: renderMarkdown(chapter.opening) }} />
       )}
       {(chapter.lessons.length > 0 || chapter.notes.length > 0) && (
         <ul className="sb-list atlas-lessons">
           {chapter.lessons.map((lesson) => (
-            <Lesson key={lesson.id} lesson={lesson} />
+            <Lesson key={lesson.id} lesson={lesson} known={known} />
           ))}
           {chapter.notes.map((note) => (
             <li key={note.id} className="atlas-lesson">
@@ -119,7 +136,7 @@ function ChapterBlock({ chapter, level }: { chapter: ChapterView; level: 2 | 3 }
   );
 }
 
-function Lesson({ lesson }: { lesson: LessonView }) {
+function Lesson({ lesson, known }: { lesson: LessonView; known: Set<string> }) {
   return (
     <li id={lesson.id} className="atlas-lesson">
       {lesson.number && <span className="atlas-lesson-number">{lesson.number}</span>}
@@ -136,7 +153,11 @@ function Lesson({ lesson }: { lesson: LessonView }) {
         ) : (
           <span className="atlas-lesson-title">{lesson.title}</span>
         )}
-        {lesson.sources && <span className="atlas-lesson-sources">{lesson.sources}</span>}
+        {lesson.sources && (
+          <span className="atlas-lesson-sources">
+            <SourceCodes text={lesson.sources} known={known} />
+          </span>
+        )}
         {lesson.tags.map((tag) => (
           <span key={tag} className="atlas-tag">
             {tag}
@@ -146,4 +167,14 @@ function Lesson({ lesson }: { lesson: LessonView }) {
       </span>
     </li>
   );
+}
+
+/** A line of source codes joined by " · ", each code that has an entry in the Sources list linking to it. */
+function SourceCodes({ text, known }: { text: string; known: Set<string> }) {
+  return text.split(" · ").map((code, index) => (
+    <Fragment key={index}>
+      {index > 0 && " · "}
+      {known.has(code) ? <a href={`#${sourceAnchor(code)}`}>{code}</a> : code}
+    </Fragment>
+  ));
 }
