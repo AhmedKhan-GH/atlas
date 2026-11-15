@@ -13,3 +13,7 @@ shelves:
         description: Learn the mathematics behind engineering and machine learning, starting from whole numbers and ending with tensors.
       - name: probability-and-statistics
         description: Learn to reason about uncertainty and data, starting from the rules of probability and ending with causal inference.
+  - title: Machine learning
+    books:
+      - name: interpretability-and-alignment
+        description: Learn to study what happens inside language models and to make them safe, starting from circuits and ending with safety cases.

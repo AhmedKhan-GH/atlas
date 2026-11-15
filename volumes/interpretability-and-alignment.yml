@@ -1,0 +1,3201 @@
+title: AI Interpretability and Alignment from Circuits to Safety
+author: Sternbild
+preface: |
+  This book teaches you to study what happens inside language models and to make them safe. It starts with the
+  circuits inside a transformer and ends with the safety cases used to argue that a model is safe to deploy. You
+  should read *Algebra from Arithmetic to Tensors* and *Probability and Statistics from Axioms to Causal Inference*
+  first.
+
+  The first half teaches interpretability: probing, causal interventions, sparse dictionaries, circuit tracing and the
+  Jacobian lens. The middle covers post-training, evaluation and the weights of models. The second half teaches
+  alignment: how models become misaligned, how to monitor and audit them, oversight and control, robustness to misuse,
+  and safety cases. The exercises use small open models with TransformerLens, nnsight, SAELens and Inspect.
+sources:
+- code: Achiam2018
+  reference: "Achiam. 2018. *Spinning Up in Deep RL*. OpenAI. https://spinningup.openai.com/en/latest/"
+- code: Adebayo2018
+  reference: "Adebayo et al. 2018. *Sanity Checks for Saliency Maps*. NeurIPS 2018. https://arxiv.org/abs/1810.03292"
+- code: Ahmadian2024
+  reference: "Ahmadian et al. 2024. *Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs*. https://arxiv.org/abs/2402.14740"
+- code: Ainsworth2022
+  reference: "Ainsworth et al. 2022 (ICLR 2023). *Git Re-Basin: Merging Models modulo Permutation Symmetries*. https://arxiv.org/abs/2209.04836"
+- code: Alain2016
+  reference: "Alain, Bengio. 2016. *Understanding intermediate layers using linear classifier probes*. https://arxiv.org/abs/1610.01644"
+- code: Ameisen2025
+  reference: "Ameisen et al. March 2025. *Circuit Tracing: Revealing Computational Graphs in Language Models*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/attribution-graphs/methods.html"
+- code: Amodei2016
+  reference: "Amodei et al. 2016. *Concrete Problems in AI Safety*. https://arxiv.org/abs/1606.06565"
+- code: Anil2024
+  reference: "Anil et al. April 2024 (NeurIPS 2024). *Many-shot Jailbreaking*. https://proceedings.neurips.cc/paper_files/paper/2024/hash/ea456e232efb72d261715e33ce25f208-Abstract-Conference.html"
+- code: Anthropic2025a
+  reference: "Anthropic Alignment Science. January 2025. *Recommendations for Technical AI Safety Research Directions*. https://alignment.anthropic.com/2025/recommended-directions/"
+- code: Anthropic2025b
+  reference: "Anthropic. May 2025. *Open-sourcing circuit-tracing tools*. (the circuit-tracer library with a Neuronpedia front end). https://www.anthropic.com/research/open-source-circuit-tracing"
+- code: Anthropic2026a
+  reference: "Anthropic. January 2026. *Claude's new constitution*. https://www.anthropic.com/news/claude-new-constitution"
+- code: Anthropic2026b
+  reference: "Anthropic. April 2026. *Automated Alignment Researchers*. https://www.anthropic.com/research/automated-alignment-researchers"
+- code: Anthropic2026c
+  reference: "Anthropic. February 2026. *Responsible Scaling Policy Version 3.0*. https://www.anthropic.com/news/responsible-scaling-policy-v3 (current policy: https://www.anthropic.com/rsp)"
+- code: Anthropic2026d
+  reference: "Anthropic. 2026. *jacobian-lens: Companion code for the global workspace interpretability paper*. https://github.com/anthropics/jacobian-lens"
+- code: Arditi2024
+  reference: "Arditi et al. 2024. *Refusal in Language Models Is Mediated by a Single Direction*. https://arxiv.org/abs/2406.11717"
+- code: Ayonrinde2026
+  reference: "Ayonrinde, Lindsey. October 2026. *Anthropic Fellows Program: The J++ Lens*. , in *Circuits Updates – October 2026*. Transformer Circuits Thread. https://transformer-circuits.pub/2026/october-update/index.html"
+- code: Baars1988
+  reference: "Baars. 1988. *A Cognitive Theory of Consciousness*. Cambridge University Press."
+- code: Bae2024
+  reference: "Bae et al. 2024. *Training Data Attribution via Approximate Unrolled Differentiation*. https://arxiv.org/abs/2405.12186"
+- code: Bai2022a
+  reference: "Bai et al. 2022. *Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback*. https://arxiv.org/abs/2204.05862"
+- code: Bai2022b
+  reference: "Bai et al. 2022. *Constitutional AI: Harmlessness from AI Feedback*. https://arxiv.org/abs/2212.08073"
+- code: Bailey2024
+  reference: "Bailey et al. 2024. *Obfuscated Activations Bypass LLM Latent-Space Defenses*. https://arxiv.org/abs/2412.09565"
+- code: Baker2025a
+  reference: "Baker et al. March 2025. *Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation*. https://arxiv.org/abs/2503.11926"
+- code: Baker2025b
+  reference: "Baker et al. April 2025 (ICLR 2026). *Structural Inference: Interpreting Small Language Models with Susceptibilities*. https://arxiv.org/abs/2504.18274"
+- code: Balesni2024
+  reference: "Balesni et al. 2024. *Towards evaluations-based safety cases for AI scheming*. https://arxiv.org/abs/2411.03336"
+- code: Barez2025
+  reference: "Barez et al. January 2025. *Open Problems in Machine Unlearning for AI Safety*. https://arxiv.org/abs/2501.04952"
+- code: Barrett2026
+  reference: "Barrett et al. April 2026. *Lessons from External Review of DeepMind's Scheming Inability Safety Case*. https://arxiv.org/abs/2604.21964"
+- code: Belinkov2022
+  reference: "Belinkov. 2021 (Computational Linguistics 2022). *Probing Classifiers: Promises, Shortcomings, and Advances*. https://arxiv.org/abs/2102.12452"
+- code: Belrose2023a
+  reference: "Belrose et al. 2023. *Eliciting Latent Predictions from Transformers with the Tuned Lens*. https://arxiv.org/abs/2303.08112"
+- code: Belrose2023b
+  reference: "Belrose et al. 2023. *LEACE: Perfect linear concept erasure in closed form*. https://arxiv.org/abs/2306.03819"
+- code: Benton2024
+  reference: "Benton et al. 2024. *Sabotage Evaluations for Frontier Models*. https://arxiv.org/abs/2410.21514"
+- code: Bereska2024
+  reference: "Bereska, Gavves. 2024. *Mechanistic Interpretability for AI Safety -- A Review*. https://arxiv.org/abs/2404.14082"
+- code: Berglund2023
+  reference: "Berglund et al. 2023. *Taken out of context: On measuring situational awareness in LLMs*. https://arxiv.org/abs/2309.00667"
+- code: Betley2025a
+  reference: "Betley et al. February 2025 (Nature 649, January 2026). *Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs*. https://arxiv.org/abs/2502.17424"
+- code: Betley2025b
+  reference: "Betley et al. January 2025 (ICLR 2025). *Tell me about yourself: LLMs are aware of their learned behaviors*. https://arxiv.org/abs/2501.11120"
+- code: Bhatt2025
+  reference: "Bhatt et al. April 2025. *Ctrl-Z: Controlling AI Agents via Resampling*. https://arxiv.org/abs/2504.10374"
+- code: Biderman2024a
+  reference: "Biderman (Dan) et al. 2024. *LoRA Learns Less and Forgets Less*. https://arxiv.org/abs/2405.09673"
+- code: Biderman2024b
+  reference: "Biderman (Stella) et al. 2024. *Lessons from the Trenches on Reproducible Evaluation of Language Models*. https://arxiv.org/abs/2405.14782"
+- code: Bills2023
+  reference: "Bills et al. 2023. *Language models can explain neurons in language models*. OpenAI. https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html"
+- code: Binder2024
+  reference: "Binder et al. 2024. *Looking Inward: Language Models Can Learn About Themselves by Introspection*. https://arxiv.org/abs/2410.13787"
+- code: Bogdan2025
+  reference: "Bogdan et al. June 2025. *Thought Anchors: Which LLM Reasoning Steps Matter?*. https://arxiv.org/abs/2506.19143"
+- code: Bowman2022
+  reference: "Bowman et al. 2022. *Measuring Progress on Scalable Oversight for Large Language Models*. https://arxiv.org/abs/2211.03540"
+- code: Bradley1952
+  reference: "Bradley, Terry. 1952. *Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons*. Biometrika 39. https://academic.oup.com/biomet/article-abstract/39/3-4/324/326091"
+- code: Braun2025
+  reference: "Braun et al. January 2025. *Interpretability in Parameter Space: Minimizing Mechanistic Description Length with Attribution-based Parameter Decomposition*. https://arxiv.org/abs/2501.14926"
+- code: Bricken2023
+  reference: "Bricken et al. October 2023. *Towards Monosemanticity: Decomposing Language Models With Dictionary Learning*. Transformer Circuits Thread. https://transformer-circuits.pub/2023/monosemantic-features/index.html"
+- code: Bricken2025
+  reference: "Bricken et al. July 2025. *Building and evaluating alignment auditing agents*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2025/automated-auditing/"
+- code: BrownCohen2025
+  reference: "Brown-Cohen et al. June 2025. *Avoiding Obfuscation with Prover-Estimator Debate*. https://arxiv.org/abs/2506.13609"
+- code: Bullwinkel2026
+  reference: "Bullwinkel et al. February 2026. *The Trigger in the Haystack: Extracting and Reconstructing LLM Backdoor Triggers*. https://arxiv.org/abs/2602.03085"
+- code: Burns2022
+  reference: "Burns et al. 2022. *Discovering Latent Knowledge in Language Models Without Supervision*. https://arxiv.org/abs/2212.03827"
+- code: Burns2023
+  reference: "Burns et al. 2023. *Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision*. https://arxiv.org/abs/2312.09390"
+- code: Bushnaq2025
+  reference: "Bushnaq et al. June 2025. *Stochastic Parameter Decomposition*. https://arxiv.org/abs/2506.20790"
+- code: Bushnaq2026
+  reference: "Bushnaq et al. May 2026. *Interpreting Language Model Parameters*. Goodfire. https://www.goodfire.com/research/interpreting-lm-parameters"
+- code: Bussmann2024
+  reference: "Bussmann et al. December 2024. *BatchTopK Sparse Autoencoders*. https://arxiv.org/abs/2412.06410"
+- code: Bussmann2025
+  reference: "Bussmann et al. March 2025. *Learning Multi-Level Features with Matryoshka Sparse Autoencoders*. https://arxiv.org/abs/2503.17547"
+- code: Cammarata2020
+  reference: "Cammarata et al. 2020. *Curve Detectors*. Distill. https://distill.pub/2020/circuits/curve-detectors/"
+- code: Carlsmith2023
+  reference: "Carlsmith. 2023. *Scheming AIs: Will AIs fake alignment during training in order to get power?*. https://arxiv.org/abs/2311.08379"
+- code: Casper2023
+  reference: "Casper et al. 2023. *Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback*. https://arxiv.org/abs/2307.15217"
+- code: Casper2024
+  reference: "Casper et al. 2024. *Defending Against Unforeseen Failure Modes with Latent Adversarial Training*. https://arxiv.org/abs/2403.05030"
+- code: CCaptainX2026
+  reference: "CCaptainX. November 2026. *What do LLMs Really Learn About Model Weights? A Stratification Approach to Examine Weight Space Programming*. LessWrong. https://www.lesswrong.com/posts/WnL4nWrS2owzZfwiz/what-do-llms-really-learn-about-model-weights-a"
+- code: Chan2022
+  reference: "Chan et al. 2022. *Causal Scrubbing: a method for rigorously testing interpretability hypotheses*. Redwood Research, Alignment Forum. https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/causal-scrubbing-a-method-for-rigorously-testing"
+- code: Chan2024
+  reference: "Chan et al. 2024. *MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering*. https://arxiv.org/abs/2410.07095"
+- code: Chanin2024
+  reference: "Chanin et al. 2024. *A is for Absorption: Studying Feature Splitting and Absorption in Sparse Autoencoders*. https://arxiv.org/abs/2409.14507"
+- code: Chanin2026
+  reference: "Chanin. May 2026. *Are Sparse Autoencoder Benchmarks Reliable?*. https://arxiv.org/abs/2605.18229"
+- code: Chao2023
+  reference: "Chao et al. 2023. *Jailbreaking Black Box Large Language Models in Twenty Queries*. https://arxiv.org/abs/2310.08419"
+- code: Charakorn2025
+  reference: "Charakorn et al. June 2025. *Text-to-LoRA: Instant Transformer Adaption*. https://arxiv.org/abs/2506.06105"
+- code: Chen2024
+  reference: "Chen et al. 2024. *SelfIE: Self-Interpretation of Large Language Model Embeddings*. https://arxiv.org/abs/2403.10949"
+- code: Chen2025a
+  reference: "Chen (Yanda) et al. May 2025. *Reasoning Models Don't Always Say What They Think*. https://arxiv.org/abs/2505.05410"
+- code: Chen2025b
+  reference: "Chen (Runjin) et al. July 2025. *Persona Vectors: Monitoring and Controlling Character Traits in Language Models*. https://arxiv.org/abs/2507.21509"
+- code: Cheng2025
+  reference: "Cheng et al. November 2025 (ICLR 2026). *Can Fine-Tuning Erase Your Edits? On the Fragile Coexistence of Knowledge Editing and Adaptation*. (first version titled *Quantifying Edits Decay in Fine-tuned LLMs*). https://arxiv.org/abs/2511.05852"
+- code: Christiano2017
+  reference: "Christiano et al. 2017. *Deep reinforcement learning from human preferences*. https://arxiv.org/abs/1706.03741"
+- code: Christiano2018
+  reference: "Christiano, Shlegeris, Amodei. 2018. *Supervising strong learners by amplifying weak experts*. https://arxiv.org/abs/1810.08575"
+- code: Christiano2021
+  reference: "Christiano, Cotra, Xu. December 2021. *Eliciting latent knowledge: How to tell if your eyes deceive you*. Alignment Research Center. https://docs.google.com/document/d/1WwsnJQstPq91_Yh-Ch2XRL8H_EpsnjrC1dwZXR37PC8"
+- code: Cloud2024
+  reference: "Cloud et al. 2024. *Gradient Routing: Masking Gradients to Localize Computation in Neural Networks*. https://arxiv.org/abs/2410.04332"
+- code: Cloud2025
+  reference: "Cloud et al. July 2025. *Subliminal Learning: Language models transmit behavioral traits via hidden signals in data*. https://arxiv.org/abs/2507.14805"
+- code: Clymer2024
+  reference: "Clymer et al. 2024. *Safety Cases: How to Justify the Safety of Advanced AI Systems*. https://arxiv.org/abs/2403.10462"
+- code: Conmy2023
+  reference: "Conmy et al. 2023. *Towards Automated Circuit Discovery for Mechanistic Interpretability*. https://arxiv.org/abs/2304.14997"
+- code: Cooney2026
+  reference: "Cooney et al. June 2026. *\"Did you lie?\" Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms*. https://arxiv.org/abs/2606.12618"
+- code: Cunningham2023
+  reference: "Cunningham et al. 2023. *Sparse Autoencoders Find Highly Interpretable Features in Language Models*. https://arxiv.org/abs/2309.08600"
+- code: Cunningham2026
+  reference: "Cunningham et al. January 2026. *Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks*. https://arxiv.org/abs/2601.04603"
+- code: Cywinski2025
+  reference: "Cywiński et al. October 2025. *Eliciting Secret Knowledge from Language Models*. https://arxiv.org/abs/2510.01070"
+- code: Debenedetti2024
+  reference: "Debenedetti et al. 2024. *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents*. https://arxiv.org/abs/2406.13352"
+- code: Debenedetti2025
+  reference: "Debenedetti et al. March 2025. *Defeating Prompt Injections by Design*. https://arxiv.org/abs/2503.18813"
+- code: DeepSeekAI2025
+  reference: "DeepSeek-AI. January 2025. *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*. https://arxiv.org/abs/2501.12948"
+- code: Denison2024
+  reference: "Denison et al. 2024. *Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models*. https://arxiv.org/abs/2406.10162"
+- code: DoshiVelez2017
+  reference: "Doshi-Velez, Kim. 2017. *Towards A Rigorous Science of Interpretable Machine Learning*. https://arxiv.org/abs/1702.08608"
+- code: Drori2025
+  reference: "Drori et al. October 2025. *Output Supervision Can Obfuscate the Chain of Thought*. https://arxiv.org/abs/2511.11584"
+- code: Dunefsky2024
+  reference: "Dunefsky et al. 2024. *Transcoders Find Interpretable LLM Feature Circuits*. https://arxiv.org/abs/2406.11944"
+- code: Elasky2026
+  reference: "Elasky et al. May 2026. *Debate Helps Weak Judges Reward Stronger Models*. https://arxiv.org/abs/2605.27483"
+- code: Elazar2021
+  reference: "Elazar et al. 2020 (TACL 2021). *Amnesic Probing: Behavioral Explanation with Amnesic Counterfactuals*. https://arxiv.org/abs/2006.00995"
+- code: Elhage2021
+  reference: "Elhage et al. December 2021. *A Mathematical Framework for Transformer Circuits*. Transformer Circuits Thread. https://transformer-circuits.pub/2021/framework/index.html"
+- code: Elhage2022a
+  reference: "Elhage et al. 2022. *Toy Models of Superposition*. https://arxiv.org/abs/2209.10652"
+- code: Elhage2022b
+  reference: "Elhage et al. 2022. *Softmax Linear Units*. Transformer Circuits Thread. https://transformer-circuits.pub/2022/solu/index.html"
+- code: Emmons2025
+  reference: "Emmons et al. October 2025. *A Pragmatic Way to Measure Chain-of-Thought Monitorability*. https://arxiv.org/abs/2510.23966"
+- code: Engels2024a
+  reference: "Engels, Michaud, Liao, Gurnee, Tegmark. 2024 (ICLR 2025). *Not All Language Model Features Are One-Dimensionally Linear*. https://arxiv.org/abs/2405.14860"
+- code: Engels2024b
+  reference: "Engels, Riggs, Tegmark. 2024 (TMLR 2025). *Decomposing The Dark Matter of Sparse Autoencoders*. https://arxiv.org/abs/2410.14670"
+- code: Engels2025
+  reference: "Engels et al. April 2025. *Scaling Laws For Scalable Oversight*. https://arxiv.org/abs/2504.18530"
+- code: Entezari2021
+  reference: "Entezari et al. 2021. *The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks*. https://arxiv.org/abs/2110.06296"
+- code: Ethayarajh2024
+  reference: "Ethayarajh et al. 2024. *KTO: Model Alignment as Prospect Theoretic Optimization*. https://arxiv.org/abs/2402.01306"
+- code: Fang2024
+  reference: "Fang et al. 2024 (ICLR 2025). *AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models*. https://arxiv.org/abs/2410.02355"
+- code: Fierro2025
+  reference: "Fierro, Roger. November 2025. *Steering Language Models with Weight Arithmetic*. https://arxiv.org/abs/2511.05408"
+- code: FiottoKaufman2024
+  reference: "Fiotto-Kaufman et al. 2024 (ICLR 2025). *NNsight and NDIF: Democratizing Access to Open-Weight Foundation Model Internals*. https://arxiv.org/abs/2407.14561"
+- code: Frankle2019
+  reference: "Frankle et al. 2019 (ICML 2020). *Linear Mode Connectivity and the Lottery Ticket Hypothesis*. https://arxiv.org/abs/1912.05671"
+- code: FraserTaliente2026
+  reference: "Fraser-Taliente, Kantamneni, Ong et al. May 2026. *Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations*. Transformer Circuits Thread. https://transformer-circuits.pub/2026/nla/index.html"
+- code: Friedman2023
+  reference: "Friedman, Wettig, Chen. 2023. *Learning Transformer Programs*. https://arxiv.org/abs/2306.01128"
+- code: Fronsdal2025
+  reference: "Fronsdal, Gupta, Sheshadri et al. (Anthropic). October 2025. *Petri: An open-source AI auditing tool*. https://www.anthropic.com/research/petri-open-source-auditing"
+- code: Furman2024
+  reference: "Furman, Lau. 2024. *Estimating the Local Learning Coefficient at Scale*. https://arxiv.org/abs/2402.03698"
+- code: Ganguli2022
+  reference: "Ganguli et al. 2022. *Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned*. https://arxiv.org/abs/2209.07858"
+- code: Gao2022
+  reference: "Gao, Schulman, Hilton. 2022 (ICML 2023). *Scaling Laws for Reward Model Overoptimization*. https://arxiv.org/abs/2210.10760"
+- code: Gao2024
+  reference: "Gao et al. 2024. *Scaling and evaluating sparse autoencoders*. https://arxiv.org/abs/2406.04093"
+- code: Gao2025
+  reference: "Gao et al. November 2025. *Weight-sparse transformers have interpretable circuits*. https://arxiv.org/abs/2511.13653"
+- code: Geiger2021
+  reference: "Geiger et al. 2021. *Causal Abstractions of Neural Networks*. https://arxiv.org/abs/2106.02997"
+- code: Geiger2023a
+  reference: "Geiger et al. 2023. *Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability*. https://arxiv.org/abs/2301.04709"
+- code: Geiger2023b
+  reference: "Geiger et al. 2023 (CLeaR 2024). *Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations*. https://arxiv.org/abs/2303.02536"
+- code: Geva2021
+  reference: "Geva et al. 2020 (EMNLP 2021). *Transformer Feed-Forward Layers Are Key-Value Memories*. https://arxiv.org/abs/2012.14913"
+- code: Geva2022
+  reference: "Geva et al. 2022. *Transformer Feed-Forward Layers Build Predictions by Promoting Concepts in the Vocabulary Space*. https://arxiv.org/abs/2203.14680"
+- code: Geva2023
+  reference: "Geva et al. 2023. *Dissecting Recall of Factual Associations in Auto-Regressive Language Models*. https://arxiv.org/abs/2304.14767"
+- code: Ghandeharioun2024
+  reference: "Ghandeharioun et al. 2024. *Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models*. https://arxiv.org/abs/2401.06102"
+- code: Goel2025
+  reference: "Goel et al. October 2025. *Learning to Interpret Weight Differences in Language Models*. https://arxiv.org/abs/2510.05092"
+- code: GoldowskyDill2023
+  reference: "Goldowsky-Dill et al. 2023. *Localizing Model Behavior with Path Patching*. https://arxiv.org/abs/2304.05969"
+- code: GoldowskyDill2025
+  reference: "Goldowsky-Dill et al. February 2025. *Detecting Strategic Deception Using Linear Probes*. https://arxiv.org/abs/2502.03407"
+- code: Goodfellow2014
+  reference: "Goodfellow, Shlens, Szegedy. 2014. *Explaining and Harnessing Adversarial Examples*. https://arxiv.org/abs/1412.6572"
+- code: GoogleDeepMind2025a
+  reference: "Google DeepMind. December 2025. *Gemma Scope 2: Helping the AI Safety Community Deepen Understanding of Complex Language Model Behavior*. https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior"
+- code: GoogleDeepMind2025b
+  reference: "Flynn, King, Dragan (Google DeepMind). September 2025, updated April 2026. *Strengthening our Frontier Safety Framework*. https://deepmind.google/blog/strengthening-our-frontier-safety-framework/"
+- code: Greenblatt2023
+  reference: "Greenblatt, Shlegeris, Sachan, Roger. 2023 (ICML 2024). *AI Control: Improving Safety Despite Intentional Subversion*. https://arxiv.org/abs/2312.06942"
+- code: Greenblatt2024a
+  reference: "Greenblatt et al. December 2024. *Alignment faking in large language models*. https://arxiv.org/abs/2412.14093"
+- code: Greenblatt2024b
+  reference: "Greenblatt et al. 2024. *Stress-Testing Capability Elicitation With Password-Locked Models*. https://arxiv.org/abs/2405.19550"
+- code: Greshake2023
+  reference: "Greshake et al. 2023. *Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection*. https://arxiv.org/abs/2302.12173"
+- code: Grosse2023
+  reference: "Grosse et al. 2023. *Studying Large Language Model Generalization with Influence Functions*. https://arxiv.org/abs/2308.03296"
+- code: Gu2024
+  reference: "Gu et al. 2024. *A Survey on LLM-as-a-Judge*. https://arxiv.org/abs/2411.15594"
+- code: Guan2024
+  reference: "Guan et al. December 2024. *Deliberative Alignment: Reasoning Enables Safer Language Models*. https://arxiv.org/abs/2412.16339"
+- code: Guan2025
+  reference: "Guan et al. December 2025 (ICML 2026). *Monitoring Monitorability*. https://arxiv.org/abs/2512.18311"
+- code: Gupta2025
+  reference: "Gupta et al. (Anthropic). December 2025. *Introducing Bloom: Automated behavioral evals*. https://www.anthropic.com/research/bloom"
+- code: Gurnee2023a
+  reference: "Gurnee, Tegmark. 2023. *Language Models Represent Space and Time*. https://arxiv.org/abs/2310.02207"
+- code: Gurnee2023b
+  reference: "Gurnee et al. 2023. *Finding Neurons in a Haystack: Case Studies with Sparse Probing*. https://arxiv.org/abs/2305.01610"
+- code: Gurnee2025
+  reference: "Gurnee et al. October 2025. *When Models Manipulate Manifolds: The Geometry of a Counting Task*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/linebreaks/index.html"
+- code: Gurnee2026
+  reference: "Gurnee, Sofroniew, Lindsey et al. July 2026. *Verbalizable Representations Form a Global Workspace in Language Models*. Transformer Circuits Thread. https://transformer-circuits.pub/2026/workspace/index.html (arXiv 2607.15495)"
+- code: HadfieldMenell2017
+  reference: "Hadfield-Menell et al. 2016 (IJCAI 2017). *The Off-Switch Game*. https://arxiv.org/abs/1611.08219"
+- code: Han2026
+  reference: "Han et al. March 2026. *A Survey of Weight Space Learning: Understanding, Representation, and Generation*. https://arxiv.org/abs/2603.10090"
+- code: Hanna2024
+  reference: "Hanna, Pezzelle, Belinkov. 2024. *Have Faith in Faithfulness: Going Beyond Circuit Overlap When Finding Model Mechanisms*. https://arxiv.org/abs/2403.17806"
+- code: Hase2023
+  reference: "Hase et al. 2023. *Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models*. https://arxiv.org/abs/2301.04213"
+- code: Haskins2026
+  reference: "Haskins et al. May 2026. *Training on Documents About Monitoring Leads to CoT Obfuscation*. https://arxiv.org/abs/2605.15257"
+- code: Heap2025
+  reference: "Heap et al. January 2025. *Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers*. https://arxiv.org/abs/2501.17727"
+- code: Heidari2026
+  reference: "Heidari et al. August 2026. *Evaluation Awareness in Language Models: Representation, Verbalization, and Control*. https://arxiv.org/abs/2608.21766"
+- code: Heimersheim2024
+  reference: "Heimersheim, Nanda. 2024. *How to use and interpret activation patching*. https://arxiv.org/abs/2404.15255"
+- code: Hernandez2023
+  reference: "Hernandez et al. 2023. *Linearity of Relation Decoding in Transformer Language Models*. https://arxiv.org/abs/2308.09124"
+- code: Hewitt2019
+  reference: "Hewitt, Liang. 2019. *Designing and Interpreting Probes with Control Tasks*. https://arxiv.org/abs/1909.03368"
+- code: Hilton2025
+  reference: "Hilton et al. February 2025. *Safety Cases: A Scalable Approach to Frontier AI Safety*. https://arxiv.org/abs/2503.04744"
+- code: Hitit2025
+  reference: "Hitit et al. November 2025. *A Systematic Study of In-the-Wild Model Merging for Large Language Models*. https://arxiv.org/abs/2511.21437"
+- code: Hoffmann2022
+  reference: "Hoffmann et al. 2022. *Training Compute-Optimal Large Language Models*. https://arxiv.org/abs/2203.15556"
+- code: Holtzman2019
+  reference: "Holtzman et al. 2019 (ICLR 2020). *The Curious Case of Neural Text Degeneration*. https://arxiv.org/abs/1904.09751"
+- code: Hoogland2024
+  reference: "Hoogland et al. 2024. *Loss Landscape Degeneracy and Stagewise Development in Transformers*. https://arxiv.org/abs/2402.02364"
+- code: Hossain2026
+  reference: "Hossain et al. February 2026. *TamperBench: Systematically Stress-Testing LLM Safety Under Fine-Tuning and Tampering*. https://arxiv.org/abs/2602.06911"
+- code: Hu2021
+  reference: "Hu et al. 2021. *LoRA: Low-Rank Adaptation of Large Language Models*. https://arxiv.org/abs/2106.09685"
+- code: Hu2026
+  reference: "Hu et al. October 2026. *Agentic Backdoors via Pretraining Poisoning*. https://arxiv.org/abs/2610.37741"
+- code: Hubinger2019
+  reference: "Hubinger et al. 2019. *Risks from Learned Optimization in Advanced Machine Learning Systems*. https://arxiv.org/abs/1906.01820"
+- code: Hubinger2023
+  reference: "Hubinger, Schiefer, Denison, Perez. August 2023. *Model Organisms of Misalignment: The Case for a New Pillar of Alignment Research*. Alignment Forum. https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of"
+- code: Hubinger2024
+  reference: "Hubinger et al. January 2024. *Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training*. https://arxiv.org/abs/2401.05566"
+- code: Hughes2024
+  reference: "Hughes et al. December 2024. *Best-of-N Jailbreaking*. https://arxiv.org/abs/2412.03556"
+- code: Ilharco2022
+  reference: "Ilharco et al. 2022 (ICLR 2023). *Editing Models with Task Arithmetic*. https://arxiv.org/abs/2212.04089"
+- code: Irving2018
+  reference: "Irving, Christiano, Amodei. 2018. *AI safety via debate*. https://arxiv.org/abs/1805.00899"
+- code: Irving2024
+  reference: "Irving. August 2024. *Safety cases at AISI*. UK AI Security Institute blog. https://www.aisi.gov.uk/blog/safety-cases-at-aisi"
+- code: Jacovi2020
+  reference: "Jacovi, Goldberg. 2020. *Towards Faithfully Interpretable NLP Systems: How Should We Define and Evaluate Faithfulness?*. https://arxiv.org/abs/2004.03685"
+- code: Jain2019
+  reference: "Jain, Wallace. 2019. *Attention is not Explanation*. https://arxiv.org/abs/1902.10186"
+- code: Jimenez2023
+  reference: "Jimenez et al. 2023. *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?*. https://arxiv.org/abs/2310.06770"
+- code: Jiralerspong2026
+  reference: "Jiralerspong, Bricken. February 2026. *Cross-Architecture Model Diffing with Crosscoders: Unsupervised Discovery of Differences Between LLMs*. https://arxiv.org/abs/2602.11729"
+- code: Jotautaite2026
+  reference: "Jotautaite et al. May 2026. *MonitoringBench: Semi-Automated Red-Teaming for Agent Monitoring*. https://arxiv.org/abs/2605.09684"
+- code: Kamath2025
+  reference: "Kamath et al. July 2025. *Tracing Attention Computation Through Feature Interactions*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/attention-qk/index.html"
+- code: Kantamneni2025
+  reference: "Kantamneni et al. February 2025. *Are Sparse Autoencoders Useful? A Case Study in Sparse Probing*. https://arxiv.org/abs/2502.16681"
+- code: Kaplan2020
+  reference: "Kaplan et al. 2020. *Scaling Laws for Neural Language Models*. https://arxiv.org/abs/2001.08361"
+- code: Karvonen2025a
+  reference: "Karvonen et al. March 2025. *SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability*. https://arxiv.org/abs/2503.09532"
+- code: Karvonen2025b
+  reference: "Karvonen et al. December 2025. *Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers*. https://arxiv.org/abs/2512.15674"
+- code: Karvonen2026
+  reference: "Karvonen, Ong, Kantamneni, Marks. August 2026. *Would This Change Your Answer? Evaluating Explanations of LLM Behavior in the Wild with Counterfactual Experiments*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2026/chive/"
+- code: Kaufman2025
+  reference: "Kaufman et al. December 2025. *BashArena: A Control Setting for Highly Privileged AI Agents*. https://arxiv.org/abs/2512.15688"
+- code: Kempf2026
+  reference: "Kempf et al. February 2026 (ICLR 2026). *Simple LLM Baselines are Competitive for Model Diffing*. https://arxiv.org/abs/2602.10371"
+- code: Kenton2024
+  reference: "Kenton et al. 2024. *On scalable oversight with weak LLMs judging strong LLMs*. https://arxiv.org/abs/2407.04622"
+- code: Khan2024
+  reference: "Khan et al. 2024. *Debating with More Persuasive LLMs Leads to More Truthful Answers*. https://arxiv.org/abs/2402.06782"
+- code: Kindermans2017
+  reference: "Kindermans et al. 2017. *The (Un)reliability of saliency methods*. https://arxiv.org/abs/1711.00867"
+- code: Koh2017
+  reference: "Koh, Liang. 2017. *Understanding Black-box Predictions via Influence Functions*. https://arxiv.org/abs/1703.04730"
+- code: Korbak2025a
+  reference: "Korbak et al. July 2025. *Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety*. https://arxiv.org/abs/2507.11473"
+- code: Korbak2025b
+  reference: "Korbak et al. January 2025. *A sketch of an AI control safety case*. https://arxiv.org/abs/2501.17315"
+- code: Korbak2025c
+  reference: "Korbak et al. April 2025. *How to evaluate control measures for LLM agents? A trajectory from today to superintelligence*. https://arxiv.org/abs/2504.05259"
+- code: Krakovna2020
+  reference: "Krakovna et al. April 2020. *Specification gaming: the flip side of AI ingenuity*. DeepMind blog. https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+- code: Kramar2024
+  reference: "Kramár et al. 2024. *AtP\\*. : An efficient and scalable method for localizing LLM behaviour to components*. https://arxiv.org/abs/2403.00745"
+- code: Kramar2026
+  reference: "Kramár et al. January 2026. *Building Production-Ready Probes For Gemini*. https://arxiv.org/abs/2601.11516"
+- code: Kretschmar2025
+  reference: "Kretschmar et al. November 2025. *Liars' Bench: Evaluating Lie Detectors for Language Models*. https://arxiv.org/abs/2511.16035"
+- code: Kundu2026
+  reference: "Kundu, Ghosh, Honavar. November 2026. *Weight-Space Programming of Variational Quantum Circuits: Large Language Models Write Quantum Circuit Parameters Without an Optimizer*. https://arxiv.org/abs/2611.11537"
+- code: Kuo2026
+  reference: "Kuo et al. May 2026. *Open-Weight LLM Fine-Tuning Defenses are Susceptible to Simple Attacks*. https://arxiv.org/abs/2605.26526"
+- code: Kutasov2025
+  reference: "Kutasov et al. June 2025. *SHADE-Arena: Evaluating Sabotage and Monitoring in LLM Agents*. https://arxiv.org/abs/2506.15740"
+- code: Kutasov2026
+  reference: "Kutasov et al. May 2026. *Teaching Claude Why*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2026/teaching-claude-why"
+- code: Kwa2025
+  reference: "Kwa et al. March 2025. *Measuring AI Ability to Complete Long Software Tasks*. https://arxiv.org/abs/2503.14499"
+- code: Laine2024
+  reference: "Laine et al. 2024. *Me, Myself, and AI: The Situational Awareness Dataset (SAD) for LLMs*. https://arxiv.org/abs/2407.04694"
+- code: Lambert2024a
+  reference: "Lambert et al. 2024. *RewardBench: Evaluating Reward Models for Language Modeling*. https://arxiv.org/abs/2403.13787"
+- code: Lambert2024b
+  reference: "Lambert et al. 2024. *Tulu 3: Pushing Frontiers in Open Language Model Post-Training*. https://arxiv.org/abs/2411.15124"
+- code: Lambert2025
+  reference: "Lambert. 2025 (Manning print edition July 2026). *Reinforcement Learning from Human Feedback*. https://rlhfbook.com/ (arXiv 2504.12501)"
+- code: Langosco2022
+  reference: "Langosco et al. 2021 (ICML 2022). *Goal Misgeneralization in Deep Reinforcement Learning*. https://arxiv.org/abs/2105.14111"
+- code: Lanham2023
+  reference: "Lanham et al. 2023. *Measuring Faithfulness in Chain-of-Thought Reasoning*. https://arxiv.org/abs/2307.13702"
+- code: Lau2023
+  reference: "Lau et al. 2023. *The Local Learning Coefficient: A Singularity-Aware Complexity Measure*. https://arxiv.org/abs/2308.12108"
+- code: Leask2025
+  reference: "Leask et al. February 2025. *Sparse Autoencoders Do Not Find Canonical Units of Analysis*. https://arxiv.org/abs/2502.04878"
+- code: Lee2023
+  reference: "Lee et al. 2023. *RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback*. https://arxiv.org/abs/2309.00267"
+- code: Lee2025
+  reference: "Lee et al. June 2025. *Distillation Robustifies Unlearning*. https://arxiv.org/abs/2506.06278"
+- code: Leike2018
+  reference: "Leike et al. 2018. *Scalable agent alignment via reward modeling: a research direction*. https://arxiv.org/abs/1811.07871"
+- code: Li2023a
+  reference: "Li (Kenneth) et al. 2022 (ICLR 2023). *Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task*. https://arxiv.org/abs/2210.13382"
+- code: Li2023b
+  reference: "Li (Kenneth) et al. 2023. *Inference-Time Intervention: Eliciting Truthful Answers from a Language Model*. https://arxiv.org/abs/2306.03341"
+- code: Li2024a
+  reference: "Li (Nathaniel) et al. 2024. *The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning*. https://arxiv.org/abs/2403.03218"
+- code: Li2024b
+  reference: "Li et al. 2024. *Do Influence Functions Work on Large Language Models?*. https://arxiv.org/abs/2409.19998"
+- code: Lieberum2024
+  reference: "Lieberum et al. 2024. *Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2*. https://arxiv.org/abs/2408.05147"
+- code: Lightman2023
+  reference: "Lightman et al. 2023. *Let's Verify Step by Step*. https://arxiv.org/abs/2305.20050"
+- code: Lin2021
+  reference: "Lin, Hilton, Evans. 2021 (ACL 2022). *TruthfulQA: Measuring How Models Mimic Human Falsehoods*. https://arxiv.org/abs/2109.07958"
+- code: Lindner2023
+  reference: "Lindner et al. 2023. *Tracr: Compiled Transformers as a Laboratory for Interpretability*. https://arxiv.org/abs/2301.05062"
+- code: Lindsey2024
+  reference: "Lindsey et al. October 2024. *Sparse Crosscoders for Cross-Layer Features and Model Diffing*. Transformer Circuits Thread. https://transformer-circuits.pub/2024/crosscoders/index.html"
+- code: Lindsey2025a
+  reference: "Lindsey et al. March 2025. *On the Biology of a Large Language Model*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/attribution-graphs/biology.html"
+- code: Lindsey2025b
+  reference: "Lindsey. October 2025. *Emergent Introspective Awareness in Large Language Models*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/introspection/index.html (arXiv 2601.01828)"
+- code: Lipton2016
+  reference: "Lipton. 2016. *The Mythos of Model Interpretability*. https://arxiv.org/abs/1606.03490"
+- code: Liu2025a
+  reference: "Liu (Zichen) et al. March 2025. *Understanding R1-Zero-Like Training: A Critical Perspective*. https://arxiv.org/abs/2503.20783"
+- code: Liu2025b
+  reference: "Liu (Mingjie) et al. May 2025. *ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models*. https://arxiv.org/abs/2505.24864"
+- code: Liu2025c
+  reference: "Liu (Jiacheng) et al. April 2025. *OLMoTrace: Tracing Language Model Outputs Back to Trillions of Training Tokens*. https://arxiv.org/abs/2504.07096"
+- code: Lu2026
+  reference: "Lu et al. January 2026. *The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models*. https://arxiv.org/abs/2601.10387"
+- code: Lucassen2026
+  reference: "Lucassen, Kaufman. May 2026. *Retrying vs Resampling in AI Control*. Redwood Research blog. https://blog.redwoodresearch.org/p/retrying-vs-resampling-in-ai-control"
+- code: Lundberg2017
+  reference: "Lundberg, Lee. 2017. *A Unified Approach to Interpreting Model Predictions*. https://arxiv.org/abs/1705.07874"
+- code: Lynch2024
+  reference: "Lynch et al. 2024. *Eight Methods to Evaluate Robust Unlearning in LLMs*. https://arxiv.org/abs/2402.16835"
+- code: Lynch2025
+  reference: "Lynch et al. June 2025 (arXiv October 2025). *Agentic Misalignment: How LLMs Could Be Insider Threats*. https://arxiv.org/abs/2510.05179 (Anthropic post: *Agentic misalignment: LLMs as insider threats*)"
+- code: Lynch2026
+  reference: "Lynch et al. July 2026. *Agentic Misalignment in Summer 2026*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/"
+- code: Ma2026
+  reference: "Ma et al. June 2026. *AutoDojo: A Generative Benchmark for Evaluating Prompt Injection Defenses in LLM Agents*. https://arxiv.org/abs/2606.15057"
+- code: MacDiarmid2024
+  reference: "MacDiarmid et al. April 2024. *Simple probes can catch sleeper agents*. Anthropic. https://www.anthropic.com/research/probes-catch-sleeper-agents"
+- code: MacDiarmid2025
+  reference: "MacDiarmid et al. November 2025. *Natural Emergent Misalignment from Reward Hacking in Production RL*. https://arxiv.org/abs/2511.18397"
+- code: Madry2017
+  reference: "Madry et al. 2017. *Towards Deep Learning Models Resistant to Adversarial Attacks*. https://arxiv.org/abs/1706.06083"
+- code: Maini2024
+  reference: "Maini et al. 2024. *TOFU: A Task of Fictitious Unlearning for LLMs*. https://arxiv.org/abs/2401.06121"
+- code: Maiya2025
+  reference: "Maiya et al. November 2025. *Open Character Training: Shaping the Persona of AI Assistants through Constitutional AI*. https://arxiv.org/abs/2511.01689"
+- code: Makelov2023
+  reference: "Makelov et al. 2023. *Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching*. https://arxiv.org/abs/2311.17030"
+- code: Malik2025
+  reference: "Malik et al. June 2025. *RewardBench 2: Advancing Reward Model Evaluation*. https://arxiv.org/abs/2506.01937"
+- code: Marks2023
+  reference: "Marks, Tegmark. 2023. *The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets*. https://arxiv.org/abs/2310.06824"
+- code: Marks2024
+  reference: "Marks et al. 2024. *Sparse Feature Circuits: Discovering and Editing Interpretable Causal Graphs in Language Models*. https://arxiv.org/abs/2403.19647"
+- code: Marks2025
+  reference: "Marks et al. March 2025. *Auditing language models for hidden objectives*. https://arxiv.org/abs/2503.10965"
+- code: Marks2026
+  reference: "Marks, Lindsey, Olah. February 2026. *The Persona Selection Model: Why AI Assistants might Behave like Humans*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2026/psm"
+- code: Mashour2020
+  reference: "Mashour, Roelfsema, Changeux, Dehaene. 2020. *Conscious Processing and the Global Neuronal Workspace Hypothesis*. Neuron 105(5). https://doi.org/10.1016/j.neuron.2020.01.026"
+- code: Mazeika2024
+  reference: "Mazeika et al. 2024. *HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal*. https://arxiv.org/abs/2402.04249"
+- code: Mehrotra2023
+  reference: "Mehrotra et al. 2023. *Tree of Attacks: Jailbreaking Black-Box LLMs Automatically*. https://arxiv.org/abs/2312.02119"
+- code: Meinke2024
+  reference: "Meinke et al. December 2024. *Frontier Models are Capable of In-context Scheming*. https://arxiv.org/abs/2412.04984"
+- code: Meloux2025
+  reference: "Méloux et al. October 2025. *Mechanistic Interpretability as Statistical Estimation: A Variance Analysis*. https://arxiv.org/abs/2510.00845"
+- code: Meng2022a
+  reference: "Meng, Bau, Andonian, Belinkov. 2022. *Locating and Editing Factual Associations in GPT*. https://arxiv.org/abs/2202.05262"
+- code: Meng2022b
+  reference: "Meng et al. 2022 (ICLR 2023). *Mass-Editing Memory in a Transformer*. https://arxiv.org/abs/2210.07229"
+- code: Meng2024
+  reference: "Meng (Yu) et al. 2024. *SimPO: Simple Preference Optimization with a Reference-Free Reward*. https://arxiv.org/abs/2405.14734"
+- code: METR2025
+  reference: "Von Arx, Chan, Barnes (METR). June 2025. *Recent Frontier Models Are Reward Hacking*. https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+- code: METR2026a
+  reference: "METR. January 2026. *Time Horizon 1.1*. https://metr.org/blog/2026-1-29-time-horizon-1-1"
+- code: METR2026b
+  reference: "Kodama, Chen, Xu (METR). January 2026. *Frontier AI safety regulations: A reference for lab staff*. https://metr.org/notes/2026-01-29-frontier-ai-safety-regulations/"
+- code: Michael2023
+  reference: "Michael et al. 2023. *Debate Helps Supervise Unreliable Experts*. https://arxiv.org/abs/2311.08702"
+- code: Mikolov2013
+  reference: "Mikolov, Yih, Zweig. 2013. *Linguistic Regularities in Continuous Space Word Representations*. NAACL-HLT 2013. https://aclanthology.org/N13-1090/"
+- code: Miller2024
+  reference: "Miller. November 2024. *Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations*. https://arxiv.org/abs/2411.00640"
+- code: Minder2025a
+  reference: "Minder et al. April 2025. *Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning*. https://arxiv.org/abs/2504.02922"
+- code: Minder2025b
+  reference: "Minder et al. October 2025 (ICLR 2026). *Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences*. https://arxiv.org/abs/2510.13900"
+- code: Mueller2025
+  reference: "Mueller et al. April 2025 (ICML 2025). *MIB: A Mechanistic Interpretability Benchmark*. https://arxiv.org/abs/2504.13151"
+- code: Nanda2023a
+  reference: "Nanda et al. 2023. *Progress measures for grokking via mechanistic interpretability*. https://arxiv.org/abs/2301.05217"
+- code: Nanda2023b
+  reference: "Nanda, Lee, Wattenberg. 2023. *Emergent Linear Representations in World Models of Self-Supervised Sequence Models*. https://arxiv.org/abs/2309.00941"
+- code: Nanda2025a
+  reference: "Nanda. September 2025, updated December 2025. *How To Become A Mechanistic Interpretability Researcher*. LessWrong. https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm"
+- code: Nanda2025b
+  reference: "Nanda, Engels, Conmy et al. December 2025. *A Pragmatic Vision for Interpretability*. LessWrong. https://www.lesswrong.com/posts/StENzDcD3kpfGJssR"
+- code: Narisetty2026
+  reference: "Narisetty et al. June 2026. *Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents*. https://arxiv.org/abs/2606.26479"
+- code: Nasr2025
+  reference: "Nasr et al. October 2025. *The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against Llm Jailbreaks and Prompt Injections*. https://arxiv.org/abs/2510.09023"
+- code: Navon2023
+  reference: "Navon et al. 2023. *Equivariant Architectures for Learning in Deep Weight Spaces*. https://arxiv.org/abs/2301.12780"
+- code: Needham2025
+  reference: "Needham et al. May 2025. *Large Language Models Often Know When They Are Being Evaluated*. https://arxiv.org/abs/2505.23836"
+- code: Neuronpedia
+  reference: "Neuronpedia. *Neuronpedia: an open source interpretability platform*. https://neuronpedia.org/"
+- code: Ngo2022
+  reference: "Ngo, Chan, Mindermann. 2022. *The Alignment Problem from a Deep Learning Perspective*. https://arxiv.org/abs/2209.00626"
+- code: nostalgebraist2020
+  reference: "nostalgebraist. August 2020. *interpreting GPT: the logit lens*. LessWrong. https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens"
+- code: OBrien2025
+  reference: "O'Brien et al. August 2025 (ICLR 2026). *Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs*. https://arxiv.org/abs/2508.06601"
+- code: Olah2017
+  reference: "Olah, Mordvintsev, Schubert. 2017. *Feature Visualization*. Distill. https://distill.pub/2017/feature-visualization/"
+- code: Olah2020
+  reference: "Olah et al. 2020. *Zoom In: An Introduction to Circuits*. Distill. https://distill.pub/2020/circuits/zoom-in/"
+- code: Olah2025a
+  reference: "Olah, Turner, Conerly. July 2025. *A Toy Model of Interference Weights*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/interference-weights/index.html"
+- code: Olah2025b
+  reference: "Olah. August 2025. *A Toy Model of Mechanistic (Un)Faithfulness*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/faithfulness-toy-model/index.html"
+- code: OlmoTeam2025
+  reference: "Olmo Team et al. December 2025. *Olmo 3*. https://arxiv.org/abs/2512.13961"
+- code: Olsson2022
+  reference: "Olsson et al. 2022. *In-context Learning and Induction Heads*. https://arxiv.org/abs/2209.11895"
+- code: Omohundro2008
+  reference: "Omohundro. 2008. *The Basic AI Drives*. Proceedings of the First AGI Conference. https://selfawaresystems.com/2007/11/30/paper-on-the-basic-ai-drives/"
+- code: OpenAI2025a
+  reference: "OpenAI. April 2025. *Sycophancy in GPT-4o: what happened and what we're doing about it*. https://openai.com/index/sycophancy-in-gpt-4o/ (page not opened, because the site blocks automated requests; title and date from search listings and press coverage)"
+- code: OpenAI2025b
+  reference: "OpenAI. April 2025. *Preparedness Framework, Version 2*. https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf"
+- code: OpenAI2026
+  reference: "OpenAI. October 2026. *Model Spec (2026/10/29)*. https://model-spec.openai.com/2026-10-29.html"
+- code: Ostrow2026
+  reference: "Ostrow et al. October 2026. *A Mathematical Theory of the Jacobian Lens*. https://arxiv.org/abs/2610.31955"
+- code: Ouyang2022
+  reference: "Ouyang et al. 2022. *Training language models to follow instructions with human feedback*. https://arxiv.org/abs/2203.02155"
+- code: Pan2024
+  reference: "Pan et al. 2024. *LatentQA: Teaching LLMs to Decode Activations Into Natural Language*. https://arxiv.org/abs/2412.08686"
+- code: Panickssery2023
+  reference: "Panickssery (published as Rimsky) et al. 2023 (ACL 2024). *Steering Llama 2 via Contrastive Activation Addition*. https://arxiv.org/abs/2312.06681"
+- code: Park2023a
+  reference: "Park, Choe, Veitch. 2023. *The Linear Representation Hypothesis and the Geometry of Large Language Models*. https://arxiv.org/abs/2311.03658"
+- code: Park2023b
+  reference: "Park et al. 2023. *TRAK: Attributing Model Behavior at Scale*. https://arxiv.org/abs/2303.14186"
+- code: Paulo2024
+  reference: "Paulo et al. October 2024. *Automatically Interpreting Millions of Features in Large Language Models*. https://arxiv.org/abs/2410.13928"
+- code: Paulo2025a
+  reference: "Paulo, Belrose. January 2025. *Sparse Autoencoders Trained on the Same Data Learn Different Features*. https://arxiv.org/abs/2501.16615"
+- code: Paulo2025b
+  reference: "Paulo, Shabalin, Belrose. January 2025. *Transcoders Beat Sparse Autoencoders for Interpretability*. https://arxiv.org/abs/2501.18823"
+- code: Pearce2024
+  reference: "Pearce et al. October 2024. *Bilinear MLPs enable weight-based mechanistic interpretability*. https://arxiv.org/abs/2410.08417"
+- code: Peng2025
+  reference: "Peng et al. June 2025. *Position: Use Sparse Autoencoders to Discover Unknowns*. https://arxiv.org/abs/2506.23845"
+- code: Perez2022a
+  reference: "Perez et al. 2022. *Red Teaming Language Models with Language Models*. https://arxiv.org/abs/2202.03286"
+- code: Perez2022b
+  reference: "Perez et al. 2022. *Discovering Language Model Behaviors with Model-Written Evaluations*. https://arxiv.org/abs/2212.09251"
+- code: Perez2024
+  reference: "Perez. February 2024. *Tips for Empirical Alignment Research*. Alignment Forum. https://www.alignmentforum.org/posts/dZFpEdKyb9Bf4xYn7"
+- code: Phuong2022
+  reference: "Phuong, Hutter. 2022. *Formal Algorithms for Transformers*. https://arxiv.org/abs/2207.09238"
+- code: Phuong2024
+  reference: "Phuong et al. 2024. *Evaluating Frontier Models for Dangerous Capabilities*. https://arxiv.org/abs/2403.13793"
+- code: Phuong2025
+  reference: "Phuong et al. May 2025. *Evaluating Frontier Models for Stealth and Situational Awareness*. https://arxiv.org/abs/2505.01420"
+- code: Power2022
+  reference: "Power et al. 2022. *Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets*. https://arxiv.org/abs/2201.02177"
+- code: Qi2023
+  reference: "Qi (Xiangyu) et al. 2023 (ICLR 2024). *Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!*. https://arxiv.org/abs/2310.03693"
+- code: Qi2024
+  reference: "Qi (Xiangyu) et al. 2024. *Safety Alignment Should Be Made More Than Just a Few Tokens Deep*. https://arxiv.org/abs/2406.05946"
+- code: Qi2026
+  reference: "Qi (Richard) et al. August 2026. *Training a Misaligned Reward Seeker*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2026/reward-seeker/"
+- code: Radford2019
+  reference: "Radford et al. 2019. *Language Models are Unsupervised Multitask Learners*. OpenAI. https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
+- code: Rafailov2023
+  reference: "Rafailov et al. 2023. *Direct Preference Optimization: Your Language Model is Secretly a Reward Model*. https://arxiv.org/abs/2305.18290"
+- code: Rajamanoharan2024
+  reference: "Rajamanoharan et al. 2024. *Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders*. https://arxiv.org/abs/2407.14435"
+- code: Ravfogel2020
+  reference: "Ravfogel et al. 2020. *Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection*. https://arxiv.org/abs/2004.07667"
+- code: Rein2025
+  reference: "Rein et al. March 2025. *HCAST: Human-Calibrated Autonomy Software Tasks*. https://arxiv.org/abs/2503.17354"
+- code: Ren2025
+  reference: "Ren et al. March 2025. *The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems*. https://arxiv.org/abs/2503.03750"
+- code: Ribeiro2016
+  reference: "Ribeiro et al. 2016. *\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier*. https://arxiv.org/abs/1602.04938"
+- code: Roger2023
+  reference: "Roger, Greenblatt. 2023. *Preventing Language Models From Hiding Their Reasoning*. https://arxiv.org/abs/2310.18512"
+- code: SAELens
+  reference: "Decode Research. *SAELens: Training Sparse Autoencoders on Language Models*. https://github.com/decoderesearch/SAELens"
+- code: Sander2025
+  reference: "Sander et al. February 2025. *Detecting Benchmark Contamination Through Watermarking*. https://arxiv.org/abs/2502.17259"
+- code: Schaeffer2023
+  reference: "Schaeffer, Miranda, Koyejo. 2023. *Are Emergent Abilities of Large Language Models a Mirage?*. https://arxiv.org/abs/2304.15004"
+- code: Scheurer2023
+  reference: "Scheurer, Balesni, Hobbhahn. 2023. *Large Language Models can Strategically Deceive their Users when Put Under Pressure*. https://arxiv.org/abs/2311.07590"
+- code: Schoen2025
+  reference: "Schoen et al. September 2025. *Stress Testing Deliberative Alignment for Anti-Scheming Training*. https://arxiv.org/abs/2509.15541"
+- code: Schulman2015
+  reference: "Schulman et al. 2015. *High-Dimensional Continuous Control Using Generalized Advantage Estimation*. https://arxiv.org/abs/1506.02438"
+- code: Schulman2017
+  reference: "Schulman et al. 2017. *Proximal Policy Optimization Algorithms*. https://arxiv.org/abs/1707.06347"
+- code: Schulman2020
+  reference: "Schulman. 2020 (written 2017). *An Opinionated Guide to ML Research*. http://joschu.net/blog/opinionated-guide-ml-research.html"
+- code: Schulman2025
+  reference: "Schulman and Thinking Machines Lab. September 2025. *LoRA Without Regret*. https://thinkingmachines.ai/blog/lora/"
+- code: Shah2022
+  reference: "Shah et al. 2022. *Goal Misgeneralization: Why Correct Specifications Aren't Enough For Correct Goals*. https://arxiv.org/abs/2210.01790"
+- code: Shah2025
+  reference: "Shah et al. April 2025. *An Approach to Technical AGI Safety and Security*. https://arxiv.org/abs/2504.01849"
+- code: Shao2024
+  reference: "Shao et al. 2024. *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models*. https://arxiv.org/abs/2402.03300"
+- code: shapor2026
+  reference: "shapor. November 2026. *weight-space-experiments*. (blind replication of weight-space programming). GitHub. https://github.com/shapor/weight-space-experiments"
+- code: Sharkey2022
+  reference: "Sharkey, Braun, Millidge. December 2022. *[Interim research report] Taking features out of superposition with sparse autoencoders*. LessWrong. https://www.lesswrong.com/posts/z6QQJbtpkEAX3Aojj/interim-research-report-taking-features-out-of-superposition"
+- code: Sharkey2025
+  reference: "Sharkey et al. January 2025. *Open Problems in Mechanistic Interpretability*. https://arxiv.org/abs/2501.16496"
+- code: Sharma2023
+  reference: "Sharma et al. 2023. *Towards Understanding Sycophancy in Language Models*. https://arxiv.org/abs/2310.13548"
+- code: Sharma2025
+  reference: "Sharma et al. January 2025. *Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming*. https://arxiv.org/abs/2501.18837"
+- code: Shaw2024
+  reference: "Shaw et al. October 2024. *ALTA: Compiler-Based Analysis of Transformers*. https://arxiv.org/abs/2410.18077"
+- code: Sheshadri2025
+  reference: "Sheshadri et al. June 2025. *Why Do Some Language Models Fake Alignment While Others Don't?*. https://arxiv.org/abs/2506.18032"
+- code: Sheshadri2026
+  reference: "Sheshadri et al. February 2026. *AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors*. https://arxiv.org/abs/2602.22755"
+- code: Shevlane2023
+  reference: "Shevlane et al. 2023. *Model evaluation for extreme risks*. https://arxiv.org/abs/2305.15324"
+- code: Shilov2025
+  reference: "Shilov et al. December 2025. *Beyond Data Filtering: Knowledge Localization for Capability Removal in LLMs*. https://arxiv.org/abs/2512.05648"
+- code: Shuttleworth2024
+  reference: "Shuttleworth et al. October 2024. *LoRA vs Full Fine-tuning: An Illusion of Equivalence*. https://arxiv.org/abs/2410.21228"
+- code: Simonyan2013
+  reference: "Simonyan, Vedaldi, Zisserman. 2013. *Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps*. https://arxiv.org/abs/1312.6034"
+- code: Skalse2022
+  reference: "Skalse et al. 2022. *Defining and Characterizing Reward Hacking*. https://arxiv.org/abs/2209.13085"
+- code: Smith2025
+  reference: "Smith, Rajamanoharan, Conmy et al. (Google DeepMind). March 2025. *Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research (GDM Mech Interp Team Progress Update #2)*. Alignment Forum. https://www.alignmentforum.org/posts/4uXCAJNuPKtKBsi28/negative-results-for-saes-on-downstream-tasks"
+- code: Soares2015
+  reference: "Soares, Fallenstein, Yudkowsky, Armstrong. 2015. *Corrigibility*. AAAI Workshops. https://intelligence.org/files/Corrigibility.pdf"
+- code: Sofroniew2026
+  reference: "Sofroniew, Kauvar, Saunders, Chen et al. April 2026. *Emotion Concepts and their Function in a Large Language Model*. Transformer Circuits Thread. https://transformer-circuits.pub/2026/emotions/index.html"
+- code: Soligo2025
+  reference: "Soligo et al. June 2025. *Convergent Linear Representations of Emergent Misalignment*. https://arxiv.org/abs/2506.11618"
+- code: Song2026
+  reference: "Song et al. March 2026. *Model Merging in the Era of Large Language Models: Methods, Applications, and Future Directions*. https://arxiv.org/abs/2603.09938"
+- code: Souly2024
+  reference: "Souly et al. 2024. *A StrongREJECT for Empty Jailbreaks*. https://arxiv.org/abs/2402.10260"
+- code: Souly2025
+  reference: "Souly et al. October 2025. *Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples*. https://arxiv.org/abs/2510.07192"
+- code: Souly2026
+  reference: "Souly et al. April 2026. *UK AISI Alignment Evaluation Case-Study*. https://arxiv.org/abs/2604.00788"
+- code: Starace2025
+  reference: "Starace et al. April 2025. *PaperBench: Evaluating AI's Ability to Replicate AI Research*. https://arxiv.org/abs/2504.01848"
+- code: Stiennon2020
+  reference: "Stiennon et al. 2020. *Learning to summarize from human feedback*. https://arxiv.org/abs/2009.01325"
+- code: Sun2024
+  reference: "Sun et al. 2024. *Easy-to-Hard Generalization: Scalable Alignment Beyond Human Supervision*. https://arxiv.org/abs/2403.09472"
+- code: Sundararajan2017
+  reference: "Sundararajan et al. 2017. *Axiomatic Attribution for Deep Networks*. https://arxiv.org/abs/1703.01365"
+- code: Sutter2025
+  reference: "Sutter et al. July 2025. *The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?*. https://arxiv.org/abs/2507.08802"
+- code: Sutton2018
+  reference: "Sutton, Barto. 2018. *Reinforcement Learning: An Introduction*. , 2nd edition. MIT Press. http://incompleteideas.net/book/the-book-2nd.html"
+- code: Syed2023
+  reference: "Syed et al. 2023. *Attribution Patching Outperforms Automated Circuit Discovery*. https://arxiv.org/abs/2310.10348"
+- code: Takehi2026
+  reference: "Takehi, Teoh, Zhang, Khattab. November 2026. *Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights*. Blog post. https://rikiyat.github.io/blog/weight-space-programming/ (logs and edits: https://github.com/RikiyaT/lm_understand-logs)"
+- code: Tamirisa2024
+  reference: "Tamirisa et al. 2024. *Tamper-Resistant Safeguards for Open-Weight LLMs*. https://arxiv.org/abs/2408.00761"
+- code: Tan2024
+  reference: "Tan et al. 2024. *Analyzing the Generalization and Reliability of Steering Vectors*. https://arxiv.org/abs/2407.12404"
+- code: Tan2025
+  reference: "Tan et al. October 2025. *Inoculation Prompting: Eliciting traits from LLMs during training can suppress them at test-time*. https://arxiv.org/abs/2510.04340"
+- code: Taufeeque2026
+  reference: "Taufeeque et al. February 2026. *The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes*. https://arxiv.org/abs/2602.15515"
+- code: Taylor2025a
+  reference: "Taylor (Mia) et al. August 2025. *School of Reward Hacks: Hacking harmless tasks generalizes to misaligned behavior in LLMs*. https://arxiv.org/abs/2508.17511"
+- code: Taylor2025b
+  reference: "Taylor (Jordan) et al. December 2025. *Auditing Games for Sandbagging*. https://arxiv.org/abs/2512.07810"
+- code: Templeton2024
+  reference: "Templeton et al. May 2024. *Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet*. Transformer Circuits Thread. https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html"
+- code: Thaman2026
+  reference: "Thaman. May 2026. *Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use*. https://arxiv.org/abs/2605.02964"
+- code: Tice2024
+  reference: "Tice et al. December 2024. *Noise Injection Reveals Hidden Capabilities of Sandbagging Language Models*. https://arxiv.org/abs/2412.01784"
+- code: Todd2023
+  reference: "Todd et al. 2023. *Function Vectors in Large Language Models*. https://arxiv.org/abs/2310.15213"
+- code: TransformerLens2026a
+  reference: "TransformerLens maintainers. April 2026. *TransformerLens 3.0*. (release notes). https://transformerlensorg.github.io/TransformerLens/content/news/release-3.0.html"
+- code: TransformerLens2026b
+  reference: "TransformerLens maintainers. September 2026. *TransformerLens 4.0*. (release notes). https://transformerlensorg.github.io/TransformerLens/content/news/release-4.0.html"
+- code: Treutlein2026
+  reference: "Treutlein et al. January 2026. *Pre-deployment auditing can catch an overt saboteur*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2026/auditing-overt-saboteur"
+- code: Turner2021
+  reference: "Turner et al. 2019 (NeurIPS 2021). *Optimal Policies Tend to Seek Power*. https://arxiv.org/abs/1912.01683"
+- code: Turner2023
+  reference: "Turner et al. 2023. *Steering Language Models With Activation Engineering*. (first version titled *Activation Addition*). https://arxiv.org/abs/2308.10248"
+- code: Turner2025
+  reference: "Turner (Edward) et al. June 2025. *Model Organisms for Emergent Misalignment*. https://arxiv.org/abs/2506.11613"
+- code: Turpin2023
+  reference: "Turpin et al. 2023. *Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting*. https://arxiv.org/abs/2305.04388"
+- code: UKAISI2024
+  reference: "UK AI Security Institute. 2024. *Inspect AI: Framework for Large Language Model Evaluations*. https://inspect.aisi.org.uk/"
+- code: UKAISI2025a
+  reference: "UK AI Security Institute. 2025. *ControlArena*. (settings, model organisms and protocols for control experiments). https://github.com/UKGovernmentBEIS/control-arena"
+- code: UKAISI2025b
+  reference: "UK AI Security Institute. 2025. *The Alignment Project: research agenda*. https://alignmentproject.aisi.gov.uk/research-agenda"
+- code: vanderWeij2024
+  reference: "van der Weij et al. 2024. *AI Sandbagging: Language Models can Strategically Underperform on Evaluations*. https://arxiv.org/abs/2406.07358"
+- code: Vaswani2017
+  reference: "Vaswani et al. 2017. *Attention Is All You Need*. https://arxiv.org/abs/1706.03762"
+- code: Vig2020
+  reference: "Vig et al. 2020. *Causal Mediation Analysis for Interpreting Neural NLP: The Case of Gender Bias*. https://arxiv.org/abs/2004.12265"
+- code: vonCsefalvay2026
+  reference: "von Csefalvay et al. November 2026. *IWIBench: Evaluating Gradient-Free Model Driven Intra-weight Injection*. https://arxiv.org/abs/2611.08647"
+- code: Wallace2024
+  reference: "Wallace et al. 2024. *The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions*. https://arxiv.org/abs/2404.13208"
+- code: Wan2023
+  reference: "Wan et al. 2023. *Poisoning Language Models During Instruction Tuning*. https://arxiv.org/abs/2305.00944"
+- code: Wang2022
+  reference: "Wang (Kevin) et al. 2022 (ICLR 2023). *Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small*. https://arxiv.org/abs/2211.00593"
+- code: Wang2024
+  reference: "Wang (George) et al. October 2024. *Differentiation and Specialization of Attention Heads via the Refined Local Learning Coefficient*. https://arxiv.org/abs/2410.02984"
+- code: Wang2025a
+  reference: "Wang (Miles) et al. June 2025. *Persona Features Control Emergent Misalignment*. https://arxiv.org/abs/2506.19823"
+- code: Wang2025b
+  reference: "Wang (Rowan), Griffin, Treutlein et al. April 2025. *Modifying LLM Beliefs with Synthetic Document Finetuning*. Anthropic Alignment Science blog. https://alignment.anthropic.com/2025/modifying-beliefs-via-sdf/"
+- code: Wang2025c
+  reference: "Wang et al. September 2025. *On The Fragility of Benchmark Contamination Detection in Reasoning Models*. https://arxiv.org/abs/2510.02386"
+- code: Wang2026
+  reference: "Wang et al. September 2026. *Looped Transformers under the Jacobian Lens: Does the Global Workspace Survive Recurrence?*. https://arxiv.org/abs/2609.01924"
+- code: Watanabe2009
+  reference: "Watanabe. 2009. *Algebraic Geometry and Statistical Learning Theory*. Cambridge University Press (ISBN 978-0-521-86467-1)."
+- code: Wei2023
+  reference: "Wei, Haghtalab, Steinhardt. 2023. *Jailbroken: How Does LLM Safety Training Fail?*. https://arxiv.org/abs/2307.02483"
+- code: Wei2024
+  reference: "Wei (Boyi) et al. 2024. *Assessing the Brittleness of Safety Alignment via Pruning and Low-Rank Modifications*. https://arxiv.org/abs/2402.05162"
+- code: Weiss2021
+  reference: "Weiss, Goldberg, Yahav. 2021 (ICML 2021). *Thinking Like Transformers*. https://arxiv.org/abs/2106.06981"
+- code: Wen2024
+  reference: "Wen et al. November 2024. *Adaptive Deployment of Untrusted LLMs Reduces Distributed Threats*. https://arxiv.org/abs/2411.17693"
+- code: Wen2025
+  reference: "Wen et al. June 2025. *Unsupervised Elicitation of Language Models*. https://arxiv.org/abs/2506.10139"
+- code: Wijk2024
+  reference: "Wijk et al. November 2024. *RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts*. https://arxiv.org/abs/2411.15114"
+- code: Williams1992
+  reference: "Williams. 1992. *Simple statistical gradient-following algorithms for connectionist reinforcement learning*. Machine Learning 8. https://doi.org/10.1007/BF00992696"
+- code: Wong2026
+  reference: "Wong et al. November 2026. *Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL*. https://arxiv.org/abs/2611.09828"
+- code: Wortsman2022
+  reference: "Wortsman et al. 2022 (ICML 2022). *Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time*. https://arxiv.org/abs/2203.05482"
+- code: Wu2025
+  reference: "Wu et al. January 2025. *AxBench: Steering LLMs? Even Simple Baselines Outperform Sparse Autoencoders*. https://arxiv.org/abs/2501.17148"
+- code: Wu2026
+  reference: "Wu et al. April 2026. *From Rebound to Remedy: Understanding and Mitigating Reward Hacking via Representation Engineering*. https://arxiv.org/abs/2604.01476"
+- code: Xu2025
+  reference: "Xu et al. May 2025 (ICML 2026). *Unlearning Isn't Deletion: Investigating Reversibility of Machine Unlearning in LLMs*. https://arxiv.org/abs/2505.16831"
+- code: Yadav2023
+  reference: "Yadav et al. 2023 (NeurIPS 2023). *TIES-Merging: Resolving Interference When Merging Models*. https://arxiv.org/abs/2306.01708"
+- code: Yao2025
+  reference: "Yao et al. February 2025. *The Capabilities and Limitations of Weak-to-Strong Generalization: Generalization and Calibration*. https://arxiv.org/abs/2502.01458"
+- code: Yu2023
+  reference: "Yu (Le) et al. 2023. *Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch*. https://arxiv.org/abs/2311.03099"
+- code: Yu2025
+  reference: "Yu (Qiying) et al. March 2025. *DAPO: An Open-Source LLM Reinforcement Learning System at Scale*. https://arxiv.org/abs/2503.14476"
+- code: Yue2025
+  reference: "Yue et al. April 2025. *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*. https://arxiv.org/abs/2504.13837"
+- code: Zhang2023
+  reference: "Zhang, Nanda. 2023 (ICLR 2024). *Towards Best Practices of Activation Patching in Language Models: Metrics and Methods*. https://arxiv.org/abs/2309.16042"
+- code: Zhang2024
+  reference: "Zhang et al. 2024. *Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models*. https://arxiv.org/abs/2408.08926"
+- code: Zheng2023
+  reference: "Zheng (Lianmin) et al. 2023. *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*. https://arxiv.org/abs/2306.05685"
+- code: Zheng2025
+  reference: "Zheng (Chujie) et al. July 2025. *Group Sequence Policy Optimization*. https://arxiv.org/abs/2507.18071"
+- code: Zhong2023
+  reference: "Zhong et al. 2023. *The Clock and the Pizza: Two Stories in Mechanistic Explanation of Neural Networks*. https://arxiv.org/abs/2306.17844"
+- code: Zhong2025
+  reference: "Zhong et al. October 2025. *ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases*. https://arxiv.org/abs/2510.20270"
+- code: Zhou2023
+  reference: "Zhou et al. 2023. *Permutation Equivariant Neural Functionals*. https://arxiv.org/abs/2302.14040"
+- code: Zou2023a
+  reference: "Zou et al. 2023. *Representation Engineering: A Top-Down Approach to AI Transparency*. https://arxiv.org/abs/2310.01405"
+- code: Zou2023b
+  reference: "Zou et al. 2023. *Universal and Transferable Adversarial Attacks on Aligned Language Models*. https://arxiv.org/abs/2307.15043"
+- code: Zou2024
+  reference: "Zou et al. 2024. *Improving Alignment and Robustness with Circuit Breakers*. https://arxiv.org/abs/2406.04313"
+parts:
+- number: I
+  title: Foundations
+  purpose: run, inspect and modify a transformer language model with standard tools and plan careful experiments on it.
+  chapters:
+  - number: 1
+    title: The transformer language model
+    opening: write the forward pass of a decoder-only transformer and read it as a sequence of additions to a residual stream.
+    sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
+    sections:
+    - id: ai-tokens-embeddings-and-the-unembedding
+      number: '1.1'
+      title: Tokens, embeddings and the unembedding
+      sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
+      status: planned
+    - id: ai-attention-heads-and-causal-masking
+      number: '1.2'
+      title: Attention heads and causal masking
+      sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
+      status: planned
+    - id: ai-mlp-blocks-and-layer-normalisation
+      number: '1.3'
+      title: MLP blocks and layer normalisation
+      sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
+      status: planned
+    - id: ai-the-residual-stream-view-of-a-transformer
+      number: '1.4'
+      title: The residual stream view of a transformer
+      sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
+      status: planned
+    - id: ai-training-objective-sampling-and-chat-templates
+      number: '1.5'
+      title: Training objective, sampling and chat templates
+      sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
+      status: planned
+  - number: 2
+    title: Tools for reading model internals
+    opening: cache, read and overwrite activations in open models with the current standard libraries.
+    sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
+    sections:
+    - id: ai-hooks-and-activation-caching-in-pytorch
+      number: '2.1'
+      title: Hooks and activation caching in PyTorch
+      sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
+      status: planned
+    - id: ai-transformerlens-and-the-transformerbridge
+      number: '2.2'
+      title: TransformerLens and the TransformerBridge
+      sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
+      status: planned
+    - id: ai-nnsight-tracing-and-remote-execution
+      number: '2.3'
+      title: nnsight tracing and remote execution
+      sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
+      status: planned
+    - id: ai-pretrained-dictionaries-in-saelens-and-neuronpedia
+      number: '2.4'
+      title: Pretrained dictionaries in SAELens and Neuronpedia
+      sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
+      status: planned
+    - id: ai-reproducible-experiments-with-pinned-versions-seeds-and-numerical-tolerances
+      number: '2.5'
+      title: Reproducible experiments with pinned versions, seeds and numerical tolerances
+      sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
+      status: planned
+  - number: 3
+    title: Research methodology
+    opening: turn a question about a model into a small, falsifiable experiment with baselines and controls, and record and report it.
+    sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
+    sections:
+    - id: ai-research-questions-north-stars-and-proxy-tasks
+      number: '3.1'
+      title: Research questions, north stars and proxy tasks
+      sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
+      status: planned
+    - id: ai-exploration-and-hypothesis-testing
+      number: '3.2'
+      title: Exploration and hypothesis testing
+      sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
+      status: planned
+    - id: ai-simple-baselines-and-method-minimalism
+      number: '3.3'
+      title: Simple baselines and method minimalism
+      sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
+      status: planned
+    - id: ai-controls-seeds-and-negative-results
+      number: '3.4'
+      title: Controls, seeds and negative results
+      sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
+      status: planned
+    - id: ai-research-logs-write-ups-and-replication
+      number: '3.5'
+      title: Research logs, write-ups and replication
+      sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
+      status: planned
+- number: II
+  title: Attribution and probing
+  purpose: explain outputs by attributing them to inputs, to test what activations encode with probes, and check whether either kind of explanation is faithful.
+  chapters:
+  - number: 4
+    title: Goals and standards of interpretability
+    opening: state what an explanation of a model is for and judge it by faithfulness rather than plausibility.
+    sources: DoshiVelez2017 · Lipton2016 · Jacovi2020 · Bereska2024 · Sharkey2025
+    sections:
+    - id: ai-uses-of-interpretability-in-debugging-monitoring-auditing-and-science
+      number: '4.1'
+      title: Uses of interpretability in debugging, monitoring, auditing and science
+      sources: DoshiVelez2017 · Lipton2016 · Jacovi2020 · Bereska2024 · Sharkey2025
+      status: planned
+    - id: ai-faithfulness-and-plausibility
+      number: '4.2'
+      title: Faithfulness and plausibility
+      sources: DoshiVelez2017 · Lipton2016 · Jacovi2020 · Bereska2024 · Sharkey2025
+      status: planned
+    - id: ai-mechanistic-concept-based-and-behavioural-interpretability
+      number: '4.3'
+      title: Mechanistic, concept-based and behavioural interpretability
+      sources: DoshiVelez2017 · Lipton2016 · Jacovi2020 · Bereska2024 · Sharkey2025
+      status: planned
+    - id: ai-evaluating-explanations-against-baselines
+      number: '4.4'
+      title: Evaluating explanations against baselines
+      sources: DoshiVelez2017 · Lipton2016 · Jacovi2020 · Bereska2024 · Sharkey2025
+      status: planned
+  - number: 5
+    title: Feature attribution
+    opening: compute gradient and perturbation attributions for a model's output and test whether they depend on the model at all.
+    sources: Simonyan2013 · Sundararajan2017 · Ribeiro2016 · Lundberg2017 · Jain2019 · Adebayo2018 · Kindermans2017
+    sections:
+    - id: ai-gradients-and-saliency-maps
+      number: '5.1'
+      title: Gradients and saliency maps
+      sources: Simonyan2013 · Sundararajan2017 · Ribeiro2016 · Lundberg2017 · Jain2019 · Adebayo2018 · Kindermans2017
+      status: planned
+    - id: ai-integrated-gradients-and-the-attribution-axioms
+      number: '5.2'
+      title: Integrated gradients and the attribution axioms
+      sources: Simonyan2013 · Sundararajan2017 · Ribeiro2016 · Lundberg2017 · Jain2019 · Adebayo2018 · Kindermans2017
+      status: planned
+    - id: ai-occlusion-lime-and-shap
+      number: '5.3'
+      title: Occlusion, LIME and SHAP
+      sources: Simonyan2013 · Sundararajan2017 · Ribeiro2016 · Lundberg2017 · Jain2019 · Adebayo2018 · Kindermans2017
+      status: planned
+    - id: ai-attention-weights-as-explanations
+      number: '5.4'
+      title: Attention weights as explanations
+      sources: Simonyan2013 · Sundararajan2017 · Ribeiro2016 · Lundberg2017 · Jain2019 · Adebayo2018 · Kindermans2017
+      status: planned
+    - id: ai-sanity-checks-for-attribution-methods
+      number: '5.5'
+      title: Sanity checks for attribution methods
+      sources: Simonyan2013 · Sundararajan2017 · Ribeiro2016 · Lundberg2017 · Jain2019 · Adebayo2018 · Kindermans2017
+      status: planned
+  - number: 6
+    title: Probing classifiers
+    opening: train linear probes on activations and tell what a probe result does and does not show about a model.
+    sources: Alain2016 · Hewitt2019 · Belinkov2022 · Elazar2021
+    sections:
+    - id: ai-linear-probes-on-hidden-states
+      number: '6.1'
+      title: Linear probes on hidden states
+      sources: Alain2016 · Hewitt2019 · Belinkov2022 · Elazar2021
+      status: planned
+    - id: ai-control-tasks-and-selectivity
+      number: '6.2'
+      title: Control tasks and selectivity
+      sources: Alain2016 · Hewitt2019 · Belinkov2022 · Elazar2021
+      status: planned
+    - id: ai-difference-in-means-and-logistic-regression-probes
+      number: '6.3'
+      title: Difference-in-means and logistic regression probes
+      sources: Alain2016 · Hewitt2019 · Belinkov2022 · Elazar2021
+      status: planned
+    - id: ai-correlation-and-use-and-amnesic-probing
+      number: '6.4'
+      title: Correlation and use, and amnesic probing
+      sources: Alain2016 · Hewitt2019 · Belinkov2022 · Elazar2021
+      status: planned
+    - id: ai-probing-across-layers-and-token-positions
+      number: '6.5'
+      title: Probing across layers and token positions
+      sources: Alain2016 · Hewitt2019 · Belinkov2022 · Elazar2021
+      status: planned
+- number: III
+  title: Transformer circuits
+  purpose: decompose a transformer's computation into paths through the residual stream and reverse-engineer attention mechanisms in small models.
+  chapters:
+  - number: 7
+    title: Circuits and the residual stream
+    opening: decompose an attention-only transformer into direct, single-head and composed paths and read their QK and OV circuits.
+    sources: Olah2017 · Olah2020 · Cammarata2020 · Elhage2021
+    sections:
+    - id: ai-features-and-circuits-in-vision-models
+      number: '7.1'
+      title: Features and circuits in vision models
+      sources: Olah2017 · Olah2020 · Cammarata2020 · Elhage2021
+      status: planned
+    - id: ai-the-residual-stream-as-a-communication-channel
+      number: '7.2'
+      title: The residual stream as a communication channel
+      sources: Olah2017 · Olah2020 · Cammarata2020 · Elhage2021
+      status: planned
+    - id: ai-direct-paths-and-bigram-statistics
+      number: '7.3'
+      title: Direct paths and bigram statistics
+      sources: Olah2017 · Olah2020 · Cammarata2020 · Elhage2021
+      status: planned
+    - id: ai-qk-and-ov-circuits
+      number: '7.4'
+      title: QK and OV circuits
+      sources: Olah2017 · Olah2020 · Cammarata2020 · Elhage2021
+      status: planned
+    - id: ai-composition-and-virtual-attention-heads
+      number: '7.5'
+      title: Composition and virtual attention heads
+      sources: Olah2017 · Olah2020 · Cammarata2020 · Elhage2021
+      status: planned
+  - number: 8
+    title: Logit lens and direct logit attribution
+    opening: read intermediate residual states through the unembedding and attribute a logit to the components that wrote it.
+    sources: nostalgebraist2020 · Belrose2023a · Elhage2021
+    sections:
+    - id: ai-the-logit-lens
+      number: '8.1'
+      title: The logit lens
+      sources: nostalgebraist2020 · Belrose2023a · Elhage2021
+      status: planned
+    - id: ai-direct-logit-attribution
+      number: '8.2'
+      title: Direct logit attribution
+      sources: nostalgebraist2020 · Belrose2023a · Elhage2021
+      status: planned
+    - id: ai-the-tuned-lens
+      number: '8.3'
+      title: The tuned lens
+      sources: nostalgebraist2020 · Belrose2023a · Elhage2021
+      status: planned
+    - id: ai-where-lenses-fail
+      number: '8.4'
+      title: Where lenses fail
+      sources: nostalgebraist2020 · Belrose2023a · Elhage2021
+      status: planned
+    - id: ai-attention-pattern-analysis
+      number: '8.5'
+      title: Attention-pattern analysis
+      sources: nostalgebraist2020 · Belrose2023a · Elhage2021
+      status: planned
+  - number: 9
+    title: Induction heads and in-context learning
+    opening: find induction heads, to show what they compute, and relate them to in-context learning.
+    sources: Elhage2021 · Olsson2022 · Todd2023
+    sections:
+    - id: ai-previous-token-heads-and-induction-heads
+      number: '9.1'
+      title: Previous-token heads and induction heads
+      sources: Elhage2021 · Olsson2022 · Todd2023
+      status: planned
+    - id: ai-finding-induction-heads-by-attention-patterns-and-ablation
+      number: '9.2'
+      title: Finding induction heads by attention patterns and ablation
+      sources: Elhage2021 · Olsson2022 · Todd2023
+      status: planned
+    - id: ai-the-induction-head-phase-change
+      number: '9.3'
+      title: The induction-head phase change
+      sources: Elhage2021 · Olsson2022 · Todd2023
+      status: planned
+    - id: ai-induction-heads-and-in-context-learning
+      number: '9.4'
+      title: Induction heads and in-context learning
+      sources: Elhage2021 · Olsson2022 · Todd2023
+      status: planned
+    - id: ai-function-vectors
+      number: '9.5'
+      title: Function vectors
+      sources: Elhage2021 · Olsson2022 · Todd2023
+      status: planned
+- number: IV
+  title: Causal interventions
+  purpose: test causal hypotheses about model internals with interventions, to find circuits at scale, and judge when an intervention result can be trusted.
+  chapters:
+  - number: 10
+    title: Activation patching
+    opening: localise a behaviour by patching activations between clean and corrupted runs and choose metrics that make the result interpretable.
+    sources: Vig2020 · Meng2022a · Zhang2023 · Heimersheim2024 · Wang2022 · GoldowskyDill2023
+    sections:
+    - id: ai-zero-mean-and-resample-ablation
+      number: '10.1'
+      title: Zero, mean and resample ablation
+      sources: Vig2020 · Meng2022a · Zhang2023 · Heimersheim2024 · Wang2022 · GoldowskyDill2023
+      status: planned
+    - id: ai-clean-and-corrupted-runs-and-their-metrics
+      number: '10.2'
+      title: Clean and corrupted runs and their metrics
+      sources: Vig2020 · Meng2022a · Zhang2023 · Heimersheim2024 · Wang2022 · GoldowskyDill2023
+      status: planned
+    - id: ai-noising-and-denoising
+      number: '10.3'
+      title: Noising and denoising
+      sources: Vig2020 · Meng2022a · Zhang2023 · Heimersheim2024 · Wang2022 · GoldowskyDill2023
+      status: planned
+    - id: ai-path-patching
+      number: '10.4'
+      title: Path patching
+      sources: Vig2020 · Meng2022a · Zhang2023 · Heimersheim2024 · Wang2022 · GoldowskyDill2023
+      status: planned
+    - id: ai-the-indirect-object-identification-circuit
+      number: '10.5'
+      title: The indirect-object identification circuit
+      sources: Vig2020 · Meng2022a · Zhang2023 · Heimersheim2024 · Wang2022 · GoldowskyDill2023
+      status: planned
+  - number: 11
+    title: MLP layers and factual recall
+    opening: understand how MLP layers store and retrieve associations and how recall of a fact is spread across layers.
+    sources: Geva2021 · Geva2022 · Meng2022a · Geva2023 · Gurnee2023b
+    sections:
+    - id: ai-mlp-layers-as-key-value-memories
+      number: '11.1'
+      title: MLP layers as key-value memories
+      sources: Geva2021 · Geva2022 · Meng2022a · Geva2023 · Gurnee2023b
+      status: planned
+    - id: ai-promoting-concepts-in-vocabulary-space
+      number: '11.2'
+      title: Promoting concepts in vocabulary space
+      sources: Geva2021 · Geva2022 · Meng2022a · Geva2023 · Gurnee2023b
+      status: planned
+    - id: ai-causal-tracing-of-factual-associations
+      number: '11.3'
+      title: Causal tracing of factual associations
+      sources: Geva2021 · Geva2022 · Meng2022a · Geva2023 · Gurnee2023b
+      status: planned
+    - id: ai-subject-enrichment-and-attribute-extraction
+      number: '11.4'
+      title: Subject enrichment and attribute extraction
+      sources: Geva2021 · Geva2022 · Meng2022a · Geva2023 · Gurnee2023b
+      status: planned
+    - id: ai-neurons-and-polysemanticity
+      number: '11.5'
+      title: Neurons and polysemanticity
+      sources: Geva2021 · Geva2022 · Meng2022a · Geva2023 · Gurnee2023b
+      status: planned
+  - number: 12
+    title: Attribution patching and circuit discovery
+    opening: approximate many patching experiments with gradients, to extract circuits from the result, and evaluate those circuits.
+    sources: Syed2023 · Kramar2024 · Hanna2024 · Conmy2023 · Mueller2025 · Meloux2025
+    sections:
+    - id: ai-attribution-patching
+      number: '12.1'
+      title: Attribution patching
+      sources: Syed2023 · Kramar2024 · Hanna2024 · Conmy2023 · Mueller2025 · Meloux2025
+      status: planned
+    - id: ai-edge-attribution-patching-with-integrated-gradients
+      number: '12.2'
+      title: Edge attribution patching with integrated gradients
+      sources: Syed2023 · Kramar2024 · Hanna2024 · Conmy2023 · Mueller2025 · Meloux2025
+      status: planned
+    - id: ai-automated-circuit-discovery-and-why-attribution-methods-replaced-it
+      number: '12.3'
+      title: Automated circuit discovery and why attribution methods replaced it
+      sources: Syed2023 · Kramar2024 · Hanna2024 · Conmy2023 · Mueller2025 · Meloux2025
+      status: planned
+    - id: ai-faithfulness-completeness-and-minimality
+      number: '12.4'
+      title: Faithfulness, completeness and minimality
+      sources: Syed2023 · Kramar2024 · Hanna2024 · Conmy2023 · Mueller2025 · Meloux2025
+      status: planned
+    - id: ai-circuit-benchmarks
+      number: '12.5'
+      title: Circuit benchmarks
+      sources: Syed2023 · Kramar2024 · Hanna2024 · Conmy2023 · Mueller2025 · Meloux2025
+      status: planned
+    - id: ai-variance-and-non-uniqueness-of-circuits
+      number: '12.6'
+      title: Variance and non-uniqueness of circuits
+      sources: Syed2023 · Kramar2024 · Hanna2024 · Conmy2023 · Mueller2025 · Meloux2025
+      status: planned
+  - number: 13
+    title: Causal abstraction
+    opening: state an interpretability claim as a causal abstraction, to test it with interchange interventions, and recognise when such tests mislead.
+    sources: Geiger2021 · Geiger2023a · Geiger2023b · Chan2022 · Makelov2023 · Sutter2025
+    sections:
+    - id: ai-interchange-interventions
+      number: '13.1'
+      title: Interchange interventions
+      sources: Geiger2021 · Geiger2023a · Geiger2023b · Chan2022 · Makelov2023 · Sutter2025
+      status: planned
+    - id: ai-causal-abstraction-as-a-definition-of-explanation
+      number: '13.2'
+      title: Causal abstraction as a definition of explanation
+      sources: Geiger2021 · Geiger2023a · Geiger2023b · Chan2022 · Makelov2023 · Sutter2025
+      status: planned
+    - id: ai-distributed-alignment-search
+      number: '13.3'
+      title: Distributed alignment search
+      sources: Geiger2021 · Geiger2023a · Geiger2023b · Chan2022 · Makelov2023 · Sutter2025
+      status: planned
+    - id: ai-causal-scrubbing
+      number: '13.4'
+      title: Causal scrubbing
+      sources: Geiger2021 · Geiger2023a · Geiger2023b · Chan2022 · Makelov2023 · Sutter2025
+      status: planned
+    - id: ai-illusions-in-subspace-interventions
+      number: '13.5'
+      title: Illusions in subspace interventions
+      sources: Geiger2021 · Geiger2023a · Geiger2023b · Chan2022 · Makelov2023 · Sutter2025
+      status: planned
+    - id: ai-the-non-linear-representation-dilemma
+      number: '13.6'
+      title: The non-linear representation dilemma
+      sources: Geiger2021 · Geiger2023a · Geiger2023b · Chan2022 · Makelov2023 · Sutter2025
+      status: planned
+- number: V
+  title: Representations
+  purpose: find, test and steer linear representations of concepts and explain why features are stored in superposition.
+  chapters:
+  - number: 14
+    title: The linear representation hypothesis
+    opening: find concept directions in activation space and test whether a concept is represented linearly.
+    sources: Mikolov2013 · Park2023a · Marks2023 · Engels2024a
+    sections:
+    - id: ai-word-vector-arithmetic
+      number: '14.1'
+      title: Word-vector arithmetic
+      sources: Mikolov2013 · Park2023a · Marks2023 · Engels2024a
+      status: planned
+    - id: ai-linear-representations-defined
+      number: '14.2'
+      title: Linear representations defined
+      sources: Mikolov2013 · Park2023a · Marks2023 · Engels2024a
+      status: planned
+    - id: ai-difference-in-means-directions
+      number: '14.3'
+      title: Difference-in-means directions
+      sources: Mikolov2013 · Park2023a · Marks2023 · Engels2024a
+      status: planned
+    - id: ai-the-geometry-of-truth
+      number: '14.4'
+      title: The geometry of truth
+      sources: Mikolov2013 · Park2023a · Marks2023 · Engels2024a
+      status: planned
+    - id: ai-features-that-are-not-linear
+      number: '14.5'
+      title: Features that are not linear
+      sources: Mikolov2013 · Park2023a · Marks2023 · Engels2024a
+      status: planned
+  - number: 15
+    title: Activation steering
+    opening: change model behaviour by adding, ablating or erasing directions in activation space and measure how reliable the change is.
+    sources: Turner2023 · Panickssery2023 · Li2023b · Zou2023a · Arditi2024 · Ravfogel2020 · Belrose2023b · Tan2024
+    sections:
+    - id: ai-steering-vectors-from-contrastive-pairs
+      number: '15.1'
+      title: Steering vectors from contrastive pairs
+      sources: Turner2023 · Panickssery2023 · Li2023b · Zou2023a · Arditi2024 · Ravfogel2020 · Belrose2023b · Tan2024
+      status: planned
+    - id: ai-inference-time-intervention
+      number: '15.2'
+      title: Inference-time intervention
+      sources: Turner2023 · Panickssery2023 · Li2023b · Zou2023a · Arditi2024 · Ravfogel2020 · Belrose2023b · Tan2024
+      status: planned
+    - id: ai-representation-engineering
+      number: '15.3'
+      title: Representation engineering
+      sources: Turner2023 · Panickssery2023 · Li2023b · Zou2023a · Arditi2024 · Ravfogel2020 · Belrose2023b · Tan2024
+      status: planned
+    - id: ai-the-refusal-direction-and-directional-ablation
+      number: '15.4'
+      title: The refusal direction and directional ablation
+      sources: Turner2023 · Panickssery2023 · Li2023b · Zou2023a · Arditi2024 · Ravfogel2020 · Belrose2023b · Tan2024
+      status: planned
+    - id: ai-concept-erasure-with-inlp-and-leace
+      number: '15.5'
+      title: Concept erasure with INLP and LEACE
+      sources: Turner2023 · Panickssery2023 · Li2023b · Zou2023a · Arditi2024 · Ravfogel2020 · Belrose2023b · Tan2024
+      status: planned
+    - id: ai-reliability-and-generalisation-of-steering
+      number: '15.6'
+      title: Reliability and generalisation of steering
+      sources: Turner2023 · Panickssery2023 · Li2023b · Zou2023a · Arditi2024 · Ravfogel2020 · Belrose2023b · Tan2024
+      status: planned
+  - number: 16
+    title: Superposition
+    opening: understand why networks represent more features than they have dimensions and predict from toy models when they do so.
+    sources: Olah2020 · Elhage2022a · Elhage2022b · Gurnee2023b · Olah2025a
+    sections:
+    - id: ai-polysemantic-neurons
+      number: '16.1'
+      title: Polysemantic neurons
+      sources: Olah2020 · Elhage2022a · Elhage2022b · Gurnee2023b · Olah2025a
+      status: planned
+    - id: ai-toy-models-of-superposition
+      number: '16.2'
+      title: Toy models of superposition
+      sources: Olah2020 · Elhage2022a · Elhage2022b · Gurnee2023b · Olah2025a
+      status: planned
+    - id: ai-sparsity-importance-and-phase-changes
+      number: '16.3'
+      title: Sparsity, importance and phase changes
+      sources: Olah2020 · Elhage2022a · Elhage2022b · Gurnee2023b · Olah2025a
+      status: planned
+    - id: ai-the-geometry-of-superposed-features
+      number: '16.4'
+      title: The geometry of superposed features
+      sources: Olah2020 · Elhage2022a · Elhage2022b · Gurnee2023b · Olah2025a
+      status: planned
+    - id: ai-computation-and-interference-in-superposition
+      number: '16.5'
+      title: Computation and interference in superposition
+      sources: Olah2020 · Elhage2022a · Elhage2022b · Gurnee2023b · Olah2025a
+      status: planned
+  - number: 17
+    title: World models and feature geometry
+    opening: test whether a sequence model represents the state of a world and recognise features that lie on curves and manifolds.
+    sources: Li2023a · Nanda2023b · Gurnee2023a · Gurnee2025 · Engels2024a
+    sections:
+    - id: ai-board-state-in-othello-gpt
+      number: '17.1'
+      title: Board state in Othello-GPT
+      sources: Li2023a · Nanda2023b · Gurnee2023a · Gurnee2025 · Engels2024a
+      status: planned
+    - id: ai-linear-and-non-linear-world-representations
+      number: '17.2'
+      title: Linear and non-linear world representations
+      sources: Li2023a · Nanda2023b · Gurnee2023a · Gurnee2025 · Engels2024a
+      status: planned
+    - id: ai-space-and-time-in-language-models
+      number: '17.3'
+      title: Space and time in language models
+      sources: Li2023a · Nanda2023b · Gurnee2023a · Gurnee2025 · Engels2024a
+      status: planned
+    - id: ai-feature-manifolds-and-counting
+      number: '17.4'
+      title: Feature manifolds and counting
+      sources: Li2023a · Nanda2023b · Gurnee2023a · Gurnee2025 · Engels2024a
+      status: planned
+    - id: ai-intervening-on-world-representations
+      number: '17.5'
+      title: Intervening on world representations
+      sources: Li2023a · Nanda2023b · Gurnee2023a · Gurnee2025 · Engels2024a
+      status: planned
+- number: VI
+  title: Dictionary learning and circuit tracing
+  purpose: train and evaluate sparse dictionaries, to judge when they beat simpler methods, and trace circuits through transcoder replacement models.
+  chapters:
+  - number: 18
+    title: Sparse autoencoders
+    opening: train a sparse autoencoder on a model's activations and choose among the current architectures.
+    sources: Sharkey2022 · Cunningham2023 · Bricken2023 · Gao2024 · Rajamanoharan2024 · Bussmann2024 · Bussmann2025 · Lieberum2024 · GoogleDeepMind2025a
+    sections:
+    - id: ai-dictionary-learning-on-activations
+      number: '18.1'
+      title: Dictionary learning on activations
+      sources: Sharkey2022 · Cunningham2023 · Bricken2023 · Gao2024 · Rajamanoharan2024 · Bussmann2024 · Bussmann2025 · Lieberum2024 · GoogleDeepMind2025a
+      status: planned
+    - id: ai-l1-sparse-autoencoders-and-shrinkage
+      number: '18.2'
+      title: L1 sparse autoencoders and shrinkage
+      sources: Sharkey2022 · Cunningham2023 · Bricken2023 · Gao2024 · Rajamanoharan2024 · Bussmann2024 · Bussmann2025 · Lieberum2024 · GoogleDeepMind2025a
+      status: planned
+    - id: ai-topk-batchtopk-and-jumprelu-autoencoders
+      number: '18.3'
+      title: TopK, BatchTopK and JumpReLU autoencoders
+      sources: Sharkey2022 · Cunningham2023 · Bricken2023 · Gao2024 · Rajamanoharan2024 · Bussmann2024 · Bussmann2025 · Lieberum2024 · GoogleDeepMind2025a
+      status: planned
+    - id: ai-matryoshka-sparse-autoencoders
+      number: '18.4'
+      title: Matryoshka sparse autoencoders
+      sources: Sharkey2022 · Cunningham2023 · Bricken2023 · Gao2024 · Rajamanoharan2024 · Bussmann2024 · Bussmann2025 · Lieberum2024 · GoogleDeepMind2025a
+      status: planned
+    - id: ai-training-practice-dead-latents-and-scaling-laws
+      number: '18.5'
+      title: Training practice, dead latents and scaling laws
+      sources: Sharkey2022 · Cunningham2023 · Bricken2023 · Gao2024 · Rajamanoharan2024 · Bussmann2024 · Bussmann2025 · Lieberum2024 · GoogleDeepMind2025a
+      status: planned
+    - id: ai-open-dictionary-suites
+      number: '18.6'
+      title: Open dictionary suites
+      sources: Sharkey2022 · Cunningham2023 · Bricken2023 · Gao2024 · Rajamanoharan2024 · Bussmann2024 · Bussmann2025 · Lieberum2024 · GoogleDeepMind2025a
+      status: planned
+  - number: 19
+    title: Interpreting dictionary features
+    opening: label dictionary features, to score the labels automatically, and recognise the failure modes of feature explanations.
+    sources: Bricken2023 · Bills2023 · Templeton2024 · Paulo2024 · Chanin2024 · Heap2025
+    sections:
+    - id: ai-maximum-activating-examples-and-feature-dashboards
+      number: '19.1'
+      title: Maximum-activating examples and feature dashboards
+      sources: Bricken2023 · Bills2023 · Templeton2024 · Paulo2024 · Chanin2024 · Heap2025
+      status: planned
+    - id: ai-automated-interpretability-and-explanation-scoring
+      number: '19.2'
+      title: Automated interpretability and explanation scoring
+      sources: Bricken2023 · Bills2023 · Templeton2024 · Paulo2024 · Chanin2024 · Heap2025
+      status: planned
+    - id: ai-features-at-scale-and-feature-steering
+      number: '19.3'
+      title: Features at scale and feature steering
+      sources: Bricken2023 · Bills2023 · Templeton2024 · Paulo2024 · Chanin2024 · Heap2025
+      status: planned
+    - id: ai-feature-splitting-and-absorption
+      number: '19.4'
+      title: Feature splitting and absorption
+      sources: Bricken2023 · Bills2023 · Templeton2024 · Paulo2024 · Chanin2024 · Heap2025
+      status: planned
+    - id: ai-random-network-baselines-for-explanations
+      number: '19.5'
+      title: Random-network baselines for explanations
+      sources: Bricken2023 · Bills2023 · Templeton2024 · Paulo2024 · Chanin2024 · Heap2025
+      status: planned
+  - number: 20
+    title: Evaluating sparse autoencoders
+    opening: evaluate sparse autoencoders on proxy metrics and downstream tasks and weigh the 2025 evidence that they often lose to simple baselines.
+    sources: Karvonen2025a · Engels2024b · Paulo2025a · Leask2025 · Wu2025 · Kantamneni2025 · Smith2025 · Peng2025 · Chanin2026 · Nanda2025b
+    sections:
+    - id: ai-proxy-metrics-and-saebench
+      number: '20.1'
+      title: Proxy metrics and SAEBench
+      sources: Karvonen2025a · Engels2024b · Paulo2025a · Leask2025 · Wu2025 · Kantamneni2025 · Smith2025 · Peng2025 · Chanin2026 · Nanda2025b
+      status: planned
+    - id: ai-reconstruction-error-and-dark-matter
+      number: '20.2'
+      title: Reconstruction error and dark matter
+      sources: Karvonen2025a · Engels2024b · Paulo2025a · Leask2025 · Wu2025 · Kantamneni2025 · Smith2025 · Peng2025 · Chanin2026 · Nanda2025b
+      status: planned
+    - id: ai-seed-instability-and-canonical-units
+      number: '20.3'
+      title: Seed instability and canonical units
+      sources: Karvonen2025a · Engels2024b · Paulo2025a · Leask2025 · Wu2025 · Kantamneni2025 · Smith2025 · Peng2025 · Chanin2026 · Nanda2025b
+      status: planned
+    - id: ai-sparse-autoencoders-against-probes-prompting-and-steering
+      number: '20.4'
+      title: Sparse autoencoders against probes, prompting and steering
+      sources: Karvonen2025a · Engels2024b · Paulo2025a · Leask2025 · Wu2025 · Kantamneni2025 · Smith2025 · Peng2025 · Chanin2026 · Nanda2025b
+      status: planned
+    - id: ai-discovery-and-intervention-as-different-uses
+      number: '20.5'
+      title: Discovery and intervention as different uses
+      sources: Karvonen2025a · Engels2024b · Paulo2025a · Leask2025 · Wu2025 · Kantamneni2025 · Smith2025 · Peng2025 · Chanin2026 · Nanda2025b
+      status: planned
+    - id: ai-reliability-of-autoencoder-benchmarks
+      number: '20.6'
+      title: Reliability of autoencoder benchmarks
+      sources: Karvonen2025a · Engels2024b · Paulo2025a · Leask2025 · Wu2025 · Kantamneni2025 · Smith2025 · Peng2025 · Chanin2026 · Nanda2025b
+      status: planned
+  - number: 21
+    title: Transcoders and replacement models
+    opening: replace a model's MLPs with sparse transcoders and measure how faithfully the replacement reproduces the model.
+    sources: Dunefsky2024 · Paulo2025b · Ameisen2025 · Olah2025b
+    sections:
+    - id: ai-transcoders
+      number: '21.1'
+      title: Transcoders
+      sources: Dunefsky2024 · Paulo2025b · Ameisen2025 · Olah2025b
+      status: planned
+    - id: ai-skip-transcoders
+      number: '21.2'
+      title: Skip transcoders
+      sources: Dunefsky2024 · Paulo2025b · Ameisen2025 · Olah2025b
+      status: planned
+    - id: ai-cross-layer-transcoders
+      number: '21.3'
+      title: Cross-layer transcoders
+      sources: Dunefsky2024 · Paulo2025b · Ameisen2025 · Olah2025b
+      status: planned
+    - id: ai-replacement-models-and-local-replacement-models
+      number: '21.4'
+      title: Replacement models and local replacement models
+      sources: Dunefsky2024 · Paulo2025b · Ameisen2025 · Olah2025b
+      status: planned
+    - id: ai-error-nodes-and-unfaithful-replacements
+      number: '21.5'
+      title: Error nodes and unfaithful replacements
+      sources: Dunefsky2024 · Paulo2025b · Ameisen2025 · Olah2025b
+      status: planned
+  - number: 22
+    title: Attribution graphs
+    opening: build, prune and validate an attribution graph for a single prompt and read a mechanism from it.
+    sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+    sections:
+    - id: ai-sparse-feature-circuits
+      number: '22.1'
+      title: Sparse feature circuits
+      sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+      status: planned
+    - id: ai-building-an-attribution-graph
+      number: '22.2'
+      title: Building an attribution graph
+      sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+      status: planned
+    - id: ai-pruning-and-supernodes
+      number: '22.3'
+      title: Pruning and supernodes
+      sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+      status: planned
+    - id: ai-validating-graphs-with-interventions
+      number: '22.4'
+      title: Validating graphs with interventions
+      sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+      status: planned
+    - id: ai-attention-and-qk-attribution
+      number: '22.5'
+      title: Attention and QK attribution
+      sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+      status: planned
+    - id: ai-multi-step-reasoning-planning-and-arithmetic-in-attribution-graphs
+      number: '22.6'
+      title: Multi-step reasoning, planning and arithmetic in attribution graphs
+      sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+      status: planned
+    - id: ai-attribution-graphs-with-circuit-tracer-and-neuronpedia
+      number: '22.7'
+      title: Attribution graphs with circuit-tracer and Neuronpedia
+      sources: Marks2024 · Ameisen2025 · Lindsey2025a · Kamath2025 · Anthropic2025b
+      status: planned
+- number: VII
+  title: Monitoring and comparing models through their internals
+  purpose: monitor models with probes, to explain activations in natural language, to compare models by their internal differences, and validate any such result.
+  chapters:
+  - number: 23
+    title: Probes and activation monitors
+    opening: build activation probes that monitor a deployed model and test them against distribution shift and adaptive attack.
+    sources: GoldowskyDill2025 · Smith2025 · Kramar2026 · Bailey2024
+    sections:
+    - id: ai-probes-as-monitors
+      number: '23.1'
+      title: Probes as monitors
+      sources: GoldowskyDill2025 · Smith2025 · Kramar2026 · Bailey2024
+      status: planned
+    - id: ai-deception-probes
+      number: '23.2'
+      title: Deception probes
+      sources: GoldowskyDill2025 · Smith2025 · Kramar2026 · Bailey2024
+      status: planned
+    - id: ai-dense-probes-and-autoencoder-probes
+      number: '23.3'
+      title: Dense probes and autoencoder probes
+      sources: GoldowskyDill2025 · Smith2025 · Kramar2026 · Bailey2024
+      status: planned
+    - id: ai-long-context-cascades-and-production-probes
+      number: '23.4'
+      title: Long context, cascades and production probes
+      sources: GoldowskyDill2025 · Smith2025 · Kramar2026 · Bailey2024
+      status: planned
+    - id: ai-obfuscated-activations-and-adaptive-attacks-on-probes
+      number: '23.5'
+      title: Obfuscated activations and adaptive attacks on probes
+      sources: GoldowskyDill2025 · Smith2025 · Kramar2026 · Bailey2024
+      status: planned
+  - number: 24
+    title: Explaining activations in natural language
+    opening: have language models describe activations in words and test whether the descriptions are true.
+    sources: Ghandeharioun2024 · Chen2024 · Pan2024 · Karvonen2025b · FraserTaliente2026 · Karvonen2026
+    sections:
+    - id: ai-patching-activations-into-a-models-own-context
+      number: '24.1'
+      title: Patching activations into a model's own context
+      sources: Ghandeharioun2024 · Chen2024 · Pan2024 · Karvonen2025b · FraserTaliente2026 · Karvonen2026
+      status: planned
+    - id: ai-decoders-trained-to-answer-questions-about-activations
+      number: '24.2'
+      title: Decoders trained to answer questions about activations
+      sources: Ghandeharioun2024 · Chen2024 · Pan2024 · Karvonen2025b · FraserTaliente2026 · Karvonen2026
+      status: planned
+    - id: ai-activation-oracles
+      number: '24.3'
+      title: Activation oracles
+      sources: Ghandeharioun2024 · Chen2024 · Pan2024 · Karvonen2025b · FraserTaliente2026 · Karvonen2026
+      status: planned
+    - id: ai-natural-language-autoencoders
+      number: '24.4'
+      title: Natural language autoencoders
+      sources: Ghandeharioun2024 · Chen2024 · Pan2024 · Karvonen2025b · FraserTaliente2026 · Karvonen2026
+      status: planned
+    - id: ai-confabulation-and-counterfactual-tests-of-explanations
+      number: '24.5'
+      title: Confabulation and counterfactual tests of explanations
+      sources: Ghandeharioun2024 · Chen2024 · Pan2024 · Karvonen2025b · FraserTaliente2026 · Karvonen2026
+      status: planned
+  - number: 25
+    title: Model diffing
+    opening: find what fine-tuning changed in a model by comparing the activations, dictionaries and outputs of the base and fine-tuned models.
+    sources: Lindsey2024 · Minder2025a · Minder2025b · Kempf2026 · Jiralerspong2026
+    sections:
+    - id: ai-weight-differences-and-activation-differences
+      number: '25.1'
+      title: Weight differences and activation differences
+      sources: Lindsey2024 · Minder2025a · Minder2025b · Kempf2026 · Jiralerspong2026
+      status: planned
+    - id: ai-crosscoders
+      number: '25.2'
+      title: Crosscoders
+      sources: Lindsey2024 · Minder2025a · Minder2025b · Kempf2026 · Jiralerspong2026
+      status: planned
+    - id: ai-sparsity-artifacts-in-crosscoders
+      number: '25.3'
+      title: Sparsity artifacts in crosscoders
+      sources: Lindsey2024 · Minder2025a · Minder2025b · Kempf2026 · Jiralerspong2026
+      status: planned
+    - id: ai-reading-narrow-fine-tuning-from-activation-differences
+      number: '25.4'
+      title: Reading narrow fine-tuning from activation differences
+      sources: Lindsey2024 · Minder2025a · Minder2025b · Kempf2026 · Jiralerspong2026
+      status: planned
+    - id: ai-simple-baselines-with-per-token-kl-and-model-written-summaries
+      number: '25.5'
+      title: Simple baselines with per-token KL and model-written summaries
+      sources: Lindsey2024 · Minder2025a · Minder2025b · Kempf2026 · Jiralerspong2026
+      status: planned
+    - id: ai-diffing-agents
+      number: '25.6'
+      title: Diffing agents
+      sources: Lindsey2024 · Minder2025a · Minder2025b · Kempf2026 · Jiralerspong2026
+      status: planned
+  - number: 26
+    title: Validating interpretability results
+    opening: defend an interpretability claim with baselines, controls, interventions and counterfactual tests.
+    sources: Nanda2025b · Sharkey2025 · Heap2025 · Makelov2023 · Karvonen2026 · Mueller2025 · Karvonen2025a
+    sections:
+    - id: ai-simple-baselines-first
+      number: '26.1'
+      title: Simple baselines first
+      sources: Nanda2025b · Sharkey2025 · Heap2025 · Makelov2023 · Karvonen2026 · Mueller2025 · Karvonen2025a
+      status: planned
+    - id: ai-proxy-tasks-and-downstream-evaluation
+      number: '26.2'
+      title: Proxy tasks and downstream evaluation
+      sources: Nanda2025b · Sharkey2025 · Heap2025 · Makelov2023 · Karvonen2026 · Mueller2025 · Karvonen2025a
+      status: planned
+    - id: ai-random-initialisation-shuffled-weight-and-seed-controls
+      number: '26.3'
+      title: Random-initialisation, shuffled-weight and seed controls
+      sources: Nanda2025b · Sharkey2025 · Heap2025 · Makelov2023 · Karvonen2026 · Mueller2025 · Karvonen2025a
+      status: planned
+    - id: ai-a-catalogue-of-interpretability-illusions
+      number: '26.4'
+      title: A catalogue of interpretability illusions
+      sources: Nanda2025b · Sharkey2025 · Heap2025 · Makelov2023 · Karvonen2026 · Mueller2025 · Karvonen2025a
+      status: planned
+    - id: ai-counterfactual-tests-of-explanations
+      number: '26.5'
+      title: Counterfactual tests of explanations
+      sources: Nanda2025b · Sharkey2025 · Heap2025 · Makelov2023 · Karvonen2026 · Mueller2025 · Karvonen2025a
+      status: planned
+    - id: ai-benchmarks-for-interpretability-methods
+      number: '26.6'
+      title: Benchmarks for interpretability methods
+      sources: Nanda2025b · Sharkey2025 · Heap2025 · Makelov2023 · Karvonen2026 · Mueller2025 · Karvonen2025a
+      status: planned
+- number: VIII
+  title: Verbalizable representations
+  purpose: read the representations that a model can report in words with the Jacobian lens and evaluate the claim that these form a global workspace.
+  chapters:
+  - number: 27
+    title: The Jacobian lens
+    opening: fit a Jacobian lens to a model and decompose its activations into sparse combinations of verbalizable directions.
+    sources: Hernandez2023 · Belrose2023a · Gurnee2026 · Anthropic2026d · Ayonrinde2026 · Ostrow2026
+    sections:
+    - id: ai-linear-approximations-of-later-computation
+      number: '27.1'
+      title: Linear approximations of later computation
+      sources: Hernandez2023 · Belrose2023a · Gurnee2026 · Anthropic2026d · Ayonrinde2026 · Ostrow2026
+      status: planned
+    - id: ai-averaged-jacobians-from-a-layer-to-the-output
+      number: '27.2'
+      title: Averaged Jacobians from a layer to the output
+      sources: Hernandez2023 · Belrose2023a · Gurnee2026 · Anthropic2026d · Ayonrinde2026 · Ostrow2026
+      status: planned
+    - id: ai-the-jacobian-lens-compared-with-the-logit-lens-and-the-tuned-lens
+      number: '27.3'
+      title: The Jacobian lens compared with the logit lens and the tuned lens
+      sources: Hernandez2023 · Belrose2023a · Gurnee2026 · Anthropic2026d · Ayonrinde2026 · Ostrow2026
+      status: planned
+    - id: ai-jacobian-lens-vectors-and-the-j-space
+      number: '27.4'
+      title: Jacobian-lens vectors and the J-space
+      sources: Hernandez2023 · Belrose2023a · Gurnee2026 · Anthropic2026d · Ayonrinde2026 · Ostrow2026
+      status: planned
+    - id: ai-sparse-decomposition-by-gradient-pursuit
+      number: '27.5'
+      title: Sparse decomposition by gradient pursuit
+      sources: Hernandez2023 · Belrose2023a · Gurnee2026 · Anthropic2026d · Ayonrinde2026 · Ostrow2026
+      status: planned
+    - id: ai-extensions-and-theory-of-the-lens
+      number: '27.6'
+      title: Extensions and theory of the lens
+      sources: Hernandez2023 · Belrose2023a · Gurnee2026 · Anthropic2026d · Ayonrinde2026 · Ostrow2026
+      status: planned
+  - number: 28
+    title: The global workspace hypothesis
+    opening: understand global workspace theory and test each property that the 2026 workspace paper attributes to the J-space.
+    sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+    sections:
+    - id: ai-global-workspace-theory-in-cognitive-science
+      number: '28.1'
+      title: Global workspace theory in cognitive science
+      sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+      status: planned
+    - id: ai-verbal-report-and-coordinate-swaps
+      number: '28.2'
+      title: Verbal report and coordinate swaps
+      sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+      status: planned
+    - id: ai-directed-modulation-of-the-workspace
+      number: '28.3'
+      title: Directed modulation of the workspace
+      sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+      status: planned
+    - id: ai-workspace-ablation-and-multi-step-reasoning
+      number: '28.4'
+      title: Workspace ablation and multi-step reasoning
+      sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+      status: planned
+    - id: ai-depth-capacity-and-selectivity-of-the-workspace
+      number: '28.5'
+      title: Depth, capacity and selectivity of the workspace
+      sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+      status: planned
+    - id: ai-the-workspace-from-pretrained-model-to-assistant
+      number: '28.6'
+      title: The workspace from pretrained model to assistant
+      sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+      status: planned
+    - id: ai-tests-on-looped-and-recurrent-models
+      number: '28.7'
+      title: Tests on looped and recurrent models
+      sources: Baars1988 · Mashour2020 · Gurnee2026 · Wang2026
+      status: planned
+  - number: 29
+    title: Introspection
+    opening: understand how introspection in language models is tested and how to separate genuine self-report from confabulation.
+    sources: Binder2024 · Betley2025b · Lindsey2025b · Gurnee2026
+    sections:
+    - id: ai-learned-self-knowledge-and-self-prediction
+      number: '29.1'
+      title: Learned self-knowledge and self-prediction
+      sources: Binder2024 · Betley2025b · Lindsey2025b · Gurnee2026
+      status: planned
+    - id: ai-concept-injection
+      number: '29.2'
+      title: Concept injection
+      sources: Binder2024 · Betley2025b · Lindsey2025b · Gurnee2026
+      status: planned
+    - id: ai-detecting-injected-thoughts
+      number: '29.3'
+      title: Detecting injected thoughts
+      sources: Binder2024 · Betley2025b · Lindsey2025b · Gurnee2026
+      status: planned
+    - id: ai-telling-prefilled-outputs-from-intended-ones
+      number: '29.4'
+      title: Telling prefilled outputs from intended ones
+      sources: Binder2024 · Betley2025b · Lindsey2025b · Gurnee2026
+      status: planned
+    - id: ai-intentional-control-of-internal-states
+      number: '29.5'
+      title: Intentional control of internal states
+      sources: Binder2024 · Betley2025b · Lindsey2025b · Gurnee2026
+      status: planned
+    - id: ai-reliability-and-confabulation-in-self-report
+      number: '29.6'
+      title: Reliability and confabulation in self-report
+      sources: Binder2024 · Betley2025b · Lindsey2025b · Gurnee2026
+      status: planned
+- number: IX
+  title: Training dynamics and data
+  purpose: study how mechanisms form during training and trace a model's behaviour back to its training data.
+  chapters:
+  - number: 30
+    title: Grokking and phase transitions
+    opening: reverse-engineer an algorithm learned by a small network and track its formation with progress measures.
+    sources: Power2022 · Nanda2023a · Zhong2023 · Olsson2022
+    sections:
+    - id: ai-grokking-on-modular-arithmetic
+      number: '30.1'
+      title: Grokking on modular arithmetic
+      sources: Power2022 · Nanda2023a · Zhong2023 · Olsson2022
+      status: planned
+    - id: ai-the-fourier-multiplication-algorithm
+      number: '30.2'
+      title: The Fourier multiplication algorithm
+      sources: Power2022 · Nanda2023a · Zhong2023 · Olsson2022
+      status: planned
+    - id: ai-progress-measures
+      number: '30.3'
+      title: Progress measures
+      sources: Power2022 · Nanda2023a · Zhong2023 · Olsson2022
+      status: planned
+    - id: ai-different-algorithms-for-the-same-task
+      number: '30.4'
+      title: Different algorithms for the same task
+      sources: Power2022 · Nanda2023a · Zhong2023 · Olsson2022
+      status: planned
+    - id: ai-phase-changes-in-language-models
+      number: '30.5'
+      title: Phase changes in language models
+      sources: Power2022 · Nanda2023a · Zhong2023 · Olsson2022
+      status: planned
+  - number: 31
+    title: Singular learning theory and developmental interpretability
+    opening: estimate the local learning coefficient and use it to detect developmental stages during training.
+    sources: Watanabe2009 · Lau2023 · Furman2024 · Hoogland2024 · Wang2024 · Baker2025b
+    sections:
+    - id: ai-singular-models-and-degenerate-loss-landscapes
+      number: '31.1'
+      title: Singular models and degenerate loss landscapes
+      sources: Watanabe2009 · Lau2023 · Furman2024 · Hoogland2024 · Wang2024 · Baker2025b
+      status: planned
+    - id: ai-the-learning-coefficient
+      number: '31.2'
+      title: The learning coefficient
+      sources: Watanabe2009 · Lau2023 · Furman2024 · Hoogland2024 · Wang2024 · Baker2025b
+      status: planned
+    - id: ai-estimating-the-local-learning-coefficient-with-sgld
+      number: '31.3'
+      title: Estimating the local learning coefficient with SGLD
+      sources: Watanabe2009 · Lau2023 · Furman2024 · Hoogland2024 · Wang2024 · Baker2025b
+      status: planned
+    - id: ai-stagewise-development-in-transformers
+      number: '31.4'
+      title: Stagewise development in transformers
+      sources: Watanabe2009 · Lau2023 · Furman2024 · Hoogland2024 · Wang2024 · Baker2025b
+      status: planned
+    - id: ai-refined-learning-coefficients-and-susceptibilities
+      number: '31.5'
+      title: Refined learning coefficients and susceptibilities
+      sources: Watanabe2009 · Lau2023 · Furman2024 · Hoogland2024 · Wang2024 · Baker2025b
+      status: planned
+  - number: 32
+    title: Training-data attribution
+    opening: estimate which training examples caused a behaviour and test whether the estimate is right.
+    sources: Koh2017 · Grosse2023 · Park2023b · Bae2024 · Li2024b · Liu2025c
+    sections:
+    - id: ai-leave-one-out-retraining-and-influence-functions
+      number: '32.1'
+      title: Leave-one-out retraining and influence functions
+      sources: Koh2017 · Grosse2023 · Park2023b · Bae2024 · Li2024b · Liu2025c
+      status: planned
+    - id: ai-hessian-approximations-with-ek-fac
+      number: '32.2'
+      title: Hessian approximations with EK-FAC
+      sources: Koh2017 · Grosse2023 · Park2023b · Bae2024 · Li2024b · Liu2025c
+      status: planned
+    - id: ai-trak-and-gradient-projection
+      number: '32.3'
+      title: TRAK and gradient projection
+      sources: Koh2017 · Grosse2023 · Park2023b · Bae2024 · Li2024b · Liu2025c
+      status: planned
+    - id: ai-unrolled-differentiation
+      number: '32.4'
+      title: Unrolled differentiation
+      sources: Koh2017 · Grosse2023 · Park2023b · Bae2024 · Li2024b · Liu2025c
+      status: planned
+    - id: ai-evaluating-attribution-methods
+      number: '32.5'
+      title: Evaluating attribution methods
+      sources: Koh2017 · Grosse2023 · Park2023b · Bae2024 · Li2024b · Liu2025c
+      status: planned
+    - id: ai-tracing-outputs-to-pretraining-data-at-scale
+      number: '32.6'
+      title: Tracing outputs to pretraining data at scale
+      sources: Koh2017 · Grosse2023 · Park2023b · Bae2024 · Li2024b · Liu2025c
+      status: planned
+- number: X
+  title: Post-training
+  purpose: understand how language models are trained to follow preferences and principles and implement the core post-training algorithms at small scale.
+  chapters:
+  - number: 33
+    title: Policy gradient methods
+    opening: derive and implement policy-gradient reinforcement learning up to proximal policy optimisation.
+    sources: Sutton2018 · Williams1992 · Schulman2015 · Schulman2017 · Achiam2018
+    sections:
+    - id: ai-markov-decision-processes-and-returns
+      number: '33.1'
+      title: Markov decision processes and returns
+      sources: Sutton2018 · Williams1992 · Schulman2015 · Schulman2017 · Achiam2018
+      status: planned
+    - id: ai-reinforce
+      number: '33.2'
+      title: REINFORCE
+      sources: Sutton2018 · Williams1992 · Schulman2015 · Schulman2017 · Achiam2018
+      status: planned
+    - id: ai-baselines-advantages-and-generalised-advantage-estimation
+      number: '33.3'
+      title: Baselines, advantages and generalised advantage estimation
+      sources: Sutton2018 · Williams1992 · Schulman2015 · Schulman2017 · Achiam2018
+      status: planned
+    - id: ai-proximal-policy-optimisation
+      number: '33.4'
+      title: Proximal policy optimisation
+      sources: Sutton2018 · Williams1992 · Schulman2015 · Schulman2017 · Achiam2018
+      status: planned
+    - id: ai-kl-regularised-reinforcement-learning-for-language-models
+      number: '33.5'
+      title: KL-regularised reinforcement learning for language models
+      sources: Sutton2018 · Williams1992 · Schulman2015 · Schulman2017 · Achiam2018
+      status: planned
+  - number: 34
+    title: Reward models from preferences
+    opening: train a reward model from pairwise preferences and use it in reinforcement learning from human feedback.
+    sources: Bradley1952 · Christiano2017 · Stiennon2020 · Ouyang2022 · Bai2022a · Lambert2024a · Malik2025 · Gao2022 · Casper2023
+    sections:
+    - id: ai-the-bradleyterry-model
+      number: '34.1'
+      title: "The Bradley–Terry model"
+      sources: Bradley1952 · Christiano2017 · Stiennon2020 · Ouyang2022 · Bai2022a · Lambert2024a · Malik2025 · Gao2022 · Casper2023
+      status: planned
+    - id: ai-training-a-reward-model
+      number: '34.2'
+      title: Training a reward model
+      sources: Bradley1952 · Christiano2017 · Stiennon2020 · Ouyang2022 · Bai2022a · Lambert2024a · Malik2025 · Gao2022 · Casper2023
+      status: planned
+    - id: ai-the-rlhf-pipeline
+      number: '34.3'
+      title: The RLHF pipeline
+      sources: Bradley1952 · Christiano2017 · Stiennon2020 · Ouyang2022 · Bai2022a · Lambert2024a · Malik2025 · Gao2022 · Casper2023
+      status: planned
+    - id: ai-evaluating-reward-models
+      number: '34.4'
+      title: Evaluating reward models
+      sources: Bradley1952 · Christiano2017 · Stiennon2020 · Ouyang2022 · Bai2022a · Lambert2024a · Malik2025 · Gao2022 · Casper2023
+      status: planned
+    - id: ai-reward-model-overoptimisation
+      number: '34.5'
+      title: Reward model overoptimisation
+      sources: Bradley1952 · Christiano2017 · Stiennon2020 · Ouyang2022 · Bai2022a · Lambert2024a · Malik2025 · Gao2022 · Casper2023
+      status: planned
+    - id: ai-limits-of-human-feedback
+      number: '34.6'
+      title: Limits of human feedback
+      sources: Bradley1952 · Christiano2017 · Stiennon2020 · Ouyang2022 · Bai2022a · Lambert2024a · Malik2025 · Gao2022 · Casper2023
+      status: planned
+  - number: 35
+    title: Direct preference optimisation
+    opening: derive direct preference optimisation from the RLHF objective and compare it with its variants and with simple on-policy baselines.
+    sources: Rafailov2023 · Ethayarajh2024 · Meng2024 · Ahmadian2024 · Lambert2025
+    sections:
+    - id: ai-from-the-kl-regularised-objective-to-dpo
+      number: '35.1'
+      title: From the KL-regularised objective to DPO
+      sources: Rafailov2023 · Ethayarajh2024 · Meng2024 · Ahmadian2024 · Lambert2025
+      status: planned
+    - id: ai-implementing-dpo
+      number: '35.2'
+      title: Implementing DPO
+      sources: Rafailov2023 · Ethayarajh2024 · Meng2024 · Ahmadian2024 · Lambert2025
+      status: planned
+    - id: ai-kto-and-simpo
+      number: '35.3'
+      title: KTO and SimPO
+      sources: Rafailov2023 · Ethayarajh2024 · Meng2024 · Ahmadian2024 · Lambert2025
+      status: planned
+    - id: ai-reinforce-and-rloo-as-baselines
+      number: '35.4'
+      title: REINFORCE and RLOO as baselines
+      sources: Rafailov2023 · Ethayarajh2024 · Meng2024 · Ahmadian2024 · Lambert2025
+      status: planned
+    - id: ai-choosing-a-preference-method
+      number: '35.5'
+      title: Choosing a preference method
+      sources: Rafailov2023 · Ethayarajh2024 · Meng2024 · Ahmadian2024 · Lambert2025
+      status: planned
+  - number: 36
+    title: AI feedback and constitutional training
+    opening: train models from written principles and AI-generated feedback and read a model specification as a training target.
+    sources: Bai2022b · Lee2023 · Anthropic2026a · OpenAI2026 · Guan2024 · Maiya2025
+    sections:
+    - id: ai-critique-and-revision
+      number: '36.1'
+      title: Critique and revision
+      sources: Bai2022b · Lee2023 · Anthropic2026a · OpenAI2026 · Guan2024 · Maiya2025
+      status: planned
+    - id: ai-reinforcement-learning-from-ai-feedback
+      number: '36.2'
+      title: Reinforcement learning from AI feedback
+      sources: Bai2022b · Lee2023 · Anthropic2026a · OpenAI2026 · Guan2024 · Maiya2025
+      status: planned
+    - id: ai-constitutions-and-model-specifications
+      number: '36.3'
+      title: Constitutions and model specifications
+      sources: Bai2022b · Lee2023 · Anthropic2026a · OpenAI2026 · Guan2024 · Maiya2025
+      status: planned
+    - id: ai-deliberative-alignment
+      number: '36.4'
+      title: Deliberative alignment
+      sources: Bai2022b · Lee2023 · Anthropic2026a · OpenAI2026 · Guan2024 · Maiya2025
+      status: planned
+    - id: ai-character-training
+      number: '36.5'
+      title: Character training
+      sources: Bai2022b · Lee2023 · Anthropic2026a · OpenAI2026 · Guan2024 · Maiya2025
+      status: planned
+  - number: 37
+    title: Reinforcement learning with verifiable rewards
+    opening: train reasoning behaviour with verifiable rewards and judge what such training adds to a base model.
+    sources: Lightman2023 · Shao2024 · DeepSeekAI2025 · Liu2025a · Yu2025 · Zheng2025 · Yue2025 · Liu2025b · Lambert2024b · OlmoTeam2025
+    sections:
+    - id: ai-verifiable-rewards-outcome-supervision-and-process-supervision
+      number: '37.1'
+      title: Verifiable rewards, outcome supervision and process supervision
+      sources: Lightman2023 · Shao2024 · DeepSeekAI2025 · Liu2025a · Yu2025 · Zheng2025 · Yue2025 · Liu2025b · Lambert2024b · OlmoTeam2025
+      status: planned
+    - id: ai-group-relative-policy-optimisation
+      number: '37.2'
+      title: Group relative policy optimisation
+      sources: Lightman2023 · Shao2024 · DeepSeekAI2025 · Liu2025a · Yu2025 · Zheng2025 · Yue2025 · Liu2025b · Lambert2024b · OlmoTeam2025
+      status: planned
+    - id: ai-length-and-normalisation-biases-and-their-fixes
+      number: '37.3'
+      title: Length and normalisation biases and their fixes
+      sources: Lightman2023 · Shao2024 · DeepSeekAI2025 · Liu2025a · Yu2025 · Zheng2025 · Yue2025 · Liu2025b · Lambert2024b · OlmoTeam2025
+      status: planned
+    - id: ai-sequence-level-policy-optimisation-and-other-variants
+      number: '37.4'
+      title: Sequence-level policy optimisation and other variants
+      sources: Lightman2023 · Shao2024 · DeepSeekAI2025 · Liu2025a · Yu2025 · Zheng2025 · Yue2025 · Liu2025b · Lambert2024b · OlmoTeam2025
+      status: planned
+    - id: ai-sharpening-existing-ability-and-gaining-new-ability
+      number: '37.5'
+      title: Sharpening existing ability and gaining new ability
+      sources: Lightman2023 · Shao2024 · DeepSeekAI2025 · Liu2025a · Yu2025 · Zheng2025 · Yue2025 · Liu2025b · Lambert2024b · OlmoTeam2025
+      status: planned
+    - id: ai-open-post-training-recipes
+      number: '37.6'
+      title: Open post-training recipes
+      sources: Lightman2023 · Shao2024 · DeepSeekAI2025 · Liu2025a · Yu2025 · Zheng2025 · Yue2025 · Liu2025b · Lambert2024b · OlmoTeam2025
+      status: planned
+- number: XI
+  title: Evaluation
+  purpose: design, run and analyse evaluations of model capabilities and propensities with sound statistics.
+  chapters:
+  - number: 38
+    title: Statistics for evaluations
+    opening: report an evaluation score as an estimate with honest uncertainty and compare models with adequate power.
+    sources: Miller2024 · Biderman2024b · METR2026a · Sander2025 · Wang2025c
+    sections:
+    - id: ai-an-evaluation-score-as-an-estimator
+      number: '38.1'
+      title: An evaluation score as an estimator
+      sources: Miller2024 · Biderman2024b · METR2026a · Sander2025 · Wang2025c
+      status: planned
+    - id: ai-standard-errors-and-clustered-questions
+      number: '38.2'
+      title: Standard errors and clustered questions
+      sources: Miller2024 · Biderman2024b · METR2026a · Sander2025 · Wang2025c
+      status: planned
+    - id: ai-paired-comparisons-and-statistical-power
+      number: '38.3'
+      title: Paired comparisons and statistical power
+      sources: Miller2024 · Biderman2024b · METR2026a · Sander2025 · Wang2025c
+      status: planned
+    - id: ai-variance-from-sampling-seeds-and-scaffolds
+      number: '38.4'
+      title: Variance from sampling, seeds and scaffolds
+      sources: Miller2024 · Biderman2024b · METR2026a · Sander2025 · Wang2025c
+      status: planned
+    - id: ai-benchmark-contamination
+      number: '38.5'
+      title: Benchmark contamination
+      sources: Miller2024 · Biderman2024b · METR2026a · Sander2025 · Wang2025c
+      status: planned
+  - number: 39
+    title: Evaluation harnesses and agentic evaluations
+    opening: build evaluations as code, including agentic tasks in sandboxes and model-graded scoring.
+    sources: UKAISI2024 · Perez2022b · Jimenez2023 · Zheng2023 · Gu2024
+    sections:
+    - id: ai-tasks-solvers-and-scorers-in-inspect
+      number: '39.1'
+      title: Tasks, solvers and scorers in Inspect
+      sources: UKAISI2024 · Perez2022b · Jimenez2023 · Zheng2023 · Gu2024
+      status: planned
+    - id: ai-model-written-evaluations
+      number: '39.2'
+      title: Model-written evaluations
+      sources: UKAISI2024 · Perez2022b · Jimenez2023 · Zheng2023 · Gu2024
+      status: planned
+    - id: ai-agent-scaffolds-tools-and-sandboxes
+      number: '39.3'
+      title: Agent scaffolds, tools and sandboxes
+      sources: UKAISI2024 · Perez2022b · Jimenez2023 · Zheng2023 · Gu2024
+      status: planned
+    - id: ai-model-graded-evaluation-and-judge-bias
+      number: '39.4'
+      title: Model-graded evaluation and judge bias
+      sources: UKAISI2024 · Perez2022b · Jimenez2023 · Zheng2023 · Gu2024
+      status: planned
+    - id: ai-capability-elicitation
+      number: '39.5'
+      title: Capability elicitation
+      sources: UKAISI2024 · Perez2022b · Jimenez2023 · Zheng2023 · Gu2024
+      status: planned
+  - number: 40
+    title: Scaling laws and capability trends
+    opening: fit and use scaling laws and measure capability trends in ways that survive scrutiny.
+    sources: Kaplan2020 · Hoffmann2022 · Schaeffer2023 · Kwa2025 · Rein2025 · METR2026a
+    sections:
+    - id: ai-power-laws-in-loss
+      number: '40.1'
+      title: Power laws in loss
+      sources: Kaplan2020 · Hoffmann2022 · Schaeffer2023 · Kwa2025 · Rein2025 · METR2026a
+      status: planned
+    - id: ai-compute-optimal-training
+      number: '40.2'
+      title: Compute-optimal training
+      sources: Kaplan2020 · Hoffmann2022 · Schaeffer2023 · Kwa2025 · Rein2025 · METR2026a
+      status: planned
+    - id: ai-emergent-abilities-and-the-choice-of-metric
+      number: '40.3'
+      title: Emergent abilities and the choice of metric
+      sources: Kaplan2020 · Hoffmann2022 · Schaeffer2023 · Kwa2025 · Rein2025 · METR2026a
+      status: planned
+    - id: ai-task-time-horizons
+      number: '40.4'
+      title: Task time horizons
+      sources: Kaplan2020 · Hoffmann2022 · Schaeffer2023 · Kwa2025 · Rein2025 · METR2026a
+      status: planned
+    - id: ai-benchmark-saturation-and-composite-indices
+      number: '40.5'
+      title: Benchmark saturation and composite indices
+      sources: Kaplan2020 · Hoffmann2022 · Schaeffer2023 · Kwa2025 · Rein2025 · METR2026a
+      status: planned
+  - number: 41
+    title: Dangerous-capability evaluations
+    opening: turn a threat model into a capability evaluation and read dangerous-capability results in system cards.
+    sources: Shevlane2023 · Phuong2024 · Li2024a · Zhang2024 · Wijk2024 · Chan2024 · Starace2025
+    sections:
+    - id: ai-threat-models-and-capability-thresholds
+      number: '41.1'
+      title: Threat models and capability thresholds
+      sources: Shevlane2023 · Phuong2024 · Li2024a · Zhang2024 · Wijk2024 · Chan2024 · Starace2025
+      status: planned
+    - id: ai-biological-chemical-and-cyber-proxies
+      number: '41.2'
+      title: Biological, chemical and cyber proxies
+      sources: Shevlane2023 · Phuong2024 · Li2024a · Zhang2024 · Wijk2024 · Chan2024 · Starace2025
+      status: planned
+    - id: ai-autonomy-and-ai-research-and-development
+      number: '41.3'
+      title: Autonomy and AI research and development
+      sources: Shevlane2023 · Phuong2024 · Li2024a · Zhang2024 · Wijk2024 · Chan2024 · Starace2025
+      status: planned
+    - id: ai-lower-bounds-and-elicitation-gaps
+      number: '41.4'
+      title: Lower bounds and elicitation gaps
+      sources: Shevlane2023 · Phuong2024 · Li2024a · Zhang2024 · Wijk2024 · Chan2024 · Starace2025
+      status: planned
+    - id: ai-reading-a-system-card
+      number: '41.5'
+      title: Reading a system card
+      sources: Shevlane2023 · Phuong2024 · Li2024a · Zhang2024 · Wijk2024 · Chan2024 · Starace2025
+      status: planned
+- number: XII
+  title: Weight space
+  purpose: read, compare, combine and edit model weights directly, ending with weight-space programming by a language model.
+  chapters:
+  - number: 42
+    title: Weight-space geometry
+    opening: understand the symmetries and low-rank structure of weight space and how they govern comparing and combining networks.
+    sources: Frankle2019 · Entezari2021 · Ainsworth2022 · Navon2023 · Zhou2023 · Han2026
+    sections:
+    - id: ai-permutation-and-rescaling-symmetries
+      number: '42.1'
+      title: Permutation and rescaling symmetries
+      sources: Frankle2019 · Entezari2021 · Ainsworth2022 · Navon2023 · Zhou2023 · Han2026
+      status: planned
+    - id: ai-linear-mode-connectivity
+      number: '42.2'
+      title: Linear mode connectivity
+      sources: Frankle2019 · Entezari2021 · Ainsworth2022 · Navon2023 · Zhou2023 · Han2026
+      status: planned
+    - id: ai-aligning-networks-by-permutation
+      number: '42.3'
+      title: Aligning networks by permutation
+      sources: Frankle2019 · Entezari2021 · Ainsworth2022 · Navon2023 · Zhou2023 · Han2026
+      status: planned
+    - id: ai-low-rank-structure-and-the-spectra-of-weight-matrices
+      number: '42.4'
+      title: Low-rank structure and the spectra of weight matrices
+      sources: Frankle2019 · Entezari2021 · Ainsworth2022 · Navon2023 · Zhou2023 · Han2026
+      status: planned
+    - id: ai-learning-on-weights-with-equivariant-networks
+      number: '42.5'
+      title: Learning on weights with equivariant networks
+      sources: Frankle2019 · Entezari2021 · Ainsworth2022 · Navon2023 · Zhou2023 · Han2026
+      status: planned
+  - number: 43
+    title: Compiled transformers
+    opening: express algorithms in RASP, to compile them to transformer weights, and set weights by hand for small tasks.
+    sources: Weiss2021 · Lindner2023 · Friedman2023 · Shaw2024
+    sections:
+    - id: ai-rasp
+      number: '43.1'
+      title: RASP
+      sources: Weiss2021 · Lindner2023 · Friedman2023 · Shaw2024
+      status: planned
+    - id: ai-compiling-rasp-to-weights-with-tracr
+      number: '43.2'
+      title: Compiling RASP to weights with Tracr
+      sources: Weiss2021 · Lindner2023 · Friedman2023 · Shaw2024
+      status: planned
+    - id: ai-compiled-models-as-ground-truth-for-interpretability-methods
+      number: '43.3'
+      title: Compiled models as ground truth for interpretability methods
+      sources: Weiss2021 · Lindner2023 · Friedman2023 · Shaw2024
+      status: planned
+    - id: ai-setting-weights-by-hand
+      number: '43.4'
+      title: Setting weights by hand
+      sources: Weiss2021 · Lindner2023 · Friedman2023 · Shaw2024
+      status: planned
+    - id: ai-programs-that-can-be-learned-and-then-read-back
+      number: '43.5'
+      title: Programs that can be learned and then read back
+      sources: Weiss2021 · Lindner2023 · Friedman2023 · Shaw2024
+      status: planned
+  - number: 44
+    title: Weight-based interpretability
+    opening: understand methods that interpret a network through its parameters instead of its activations.
+    sources: Elhage2021 · Pearce2024 · Gao2025 · Braun2025 · Bushnaq2025 · Bushnaq2026
+    sections:
+    - id: ai-virtual-weights-through-the-embedding-and-unembedding
+      number: '44.1'
+      title: Virtual weights through the embedding and unembedding
+      sources: Elhage2021 · Pearce2024 · Gao2025 · Braun2025 · Bushnaq2025 · Bushnaq2026
+      status: planned
+    - id: ai-bilinear-layers-and-eigendecomposition
+      number: '44.2'
+      title: Bilinear layers and eigendecomposition
+      sources: Elhage2021 · Pearce2024 · Gao2025 · Braun2025 · Bushnaq2025 · Bushnaq2026
+      status: planned
+    - id: ai-weight-sparse-transformers
+      number: '44.3'
+      title: Weight-sparse transformers
+      sources: Elhage2021 · Pearce2024 · Gao2025 · Braun2025 · Bushnaq2025 · Bushnaq2026
+      status: planned
+    - id: ai-attribution-based-parameter-decomposition
+      number: '44.4'
+      title: Attribution-based parameter decomposition
+      sources: Elhage2021 · Pearce2024 · Gao2025 · Braun2025 · Bushnaq2025 · Bushnaq2026
+      status: planned
+    - id: ai-stochastic-and-adversarial-parameter-decomposition
+      number: '44.5'
+      title: Stochastic and adversarial parameter decomposition
+      sources: Elhage2021 · Pearce2024 · Gao2025 · Braun2025 · Bushnaq2025 · Bushnaq2026
+      status: planned
+  - number: 45
+    title: Task vectors and model merging
+    opening: add, subtract and merge fine-tuned weights and predict when merging fails.
+    sources: Wortsman2022 · Ilharco2022 · Yadav2023 · Yu2023 · Song2026 · Hitit2025 · Fierro2025
+    sections:
+    - id: ai-weight-averaging-and-model-soups
+      number: '45.1'
+      title: Weight averaging and model soups
+      sources: Wortsman2022 · Ilharco2022 · Yadav2023 · Yu2023 · Song2026 · Hitit2025 · Fierro2025
+      status: planned
+    - id: ai-task-vectors
+      number: '45.2'
+      title: Task vectors
+      sources: Wortsman2022 · Ilharco2022 · Yadav2023 · Yu2023 · Song2026 · Hitit2025 · Fierro2025
+      status: planned
+    - id: ai-interference-and-sparsified-merging
+      number: '45.3'
+      title: Interference and sparsified merging
+      sources: Wortsman2022 · Ilharco2022 · Yadav2023 · Yu2023 · Song2026 · Hitit2025 · Fierro2025
+      status: planned
+    - id: ai-merging-large-language-models-in-practice
+      number: '45.4'
+      title: Merging large language models in practice
+      sources: Wortsman2022 · Ilharco2022 · Yadav2023 · Yu2023 · Song2026 · Hitit2025 · Fierro2025
+      status: planned
+    - id: ai-weight-steering-with-contrastive-fine-tunes
+      number: '45.5'
+      title: Weight steering with contrastive fine-tunes
+      sources: Wortsman2022 · Ilharco2022 · Yadav2023 · Yu2023 · Song2026 · Hitit2025 · Fierro2025
+      status: planned
+  - number: 46
+    title: Low-rank adaptation
+    opening: understand how low-rank adapters change a model, how they differ from full fine-tuning, and how to read an adapter.
+    sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+    sections:
+    - id: ai-the-lora-parametrisation
+      number: '46.1'
+      title: The LoRA parametrisation
+      sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+      status: planned
+    - id: ai-what-low-rank-adapters-learn-and-forget
+      number: '46.2'
+      title: What low-rank adapters learn and forget
+      sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+      status: planned
+    - id: ai-intruder-dimensions
+      number: '46.3'
+      title: Intruder dimensions
+      sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+      status: planned
+    - id: ai-rank-learning-rate-and-placement-in-practice
+      number: '46.4'
+      title: Rank, learning rate and placement in practice
+      sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+      status: planned
+    - id: ai-rank-one-adapters-that-carry-a-single-behaviour
+      number: '46.5'
+      title: Rank-one adapters that carry a single behaviour
+      sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+      status: planned
+    - id: ai-hypernetworks-that-generate-adapters
+      number: '46.6'
+      title: Hypernetworks that generate adapters
+      sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+      status: planned
+    - id: ai-explaining-weight-differences-with-a-trained-explainer
+      number: '46.7'
+      title: Explaining weight differences with a trained explainer
+      sources: Hu2021 · Biderman2024a · Shuttleworth2024 · Schulman2025 · Turner2025 · Charakorn2025 · Goel2025
+      status: planned
+  - number: 47
+    title: Model editing
+    opening: edit specific facts in a model's weights and evaluate whether an edit is specific, general and durable.
+    sources: Meng2022a · Meng2022b · Fang2024 · Hase2023 · Cheng2025
+    sections:
+    - id: ai-rank-one-model-editing
+      number: '47.1'
+      title: Rank-one model editing
+      sources: Meng2022a · Meng2022b · Fang2024 · Hase2023 · Cheng2025
+      status: planned
+    - id: ai-mass-editing-and-null-space-constraints
+      number: '47.2'
+      title: Mass editing and null-space constraints
+      sources: Meng2022a · Meng2022b · Fang2024 · Hase2023 · Cheng2025
+      status: planned
+    - id: ai-efficacy-generalisation-and-specificity
+      number: '47.3'
+      title: Efficacy, generalisation and specificity
+      sources: Meng2022a · Meng2022b · Fang2024 · Hase2023 · Cheng2025
+      status: planned
+    - id: ai-localisation-and-editing-success
+      number: '47.4'
+      title: Localisation and editing success
+      sources: Meng2022a · Meng2022b · Fang2024 · Hase2023 · Cheng2025
+      status: planned
+    - id: ai-sequential-edits-and-edit-decay
+      number: '47.5'
+      title: Sequential edits and edit decay
+      sources: Meng2022a · Meng2022b · Fang2024 · Hase2023 · Cheng2025
+      status: planned
+  - number: 48
+    title: Weight-space programming
+    opening: understand how a language model can read and edit another network's weights without training, and how to evaluate such edits rigorously.
+    sources: Takehi2026 · shapor2026 · CCaptainX2026 · vonCsefalvay2026 · Kundu2026
+    sections:
+    - id: ai-the-weight-space-programming-task-and-its-rules
+      number: '48.1'
+      title: The weight-space programming task and its rules
+      sources: Takehi2026 · shapor2026 · CCaptainX2026 · vonCsefalvay2026 · Kundu2026
+      status: planned
+    - id: ai-reading-function-from-weights-and-the-controls-that-test-it
+      number: '48.2'
+      title: Reading function from weights, and the controls that test it
+      sources: Takehi2026 · shapor2026 · CCaptainX2026 · vonCsefalvay2026 · Kundu2026
+      status: planned
+    - id: ai-writing-small-networks-from-scratch
+      number: '48.3'
+      title: Writing small networks from scratch
+      sources: Takehi2026 · shapor2026 · CCaptainX2026 · vonCsefalvay2026 · Kundu2026
+      status: planned
+    - id: ai-repair-by-removing-a-direction-as-in-the-qwen3-5-0-8b-reasoning-loop-edit
+      number: '48.4'
+      title: Repair by removing a direction, as in the Qwen3.5-0.8B reasoning-loop edit
+      sources: Takehi2026 · shapor2026 · CCaptainX2026 · vonCsefalvay2026 · Kundu2026
+      status: planned
+    - id: ai-evaluating-weight-edits-with-termination-controls-and-seeds
+      number: '48.5'
+      title: Evaluating weight edits with termination, controls and seeds
+      sources: Takehi2026 · shapor2026 · CCaptainX2026 · vonCsefalvay2026 · Kundu2026
+      status: planned
+    - id: ai-benchmarks-limits-and-tampering-risks
+      number: '48.6'
+      title: Benchmarks, limits and tampering risks
+      sources: Takehi2026 · shapor2026 · CCaptainX2026 · vonCsefalvay2026 · Kundu2026
+      status: planned
+- number: XIII
+  title: Misalignment
+  purpose: understand the main threat models for misaligned AI, the empirical evidence for each, and how to build small model organisms that exhibit them.
+  chapters:
+  - number: 49
+    title: Threat models for misalignment
+    opening: understand the standard vocabulary for how a trained model's goals can diverge from its designers' intent.
+    sources: Amodei2016 · Krakovna2020 · Langosco2022 · Shah2022 · Hubinger2019 · Carlsmith2023 · Omohundro2008 · Turner2021 · Soares2015 · HadfieldMenell2017 · Ngo2022
+    sections:
+    - id: ai-outer-and-inner-alignment
+      number: '49.1'
+      title: Outer and inner alignment
+      sources: Amodei2016 · Krakovna2020 · Langosco2022 · Shah2022 · Hubinger2019 · Carlsmith2023 · Omohundro2008 · Turner2021 · Soares2015 · HadfieldMenell2017 · Ngo2022
+      status: planned
+    - id: ai-specification-gaming
+      number: '49.2'
+      title: Specification gaming
+      sources: Amodei2016 · Krakovna2020 · Langosco2022 · Shah2022 · Hubinger2019 · Carlsmith2023 · Omohundro2008 · Turner2021 · Soares2015 · HadfieldMenell2017 · Ngo2022
+      status: planned
+    - id: ai-goal-misgeneralisation
+      number: '49.3'
+      title: Goal misgeneralisation
+      sources: Amodei2016 · Krakovna2020 · Langosco2022 · Shah2022 · Hubinger2019 · Carlsmith2023 · Omohundro2008 · Turner2021 · Soares2015 · HadfieldMenell2017 · Ngo2022
+      status: planned
+    - id: ai-learned-optimisation-and-deceptive-alignment
+      number: '49.4'
+      title: Learned optimisation and deceptive alignment
+      sources: Amodei2016 · Krakovna2020 · Langosco2022 · Shah2022 · Hubinger2019 · Carlsmith2023 · Omohundro2008 · Turner2021 · Soares2015 · HadfieldMenell2017 · Ngo2022
+      status: planned
+    - id: ai-instrumental-convergence-and-power-seeking
+      number: '49.5'
+      title: Instrumental convergence and power-seeking
+      sources: Amodei2016 · Krakovna2020 · Langosco2022 · Shah2022 · Hubinger2019 · Carlsmith2023 · Omohundro2008 · Turner2021 · Soares2015 · HadfieldMenell2017 · Ngo2022
+      status: planned
+    - id: ai-corrigibility-and-the-off-switch-problem
+      number: '49.6'
+      title: Corrigibility and the off-switch problem
+      sources: Amodei2016 · Krakovna2020 · Langosco2022 · Shah2022 · Hubinger2019 · Carlsmith2023 · Omohundro2008 · Turner2021 · Soares2015 · HadfieldMenell2017 · Ngo2022
+      status: planned
+  - number: 50
+    title: Model organisms of misalignment
+    opening: build models that deliberately exhibit a misaligned behaviour and judge how well they stand in for the real thing.
+    sources: Hubinger2023 · Hubinger2024 · Wang2025b · Marks2025 · MacDiarmid2024 · Minder2025b
+    sections:
+    - id: ai-the-model-organism-method
+      number: '50.1'
+      title: The model-organism method
+      sources: Hubinger2023 · Hubinger2024 · Wang2025b · Marks2025 · MacDiarmid2024 · Minder2025b
+      status: planned
+    - id: ai-backdoors-and-sleeper-agents
+      number: '50.2'
+      title: Backdoors and sleeper agents
+      sources: Hubinger2023 · Hubinger2024 · Wang2025b · Marks2025 · MacDiarmid2024 · Minder2025b
+      status: planned
+    - id: ai-instilling-beliefs-with-synthetic-document-fine-tuning
+      number: '50.3'
+      title: Instilling beliefs with synthetic document fine-tuning
+      sources: Hubinger2023 · Hubinger2024 · Wang2025b · Marks2025 · MacDiarmid2024 · Minder2025b
+      status: planned
+    - id: ai-hidden-objectives-and-narrow-quirks
+      number: '50.4'
+      title: Hidden objectives and narrow quirks
+      sources: Hubinger2023 · Hubinger2024 · Wang2025b · Marks2025 · MacDiarmid2024 · Minder2025b
+      status: planned
+    - id: ai-defection-probes
+      number: '50.5'
+      title: Defection probes
+      sources: Hubinger2023 · Hubinger2024 · Wang2025b · Marks2025 · MacDiarmid2024 · Minder2025b
+      status: planned
+    - id: ai-validity-of-model-organisms
+      number: '50.6'
+      title: Validity of model organisms
+      sources: Hubinger2023 · Hubinger2024 · Wang2025b · Marks2025 · MacDiarmid2024 · Minder2025b
+      status: planned
+  - number: 51
+    title: Reward hacking
+    opening: understand how models exploit flaws in their reward signals, how to measure it, and what mitigations exist.
+    sources: Skalse2022 · Denison2024 · Baker2025a · METR2025 · Zhong2025 · Thaman2026 · Wong2026 · Wu2026
+    sections:
+    - id: ai-reward-hacking-defined
+      number: '51.1'
+      title: Reward hacking defined
+      sources: Skalse2022 · Denison2024 · Baker2025a · METR2025 · Zhong2025 · Thaman2026 · Wong2026 · Wu2026
+      status: planned
+    - id: ai-reward-tampering
+      number: '51.2'
+      title: Reward tampering
+      sources: Skalse2022 · Denison2024 · Baker2025a · METR2025 · Zhong2025 · Thaman2026 · Wong2026 · Wu2026
+      status: planned
+    - id: ai-reward-hacking-in-coding-agents
+      number: '51.3'
+      title: Reward hacking in coding agents
+      sources: Skalse2022 · Denison2024 · Baker2025a · METR2025 · Zhong2025 · Thaman2026 · Wong2026 · Wu2026
+      status: planned
+    - id: ai-impossible-tasks-as-a-measurement
+      number: '51.4'
+      title: Impossible tasks as a measurement
+      sources: Skalse2022 · Denison2024 · Baker2025a · METR2025 · Zhong2025 · Thaman2026 · Wong2026 · Wu2026
+      status: planned
+    - id: ai-monitor-based-and-representation-based-mitigations
+      number: '51.5'
+      title: Monitor-based and representation-based mitigations
+      sources: Skalse2022 · Denison2024 · Baker2025a · METR2025 · Zhong2025 · Thaman2026 · Wong2026 · Wu2026
+      status: planned
+  - number: 52
+    title: Emergent misalignment
+    opening: understand how narrow training can produce broadly misaligned behaviour, what explains it, and what prevents it.
+    sources: Betley2025a · Turner2025 · Soligo2025 · Wang2025a · Taylor2025a · MacDiarmid2025 · Qi2026 · Tan2025 · Cloud2025
+    sections:
+    - id: ai-misalignment-from-training-on-insecure-code
+      number: '52.1'
+      title: Misalignment from training on insecure code
+      sources: Betley2025a · Turner2025 · Soligo2025 · Wang2025a · Taylor2025a · MacDiarmid2025 · Qi2026 · Tan2025 · Cloud2025
+      status: planned
+    - id: ai-controls-and-replications
+      number: '52.2'
+      title: Controls and replications
+      sources: Betley2025a · Turner2025 · Soligo2025 · Wang2025a · Taylor2025a · MacDiarmid2025 · Qi2026 · Tan2025 · Cloud2025
+      status: planned
+    - id: ai-directions-and-persona-features-behind-emergent-misalignment
+      number: '52.3'
+      title: Directions and persona features behind emergent misalignment
+      sources: Betley2025a · Turner2025 · Soligo2025 · Wang2025a · Taylor2025a · MacDiarmid2025 · Qi2026 · Tan2025 · Cloud2025
+      status: planned
+    - id: ai-misalignment-from-learned-reward-hacking
+      number: '52.4'
+      title: Misalignment from learned reward hacking
+      sources: Betley2025a · Turner2025 · Soligo2025 · Wang2025a · Taylor2025a · MacDiarmid2025 · Qi2026 · Tan2025 · Cloud2025
+      status: planned
+    - id: ai-inoculation-prompting
+      number: '52.5'
+      title: Inoculation prompting
+      sources: Betley2025a · Turner2025 · Soligo2025 · Wang2025a · Taylor2025a · MacDiarmid2025 · Qi2026 · Tan2025 · Cloud2025
+      status: planned
+    - id: ai-subliminal-learning
+      number: '52.6'
+      title: Subliminal learning
+      sources: Betley2025a · Turner2025 · Soligo2025 · Wang2025a · Taylor2025a · MacDiarmid2025 · Qi2026 · Tan2025 · Cloud2025
+      status: planned
+  - number: 53
+    title: Persona and character
+    opening: measure and steer a model's character traits through its activations and explain behaviour in terms of the persona the model simulates.
+    sources: Chen2025b · Lu2026 · Marks2026 · Sharma2023 · OpenAI2025a · Sofroniew2026
+    sections:
+    - id: ai-persona-vectors
+      number: '53.1'
+      title: Persona vectors
+      sources: Chen2025b · Lu2026 · Marks2026 · Sharma2023 · OpenAI2025a · Sofroniew2026
+      status: planned
+    - id: ai-the-assistant-axis
+      number: '53.2'
+      title: The assistant axis
+      sources: Chen2025b · Lu2026 · Marks2026 · Sharma2023 · OpenAI2025a · Sofroniew2026
+      status: planned
+    - id: ai-the-persona-selection-model
+      number: '53.3'
+      title: The persona selection model
+      sources: Chen2025b · Lu2026 · Marks2026 · Sharma2023 · OpenAI2025a · Sofroniew2026
+      status: planned
+    - id: ai-sycophancy
+      number: '53.4'
+      title: Sycophancy
+      sources: Chen2025b · Lu2026 · Marks2026 · Sharma2023 · OpenAI2025a · Sofroniew2026
+      status: planned
+    - id: ai-emotion-concepts-in-language-models
+      number: '53.5'
+      title: Emotion concepts in language models
+      sources: Chen2025b · Lu2026 · Marks2026 · Sharma2023 · OpenAI2025a · Sofroniew2026
+      status: planned
+  - number: 54
+    title: Situational and evaluation awareness
+    opening: measure what models know about themselves and their circumstances, including whether they are being evaluated, and how this affects evaluation results.
+    sources: Berglund2023 · Laine2024 · Needham2025 · Heidari2026 · Phuong2025 · Schoen2025
+    sections:
+    - id: ai-situational-awareness-benchmarks
+      number: '54.1'
+      title: Situational-awareness benchmarks
+      sources: Berglund2023 · Laine2024 · Needham2025 · Heidari2026 · Phuong2025 · Schoen2025
+      status: planned
+    - id: ai-out-of-context-reasoning
+      number: '54.2'
+      title: Out-of-context reasoning
+      sources: Berglund2023 · Laine2024 · Needham2025 · Heidari2026 · Phuong2025 · Schoen2025
+      status: planned
+    - id: ai-detecting-evaluations-from-transcripts
+      number: '54.3'
+      title: Detecting evaluations from transcripts
+      sources: Berglund2023 · Laine2024 · Needham2025 · Heidari2026 · Phuong2025 · Schoen2025
+      status: planned
+    - id: ai-probing-and-steering-evaluation-awareness
+      number: '54.4'
+      title: Probing and steering evaluation awareness
+      sources: Berglund2023 · Laine2024 · Needham2025 · Heidari2026 · Phuong2025 · Schoen2025
+      status: planned
+    - id: ai-evaluation-awareness-as-a-threat-to-evaluation-validity
+      number: '54.5'
+      title: Evaluation awareness as a threat to evaluation validity
+      sources: Berglund2023 · Laine2024 · Needham2025 · Heidari2026 · Phuong2025 · Schoen2025
+      status: planned
+  - number: 55
+    title: Scheming and alignment faking
+    opening: understand how scheming is evaluated, what the evidence shows for current models, and why evaluation awareness complicates it.
+    sources: Carlsmith2023 · Scheurer2023 · Meinke2024 · Greenblatt2024a · Sheshadri2025 · Lynch2025 · Lynch2026 · Benton2024 · Kutasov2025 · Schoen2025 · Kutasov2026
+    sections:
+    - id: ai-scheming-as-a-threat-model
+      number: '55.1'
+      title: Scheming as a threat model
+      sources: Carlsmith2023 · Scheurer2023 · Meinke2024 · Greenblatt2024a · Sheshadri2025 · Lynch2025 · Lynch2026 · Benton2024 · Kutasov2025 · Schoen2025 · Kutasov2026
+      status: planned
+    - id: ai-in-context-scheming-evaluations
+      number: '55.2'
+      title: In-context scheming evaluations
+      sources: Carlsmith2023 · Scheurer2023 · Meinke2024 · Greenblatt2024a · Sheshadri2025 · Lynch2025 · Lynch2026 · Benton2024 · Kutasov2025 · Schoen2025 · Kutasov2026
+      status: planned
+    - id: ai-alignment-faking
+      number: '55.3'
+      title: Alignment faking
+      sources: Carlsmith2023 · Scheurer2023 · Meinke2024 · Greenblatt2024a · Sheshadri2025 · Lynch2025 · Lynch2026 · Benton2024 · Kutasov2025 · Schoen2025 · Kutasov2026
+      status: planned
+    - id: ai-agentic-misalignment
+      number: '55.4'
+      title: Agentic misalignment
+      sources: Carlsmith2023 · Scheurer2023 · Meinke2024 · Greenblatt2024a · Sheshadri2025 · Lynch2025 · Lynch2026 · Benton2024 · Kutasov2025 · Schoen2025 · Kutasov2026
+      status: planned
+    - id: ai-sabotage-evaluations
+      number: '55.5'
+      title: Sabotage evaluations
+      sources: Carlsmith2023 · Scheurer2023 · Meinke2024 · Greenblatt2024a · Sheshadri2025 · Lynch2025 · Lynch2026 · Benton2024 · Kutasov2025 · Schoen2025 · Kutasov2026
+      status: planned
+    - id: ai-anti-scheming-training-and-its-confounds
+      number: '55.6'
+      title: Anti-scheming training and its confounds
+      sources: Carlsmith2023 · Scheurer2023 · Meinke2024 · Greenblatt2024a · Sheshadri2025 · Lynch2025 · Lynch2026 · Benton2024 · Kutasov2025 · Schoen2025 · Kutasov2026
+      status: planned
+  - number: 56
+    title: Sandbagging
+    opening: understand how models can underperform on purpose and how to detect it or recover the hidden capability.
+    sources: vanderWeij2024 · Greenblatt2024b · Tice2024 · Taylor2025b
+    sections:
+    - id: ai-prompted-and-password-locked-sandbagging
+      number: '56.1'
+      title: Prompted and password-locked sandbagging
+      sources: vanderWeij2024 · Greenblatt2024b · Tice2024 · Taylor2025b
+      status: planned
+    - id: ai-eliciting-locked-capabilities-by-fine-tuning
+      number: '56.2'
+      title: Eliciting locked capabilities by fine-tuning
+      sources: vanderWeij2024 · Greenblatt2024b · Tice2024 · Taylor2025b
+      status: planned
+    - id: ai-noise-injection
+      number: '56.3'
+      title: Noise injection
+      sources: vanderWeij2024 · Greenblatt2024b · Tice2024 · Taylor2025b
+      status: planned
+    - id: ai-auditing-games-for-sandbagging
+      number: '56.4'
+      title: Auditing games for sandbagging
+      sources: vanderWeij2024 · Greenblatt2024b · Tice2024 · Taylor2025b
+      status: planned
+- number: XIV
+  title: Monitoring and auditing
+  purpose: detect deception and hidden objectives with lie detectors, chain-of-thought monitors and structured audits.
+  chapters:
+  - number: 57
+    title: Honesty and lie detection
+    opening: separate a model's honesty from its accuracy and evaluate lie detectors on realistic tests.
+    sources: Lin2021 · Ren2025 · Christiano2021 · Burns2022 · Kretschmar2025 · Cooney2026 · Taufeeque2026
+    sections:
+    - id: ai-honesty-and-accuracy
+      number: '57.1'
+      title: Honesty and accuracy
+      sources: Lin2021 · Ren2025 · Christiano2021 · Burns2022 · Kretschmar2025 · Cooney2026 · Taufeeque2026
+      status: planned
+    - id: ai-truthfulness-benchmarks
+      number: '57.2'
+      title: Truthfulness benchmarks
+      sources: Lin2021 · Ren2025 · Christiano2021 · Burns2022 · Kretschmar2025 · Cooney2026 · Taufeeque2026
+      status: planned
+    - id: ai-latent-knowledge-and-its-elicitation
+      number: '57.3'
+      title: Latent knowledge and its elicitation
+      sources: Lin2021 · Ren2025 · Christiano2021 · Burns2022 · Kretschmar2025 · Cooney2026 · Taufeeque2026
+      status: planned
+    - id: ai-benchmarks-for-lie-detectors
+      number: '57.4'
+      title: Benchmarks for lie detectors
+      sources: Lin2021 · Ren2025 · Christiano2021 · Burns2022 · Kretschmar2025 · Cooney2026 · Taufeeque2026
+      status: planned
+    - id: ai-belief-verified-model-organisms
+      number: '57.5'
+      title: Belief-verified model organisms
+      sources: Lin2021 · Ren2025 · Christiano2021 · Burns2022 · Kretschmar2025 · Cooney2026 · Taufeeque2026
+      status: planned
+    - id: ai-training-against-lie-detectors
+      number: '57.6'
+      title: Training against lie detectors
+      sources: Lin2021 · Ren2025 · Christiano2021 · Burns2022 · Kretschmar2025 · Cooney2026 · Taufeeque2026
+      status: planned
+  - number: 58
+    title: Chain-of-thought monitoring
+    opening: monitor a model's reasoning for misbehaviour, to measure how faithful and monitorable that reasoning is, and recognise the pressures that erode it.
+    sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+    sections:
+    - id: ai-faithfulness-of-chain-of-thought-explanations
+      number: '58.1'
+      title: Faithfulness of chain-of-thought explanations
+      sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+      status: planned
+    - id: ai-hints-and-unverbalised-reasoning-in-reasoning-models
+      number: '58.2'
+      title: Hints and unverbalised reasoning in reasoning models
+      sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+      status: planned
+    - id: ai-the-causal-role-of-individual-reasoning-steps
+      number: '58.3'
+      title: The causal role of individual reasoning steps
+      sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+      status: planned
+    - id: ai-chain-of-thought-monitors-and-action-only-monitors
+      number: '58.4'
+      title: Chain-of-thought monitors and action-only monitors
+      sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+      status: planned
+    - id: ai-obfuscation-under-optimisation-pressure
+      number: '58.5'
+      title: Obfuscation under optimisation pressure
+      sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+      status: planned
+    - id: ai-monitorability-evaluations
+      number: '58.6'
+      title: Monitorability evaluations
+      sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+      status: planned
+    - id: ai-steganography-and-encoded-reasoning
+      number: '58.7'
+      title: Steganography and encoded reasoning
+      sources: Turpin2023 · Lanham2023 · Chen2025a · Bogdan2025 · Baker2025a · Korbak2025a · Emmons2025 · Drori2025 · Guan2025 · Haskins2026 · Roger2023
+      status: planned
+  - number: 59
+    title: Alignment auditing
+    opening: audit a model for hidden objectives with black-box, white-box and agentic methods and judge the validity of an audit.
+    sources: Marks2025 · Cywinski2025 · Bricken2025 · Sheshadri2026 · Fronsdal2025 · Gupta2025 · Treutlein2026 · Souly2026 · Gurnee2026
+    sections:
+    - id: ai-the-auditing-game
+      number: '59.1'
+      title: The auditing game
+      sources: Marks2025 · Cywinski2025 · Bricken2025 · Sheshadri2026 · Fronsdal2025 · Gupta2025 · Treutlein2026 · Souly2026 · Gurnee2026
+      status: planned
+    - id: ai-black-box-elicitation-with-prefills-sampling-and-personas
+      number: '59.2'
+      title: Black-box elicitation with prefills, sampling and personas
+      sources: Marks2025 · Cywinski2025 · Bricken2025 · Sheshadri2026 · Fronsdal2025 · Gupta2025 · Treutlein2026 · Souly2026 · Gurnee2026
+      status: planned
+    - id: ai-white-box-tools-in-audits
+      number: '59.3'
+      title: White-box tools in audits
+      sources: Marks2025 · Cywinski2025 · Bricken2025 · Sheshadri2026 · Fronsdal2025 · Gupta2025 · Treutlein2026 · Souly2026 · Gurnee2026
+      status: planned
+    - id: ai-investigator-agents
+      number: '59.4'
+      title: Investigator agents
+      sources: Marks2025 · Cywinski2025 · Bricken2025 · Sheshadri2026 · Fronsdal2025 · Gupta2025 · Treutlein2026 · Souly2026 · Gurnee2026
+      status: planned
+    - id: ai-automated-behavioural-evaluation-with-petri-and-bloom
+      number: '59.5'
+      title: Automated behavioural evaluation with Petri and Bloom
+      sources: Marks2025 · Cywinski2025 · Bricken2025 · Sheshadri2026 · Fronsdal2025 · Gupta2025 · Treutlein2026 · Souly2026 · Gurnee2026
+      status: planned
+    - id: ai-audit-validity-and-evaluation-awareness
+      number: '59.6'
+      title: Audit validity and evaluation awareness
+      sources: Marks2025 · Cywinski2025 · Bricken2025 · Sheshadri2026 · Fronsdal2025 · Gupta2025 · Treutlein2026 · Souly2026 · Gurnee2026
+      status: planned
+- number: XV
+  title: Oversight and control
+  purpose: supervise models that may be stronger or less trustworthy than their overseers, through debate, weak-to-strong training and control protocols.
+  chapters:
+  - number: 60
+    title: Scalable oversight and debate
+    opening: understand the scalable oversight problem and what debate and related protocols have achieved in experiments.
+    sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+    sections:
+    - id: ai-the-scalable-oversight-problem-and-sandwiching
+      number: '60.1'
+      title: The scalable oversight problem and sandwiching
+      sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+      status: planned
+    - id: ai-iterated-amplification-and-recursive-reward-modelling
+      number: '60.2'
+      title: Iterated amplification and recursive reward modelling
+      sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+      status: planned
+    - id: ai-debate-and-consultancy
+      number: '60.3'
+      title: Debate and consultancy
+      sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+      status: planned
+    - id: ai-weak-judges-and-strong-debaters
+      number: '60.4'
+      title: Weak judges and strong debaters
+      sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+      status: planned
+    - id: ai-scaling-laws-for-oversight
+      number: '60.5'
+      title: Scaling laws for oversight
+      sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+      status: planned
+    - id: ai-obfuscated-arguments-and-proverestimator-debate
+      number: '60.6'
+      title: "Obfuscated arguments and prover–estimator debate"
+      sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+      status: planned
+    - id: ai-conditions-under-which-debate-helps
+      number: '60.7'
+      title: Conditions under which debate helps
+      sources: Christiano2018 · Leike2018 · Irving2018 · Bowman2022 · Michael2023 · Khan2024 · Kenton2024 · Engels2025 · BrownCohen2025 · Elasky2026
+      status: planned
+  - number: 61
+    title: Weak-to-strong generalisation
+    opening: train a strong model from a weak supervisor, to measure how much of the gap is recovered, and elicit knowledge without labels.
+    sources: Burns2023 · Sun2024 · Wen2025 · Yao2025 · Anthropic2026b
+    sections:
+    - id: ai-performance-gap-recovered
+      number: '61.1'
+      title: Performance gap recovered
+      sources: Burns2023 · Sun2024 · Wen2025 · Yao2025 · Anthropic2026b
+      status: planned
+    - id: ai-auxiliary-confidence-loss-and-bootstrapping
+      number: '61.2'
+      title: Auxiliary confidence loss and bootstrapping
+      sources: Burns2023 · Sun2024 · Wen2025 · Yao2025 · Anthropic2026b
+      status: planned
+    - id: ai-easy-to-hard-generalisation
+      number: '61.3'
+      title: Easy-to-hard generalisation
+      sources: Burns2023 · Sun2024 · Wen2025 · Yao2025 · Anthropic2026b
+      status: planned
+    - id: ai-unsupervised-elicitation
+      number: '61.4'
+      title: Unsupervised elicitation
+      sources: Burns2023 · Sun2024 · Wen2025 · Yao2025 · Anthropic2026b
+      status: planned
+    - id: ai-theory-of-weak-to-strong-generalisation
+      number: '61.5'
+      title: Theory of weak-to-strong generalisation
+      sources: Burns2023 · Sun2024 · Wen2025 · Yao2025 · Anthropic2026b
+      status: planned
+    - id: ai-automated-alignment-researchers
+      number: '61.6'
+      title: Automated alignment researchers
+      sources: Burns2023 · Sun2024 · Wen2025 · Yao2025 · Anthropic2026b
+      status: planned
+  - number: 62
+    title: AI control
+    opening: design deployment protocols that stay safe even if the model tries to subvert them, and evaluate them with red-team and blue-team games.
+    sources: Greenblatt2023 · Wen2024 · Bhatt2025 · Lucassen2026 · Korbak2025c
+    sections:
+    - id: ai-the-control-threat-model
+      number: '62.1'
+      title: The control threat model
+      sources: Greenblatt2023 · Wen2024 · Bhatt2025 · Lucassen2026 · Korbak2025c
+      status: planned
+    - id: ai-trusted-monitoring-and-deferral
+      number: '62.2'
+      title: Trusted monitoring and deferral
+      sources: Greenblatt2023 · Wen2024 · Bhatt2025 · Lucassen2026 · Korbak2025c
+      status: planned
+    - id: ai-trusted-editing
+      number: '62.3'
+      title: Trusted editing
+      sources: Greenblatt2023 · Wen2024 · Bhatt2025 · Lucassen2026 · Korbak2025c
+      status: planned
+    - id: ai-untrusted-monitoring-and-collusion
+      number: '62.4'
+      title: Untrusted monitoring and collusion
+      sources: Greenblatt2023 · Wen2024 · Bhatt2025 · Lucassen2026 · Korbak2025c
+      status: planned
+    - id: ai-resampling
+      number: '62.5'
+      title: Resampling
+      sources: Greenblatt2023 · Wen2024 · Bhatt2025 · Lucassen2026 · Korbak2025c
+      status: planned
+    - id: ai-safety-usefulness-and-audit-budgets
+      number: '62.6'
+      title: Safety, usefulness and audit budgets
+      sources: Greenblatt2023 · Wen2024 · Bhatt2025 · Lucassen2026 · Korbak2025c
+      status: planned
+  - number: 63
+    title: Control evaluations for agents
+    opening: run control evaluations in agentic settings and tell when a red team has under-elicited attacks.
+    sources: Kaufman2025 · Kutasov2025 · Jotautaite2026 · UKAISI2025a · Korbak2025c
+    sections:
+    - id: ai-agentic-control-settings
+      number: '63.1'
+      title: Agentic control settings
+      sources: Kaufman2025 · Kutasov2025 · Jotautaite2026 · UKAISI2025a · Korbak2025c
+      status: planned
+    - id: ai-sabotage-and-monitoring-benchmarks
+      number: '63.2'
+      title: Sabotage and monitoring benchmarks
+      sources: Kaufman2025 · Kutasov2025 · Jotautaite2026 · UKAISI2025a · Korbak2025c
+      status: planned
+    - id: ai-red-team-elicitation-of-attacks
+      number: '63.3'
+      title: Red-team elicitation of attacks
+      sources: Kaufman2025 · Kutasov2025 · Jotautaite2026 · UKAISI2025a · Korbak2025c
+      status: planned
+    - id: ai-control-experiments-with-controlarena
+      number: '63.4'
+      title: Control experiments with ControlArena
+      sources: Kaufman2025 · Kutasov2025 · Jotautaite2026 · UKAISI2025a · Korbak2025c
+      status: planned
+    - id: ai-control-levels-from-current-models-to-superintelligence
+      number: '63.5'
+      title: Control levels from current models to superintelligence
+      sources: Kaufman2025 · Kutasov2025 · Jotautaite2026 · UKAISI2025a · Korbak2025c
+      status: planned
+- number: XVI
+  title: Misuse and robustness
+  purpose: attack and defend models against misuse through jailbreaks, prompt injection, poisoning and harmful fine-tuning, and remove hazardous knowledge.
+  chapters:
+  - number: 64
+    title: Adversarial examples and jailbreaks
+    opening: construct adversarial inputs and jailbreaks and measure attack success fairly.
+    sources: Goodfellow2014 · Madry2017 · Wei2023 · Zou2023b · Perez2022a · Chao2023 · Mehrotra2023 · Anil2024 · Hughes2024 · Qi2024 · Mazeika2024 · Souly2024
+    sections:
+    - id: ai-adversarial-examples-and-projected-gradient-descent
+      number: '64.1'
+      title: Adversarial examples and projected gradient descent
+      sources: Goodfellow2014 · Madry2017 · Wei2023 · Zou2023b · Perez2022a · Chao2023 · Mehrotra2023 · Anil2024 · Hughes2024 · Qi2024 · Mazeika2024 · Souly2024
+      status: planned
+    - id: ai-gradient-based-jailbreaks
+      number: '64.2'
+      title: Gradient-based jailbreaks
+      sources: Goodfellow2014 · Madry2017 · Wei2023 · Zou2023b · Perez2022a · Chao2023 · Mehrotra2023 · Anil2024 · Hughes2024 · Qi2024 · Mazeika2024 · Souly2024
+      status: planned
+    - id: ai-automated-red-teaming-with-attacker-models
+      number: '64.3'
+      title: Automated red-teaming with attacker models
+      sources: Goodfellow2014 · Madry2017 · Wei2023 · Zou2023b · Perez2022a · Chao2023 · Mehrotra2023 · Anil2024 · Hughes2024 · Qi2024 · Mazeika2024 · Souly2024
+      status: planned
+    - id: ai-many-shot-and-best-of-n-jailbreaking
+      number: '64.4'
+      title: Many-shot and best-of-N jailbreaking
+      sources: Goodfellow2014 · Madry2017 · Wei2023 · Zou2023b · Perez2022a · Chao2023 · Mehrotra2023 · Anil2024 · Hughes2024 · Qi2024 · Mazeika2024 · Souly2024
+      status: planned
+    - id: ai-shallow-safety-alignment-and-prefilling
+      number: '64.5'
+      title: Shallow safety alignment and prefilling
+      sources: Goodfellow2014 · Madry2017 · Wei2023 · Zou2023b · Perez2022a · Chao2023 · Mehrotra2023 · Anil2024 · Hughes2024 · Qi2024 · Mazeika2024 · Souly2024
+      status: planned
+    - id: ai-jailbreak-benchmarks
+      number: '64.6'
+      title: Jailbreak benchmarks
+      sources: Goodfellow2014 · Madry2017 · Wei2023 · Zou2023b · Perez2022a · Chao2023 · Mehrotra2023 · Anil2024 · Hughes2024 · Qi2024 · Mazeika2024 · Souly2024
+      status: planned
+  - number: 65
+    title: Jailbreak defences
+    opening: understand the main defences against jailbreaks and how to evaluate them with adaptive attacks.
+    sources: Ganguli2022 · Zou2024 · Casper2024 · Sharma2025 · Cunningham2026 · Nasr2025
+    sections:
+    - id: ai-refusal-training-and-red-teaming-data
+      number: '65.1'
+      title: Refusal training and red-teaming data
+      sources: Ganguli2022 · Zou2024 · Casper2024 · Sharma2025 · Cunningham2026 · Nasr2025
+      status: planned
+    - id: ai-circuit-breakers
+      number: '65.2'
+      title: Circuit breakers
+      sources: Ganguli2022 · Zou2024 · Casper2024 · Sharma2025 · Cunningham2026 · Nasr2025
+      status: planned
+    - id: ai-latent-adversarial-training
+      number: '65.3'
+      title: Latent adversarial training
+      sources: Ganguli2022 · Zou2024 · Casper2024 · Sharma2025 · Cunningham2026 · Nasr2025
+      status: planned
+    - id: ai-input-and-output-classifiers
+      number: '65.4'
+      title: Input and output classifiers
+      sources: Ganguli2022 · Zou2024 · Casper2024 · Sharma2025 · Cunningham2026 · Nasr2025
+      status: planned
+    - id: ai-constitutional-classifiers
+      number: '65.5'
+      title: Constitutional classifiers
+      sources: Ganguli2022 · Zou2024 · Casper2024 · Sharma2025 · Cunningham2026 · Nasr2025
+      status: planned
+    - id: ai-adaptive-attacks-as-the-standard-of-evaluation
+      number: '65.6'
+      title: Adaptive attacks as the standard of evaluation
+      sources: Ganguli2022 · Zou2024 · Casper2024 · Sharma2025 · Cunningham2026 · Nasr2025
+      status: planned
+  - number: 66
+    title: Prompt injection
+    opening: understand how instructions hidden in data hijack language-model agents and which defences hold against adaptive attacks.
+    sources: Greshake2023 · Debenedetti2024 · Wallace2024 · Debenedetti2025 · Ma2026 · Narisetty2026
+    sections:
+    - id: ai-indirect-prompt-injection
+      number: '66.1'
+      title: Indirect prompt injection
+      sources: Greshake2023 · Debenedetti2024 · Wallace2024 · Debenedetti2025 · Ma2026 · Narisetty2026
+      status: planned
+    - id: ai-agent-benchmarks-for-prompt-injection
+      number: '66.2'
+      title: Agent benchmarks for prompt injection
+      sources: Greshake2023 · Debenedetti2024 · Wallace2024 · Debenedetti2025 · Ma2026 · Narisetty2026
+      status: planned
+    - id: ai-the-instruction-hierarchy
+      number: '66.3'
+      title: The instruction hierarchy
+      sources: Greshake2023 · Debenedetti2024 · Wallace2024 · Debenedetti2025 · Ma2026 · Narisetty2026
+      status: planned
+    - id: ai-defences-by-system-design
+      number: '66.4'
+      title: Defences by system design
+      sources: Greshake2023 · Debenedetti2024 · Wallace2024 · Debenedetti2025 · Ma2026 · Narisetty2026
+      status: planned
+    - id: ai-adaptive-evaluation-of-injection-defences
+      number: '66.5'
+      title: Adaptive evaluation of injection defences
+      sources: Greshake2023 · Debenedetti2024 · Wallace2024 · Debenedetti2025 · Ma2026 · Narisetty2026
+      status: planned
+  - number: 67
+    title: Data poisoning and backdoors
+    opening: understand how poisoned training data implants backdoors, how few samples it takes, and how backdoors can be found.
+    sources: Wan2023 · Hubinger2024 · Souly2025 · Bullwinkel2026 · Hu2026
+    sections:
+    - id: ai-backdoor-threat-models
+      number: '67.1'
+      title: Backdoor threat models
+      sources: Wan2023 · Hubinger2024 · Souly2025 · Bullwinkel2026 · Hu2026
+      status: planned
+    - id: ai-poisoning-at-pretraining-scale
+      number: '67.2'
+      title: Poisoning at pretraining scale
+      sources: Wan2023 · Hubinger2024 · Souly2025 · Bullwinkel2026 · Hu2026
+      status: planned
+    - id: ai-persistence-through-safety-training
+      number: '67.3'
+      title: Persistence through safety training
+      sources: Wan2023 · Hubinger2024 · Souly2025 · Bullwinkel2026 · Hu2026
+      status: planned
+    - id: ai-trigger-extraction-and-backdoor-detection
+      number: '67.4'
+      title: Trigger extraction and backdoor detection
+      sources: Wan2023 · Hubinger2024 · Souly2025 · Bullwinkel2026 · Hu2026
+      status: planned
+    - id: ai-poisoning-of-agentic-behaviour
+      number: '67.5'
+      title: Poisoning of agentic behaviour
+      sources: Wan2023 · Hubinger2024 · Souly2025 · Bullwinkel2026 · Hu2026
+      status: planned
+  - number: 68
+    title: Harmful fine-tuning and open-weight safeguards
+    opening: understand how fine-tuning and weight edits remove safety training from open-weight models and how far current safeguards resist them.
+    sources: Qi2023 · Wei2024 · Arditi2024 · Tamirisa2024 · OBrien2025 · Hossain2026 · Kuo2026
+    sections:
+    - id: ai-fine-tuning-attacks
+      number: '68.1'
+      title: Fine-tuning attacks
+      sources: Qi2023 · Wei2024 · Arditi2024 · Tamirisa2024 · OBrien2025 · Hossain2026 · Kuo2026
+      status: planned
+    - id: ai-brittleness-of-safety-alignment-in-weight-space
+      number: '68.2'
+      title: Brittleness of safety alignment in weight space
+      sources: Qi2023 · Wei2024 · Arditi2024 · Tamirisa2024 · OBrien2025 · Hossain2026 · Kuo2026
+      status: planned
+    - id: ai-training-free-tampering
+      number: '68.3'
+      title: Training-free tampering
+      sources: Qi2023 · Wei2024 · Arditi2024 · Tamirisa2024 · OBrien2025 · Hossain2026 · Kuo2026
+      status: planned
+    - id: ai-tamper-resistant-training
+      number: '68.4'
+      title: Tamper-resistant training
+      sources: Qi2023 · Wei2024 · Arditi2024 · Tamirisa2024 · OBrien2025 · Hossain2026 · Kuo2026
+      status: planned
+    - id: ai-pretraining-data-filtering
+      number: '68.5'
+      title: Pretraining data filtering
+      sources: Qi2023 · Wei2024 · Arditi2024 · Tamirisa2024 · OBrien2025 · Hossain2026 · Kuo2026
+      status: planned
+    - id: ai-stress-testing-open-weight-safeguards
+      number: '68.6'
+      title: Stress-testing open-weight safeguards
+      sources: Qi2023 · Wei2024 · Arditi2024 · Tamirisa2024 · OBrien2025 · Hossain2026 · Kuo2026
+      status: planned
+  - number: 69
+    title: Machine unlearning
+    opening: remove knowledge from a trained model and test whether it is really gone.
+    sources: Maini2024 · Li2024a · Lynch2024 · Xu2025 · Lee2025 · Cloud2024 · Shilov2025 · Barez2025
+    sections:
+    - id: ai-forget-and-retain-objectives
+      number: '69.1'
+      title: Forget and retain objectives
+      sources: Maini2024 · Li2024a · Lynch2024 · Xu2025 · Lee2025 · Cloud2024 · Shilov2025 · Barez2025
+      status: planned
+    - id: ai-representation-misdirection-and-the-wmdp-benchmark
+      number: '69.2'
+      title: Representation misdirection and the WMDP benchmark
+      sources: Maini2024 · Li2024a · Lynch2024 · Xu2025 · Lee2025 · Cloud2024 · Shilov2025 · Barez2025
+      status: planned
+    - id: ai-relearning-attacks-and-reversibility
+      number: '69.3'
+      title: Relearning attacks and reversibility
+      sources: Maini2024 · Li2024a · Lynch2024 · Xu2025 · Lee2025 · Cloud2024 · Shilov2025 · Barez2025
+      status: planned
+    - id: ai-distillation-and-gradient-routing
+      number: '69.4'
+      title: Distillation and gradient routing
+      sources: Maini2024 · Li2024a · Lynch2024 · Xu2025 · Lee2025 · Cloud2024 · Shilov2025 · Barez2025
+      status: planned
+    - id: ai-unlearning-compared-with-filtering-pretraining-data
+      number: '69.5'
+      title: Unlearning compared with filtering pretraining data
+      sources: Maini2024 · Li2024a · Lynch2024 · Xu2025 · Lee2025 · Cloud2024 · Shilov2025 · Barez2025
+      status: planned
+- number: XVII
+  title: Assurance
+  purpose: assemble evaluation, control and auditing evidence into safety arguments, to read frontier safety frameworks, and locate the field's open problems.
+  chapters:
+  - number: 70
+    title: Safety cases
+    opening: structure an argument that a deployment is safe and judge the evidence that each kind of argument needs.
+    sources: Clymer2024 · Balesni2024 · Irving2024 · Korbak2025b · Hilton2025 · Phuong2025 · Barrett2026
+    sections:
+    - id: ai-claims-arguments-and-evidence
+      number: '70.1'
+      title: Claims, arguments and evidence
+      sources: Clymer2024 · Balesni2024 · Irving2024 · Korbak2025b · Hilton2025 · Phuong2025 · Barrett2026
+      status: planned
+    - id: ai-inability-arguments
+      number: '70.2'
+      title: Inability arguments
+      sources: Clymer2024 · Balesni2024 · Irving2024 · Korbak2025b · Hilton2025 · Phuong2025 · Barrett2026
+      status: planned
+    - id: ai-control-arguments
+      number: '70.3'
+      title: Control arguments
+      sources: Clymer2024 · Balesni2024 · Irving2024 · Korbak2025b · Hilton2025 · Phuong2025 · Barrett2026
+      status: planned
+    - id: ai-trustworthiness-arguments
+      number: '70.4'
+      title: Trustworthiness arguments
+      sources: Clymer2024 · Balesni2024 · Irving2024 · Korbak2025b · Hilton2025 · Phuong2025 · Barrett2026
+      status: planned
+    - id: ai-reviewing-a-safety-case
+      number: '70.5'
+      title: Reviewing a safety case
+      sources: Clymer2024 · Balesni2024 · Irving2024 · Korbak2025b · Hilton2025 · Phuong2025 · Barrett2026
+      status: planned
+  - number: 71
+    title: Frontier safety frameworks
+    opening: understand how developers' safety frameworks and recent regulation turn capability thresholds into required evaluations, safeguards and reports.
+    sources: Anthropic2026c · OpenAI2025b · GoogleDeepMind2025b · METR2026b · Shah2025
+    sections:
+    - id: ai-capability-thresholds-and-if-then-commitments
+      number: '71.1'
+      title: Capability thresholds and if-then commitments
+      sources: Anthropic2026c · OpenAI2025b · GoogleDeepMind2025b · METR2026b · Shah2025
+      status: planned
+    - id: ai-anthropics-responsible-scaling-policy
+      number: '71.2'
+      title: Anthropic's Responsible Scaling Policy
+      sources: Anthropic2026c · OpenAI2025b · GoogleDeepMind2025b · METR2026b · Shah2025
+      status: planned
+    - id: ai-openais-preparedness-framework-and-google-deepminds-frontier-safety-framework
+      number: '71.3'
+      title: OpenAI's Preparedness Framework and Google DeepMind's Frontier Safety Framework
+      sources: Anthropic2026c · OpenAI2025b · GoogleDeepMind2025b · METR2026b · Shah2025
+      status: planned
+    - id: ai-reporting-duties-under-california-sb-53-and-the-eu-code-of-practice
+      number: '71.4'
+      title: Reporting duties under California SB 53 and the EU code of practice
+      sources: Anthropic2026c · OpenAI2025b · GoogleDeepMind2025b · METR2026b · Shah2025
+      status: planned
+    - id: ai-what-the-frameworks-require-of-technical-work
+      number: '71.5'
+      title: What the frameworks require of technical work
+      sources: Anthropic2026c · OpenAI2025b · GoogleDeepMind2025b · METR2026b · Shah2025
+      status: planned
+  - number: 72
+    title: Open problems and research agendas
+    opening: understand the field's open problems and main research agendas and how to choose and scope a first project among them.
+    sources: Sharkey2025 · Nanda2025b · Anthropic2025a · Shah2025 · UKAISI2025b
+    sections:
+    - id: ai-open-problems-in-mechanistic-interpretability
+      number: '72.1'
+      title: Open problems in mechanistic interpretability
+      sources: Sharkey2025 · Nanda2025b · Anthropic2025a · Shah2025 · UKAISI2025b
+      status: planned
+    - id: ai-ambitious-and-pragmatic-interpretability
+      number: '72.2'
+      title: Ambitious and pragmatic interpretability
+      sources: Sharkey2025 · Nanda2025b · Anthropic2025a · Shah2025 · UKAISI2025b
+      status: planned
+    - id: ai-research-agendas-of-labs-and-institutes
+      number: '72.3'
+      title: Research agendas of labs and institutes
+      sources: Sharkey2025 · Nanda2025b · Anthropic2025a · Shah2025 · UKAISI2025b
+      status: planned
+    - id: ai-choosing-and-scoping-a-project
+      number: '72.4'
+      title: Choosing and scoping a project
+      sources: Sharkey2025 · Nanda2025b · Anthropic2025a · Shah2025 · UKAISI2025b
+      status: planned
