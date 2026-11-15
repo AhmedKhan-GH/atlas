@@ -1,7 +1,7 @@
 # Vendored from Compass
 
 Atlas shares Compass's look, so these files are copies from the Compass repository at commit
-`4040afd1728bd199977e2ea4a7921195ea5f1aa0` ("Use the text face for category and page titles"). They are copies, not
+`e6b166f3fa09ad33aaf401aae2dbf114020668b1` ("Use the text face for headings; keep the display face for names"). They are copies, not
 links: Atlas builds without Compass on disk. To update them, copy the same files from a newer Compass commit and
 change the commit named here.
 
