@@ -9,7 +9,8 @@ preface: |
   The first parts teach the mathematics of algorithm analysis, then lists, trees, random numbers, arithmetic, sorting
   and searching. The middle parts teach strings, geometry, dynamic programming, graphs, flows and linear programming,
   and parallel, online, streaming and approximation algorithms. The last parts teach Boolean functions, combinatorial
-  generation, backtracking and satisfiability. Every algorithm is implemented in C.
+  generation, backtracking and satisfiability. Algorithms are written in Knuth's step-by-step notation and analysed
+  on an abstract machine.
 sources:
 - code: TA
   reference: 'Knuth, *The Art of Computer Programming*: Vol. 1, *Fundamental Algorithms*, 3rd ed. (1997); Vol. 2, *Seminumerical
@@ -37,8 +38,6 @@ sources:
   reference: La Rocca, *Advanced Algorithms and Data Structures* (2021), for A*
 - code: HA
   reference: Halim, Halim and Effendy, *Competitive Programming 4*, Book 1 (2020)
-- code: PH
-  reference: Patterson and Hennessy, *Computer Organization and Design*, RISC-V ed., 2nd ed. (2021)
 - code: BI
   reference: Biere, Heule, van Maaren and Walsh (eds.), *Handbook of Satisfiability*, 2nd ed. (2021)
 - code: KP
@@ -74,25 +73,25 @@ parts:
       sources: TA 1.2.1
       status: planned
   - number: 2
-    title: Programs and their running time
-    opening: turn an algorithm into a C program, to count the steps and memory accesses it performs, and to measure how its
-      running time grows.
-    sources: CL 2.2 · TA 1.3.1, 1.1, 1.2.10, 7 · PH 2.1–2.8, 2.13 · SW 1.4
+    title: Machine models and running time
+    opening: state an algorithm in precise steps, to count the steps and memory accesses it performs on an abstract machine,
+      and to describe how its running time grows.
+    sources: CL 2.2 · TA 1.3.1, 1.1, 1.2.10, 7 · SW 1.4
     sections:
     - id: alg-the-random-access-machine
       number: '2.1'
       title: The random-access machine
       sources: CL 2.2 · TA 1.3.1
       status: planned
-    - id: alg-implementing-algorithms-in-c
+    - id: alg-algorithms-in-step-by-step-notation
       number: '2.2'
-      title: Implementing algorithms in C
+      title: Algorithms in step-by-step notation
       sources: TA 1.1
       status: planned
-    - id: alg-reading-compiled-code-on-risc-v
+    - id: alg-the-mix-machine
       number: '2.3'
-      title: Reading compiled code on RISC-V
-      sources: PH 2.1–2.8, 2.13
+      title: The MIX machine
+      sources: TA 1.3.1
       status: planned
     - id: alg-counting-how-often-each-step-runs
       number: '2.4'
