@@ -7,7 +7,7 @@ import { SourceGroups } from "@/components/source-groups";
 import { OnThisPage } from "@/components/on-this-page";
 import { SiteFrame } from "@/components/site-frame";
 import { bookView, type ChapterView, type LessonView } from "@/lib/books";
-import { atlasRoot, chapterCount, findVolume, loadNotes, plural, sections, writtenSections } from "@/lib/content";
+import { atlasRoot, chapterCount, coverSrc, findVolume, loadNotes, plural, sections, writtenSections } from "@/lib/content";
 import { renderInline, renderMarkdown } from "@/lib/markdown";
 import { groupSources, sourceAnchor } from "@/lib/sources";
 
@@ -32,6 +32,7 @@ export default async function BookPage({ params }: Props) {
     anchor: sourceAnchor(source.code),
   }));
   const groups = groupSources(rows);
+  const cover = coverSrc(volume.name);
   const known = new Set(volume.sources.map((source) => source.code));
   return (
     <SiteFrame
@@ -45,11 +46,19 @@ export default async function BookPage({ params }: Props) {
     >
       <div className="atlas-page" data-contents="">
         <article className="atlas-main atlas-book" style={{ "--atlas-number-width": `${book.numberWidth}ch` } as CSSProperties}>
-          <h1 className="atlas-title">{volume.title}</h1>
-          {volume.subtitle && <p className="atlas-subtitle">{volume.subtitle}</p>}
-          {volume.preface && (
-            <div className="atlas-prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(volume.preface) }} />
-          )}
+          <div className="atlas-book-head">
+            {cover && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="atlas-cover" src={cover} alt={volume.title} width={700} height={1000} />
+            )}
+            <div className="atlas-book-intro">
+              <h1 className="atlas-title">{volume.title}</h1>
+              {volume.subtitle && <p className="atlas-subtitle">{volume.subtitle}</p>}
+              {volume.preface && (
+                <div className="atlas-prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(volume.preface) }} />
+              )}
+            </div>
+          </div>
           {volume.sources.length > 0 && (
             <section className="atlas-sources-section">
               <h2 id="sources" className="atlas-heading">

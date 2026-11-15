@@ -93,6 +93,12 @@ export function atlasRoot(): string {
   return path.resolve(/*turbopackIgnore: true*/ process.env.ATLAS_ROOT ?? path.join(process.cwd(), ".."));
 }
 
+/** The cover image for a volume, public/covers/<name>.png, or null when the file does not exist. */
+export function coverSrc(name: string): string | null {
+  const file = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "covers", `${name}.png`);
+  return fs.existsSync(file) ? `/covers/${name}.png` : null;
+}
+
 type Raw = Record<string, unknown>;
 
 function isMapping(value: unknown): value is Raw {
