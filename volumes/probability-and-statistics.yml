@@ -83,7 +83,7 @@ parts:
     - id: stat-multinomial-coefficients
       number: '2.3'
       title: Multinomial coefficients
-      sources: DG 1.9 · YG 2.2
+      sources: DG 1.9
       status: planned
     - id: stat-inclusionexclusion
       number: '2.4'
@@ -674,7 +674,7 @@ parts:
   - number: 22
     title: The law of large numbers
     opening: show that sample averages settle down to the expected value.
-    sources: DG 6.2 · WA 5.3 · YG 10.1–10.3
+    sources: DG 6.2 · WA 5.3, 5.7.1 · YG 10.1–10.3
     sections:
     - id: stat-the-expected-value-and-variance-of-the-sample-mean
       number: '22.1'
@@ -694,7 +694,7 @@ parts:
     - id: stat-the-strong-law-of-large-numbers
       number: '22.4'
       title: The strong law of large numbers
-      sources: YG 10.3 · WA 5.3
+      sources: DG 6.2 · WA 5.3, 5.7.1
       status: planned
   - number: 23
     title: The central limit theorem
@@ -838,7 +838,7 @@ parts:
   - number: 28
     title: The empirical distribution and the bootstrap
     opening: estimate a distribution and its properties directly from the data and by resampling.
-    sources: DG 12.6 · CB 10.1.4 · WA 7, 8 · EH 10–11
+    sources: DG 12.6 · CB 10.1.4 · WA 7, 8 · EH 10
     sections:
     - id: stat-the-empirical-distribution-function
       number: '28.1'
@@ -864,11 +864,6 @@ parts:
       number: '28.5'
       title: Bootstrap standard errors
       sources: DG 12.6 · CB 10.1.4 · WA 8.2 · EH 10.2
-      status: planned
-    - id: stat-bootstrap-confidence-intervals
-      number: '28.6'
-      title: Bootstrap confidence intervals
-      sources: WA 8.3 · EH 11.2–11.5
       status: planned
 - number: VII
   title: Estimation
@@ -957,7 +952,7 @@ parts:
   - number: 32
     title: Fisher information and best unbiased estimators
     opening: find the best possible variance for an unbiased estimator.
-    sources: DG 8.8 · CB 7.3.2–7.3.3 · WA 9.8
+    sources: DG 7.9, 8.8 · CB 7.3.2–7.3.3 · WA 9.8
     sections:
     - id: stat-fisher-information
       number: '32.1'
@@ -1021,7 +1016,7 @@ parts:
   - number: 34
     title: Confidence intervals
     opening: give a range of plausible values for a parameter with a stated confidence.
-    sources: DG 8.5 · CB 9.1–9.3, 10.4 · WA 6.3.2 · YG 10.5
+    sources: DG 8.5 · CB 9.1–9.3, 10.4 · WA 6.3.2, 8.3 · YG 10.5 · EH 11
     sections:
     - id: stat-confidence-sets-and-coverage-probability
       number: '34.1'
@@ -1047,6 +1042,11 @@ parts:
       number: '34.5'
       title: Large-sample confidence intervals
       sources: CB 10.4 · WA 6.3.2 · YG 10.5
+      status: planned
+    - id: stat-bootstrap-confidence-intervals
+      number: '34.6'
+      title: Bootstrap confidence intervals
+      sources: WA 8.3 · EH 11.2–11.5
       status: planned
   - number: 35
     title: Hypothesis tests and p-values
@@ -1136,7 +1136,7 @@ parts:
   - number: 38
     title: Multiple testing
     opening: control errors when many hypotheses are tested at once.
-    sources: WA 10.7 · CB 11.2.5, 11.3.6 · EH 15
+    sources: WA 10.7 · EH 15
     sections:
     - id: stat-the-multiple-testing-problem
       number: '38.1'
@@ -1157,11 +1157,6 @@ parts:
       number: '38.4'
       title: Local false-discovery rates
       sources: EH 15.3–15.4
-      status: planned
-    - id: stat-simultaneous-confidence-intervals-for-contrasts
-      number: '38.5'
-      title: Simultaneous confidence intervals for contrasts
-      sources: CB 11.2.5
       status: planned
 - number: IX
   title: Bayesian inference
@@ -1416,18 +1411,23 @@ parts:
       title: Inferences about linear combinations of means
       sources: CB 11.2.3
       status: planned
-    - id: stat-partitioning-a-sum-of-squares
+    - id: stat-simultaneous-confidence-intervals-for-contrasts
       number: '46.3'
+      title: Simultaneous confidence intervals for contrasts
+      sources: CB 11.2.5
+      status: planned
+    - id: stat-partitioning-a-sum-of-squares
+      number: '46.4'
       title: Partitioning a sum of squares
       sources: DG 11.6 · CB 11.2.6
       status: planned
     - id: stat-the-anova-f-test
-      number: '46.4'
+      number: '46.5'
       title: The ANOVA F test
       sources: DG 11.6 · CB 11.2.4
       status: planned
     - id: stat-batching-of-coefficients-in-analysis-of-variance
-      number: '46.5'
+      number: '46.6'
       title: Batching of coefficients in analysis of variance
       sources: GE 15.6
       status: planned
