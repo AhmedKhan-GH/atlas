@@ -1,0 +1,2409 @@
+title: Algorithms from Euclid to Satisfiability
+author: Sternbild
+preface: |
+  This book teaches you to design, analyse and implement algorithms and data structures. It starts with Euclid's
+  algorithm and ends with modern solvers for satisfiability. It follows Knuth's *The Art of Computer Programming*, and
+  it takes the topics Knuth has not yet written from other standard texts. You should read *Algebra from Arithmetic to
+  Tensors* first.
+
+  The first parts teach the mathematics of algorithm analysis, then lists, trees, random numbers, arithmetic, sorting
+  and searching. The middle parts teach strings, geometry, dynamic programming, graphs, flows and linear programming,
+  and parallel, online, streaming and approximation algorithms. The last parts teach Boolean functions, combinatorial
+  generation, backtracking and satisfiability. Every algorithm is implemented in C.
+sources:
+- code: TA
+  reference: 'Knuth, *The Art of Computer Programming*: Vol. 1, *Fundamental Algorithms*, 3rd ed. (1997); Vol. 2, *Seminumerical
+    Algorithms*, 3rd ed. (1997); Vol. 3, *Sorting and Searching*, 2nd ed. (1998); Vol. 4A, *Combinatorial Algorithms, Part
+    1* (2011); Vol. 4B, *Combinatorial Algorithms, Part 2* (2023). "TA MPR" is the section Mathematical Preliminaries Redux
+    at the start of Vol. 4B.'
+- code: CM
+  reference: Graham, Knuth and Patashnik, *Concrete Mathematics*, 2nd ed. (1994)
+- code: CL
+  reference: Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, 4th ed. (2022)
+- code: C3
+  reference: Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, 3rd ed. (2009), for Fibonacci heaps and computational
+    geometry, which the 4th edition dropped
+- code: ER
+  reference: Erickson, *Algorithms* (2019)
+- code: EN
+  reference: 'Erickson, lecture notes: appendix chapters A–J and further notes 1–13'
+- code: SW
+  reference: Sedgewick and Wayne, *Algorithms*, 4th ed. (2011)
+- code: AB
+  reference: 'Acar and Blelloch, *Algorithms: Parallel and Sequential* (2019 draft)'
+- code: SK
+  reference: Skiena, *The Algorithm Design Manual*, 3rd ed. (2020), for branch and bound
+- code: LR
+  reference: La Rocca, *Advanced Algorithms and Data Structures* (2021), for A*
+- code: HA
+  reference: Halim, Halim and Effendy, *Competitive Programming 4*, Book 1 (2020)
+- code: PH
+  reference: Patterson and Hennessy, *Computer Organization and Design*, RISC-V ed., 2nd ed. (2021)
+- code: BI
+  reference: Biere, Heule, van Maaren and Walsh (eds.), *Handbook of Satisfiability*, 2nd ed. (2021)
+- code: KP
+  reference: Knuth's CWEB programs for Volume 4 (DLX, SAT and BDD programs)
+parts:
+- number: I
+  title: Algorithms and their cost
+  purpose: state an algorithm in numbered steps, prove that it is correct, and measure what it costs to run.
+  chapters:
+  - number: 1
+    title: Algorithms
+    opening: state an algorithm precisely and to prove that it terminates with the right answer.
+    sources: TA 1.1, 1.2.1 · CL 2.1
+    sections:
+    - id: alg-the-notion-of-an-algorithm
+      number: '1.1'
+      title: The notion of an algorithm
+      sources: TA 1.1
+      status: planned
+    - id: alg-euclids-algorithm
+      number: '1.2'
+      title: Euclid's algorithm
+      sources: TA 1.1
+      status: planned
+    - id: alg-assertions-and-loop-invariants
+      number: '1.3'
+      title: Assertions and loop invariants
+      sources: TA 1.2.1 · CL 2.1
+      status: planned
+    - id: alg-proving-termination
+      number: '1.4'
+      title: Proving termination
+      sources: TA 1.2.1
+      status: planned
+  - number: 2
+    title: Programs and their running time
+    opening: turn an algorithm into a C program, to count the steps and memory accesses it performs, and to measure how its
+      running time grows.
+    sources: CL 2.2 · TA 1.3.1, 1.1, 1.2.10, 7 · PH 2.1–2.8, 2.13 · SW 1.4
+    sections:
+    - id: alg-the-random-access-machine
+      number: '2.1'
+      title: The random-access machine
+      sources: CL 2.2 · TA 1.3.1
+      status: planned
+    - id: alg-implementing-algorithms-in-c
+      number: '2.2'
+      title: Implementing algorithms in C
+      sources: TA 1.1
+      status: planned
+    - id: alg-reading-compiled-code-on-risc-v
+      number: '2.3'
+      title: Reading compiled code on RISC-V
+      sources: PH 2.1–2.8, 2.13
+      status: planned
+    - id: alg-counting-how-often-each-step-runs
+      number: '2.4'
+      title: Counting how often each step runs
+      sources: TA 1.2.10 · CL 2.2
+      status: planned
+    - id: alg-counting-memory-accesses
+      number: '2.5'
+      title: Counting memory accesses
+      sources: TA 7
+      status: planned
+    - id: alg-measuring-running-time
+      number: '2.6'
+      title: Measuring running time
+      sources: SW 1.4
+      status: planned
+    - id: alg-order-of-growth-and-doubling-experiments
+      number: '2.7'
+      title: Order of growth and doubling experiments
+      sources: SW 1.4
+      status: planned
+- number: II
+  title: Mathematical preliminaries
+  purpose: evaluate sums, solve recurrences and estimate the quantities that arise when you analyse an algorithm.
+  chapters:
+  - number: 3
+    title: Sums
+    opening: write sums in a standard notation, to manipulate them and to evaluate them in closed form.
+    sources: TA 1.2.3 · CM 2.1, 2.2, 2.3, 2.4, 2.5, 2.6
+    sections:
+    - id: alg-sum-and-product-notation
+      number: '3.1'
+      title: Sum and product notation
+      sources: TA 1.2.3 · CM 2.1
+      status: planned
+    - id: alg-sums-and-recurrences
+      number: '3.2'
+      title: Sums and recurrences
+      sources: CM 2.2
+      status: planned
+    - id: alg-manipulating-sums
+      number: '3.3'
+      title: Manipulating sums
+      sources: TA 1.2.3 · CM 2.3
+      status: planned
+    - id: alg-multiple-sums
+      number: '3.4'
+      title: Multiple sums
+      sources: TA 1.2.3 · CM 2.4
+      status: planned
+    - id: alg-general-methods-for-evaluating-sums
+      number: '3.5'
+      title: General methods for evaluating sums
+      sources: CM 2.5
+      status: planned
+    - id: alg-finite-calculus
+      number: '3.6'
+      title: Finite calculus
+      sources: CM 2.6
+      status: planned
+  - number: 4
+    title: Integer functions
+    opening: compute with logarithms, floors, ceilings and remainders, which describe the sizes of data structures and the
+      steps of algorithms.
+    sources: TA 1.2.2, 1.2.4 · CM 3.1, 3.2, 3.3, 3.4, 3.5
+    sections:
+    - id: alg-powers-and-logarithms
+      number: '4.1'
+      title: Powers and logarithms
+      sources: TA 1.2.2
+      status: planned
+    - id: alg-floors-and-ceilings
+      number: '4.2'
+      title: Floors and ceilings
+      sources: TA 1.2.4 · CM 3.1
+      status: planned
+    - id: alg-applications-of-floors-and-ceilings
+      number: '4.3'
+      title: Applications of floors and ceilings
+      sources: CM 3.2
+      status: planned
+    - id: alg-recurrences-with-floors-and-ceilings
+      number: '4.4'
+      title: Recurrences with floors and ceilings
+      sources: CM 3.3
+      status: planned
+    - id: alg-the-mod-operation
+      number: '4.5'
+      title: The mod operation
+      sources: TA 1.2.4 · CM 3.4
+      status: planned
+    - id: alg-sums-of-floors-and-ceilings
+      number: '4.6'
+      title: Sums of floors and ceilings
+      sources: CM 3.5
+      status: planned
+  - number: 5
+    title: Asymptotic notation
+    opening: state how fast a function grows with O, Ω and Θ notation and to manipulate such statements correctly.
+    sources: CM 9.1, 9.2, 9.3 · CL 3.3, 3.1–3.2 · TA 1.2.11.1
+    sections:
+    - id: alg-the-hierarchy-of-growth-rates
+      number: '5.1'
+      title: The hierarchy of growth rates
+      sources: CM 9.1 · CL 3.3
+      status: planned
+    - id: alg-o-and-notation
+      number: '5.2'
+      title: O, Ω and Θ notation
+      sources: TA 1.2.11.1 · CM 9.2 · CL 3.1–3.2
+      status: planned
+    - id: alg-manipulating-o-notation
+      number: '5.3'
+      title: Manipulating O notation
+      sources: TA 1.2.11.1 · CM 9.3
+      status: planned
+  - number: 6
+    title: Elementary number theory
+    opening: reason about divisibility, primes and congruences, on which hashing, random number generation and cryptography
+      depend.
+    sources: TA 1.2.4 · CM 4.1–4.3, 4.5, 4.6, 4.7, 4.8–4.9
+    sections:
+    - id: alg-divisibility-and-primes
+      number: '6.1'
+      title: Divisibility and primes
+      sources: TA 1.2.4 · CM 4.1–4.3
+      status: planned
+    - id: alg-relatively-prime-numbers
+      number: '6.2'
+      title: Relatively prime numbers
+      sources: CM 4.5
+      status: planned
+    - id: alg-congruences
+      number: '6.3'
+      title: Congruences
+      sources: TA 1.2.4 · CM 4.6
+      status: planned
+    - id: alg-independent-residues
+      number: '6.4'
+      title: Independent residues
+      sources: CM 4.7
+      status: planned
+    - id: alg-eulers-totient-function-and-fermats-theorem
+      number: '6.5'
+      title: Euler's totient function and Fermat's theorem
+      sources: CM 4.8–4.9 · TA 1.2.4
+      status: planned
+  - number: 7
+    title: Permutations and binomial coefficients
+    opening: count arrangements and selections, to work with permutations as cycles, and to manipulate the binomial coefficients
+      that count selections.
+    sources: TA 1.2.5, 1.3.3, 1.2.6 · CM 5.1, 5.1–5.2, 5.3
+    sections:
+    - id: alg-permutations-and-factorials
+      number: '7.1'
+      title: Permutations and factorials
+      sources: TA 1.2.5
+      status: planned
+    - id: alg-the-cycle-structure-of-a-permutation
+      number: '7.2'
+      title: The cycle structure of a permutation
+      sources: TA 1.3.3
+      status: planned
+    - id: alg-multiplying-and-inverting-permutations
+      number: '7.3'
+      title: Multiplying and inverting permutations
+      sources: TA 1.3.3
+      status: planned
+    - id: alg-binomial-coefficients
+      number: '7.4'
+      title: Binomial coefficients
+      sources: TA 1.2.6 · CM 5.1
+      status: planned
+    - id: alg-sums-involving-binomial-coefficients
+      number: '7.5'
+      title: Sums involving binomial coefficients
+      sources: TA 1.2.6 · CM 5.1–5.2
+      status: planned
+    - id: alg-techniques-for-binomial-sums
+      number: '7.6'
+      title: Techniques for binomial sums
+      sources: CM 5.3
+      status: planned
+  - number: 8
+    title: Harmonic, Fibonacci and Stirling numbers
+    opening: compute with the harmonic, Fibonacci and Stirling numbers that appear in the analyses of searching, sorting and
+      Euclid's algorithm.
+    sources: TA 1.2.7, 1.2.8, 1.2.6 · CM 6.3, 6.4, 6.6, 6.1
+    sections:
+    - id: alg-harmonic-numbers
+      number: '8.1'
+      title: Harmonic numbers
+      sources: TA 1.2.7 · CM 6.3
+      status: planned
+    - id: alg-harmonic-summation
+      number: '8.2'
+      title: Harmonic summation
+      sources: TA 1.2.7 · CM 6.4
+      status: planned
+    - id: alg-fibonacci-numbers
+      number: '8.3'
+      title: Fibonacci numbers
+      sources: TA 1.2.8 · CM 6.6
+      status: planned
+    - id: alg-stirling-numbers
+      number: '8.4'
+      title: Stirling numbers
+      sources: TA 1.2.6 · CM 6.1
+      status: planned
+  - number: 9
+    title: Recurrences and generating functions
+    opening: solve recurrences, either by turning them into generating functions or, for divide-and-conquer recurrences, with
+      the master theorem.
+    sources: CM 1.1–1.3, 7.1, 7.2, 7.3, 7.5, 7.6 · TA 1.2.9 · CL 4.3–4.4, 4.5
+    sections:
+    - id: alg-recurrent-problems
+      number: '9.1'
+      title: Recurrent problems
+      sources: CM 1.1–1.3
+      status: planned
+    - id: alg-generating-functions
+      number: '9.2'
+      title: Generating functions
+      sources: TA 1.2.9 · CM 7.1
+      status: planned
+    - id: alg-operations-on-generating-functions
+      number: '9.3'
+      title: Operations on generating functions
+      sources: TA 1.2.9 · CM 7.2
+      status: planned
+    - id: alg-solving-linear-recurrences
+      number: '9.4'
+      title: Solving linear recurrences
+      sources: CM 7.3
+      status: planned
+    - id: alg-convolutions-and-the-catalan-numbers
+      number: '9.5'
+      title: Convolutions and the Catalan numbers
+      sources: CM 7.5
+      status: planned
+    - id: alg-exponential-generating-functions
+      number: '9.6'
+      title: Exponential generating functions
+      sources: CM 7.6
+      status: planned
+    - id: alg-the-substitution-and-recursion-tree-methods
+      number: '9.7'
+      title: The substitution and recursion-tree methods
+      sources: CL 4.3–4.4
+      status: planned
+    - id: alg-the-master-theorem
+      number: '9.8'
+      title: The master theorem
+      sources: CL 4.5
+      status: planned
+  - number: 10
+    title: Asymptotic approximation
+    opening: approximate sums and products accurately, including n! by Stirling's formula.
+    sources: CM 9.4, 6.5, 9.5, 9.6 · TA 1.2.11.2, 1.2.11.3
+    sections:
+    - id: alg-two-asymptotic-tricks
+      number: '10.1'
+      title: Two asymptotic tricks
+      sources: CM 9.4
+      status: planned
+    - id: alg-bernoulli-numbers
+      number: '10.2'
+      title: Bernoulli numbers
+      sources: CM 6.5
+      status: planned
+    - id: alg-eulers-summation-formula
+      number: '10.3'
+      title: Euler's summation formula
+      sources: TA 1.2.11.2 · CM 9.5
+      status: planned
+    - id: alg-stirlings-approximation
+      number: '10.4'
+      title: Stirling's approximation
+      sources: TA 1.2.11.2 · CM 9.6
+      status: planned
+    - id: alg-asymptotic-calculations
+      number: '10.5'
+      title: Asymptotic calculations
+      sources: TA 1.2.11.3 · CM 9.6
+      status: planned
+  - number: 11
+    title: Analysis of algorithms
+    opening: compute the mean and variance of an algorithm's running time and to bound the probability that it runs much longer.
+    sources: CM 8.1, 8.2, 8.3 · EN 1, 2, 4 · TA 1.2.10, MPR · CL 5.1–5.2, 5.3, 5.4
+    sections:
+    - id: alg-probability-for-the-analysis-of-algorithms
+      number: '11.1'
+      title: Probability for the analysis of algorithms
+      sources: CM 8.1 · EN 1
+      status: planned
+    - id: alg-mean-and-variance
+      number: '11.2'
+      title: Mean and variance
+      sources: CM 8.2
+      status: planned
+    - id: alg-probability-generating-functions
+      number: '11.3'
+      title: Probability generating functions
+      sources: CM 8.3
+      status: planned
+    - id: alg-analysis-of-an-algorithm
+      number: '11.4'
+      title: Analysis of an algorithm
+      sources: TA 1.2.10
+      status: planned
+    - id: alg-indicator-random-variables
+      number: '11.5'
+      title: Indicator random variables
+      sources: CL 5.1–5.2
+      status: planned
+    - id: alg-randomized-algorithms
+      number: '11.6'
+      title: Randomized algorithms
+      sources: CL 5.3 · EN 2
+      status: planned
+    - id: alg-balls-bins-and-the-birthday-problem
+      number: '11.7'
+      title: Balls, bins and the birthday problem
+      sources: CL 5.4
+      status: planned
+    - id: alg-tail-inequalities
+      number: '11.8'
+      title: Tail inequalities
+      sources: EN 4 · TA MPR
+      status: planned
+- number: III
+  title: Linear lists
+  purpose: store sequences in arrays and in linked memory and to implement stacks, queues and deques with guaranteed costs.
+  chapters:
+  - number: 12
+    title: Stacks, queues and deques
+    opening: implement stacks, queues and deques in consecutive memory locations.
+    sources: TA 2.1, 2.2.1, 2.2.2 · CL 10.1
+    sections:
+    - id: alg-nodes-fields-and-links
+      number: '12.1'
+      title: Nodes, fields and links
+      sources: TA 2.1
+      status: planned
+    - id: alg-stacks-queues-and-deques
+      number: '12.2'
+      title: Stacks, queues and deques
+      sources: TA 2.2.1
+      status: planned
+    - id: alg-sequential-allocation
+      number: '12.3'
+      title: Sequential allocation
+      sources: TA 2.2.2 · CL 10.1
+      status: planned
+    - id: alg-several-stacks-in-one-array
+      number: '12.4'
+      title: Several stacks in one array
+      sources: TA 2.2.2
+      status: planned
+  - number: 13
+    title: Linked lists
+    opening: build and manipulate singly, circularly and doubly linked lists and to manage the storage they use.
+    sources: TA 2.2.3, 2.2.4, 2.2.5 · CL 10.2
+    sections:
+    - id: alg-linked-allocation
+      number: '13.1'
+      title: Linked allocation
+      sources: TA 2.2.3 · CL 10.2
+      status: planned
+    - id: alg-linked-stacks-and-queues
+      number: '13.2'
+      title: Linked stacks and queues
+      sources: TA 2.2.3
+      status: planned
+    - id: alg-topological-sorting
+      number: '13.3'
+      title: Topological sorting
+      sources: TA 2.2.3
+      status: planned
+    - id: alg-circular-lists
+      number: '13.4'
+      title: Circular lists
+      sources: TA 2.2.4
+      status: planned
+    - id: alg-doubly-linked-lists
+      number: '13.5'
+      title: Doubly linked lists
+      sources: TA 2.2.5
+      status: planned
+  - number: 14
+    title: Arrays and sparse matrices
+    opening: lay out multidimensional and sparse arrays in memory and to operate on sparse matrices stored as linked lists.
+    sources: TA 2.2.6
+    sections:
+    - id: alg-address-calculation-for-arrays
+      number: '14.1'
+      title: Address calculation for arrays
+      sources: TA 2.2.6
+      status: planned
+    - id: alg-triangular-and-tetrahedral-arrays
+      number: '14.2'
+      title: Triangular and tetrahedral arrays
+      sources: TA 2.2.6
+      status: planned
+    - id: alg-orthogonal-lists-and-sparse-matrices
+      number: '14.3'
+      title: Orthogonal lists and sparse matrices
+      sources: TA 2.2.6
+      status: planned
+  - number: 15
+    title: Amortised analysis
+    opening: prove that a sequence of operations is cheap on average even when single operations are expensive, and to grow
+      arrays on demand.
+    sources: CL 16.1, 16.2, 16.3, 16.4 · EN 9
+    sections:
+    - id: alg-aggregate-analysis
+      number: '15.1'
+      title: Aggregate analysis
+      sources: CL 16.1 · EN 9
+      status: planned
+    - id: alg-the-accounting-method
+      number: '15.2'
+      title: The accounting method
+      sources: CL 16.2
+      status: planned
+    - id: alg-the-potential-method
+      number: '15.3'
+      title: The potential method
+      sources: CL 16.3 · EN 9
+      status: planned
+    - id: alg-dynamic-tables
+      number: '15.4'
+      title: Dynamic tables
+      sources: CL 16.4
+      status: planned
+- number: IV
+  title: Trees
+  purpose: represent, traverse and count trees, and to use trees to maintain equivalence classes.
+  chapters:
+  - number: 16
+    title: Binary trees
+    opening: represent binary trees with links and to traverse them in preorder, inorder and postorder.
+    sources: TA 2.3, 2.3.1 · CL 10.3
+    sections:
+    - id: alg-trees-forests-and-binary-trees
+      number: '16.1'
+      title: Trees, forests and binary trees
+      sources: TA 2.3 · CL 10.3
+      status: planned
+    - id: alg-traversing-binary-trees
+      number: '16.2'
+      title: Traversing binary trees
+      sources: TA 2.3.1
+      status: planned
+    - id: alg-threaded-binary-trees
+      number: '16.3'
+      title: Threaded binary trees
+      sources: TA 2.3.1
+      status: planned
+  - number: 17
+    title: Trees and forests
+    opening: represent general trees and forests as binary trees and in sequential memory.
+    sources: TA 2.3.2, 2.3.3
+    sections:
+    - id: alg-forests-as-binary-trees
+      number: '17.1'
+      title: Forests as binary trees
+      sources: TA 2.3.2
+      status: planned
+    - id: alg-sequential-representations-of-trees
+      number: '17.2'
+      title: Sequential representations of trees
+      sources: TA 2.3.3
+      status: planned
+    - id: alg-functions-defined-on-trees
+      number: '17.3'
+      title: Functions defined on trees
+      sources: TA 2.3.3
+      status: planned
+  - number: 18
+    title: Disjoint sets
+    opening: maintain a partition of a set under union and find operations, and to prove that union by rank with path compression
+      is nearly linear.
+    sources: TA 2.3.3 · CL 19.1, 19.2, 19.3, 19.4 · EN 11
+    sections:
+    - id: alg-the-equivalence-problem
+      number: '18.1'
+      title: The equivalence problem
+      sources: TA 2.3.3 · CL 19.1
+      status: planned
+    - id: alg-linked-list-representation-of-disjoint-sets
+      number: '18.2'
+      title: Linked-list representation of disjoint sets
+      sources: CL 19.2
+      status: planned
+    - id: alg-disjoint-set-forests
+      number: '18.3'
+      title: Disjoint-set forests
+      sources: CL 19.3 · EN 11
+      status: planned
+    - id: alg-analysis-of-union-by-rank-with-path-compression
+      number: '18.4'
+      title: Analysis of union by rank with path compression
+      sources: CL 19.4 · EN 11
+      status: planned
+  - number: 19
+    title: Mathematical properties of trees
+    opening: reason about free and oriented trees, to count binary trees, and to use path length to measure the cost of searching
+      a tree.
+    sources: TA 2.3.4.1, 2.3.4.2, 2.3.4.4, 2.3.4.5 · CM 7.5
+    sections:
+    - id: alg-graphs-and-free-trees
+      number: '19.1'
+      title: Graphs and free trees
+      sources: TA 2.3.4.1
+      status: planned
+    - id: alg-oriented-trees
+      number: '19.2'
+      title: Oriented trees
+      sources: TA 2.3.4.2
+      status: planned
+    - id: alg-counting-trees
+      number: '19.3'
+      title: Counting trees
+      sources: TA 2.3.4.4 · CM 7.5
+      status: planned
+    - id: alg-path-length
+      number: '19.4'
+      title: Path length
+      sources: TA 2.3.4.5
+      status: planned
+- number: V
+  title: Random numbers
+  purpose: generate pseudorandom numbers and to use them for sampling, shuffling and drawing from distributions.
+  chapters:
+  - number: 20
+    title: Generating uniform random numbers
+    opening: generate uniform pseudorandom numbers and to choose a generator and its parameters.
+    sources: TA 3.1, 3.2.1, 3.2.1.1–3.2.1.2, 3.2.2, 3.6
+    sections:
+    - id: alg-random-sequences
+      number: '20.1'
+      title: Random sequences
+      sources: TA 3.1
+      status: planned
+    - id: alg-the-linear-congruential-method
+      number: '20.2'
+      title: The linear congruential method
+      sources: TA 3.2.1
+      status: planned
+    - id: alg-choice-of-modulus-and-multiplier
+      number: '20.3'
+      title: Choice of modulus and multiplier
+      sources: TA 3.2.1.1–3.2.1.2
+      status: planned
+    - id: alg-other-generators
+      number: '20.4'
+      title: Other generators
+      sources: TA 3.2.2
+      status: planned
+    - id: alg-choosing-a-generator-in-practice
+      number: '20.5'
+      title: Choosing a generator in practice
+      sources: TA 3.6
+      status: planned
+  - number: 21
+    title: Sampling, shuffling and nonuniform distributions
+    opening: shuffle a sequence, draw random samples and generate numbers from nonuniform distributions.
+    sources: TA 3.4.2, 3.4.1
+    sections:
+    - id: alg-shuffling
+      number: '21.1'
+      title: Shuffling
+      sources: TA 3.4.2
+      status: planned
+    - id: alg-selection-sampling-and-reservoir-sampling
+      number: '21.2'
+      title: Selection sampling and reservoir sampling
+      sources: TA 3.4.2
+      status: planned
+    - id: alg-random-choice-from-a-discrete-distribution
+      number: '21.3'
+      title: Random choice from a discrete distribution
+      sources: TA 3.4.1
+      status: planned
+    - id: alg-continuous-distributions
+      number: '21.4'
+      title: Continuous distributions
+      sources: TA 3.4.1
+      status: planned
+- number: VI
+  title: Arithmetic
+  purpose: compute exactly with large integers and polynomials, to multiply them quickly, and to use number theory for public-key
+    cryptography.
+  chapters:
+  - number: 22
+    title: Multiple-precision arithmetic
+    opening: add, subtract, multiply and divide integers of any length.
+    sources: TA 4.1, 4.3.1
+    sections:
+    - id: alg-positional-number-systems
+      number: '22.1'
+      title: Positional number systems
+      sources: TA 4.1
+      status: planned
+    - id: alg-addition-and-subtraction
+      number: '22.2'
+      title: Addition and subtraction
+      sources: TA 4.3.1
+      status: planned
+    - id: alg-multiplication
+      number: '22.3'
+      title: Multiplication
+      sources: TA 4.3.1
+      status: planned
+    - id: alg-division
+      number: '22.4'
+      title: Division
+      sources: TA 4.3.1
+      status: planned
+  - number: 23
+    title: Fast multiplication
+    opening: multiply integers and matrices faster than the schoolbook methods by dividing each problem into smaller ones.
+    sources: TA 4.3.3, 4.6.4 · ER 1.9 · CL 4.1–4.2
+    sections:
+    - id: alg-karatsuba-multiplication
+      number: '23.1'
+      title: Karatsuba multiplication
+      sources: TA 4.3.3 · ER 1.9
+      status: planned
+    - id: alg-toom-cook-multiplication
+      number: '23.2'
+      title: Toom–Cook multiplication
+      sources: TA 4.3.3
+      status: planned
+    - id: alg-strassens-matrix-multiplication
+      number: '23.3'
+      title: Strassen's matrix multiplication
+      sources: CL 4.1–4.2 · TA 4.6.4
+      status: planned
+  - number: 24
+    title: Polynomials and the fast Fourier transform
+    opening: divide and evaluate polynomials and to multiply them in nearly linear time with the fast Fourier transform.
+    sources: TA 4.6.1, 4.6.4, 4.3.3 · CL 30.1, 30.2, 30.3 · EN A.1–A.3, A.4–A.7, A.9, A.8
+    sections:
+    - id: alg-division-of-polynomials
+      number: '24.1'
+      title: Division of polynomials
+      sources: TA 4.6.1
+      status: planned
+    - id: alg-horners-rule
+      number: '24.2'
+      title: Horner's rule
+      sources: TA 4.6.4
+      status: planned
+    - id: alg-coefficient-and-point-value-representations
+      number: '24.3'
+      title: Coefficient and point-value representations
+      sources: CL 30.1 · EN A.1–A.3
+      status: planned
+    - id: alg-the-discrete-fourier-transform-and-the-fft
+      number: '24.4'
+      title: The discrete Fourier transform and the FFT
+      sources: CL 30.2 · EN A.4–A.7
+      status: planned
+    - id: alg-fft-circuits-and-in-place-implementation
+      number: '24.5'
+      title: FFT circuits and in-place implementation
+      sources: CL 30.3 · EN A.9
+      status: planned
+    - id: alg-multiplying-large-integers-with-the-fft
+      number: '24.6'
+      title: Multiplying large integers with the FFT
+      sources: TA 4.3.3 · EN A.8
+      status: planned
+  - number: 25
+    title: Greatest common divisors
+    opening: compute greatest common divisors efficiently and to bound the number of steps Euclid's algorithm takes.
+    sources: TA 4.5.2, 4.5.3 · CL 31.2
+    sections:
+    - id: alg-euclids-algorithm-and-its-extension
+      number: '25.1'
+      title: Euclid's algorithm and its extension
+      sources: TA 4.5.2 · CL 31.2
+      status: planned
+    - id: alg-the-binary-gcd-algorithm
+      number: '25.2'
+      title: The binary gcd algorithm
+      sources: TA 4.5.2
+      status: planned
+    - id: alg-the-worst-case-of-euclids-algorithm
+      number: '25.3'
+      title: The worst case of Euclid's algorithm
+      sources: TA 4.5.3
+      status: planned
+  - number: 26
+    title: Modular arithmetic
+    opening: compute with residues, solve linear congruences and raise numbers to large powers quickly.
+    sources: TA 4.3.2, 4.6.3 · CL 31.3, 31.4, 31.5, 31.6
+    sections:
+    - id: alg-modular-arithmetic-and-residue-number-systems
+      number: '26.1'
+      title: Modular arithmetic and residue number systems
+      sources: TA 4.3.2 · CL 31.3
+      status: planned
+    - id: alg-solving-modular-linear-equations
+      number: '26.2'
+      title: Solving modular linear equations
+      sources: CL 31.4
+      status: planned
+    - id: alg-the-chinese-remainder-theorem
+      number: '26.3'
+      title: The Chinese remainder theorem
+      sources: TA 4.3.2 · CL 31.5
+      status: planned
+    - id: alg-evaluation-of-powers
+      number: '26.4'
+      title: Evaluation of powers
+      sources: TA 4.6.3 · CL 31.6
+      status: planned
+  - number: 27
+    title: Primes and public-key cryptography
+    opening: find primes, test large numbers for primality, factor integers and implement the RSA cryptosystem.
+    sources: TA 4.5.4 (Algorithm A and exercise 8), 4.5.4 · CL 31.8, 31.7
+    sections:
+    - id: alg-trial-division-and-the-sieve-of-eratosthenes
+      number: '27.1'
+      title: Trial division and the sieve of Eratosthenes
+      sources: TA 4.5.4 (Algorithm A and exercise 8)
+      status: planned
+    - id: alg-primality-testing
+      number: '27.2'
+      title: Primality testing
+      sources: TA 4.5.4 · CL 31.8
+      status: planned
+    - id: alg-factoring-with-pollards-rho-method
+      number: '27.3'
+      title: Factoring with Pollard's rho method
+      sources: TA 4.5.4
+      status: planned
+    - id: alg-the-rsa-public-key-cryptosystem
+      number: '27.4'
+      title: The RSA public-key cryptosystem
+      sources: CL 31.7 · TA 4.5.4
+      status: planned
+- number: VII
+  title: Sorting
+  purpose: sort by the principal methods, to analyse them, and to prove limits on how fast sorting and selection can be.
+  chapters:
+  - number: 28
+    title: The sorting problem
+    opening: state the sorting problem, to compare sorting methods, and to measure disorder by counting inversions.
+    sources: TA 5, 5.1.1, 5.2
+    sections:
+    - id: alg-sorting-keys-and-stability
+      number: '28.1'
+      title: Sorting, keys and stability
+      sources: TA 5
+      status: planned
+    - id: alg-inversions
+      number: '28.2'
+      title: Inversions
+      sources: TA 5.1.1
+      status: planned
+    - id: alg-internal-sorting
+      number: '28.3'
+      title: Internal sorting
+      sources: TA 5.2
+      status: planned
+  - number: 29
+    title: Sorting by insertion
+    opening: sort by insertion and by Shellsort, and to relate their running time to the number of inversions.
+    sources: TA 5.2.1 · CL 2.1
+    sections:
+    - id: alg-straight-insertion
+      number: '29.1'
+      title: Straight insertion
+      sources: TA 5.2.1 · CL 2.1
+      status: planned
+    - id: alg-binary-insertion-and-two-way-insertion
+      number: '29.2'
+      title: Binary insertion and two-way insertion
+      sources: TA 5.2.1
+      status: planned
+    - id: alg-shellsort
+      number: '29.3'
+      title: Shellsort
+      sources: TA 5.2.1
+      status: planned
+    - id: alg-list-insertion
+      number: '29.4'
+      title: List insertion
+      sources: TA 5.2.1
+      status: planned
+  - number: 30
+    title: Sorting by exchanging
+    opening: sort by exchanging, above all with quicksort, and to analyse quicksort's average and worst cases.
+    sources: TA 5.2.2 · CL 7.1, 7.2, 7.4, 7.3 · ER 1.5 · EN 2
+    sections:
+    - id: alg-bubble-sort
+      number: '30.1'
+      title: Bubble sort
+      sources: TA 5.2.2
+      status: planned
+    - id: alg-quicksort
+      number: '30.2'
+      title: Quicksort
+      sources: TA 5.2.2 · CL 7.1 · ER 1.5
+      status: planned
+    - id: alg-analysis-of-quicksort
+      number: '30.3'
+      title: Analysis of quicksort
+      sources: TA 5.2.2 · CL 7.2, 7.4
+      status: planned
+    - id: alg-randomized-quicksort
+      number: '30.4'
+      title: Randomized quicksort
+      sources: CL 7.3 · EN 2
+      status: planned
+    - id: alg-radix-exchange
+      number: '30.5'
+      title: Radix exchange
+      sources: TA 5.2.2
+      status: planned
+  - number: 31
+    title: Sorting by selection
+    opening: sort by selection, with tournaments and heaps, and to use a heap as a priority queue.
+    sources: TA 5.2.3 · CL 6.1–6.3, 6.4, 6.5
+    sections:
+    - id: alg-straight-selection
+      number: '31.1'
+      title: Straight selection
+      sources: TA 5.2.3
+      status: planned
+    - id: alg-tree-selection
+      number: '31.2'
+      title: Tree selection
+      sources: TA 5.2.3
+      status: planned
+    - id: alg-heaps
+      number: '31.3'
+      title: Heaps
+      sources: TA 5.2.3 · CL 6.1–6.3
+      status: planned
+    - id: alg-heapsort
+      number: '31.4'
+      title: Heapsort
+      sources: TA 5.2.3 · CL 6.4
+      status: planned
+    - id: alg-priority-queues
+      number: '31.5'
+      title: Priority queues
+      sources: TA 5.2.3 · CL 6.5
+      status: planned
+  - number: 32
+    title: Mergeable priority queues
+    opening: build priority queues that can be merged quickly and that support fast decrease-key operations.
+    sources: TA 5.2.3 · C3 19.1–19.2, 19.3–19.4
+    sections:
+    - id: alg-leftist-trees
+      number: '32.1'
+      title: Leftist trees
+      sources: TA 5.2.3
+      status: planned
+    - id: alg-fibonacci-heaps
+      number: '32.2'
+      title: Fibonacci heaps
+      sources: C3 19.1–19.2
+      status: planned
+    - id: alg-decreasing-a-key-in-a-fibonacci-heap
+      number: '32.3'
+      title: Decreasing a key in a Fibonacci heap
+      sources: C3 19.3–19.4
+      status: planned
+  - number: 33
+    title: Sorting by merging
+    opening: merge sorted sequences and to sort by repeated merging, in arrays and in linked lists.
+    sources: TA 5.2.4 · CL 2.3 · ER 1.4
+    sections:
+    - id: alg-merging
+      number: '33.1'
+      title: Merging
+      sources: TA 5.2.4 · CL 2.3
+      status: planned
+    - id: alg-merge-sort
+      number: '33.2'
+      title: Merge sort
+      sources: TA 5.2.4 · ER 1.4
+      status: planned
+    - id: alg-natural-and-straight-two-way-merging
+      number: '33.3'
+      title: Natural and straight two-way merging
+      sources: TA 5.2.4
+      status: planned
+    - id: alg-list-merge-sort
+      number: '33.4'
+      title: List merge sort
+      sources: TA 5.2.4
+      status: planned
+  - number: 34
+    title: Sorting by distribution
+    opening: sort integers and strings without comparing keys, by counting and by distributing on digits.
+    sources: CL 8.2, 8.3, 8.4 · TA 5.2, 5.2.5 · SW 5.1
+    sections:
+    - id: alg-counting-sort
+      number: '34.1'
+      title: Counting sort
+      sources: CL 8.2 · TA 5.2
+      status: planned
+    - id: alg-radix-sort
+      number: '34.2'
+      title: Radix sort
+      sources: TA 5.2.5 · CL 8.3
+      status: planned
+    - id: alg-bucket-sort
+      number: '34.3'
+      title: Bucket sort
+      sources: CL 8.4
+      status: planned
+    - id: alg-string-sorts
+      number: '34.4'
+      title: String sorts
+      sources: SW 5.1
+      status: planned
+  - number: 35
+    title: Optimum sorting and selection
+    opening: prove that comparison sorting needs about n lg n comparisons and to find the median in linear time.
+    sources: TA 5.3.1, 5.3.3 · CL 8.1, 9.1, 9.2, 9.3 · EN 12
+    sections:
+    - id: alg-comparison-trees-and-the-lower-bound-for-sorting
+      number: '35.1'
+      title: Comparison trees and the lower bound for sorting
+      sources: TA 5.3.1 · CL 8.1 · EN 12
+      status: planned
+    - id: alg-merge-insertion
+      number: '35.2'
+      title: Merge insertion
+      sources: TA 5.3.1
+      status: planned
+    - id: alg-minimum-and-maximum
+      number: '35.3'
+      title: Minimum and maximum
+      sources: CL 9.1
+      status: planned
+    - id: alg-selection-in-expected-linear-time
+      number: '35.4'
+      title: Selection in expected linear time
+      sources: CL 9.2 · TA 5.3.3
+      status: planned
+    - id: alg-selection-in-worst-case-linear-time
+      number: '35.5'
+      title: Selection in worst-case linear time
+      sources: CL 9.3 · TA 5.3.3
+      status: planned
+  - number: 36
+    title: Sorting networks
+    opening: sort with a fixed network of comparators, as hardware and parallel processors do.
+    sources: TA 5.3.4, 5.2.2
+    sections:
+    - id: alg-comparator-networks-and-the-zero-one-principle
+      number: '36.1'
+      title: Comparator networks and the zero–one principle
+      sources: TA 5.3.4
+      status: planned
+    - id: alg-batchers-merge-exchange
+      number: '36.2'
+      title: Batcher's merge exchange
+      sources: TA 5.2.2 · TA 5.3.4
+      status: planned
+    - id: alg-bitonic-sorting
+      number: '36.3'
+      title: Bitonic sorting
+      sources: TA 5.3.4
+      status: planned
+  - number: 37
+    title: External sorting
+    opening: sort files too large for main memory by forming runs and merging them, and how to choose a sorting method.
+    sources: TA 5.4.1, 5.4.9, 5.5 · SW 2.5
+    sections:
+    - id: alg-multiway-merging
+      number: '37.1'
+      title: Multiway merging
+      sources: TA 5.4.1
+      status: planned
+    - id: alg-replacement-selection
+      number: '37.2'
+      title: Replacement selection
+      sources: TA 5.4.1
+      status: planned
+    - id: alg-sorting-with-disks
+      number: '37.3'
+      title: Sorting with disks
+      sources: TA 5.4.9
+      status: planned
+    - id: alg-choosing-a-sorting-method
+      number: '37.4'
+      title: Choosing a sorting method
+      sources: TA 5.5 · SW 2.5
+      status: planned
+- number: VIII
+  title: Searching
+  purpose: store and retrieve data by key with ordered tables, search trees, tries and hash tables, and to choose among them.
+  chapters:
+  - number: 38
+    title: Sequential and binary search
+    opening: search lists and ordered tables, and to write binary search correctly.
+    sources: TA 6, 6.1, 6.2.1
+    sections:
+    - id: alg-the-searching-problem
+      number: '38.1'
+      title: The searching problem
+      sources: TA 6
+      status: planned
+    - id: alg-sequential-search
+      number: '38.2'
+      title: Sequential search
+      sources: TA 6.1
+      status: planned
+    - id: alg-self-organizing-lists
+      number: '38.3'
+      title: Self-organizing lists
+      sources: TA 6.1
+      status: planned
+    - id: alg-binary-search
+      number: '38.4'
+      title: Binary search
+      sources: TA 6.2.1
+      status: planned
+    - id: alg-fibonacci-and-interpolation-search
+      number: '38.5'
+      title: Fibonacci and interpolation search
+      sources: TA 6.2.1
+      status: planned
+  - number: 39
+    title: Binary search trees
+    opening: insert, delete and search in a binary search tree and to compute its average cost.
+    sources: TA 6.2.2 · CL 12.1–12.2, 12.3
+    sections:
+    - id: alg-binary-search-trees
+      number: '39.1'
+      title: Binary search trees
+      sources: TA 6.2.2 · CL 12.1–12.2
+      status: planned
+    - id: alg-insertion-and-deletion
+      number: '39.2'
+      title: Insertion and deletion
+      sources: TA 6.2.2 · CL 12.3
+      status: planned
+    - id: alg-the-average-cost-of-tree-search
+      number: '39.3'
+      title: The average cost of tree search
+      sources: TA 6.2.2
+      status: planned
+  - number: 40
+    title: Balanced trees
+    opening: keep a search tree balanced under insertion and deletion with AVL and red-black trees.
+    sources: CL 13.2, 13.1, 13.3, 13.4 · TA 6.2.3 · SW 3.3
+    sections:
+    - id: alg-rotations
+      number: '40.1'
+      title: Rotations
+      sources: CL 13.2 · TA 6.2.3
+      status: planned
+    - id: alg-avl-trees
+      number: '40.2'
+      title: AVL trees
+      sources: TA 6.2.3
+      status: planned
+    - id: alg-2-3-trees
+      number: '40.3'
+      title: 2-3 trees
+      sources: SW 3.3
+      status: planned
+    - id: alg-red-black-trees
+      number: '40.4'
+      title: Red-black trees
+      sources: CL 13.1, 13.3 · SW 3.3
+      status: planned
+    - id: alg-deletion-in-red-black-trees
+      number: '40.5'
+      title: Deletion in red-black trees
+      sources: CL 13.4
+      status: planned
+  - number: 41
+    title: Randomized and self-adjusting trees
+    opening: keep search trees efficient through randomness or by restructuring them on every access.
+    sources: EN 3, 4, 10
+    sections:
+    - id: alg-treaps
+      number: '41.1'
+      title: Treaps
+      sources: EN 3
+      status: planned
+    - id: alg-skip-lists
+      number: '41.2'
+      title: Skip lists
+      sources: EN 3
+      status: planned
+    - id: alg-high-probability-bounds-for-treaps
+      number: '41.3'
+      title: High-probability bounds for treaps
+      sources: EN 4
+      status: planned
+    - id: alg-scapegoat-trees
+      number: '41.4'
+      title: Scapegoat trees
+      sources: EN 10
+      status: planned
+    - id: alg-splay-trees
+      number: '41.5'
+      title: Splay trees
+      sources: EN 10
+      status: planned
+  - number: 42
+    title: Augmented search trees
+    opening: add information to tree nodes so that a tree answers rank, interval and range-sum queries.
+    sources: CL 17.1, 17.2, 17.3 · TA 6.2.3 · HA 2.4.3, 2.4.4
+    sections:
+    - id: alg-order-statistic-trees
+      number: '42.1'
+      title: Order-statistic trees
+      sources: CL 17.1 · TA 6.2.3
+      status: planned
+    - id: alg-how-to-augment-a-data-structure
+      number: '42.2'
+      title: How to augment a data structure
+      sources: CL 17.2
+      status: planned
+    - id: alg-interval-trees
+      number: '42.3'
+      title: Interval trees
+      sources: CL 17.3
+      status: planned
+    - id: alg-fenwick-trees
+      number: '42.4'
+      title: Fenwick trees
+      sources: HA 2.4.3
+      status: planned
+    - id: alg-segment-trees
+      number: '42.5'
+      title: Segment trees
+      sources: HA 2.4.4
+      status: planned
+  - number: 43
+    title: Multiway trees
+    opening: keep large ordered files on disk in B-trees, with few block transfers per operation.
+    sources: TA 6.2.4 · CL 18.1, 18.2, 18.3
+    sections:
+    - id: alg-b-trees
+      number: '43.1'
+      title: B-trees
+      sources: TA 6.2.4 · CL 18.1
+      status: planned
+    - id: alg-searching-and-inserting-in-a-b-tree
+      number: '43.2'
+      title: Searching and inserting in a B-tree
+      sources: CL 18.2
+      status: planned
+    - id: alg-deleting-from-a-b-tree
+      number: '43.3'
+      title: Deleting from a B-tree
+      sources: CL 18.3
+      status: planned
+    - id: alg-variants-of-b-trees
+      number: '43.4'
+      title: Variants of B-trees
+      sources: TA 6.2.4
+      status: planned
+  - number: 44
+    title: Digital searching
+    opening: search by the digits or characters of a key with tries, digital search trees and Patricia.
+    sources: TA 6.3 · SW 5.2
+    sections:
+    - id: alg-tries
+      number: '44.1'
+      title: Tries
+      sources: TA 6.3 · SW 5.2
+      status: planned
+    - id: alg-ternary-search-tries
+      number: '44.2'
+      title: Ternary search tries
+      sources: SW 5.2
+      status: planned
+    - id: alg-digital-search-trees
+      number: '44.3'
+      title: Digital search trees
+      sources: TA 6.3
+      status: planned
+    - id: alg-patricia
+      number: '44.4'
+      title: Patricia
+      sources: TA 6.3
+      status: planned
+  - number: 45
+    title: Hashing
+    opening: store and find keys in expected constant time with hash tables, and to analyse and choose among collision strategies.
+    sources: TA 6.4 · CL 11.3, 11.2, 11.4, 11.5 · EN 5 · CM 8.5
+    sections:
+    - id: alg-hash-functions
+      number: '45.1'
+      title: Hash functions
+      sources: TA 6.4 · CL 11.3
+      status: planned
+    - id: alg-separate-chaining
+      number: '45.2'
+      title: Separate chaining
+      sources: TA 6.4 · CL 11.2
+      status: planned
+    - id: alg-open-addressing
+      number: '45.3'
+      title: Open addressing
+      sources: TA 6.4 · CL 11.4 · EN 5
+      status: planned
+    - id: alg-analysis-of-hashing
+      number: '45.4'
+      title: Analysis of hashing
+      sources: TA 6.4 · CM 8.5
+      status: planned
+    - id: alg-universal-hashing
+      number: '45.5'
+      title: Universal hashing
+      sources: CL 11.3 · EN 5
+      status: planned
+    - id: alg-perfect-hashing-and-cuckoo-hashing
+      number: '45.6'
+      title: Perfect hashing and cuckoo hashing
+      sources: EN 5
+      status: planned
+    - id: alg-hashing-in-practice
+      number: '45.7'
+      title: Hashing in practice
+      sources: CL 11.5
+      status: planned
+- number: IX
+  title: Strings and geometry
+  purpose: search text efficiently and to solve basic problems about points, segments and polygons.
+  chapters:
+  - number: 46
+    title: String matching
+    opening: find every occurrence of a pattern in a text in linear time, and to index a text with a suffix array.
+    sources: CL 32.1, 32.2, 32.3, 32.4, 32.5 · EN 7 · SW 5.3, 6
+    sections:
+    - id: alg-the-naive-algorithm
+      number: '46.1'
+      title: The naive algorithm
+      sources: CL 32.1 · EN 7
+      status: planned
+    - id: alg-the-rabin-karp-algorithm
+      number: '46.2'
+      title: The Rabin–Karp algorithm
+      sources: CL 32.2 · EN 7
+      status: planned
+    - id: alg-string-matching-with-finite-automata
+      number: '46.3'
+      title: String matching with finite automata
+      sources: CL 32.3 · EN 7
+      status: planned
+    - id: alg-the-knuth-morris-pratt-algorithm
+      number: '46.4'
+      title: The Knuth–Morris–Pratt algorithm
+      sources: CL 32.4 · EN 7
+      status: planned
+    - id: alg-the-boyer-moore-algorithm
+      number: '46.5'
+      title: The Boyer–Moore algorithm
+      sources: SW 5.3
+      status: planned
+    - id: alg-suffix-arrays
+      number: '46.6'
+      title: Suffix arrays
+      sources: CL 32.5 · SW 6
+      status: planned
+  - number: 47
+    title: Geometric algorithms
+    opening: test segments for intersection, sweep a line across the plane, compute convex hulls and closest pairs, and search
+      in several dimensions.
+    sources: C3 33.1, 33.2, 33.3, 33.4 · TA 6.5
+    sections:
+    - id: alg-line-segment-properties
+      number: '47.1'
+      title: Line-segment properties
+      sources: C3 33.1
+      status: planned
+    - id: alg-sweeping
+      number: '47.2'
+      title: Sweeping
+      sources: C3 33.2
+      status: planned
+    - id: alg-convex-hulls
+      number: '47.3'
+      title: Convex hulls
+      sources: C3 33.3
+      status: planned
+    - id: alg-the-closest-pair-of-points
+      number: '47.4'
+      title: The closest pair of points
+      sources: C3 33.4
+      status: planned
+    - id: alg-multidimensional-search-and-k-d-trees
+      number: '47.5'
+      title: Multidimensional search and k-d trees
+      sources: TA 6.5
+      status: planned
+- number: X
+  title: Dynamic programming and greedy algorithms
+  purpose: design algorithms for optimisation problems by dynamic programming and by greedy choice, and to prove them correct.
+  chapters:
+  - number: 48
+    title: Dynamic programming
+    opening: turn a recursive solution into an efficient table-filling algorithm and to apply the method to sequences, sets
+      and trees.
+    sources: ER 3.1, 3.4, 3.6, 3.7, 3.8, 3.9, 3.10 · CL 14.1, 14.3, 14.4, 14.2, 14.5 · TA 6.2.2 · EN D.1–D.3
+    sections:
+    - id: alg-from-recursion-to-dynamic-programming
+      number: '48.1'
+      title: From recursion to dynamic programming
+      sources: ER 3.1, 3.4 · CL 14.1
+      status: planned
+    - id: alg-elements-of-dynamic-programming
+      number: '48.2'
+      title: Elements of dynamic programming
+      sources: CL 14.3
+      status: planned
+    - id: alg-longest-increasing-subsequences
+      number: '48.3'
+      title: Longest increasing subsequences
+      sources: ER 3.6
+      status: planned
+    - id: alg-edit-distance-and-longest-common-subsequences
+      number: '48.4'
+      title: Edit distance and longest common subsequences
+      sources: ER 3.7 · CL 14.4
+      status: planned
+    - id: alg-subset-sum-and-knapsack-problems
+      number: '48.5'
+      title: Subset sum and knapsack problems
+      sources: ER 3.8
+      status: planned
+    - id: alg-matrix-chain-multiplication
+      number: '48.6'
+      title: Matrix-chain multiplication
+      sources: CL 14.2
+      status: planned
+    - id: alg-optimum-binary-search-trees
+      number: '48.7'
+      title: Optimum binary search trees
+      sources: TA 6.2.2 · CL 14.5 · ER 3.9
+      status: planned
+    - id: alg-dynamic-programming-on-trees
+      number: '48.8'
+      title: Dynamic programming on trees
+      sources: ER 3.10
+      status: planned
+    - id: alg-saving-space-and-time-in-dynamic-programming
+      number: '48.9'
+      title: Saving space and time in dynamic programming
+      sources: EN D.1–D.3
+      status: planned
+  - number: 49
+    title: Greedy algorithms
+    opening: recognise when the locally best choice gives an optimal answer, and to prove it with exchange arguments and matroids.
+    sources: CL 15.1, 15.2, 15.3, 15.4, 25.2 · ER 4.2, 4.1, 4.3, 4.4, 4.5 · TA 2.3.4.5 · EN E.1–E.2
+    sections:
+    - id: alg-activity-selection
+      number: '49.1'
+      title: Activity selection
+      sources: CL 15.1 · ER 4.2
+      status: planned
+    - id: alg-exchange-arguments
+      number: '49.2'
+      title: Exchange arguments
+      sources: CL 15.2 · ER 4.1, 4.3
+      status: planned
+    - id: alg-huffman-codes
+      number: '49.3'
+      title: Huffman codes
+      sources: TA 2.3.4.5 · CL 15.3 · ER 4.4
+      status: planned
+    - id: alg-offline-caching
+      number: '49.4'
+      title: Offline caching
+      sources: CL 15.4
+      status: planned
+    - id: alg-stable-matching
+      number: '49.5'
+      title: Stable matching
+      sources: ER 4.5 · CL 25.2
+      status: planned
+    - id: alg-matroids
+      number: '49.6'
+      title: Matroids
+      sources: EN E.1–E.2
+      status: planned
+- number: XI
+  title: Graph algorithms
+  purpose: represent graphs and to search them, find spanning trees and compute shortest paths.
+  chapters:
+  - number: 50
+    title: Graph search
+    opening: represent graphs and to explore them, above all by breadth-first search.
+    sources: TA 7 · ER 5.1–5.2, 5.3–5.4, 5.5–5.6, 8.4, 5.7 · CL 20.1, 20.2
+    sections:
+    - id: alg-graphs-and-digraphs
+      number: '50.1'
+      title: Graphs and digraphs
+      sources: TA 7 · ER 5.1–5.2
+      status: planned
+    - id: alg-representations-of-graphs
+      number: '50.2'
+      title: Representations of graphs
+      sources: CL 20.1 · ER 5.3–5.4
+      status: planned
+    - id: alg-whatever-first-search
+      number: '50.3'
+      title: Whatever-first search
+      sources: ER 5.5–5.6
+      status: planned
+    - id: alg-breadth-first-search
+      number: '50.4'
+      title: Breadth-first search
+      sources: CL 20.2 · ER 8.4
+      status: planned
+    - id: alg-reductions-to-graph-search
+      number: '50.5'
+      title: Reductions to graph search
+      sources: ER 5.7
+      status: planned
+  - number: 51
+    title: Depth-first search
+    opening: search a graph depth first and to use the search to detect cycles, sort a directed acyclic graph topologically
+      and find strongly connected components.
+    sources: CL 20.3, 20.4, 20.5 · ER 6.1, 6.2–6.3, 6.4, 6.5–6.6
+    sections:
+    - id: alg-depth-first-search
+      number: '51.1'
+      title: Depth-first search
+      sources: CL 20.3 · ER 6.1
+      status: planned
+    - id: alg-cycles-and-topological-sorting
+      number: '51.2'
+      title: Cycles and topological sorting
+      sources: CL 20.4 · ER 6.2–6.3
+      status: planned
+    - id: alg-dynamic-programming-on-directed-acyclic-graphs
+      number: '51.3'
+      title: Dynamic programming on directed acyclic graphs
+      sources: ER 6.4
+      status: planned
+    - id: alg-strongly-connected-components
+      number: '51.4'
+      title: Strongly connected components
+      sources: CL 20.5 · ER 6.5–6.6
+      status: planned
+  - number: 52
+    title: Minimum spanning trees
+    opening: find a minimum spanning tree with the algorithms of Borůvka, Jarník and Prim, and Kruskal, and to find a minimum
+      cut by random contraction.
+    sources: CL 21.1, 21.2 · ER 7.1–7.2, 7.3, 7.4, 7.5 · EN 13
+    sections:
+    - id: alg-growing-a-minimum-spanning-tree
+      number: '52.1'
+      title: Growing a minimum spanning tree
+      sources: CL 21.1 · ER 7.1–7.2
+      status: planned
+    - id: alg-boruvkas-algorithm
+      number: '52.2'
+      title: Borůvka's algorithm
+      sources: ER 7.3
+      status: planned
+    - id: alg-the-jarnik-prim-algorithm
+      number: '52.3'
+      title: The Jarník–Prim algorithm
+      sources: CL 21.2 · ER 7.4
+      status: planned
+    - id: alg-kruskals-algorithm
+      number: '52.4'
+      title: Kruskal's algorithm
+      sources: CL 21.2 · ER 7.5
+      status: planned
+    - id: alg-randomized-minimum-cut
+      number: '52.5'
+      title: Randomized minimum cut
+      sources: EN 13
+      status: planned
+  - number: 53
+    title: Single-source shortest paths
+    opening: compute shortest paths from one vertex, to solve systems of difference constraints, and to search toward a goal
+      with A*.
+    sources: CL 22, 22.2, 22.3, 22.1, 22.4, 22.5 · ER 8.1–8.3, 8.5, 8.6, 8.2, 8.7 · LR 14.5
+    sections:
+    - id: alg-shortest-path-trees-and-relaxation
+      number: '53.1'
+      title: Shortest-path trees and relaxation
+      sources: CL 22 · ER 8.1–8.3
+      status: planned
+    - id: alg-shortest-paths-in-directed-acyclic-graphs
+      number: '53.2'
+      title: Shortest paths in directed acyclic graphs
+      sources: CL 22.2 · ER 8.5
+      status: planned
+    - id: alg-dijkstras-algorithm
+      number: '53.3'
+      title: Dijkstra's algorithm
+      sources: CL 22.3 · ER 8.6
+      status: planned
+    - id: alg-the-bellman-ford-algorithm
+      number: '53.4'
+      title: The Bellman–Ford algorithm
+      sources: CL 22.1 · ER 8.2, 8.7
+      status: planned
+    - id: alg-difference-constraints
+      number: '53.5'
+      title: Difference constraints
+      sources: CL 22.4
+      status: planned
+    - id: alg-proofs-of-shortest-path-properties
+      number: '53.6'
+      title: Proofs of shortest-path properties
+      sources: CL 22.5
+      status: planned
+    - id: alg-the-a-algorithm
+      number: '53.7'
+      title: The A* algorithm
+      sources: LR 14.5
+      status: planned
+  - number: 54
+    title: All-pairs shortest paths
+    opening: compute shortest paths between every pair of vertices by dynamic programming and by reweighting.
+    sources: CL 23.1, 23.2, 23.3 · ER 9.5–9.7, 9.8, 9.2–9.4
+    sections:
+    - id: alg-shortest-paths-and-matrix-multiplication
+      number: '54.1'
+      title: Shortest paths and matrix multiplication
+      sources: CL 23.1 · ER 9.5–9.7
+      status: planned
+    - id: alg-the-floyd-warshall-algorithm
+      number: '54.2'
+      title: The Floyd–Warshall algorithm
+      sources: CL 23.2 · ER 9.8
+      status: planned
+    - id: alg-johnsons-algorithm
+      number: '54.3'
+      title: Johnson's algorithm
+      sources: CL 23.3 · ER 9.2–9.4
+      status: planned
+- number: XII
+  title: Network flows and linear programming
+  purpose: compute maximum flows, matchings and minimum-cost flows, and to formulate and solve linear programs.
+  chapters:
+  - number: 55
+    title: Maximum flows
+    opening: compute maximum flows with augmenting paths and with push-relabel, and to prove the max-flow min-cut theorem.
+    sources: CL 24.1, 24.2 · ER 10.1–10.2, 10.3, 10.4, 10.5, 10.6 · EN F.3, F.5
+    sections:
+    - id: alg-flows-and-cuts
+      number: '55.1'
+      title: Flows and cuts
+      sources: CL 24.1 · ER 10.1–10.2
+      status: planned
+    - id: alg-the-max-flow-min-cut-theorem
+      number: '55.2'
+      title: The max-flow min-cut theorem
+      sources: ER 10.3
+      status: planned
+    - id: alg-the-ford-fulkerson-method
+      number: '55.3'
+      title: The Ford–Fulkerson method
+      sources: CL 24.2 · ER 10.4
+      status: planned
+    - id: alg-decomposing-flows
+      number: '55.4'
+      title: Decomposing flows
+      sources: ER 10.5
+      status: planned
+    - id: alg-the-edmonds-karp-algorithms
+      number: '55.5'
+      title: The Edmonds–Karp algorithms
+      sources: CL 24.2 · ER 10.6
+      status: planned
+    - id: alg-preflows-and-push-relabel
+      number: '55.6'
+      title: Preflows and push-relabel
+      sources: EN F.3, F.5
+      status: planned
+  - number: 56
+    title: Applications of flows and cuts
+    opening: solve path, matching, selection and elimination problems by reducing them to maximum flow or minimum cut.
+    sources: ER 11.1–11.2, 11.3, 11.4–11.5, 11.6, 11.7 · CL 24.3
+    sections:
+    - id: alg-edge-disjoint-and-vertex-disjoint-paths
+      number: '56.1'
+      title: Edge-disjoint and vertex-disjoint paths
+      sources: ER 11.1–11.2
+      status: planned
+    - id: alg-bipartite-matching
+      number: '56.2'
+      title: Bipartite matching
+      sources: CL 24.3 · ER 11.3
+      status: planned
+    - id: alg-tuple-selection-and-disjoint-path-covers
+      number: '56.3'
+      title: Tuple selection and disjoint-path covers
+      sources: ER 11.4–11.5
+      status: planned
+    - id: alg-baseball-elimination
+      number: '56.4'
+      title: Baseball elimination
+      sources: ER 11.6
+      status: planned
+    - id: alg-project-selection
+      number: '56.5'
+      title: Project selection
+      sources: ER 11.7
+      status: planned
+  - number: 57
+    title: Matchings and minimum-cost flows
+    opening: find maximum bipartite matchings and optimal assignments quickly, and to find flows of minimum cost.
+    sources: CL 25.1, 25.3 · EN G.1, G.2–G.3, G.4
+    sections:
+    - id: alg-the-hopcroft-karp-algorithm
+      number: '57.1'
+      title: The Hopcroft–Karp algorithm
+      sources: CL 25.1
+      status: planned
+    - id: alg-the-hungarian-algorithm
+      number: '57.2'
+      title: The Hungarian algorithm
+      sources: CL 25.3
+      status: planned
+    - id: alg-minimum-cost-circulations
+      number: '57.3'
+      title: Minimum-cost circulations
+      sources: EN G.1
+      status: planned
+    - id: alg-successive-shortest-paths-and-reduced-costs
+      number: '57.4'
+      title: Successive shortest paths and reduced costs
+      sources: EN G.2–G.3
+      status: planned
+    - id: alg-transshipment-and-transportation-problems
+      number: '57.5'
+      title: Transshipment and transportation problems
+      sources: EN G.4
+      status: planned
+  - number: 58
+    title: Linear programming
+    opening: formulate problems as linear programs, to prove optimality by duality and to solve linear programs with the simplex
+      method.
+    sources: CL 29.1, 29.2, 29.3 · EN H.1, H.3, H.2, H.4–H.7, H.8, I
+    sections:
+    - id: alg-linear-programs
+      number: '58.1'
+      title: Linear programs
+      sources: CL 29.1 · EN H.1
+      status: planned
+    - id: alg-formulating-problems-as-linear-programs
+      number: '58.2'
+      title: Formulating problems as linear programs
+      sources: CL 29.2 · EN H.3
+      status: planned
+    - id: alg-the-geometry-of-linear-programming
+      number: '58.3'
+      title: The geometry of linear programming
+      sources: EN H.2
+      status: planned
+    - id: alg-duality
+      number: '58.4'
+      title: Duality
+      sources: CL 29.3 · EN H.4–H.7
+      status: planned
+    - id: alg-complementary-slackness
+      number: '58.5'
+      title: Complementary slackness
+      sources: EN H.8
+      status: planned
+    - id: alg-the-simplex-algorithm
+      number: '58.6'
+      title: The simplex algorithm
+      sources: EN I
+      status: planned
+    - id: alg-finding-an-initial-basis
+      number: '58.7'
+      title: Finding an initial basis
+      sources: EN I
+      status: planned
+- number: XIII
+  title: Parallel, online and streaming algorithms
+  purpose: design and analyse algorithms for parallel machines, for inputs that arrive one at a time, and for data streams
+    too large to store.
+  chapters:
+  - number: 59
+    title: Parallel algorithms
+    opening: measure parallel algorithms by work and span and to write fork-join programs for reduction, scan, matrix multiplication
+      and sorting.
+    sources: AB 2.3, 15, 18.10–18.11, 26.3, 27.2–27.3 · CL 26.1, 26.2, 26.3
+    sections:
+    - id: alg-work-and-span
+      number: '59.1'
+      title: Work and span
+      sources: AB 2.3, 15 · CL 26.1
+      status: planned
+    - id: alg-fork-join-parallelism
+      number: '59.2'
+      title: Fork-join parallelism
+      sources: CL 26.1
+      status: planned
+    - id: alg-reduce-and-scan
+      number: '59.3'
+      title: Reduce and scan
+      sources: AB 18.10–18.11, 26.3, 27.2–27.3
+      status: planned
+    - id: alg-parallel-matrix-multiplication
+      number: '59.4'
+      title: Parallel matrix multiplication
+      sources: CL 26.2
+      status: planned
+    - id: alg-parallel-merge-sort
+      number: '59.5'
+      title: Parallel merge sort
+      sources: CL 26.3
+      status: planned
+  - number: 60
+    title: Parallel graph algorithms
+    opening: search graphs and find connected components and spanning trees in parallel by graph contraction.
+    sources: AB 54, 60–62, 63, 66
+    sections:
+    - id: alg-parallel-breadth-first-search
+      number: '60.1'
+      title: Parallel breadth-first search
+      sources: AB 54
+      status: planned
+    - id: alg-graph-contraction
+      number: '60.2'
+      title: Graph contraction
+      sources: AB 60–62
+      status: planned
+    - id: alg-connectivity-by-contraction
+      number: '60.3'
+      title: Connectivity by contraction
+      sources: AB 63
+      status: planned
+    - id: alg-parallel-minimum-spanning-trees
+      number: '60.4'
+      title: Parallel minimum spanning trees
+      sources: AB 66
+      status: planned
+  - number: 61
+    title: Online algorithms
+    opening: make decisions without knowing future requests and to compare such algorithms with an optimal offline one.
+    sources: CL 27.1, 27.2, 27.3, 33.2 · TA 6.1
+    sections:
+    - id: alg-competitive-analysis
+      number: '61.1'
+      title: Competitive analysis
+      sources: CL 27.1
+      status: planned
+    - id: alg-maintaining-a-search-list
+      number: '61.2'
+      title: Maintaining a search list
+      sources: CL 27.2 · TA 6.1
+      status: planned
+    - id: alg-online-caching
+      number: '61.3'
+      title: Online caching
+      sources: CL 27.3
+      status: planned
+    - id: alg-multiplicative-weights
+      number: '61.4'
+      title: Multiplicative weights
+      sources: CL 33.2
+      status: planned
+  - number: 62
+    title: Streaming algorithms
+    opening: answer membership, frequency and counting queries over data streams in small space.
+    sources: EN 6 · TA 6.5
+    sections:
+    - id: alg-bloom-filters
+      number: '62.1'
+      title: Bloom filters
+      sources: EN 6 · TA 6.5
+      status: planned
+    - id: alg-the-count-min-sketch
+      number: '62.2'
+      title: The count-min sketch
+      sources: EN 6
+      status: planned
+    - id: alg-estimating-the-number-of-distinct-items
+      number: '62.3'
+      title: Estimating the number of distinct items
+      sources: EN 6
+      status: planned
+- number: XIV
+  title: Approximation and exponential algorithms
+  purpose: find provably good answers to NP-hard optimisation problems and to solve such problems exactly faster than by brute
+    force.
+  chapters:
+  - number: 63
+    title: Approximation algorithms
+    opening: design approximation algorithms for covering, scheduling, tour and clustering problems and to prove their approximation
+      ratios.
+    sources: CL 35, 35.1, 35.3, 35.2 · EN J.2, J.1, J.3, J.5, J.4, J.8–J.9, J.10
+    sections:
+    - id: alg-approximation-ratios
+      number: '63.1'
+      title: Approximation ratios
+      sources: CL 35 · EN J.2
+      status: planned
+    - id: alg-load-balancing
+      number: '63.2'
+      title: Load balancing
+      sources: EN J.1
+      status: planned
+    - id: alg-vertex-cover
+      number: '63.3'
+      title: Vertex cover
+      sources: CL 35.1 · EN J.3, J.5
+      status: planned
+    - id: alg-set-cover
+      number: '63.4'
+      title: Set cover
+      sources: CL 35.3 · EN J.4
+      status: planned
+    - id: alg-the-travelling-salesperson-problem
+      number: '63.5'
+      title: The travelling salesperson problem
+      sources: CL 35.2 · EN J.8–J.9
+      status: planned
+    - id: alg-k-center-clustering
+      number: '63.6'
+      title: k-center clustering
+      sources: EN J.10
+      status: planned
+  - number: 64
+    title: Approximation by rounding and approximation schemes
+    opening: approximate by rounding linear programs, deterministically and at random, and to build approximation schemes
+      from dynamic programming.
+    sources: CL 35.4, 35.5 · EN J.6, J.7, J.11, J.12
+    sections:
+    - id: alg-rounding-linear-programs
+      number: '64.1'
+      title: Rounding linear programs
+      sources: CL 35.4 · EN J.6
+      status: planned
+    - id: alg-randomized-rounding
+      number: '64.2'
+      title: Randomized rounding
+      sources: CL 35.4 · EN J.7
+      status: planned
+    - id: alg-approximation-schemes
+      number: '64.3'
+      title: Approximation schemes
+      sources: EN J.11
+      status: planned
+    - id: alg-a-fully-polynomial-scheme-for-subset-sum
+      number: '64.4'
+      title: A fully polynomial scheme for subset sum
+      sources: CL 35.5 · EN J.12
+      status: planned
+  - number: 65
+    title: Exponential algorithms
+    opening: solve NP-hard problems exactly in time exponentially smaller than brute force.
+    sources: EN B.1, B.2, B.3 · SK 9.3, 9.6
+    sections:
+    - id: alg-faster-algorithms-for-3sat
+      number: '65.1'
+      title: Faster algorithms for 3SAT
+      sources: EN B.1
+      status: planned
+    - id: alg-maximum-independent-set
+      number: '65.2'
+      title: Maximum independent set
+      sources: EN B.2
+      status: planned
+    - id: alg-dynamic-programming-over-subsets
+      number: '65.3'
+      title: Dynamic programming over subsets
+      sources: EN B.3
+      status: planned
+    - id: alg-branch-and-bound
+      number: '65.4'
+      title: Branch and bound
+      sources: SK 9.3, 9.6
+      status: planned
+- number: XV
+  title: Boolean functions
+  purpose: represent, evaluate and manipulate Boolean functions, from single machine words to binary decision diagrams.
+  chapters:
+  - number: 66
+    title: Boolean basics
+    opening: manipulate Boolean functions through their algebra and normal forms, and to recognise the special classes that
+      can be satisfied quickly.
+    sources: TA 7.1.1
+    sections:
+    - id: alg-boolean-functions-and-their-identities
+      number: '66.1'
+      title: Boolean functions and their identities
+      sources: TA 7.1.1
+      status: planned
+    - id: alg-normal-forms-and-prime-implicants
+      number: '66.2'
+      title: Normal forms and prime implicants
+      sources: TA 7.1.1
+      status: planned
+    - id: alg-horn-clauses
+      number: '66.3'
+      title: Horn clauses
+      sources: TA 7.1.1
+      status: planned
+    - id: alg-krom-functions-and-2sat
+      number: '66.4'
+      title: Krom functions and 2SAT
+      sources: TA 7.1.1
+      status: planned
+    - id: alg-threshold-functions
+      number: '66.5'
+      title: Threshold functions
+      sources: TA 7.1.1
+      status: planned
+    - id: alg-symmetric-functions
+      number: '66.6'
+      title: Symmetric functions
+      sources: TA 7.1.1
+      status: planned
+  - number: 67
+    title: Boolean evaluation
+    opening: compute Boolean functions with chains of gates and to find chains of low cost and depth.
+    sources: TA 7.1.2
+    sections:
+    - id: alg-boolean-chains-and-their-cost
+      number: '67.1'
+      title: Boolean chains and their cost
+      sources: TA 7.1.2
+      status: planned
+    - id: alg-depth-and-normal-chains
+      number: '67.2'
+      title: Depth and normal chains
+      sources: TA 7.1.2
+      status: planned
+    - id: alg-functions-with-several-outputs
+      number: '67.3'
+      title: Functions with several outputs
+      sources: TA 7.1.2
+      status: planned
+    - id: alg-synthesizing-good-chains
+      number: '67.4'
+      title: Synthesizing good chains
+      sources: TA 7.1.2
+      status: planned
+  - number: 68
+    title: Bitwise tricks and techniques
+    opening: treat a machine word as a vector of bits and to compute with all its bits at once.
+    sources: TA 7.1.3
+    sections:
+    - id: alg-bitwise-operations-and-enriched-arithmetic
+      number: '68.1'
+      title: Bitwise operations and enriched arithmetic
+      sources: TA 7.1.3
+      status: planned
+    - id: alg-packing-and-unpacking
+      number: '68.2'
+      title: Packing and unpacking
+      sources: TA 7.1.3
+      status: planned
+    - id: alg-working-with-the-rightmost-and-leftmost-bits
+      number: '68.3'
+      title: Working with the rightmost and leftmost bits
+      sources: TA 7.1.3
+      status: planned
+    - id: alg-sideways-addition
+      number: '68.4'
+      title: Sideways addition
+      sources: TA 7.1.3
+      status: planned
+    - id: alg-bit-reversal-and-bit-permutations
+      number: '68.5'
+      title: Bit reversal and bit permutations
+      sources: TA 7.1.3
+      status: planned
+    - id: alg-broadword-computing
+      number: '68.6'
+      title: Broadword computing
+      sources: TA 7.1.3
+      status: planned
+  - number: 69
+    title: Binary decision diagrams
+    opening: represent Boolean functions and families of sets by reduced, ordered decision diagrams and to compute with them.
+    sources: TA 7.1.4
+    sections:
+    - id: alg-binary-decision-diagrams
+      number: '69.1'
+      title: Binary decision diagrams
+      sources: TA 7.1.4
+      status: planned
+    - id: alg-counting-and-optimising-with-a-bdd
+      number: '69.2'
+      title: Counting and optimising with a BDD
+      sources: TA 7.1.4
+      status: planned
+    - id: alg-synthesis-of-bdds
+      number: '69.3'
+      title: Synthesis of BDDs
+      sources: TA 7.1.4
+      status: planned
+    - id: alg-quantifiers-and-boolean-programming
+      number: '69.4'
+      title: Quantifiers and Boolean programming
+      sources: TA 7.1.4
+      status: planned
+    - id: alg-variable-ordering
+      number: '69.5'
+      title: Variable ordering
+      sources: TA 7.1.4
+      status: planned
+    - id: alg-zero-suppressed-bdds
+      number: '69.6'
+      title: Zero-suppressed BDDs
+      sources: TA 7.1.4
+      status: planned
+- number: XVI
+  title: Combinatorial generation
+  purpose: generate every tuple, permutation, combination, partition and tree of a given size, quickly and in useful orders.
+  chapters:
+  - number: 70
+    title: Generating tuples
+    opening: visit all n-tuples in lexicographic order and in Gray-code order, changing as little as possible at each step.
+    sources: TA 7, 7.2.1.1
+    sections:
+    - id: alg-combinatorial-searching
+      number: '70.1'
+      title: Combinatorial searching
+      sources: TA 7
+      status: planned
+    - id: alg-generating-all-n-tuples
+      number: '70.2'
+      title: Generating all n-tuples
+      sources: TA 7.2.1.1
+      status: planned
+    - id: alg-gray-binary-code
+      number: '70.3'
+      title: Gray binary code
+      sources: TA 7.2.1.1
+      status: planned
+    - id: alg-loopless-generation
+      number: '70.4'
+      title: Loopless generation
+      sources: TA 7.2.1.1
+      status: planned
+    - id: alg-gray-codes-and-fast-transforms
+      number: '70.5'
+      title: Gray codes and fast transforms
+      sources: TA 7.2.1.1
+      status: planned
+  - number: 71
+    title: Generating permutations
+    opening: generate all permutations in lexicographic order and by adjacent interchanges, and all topological sorts of a
+      partial order.
+    sources: TA 7.2.1.2
+    sections:
+    - id: alg-lexicographic-permutation-generation
+      number: '71.1'
+      title: Lexicographic permutation generation
+      sources: TA 7.2.1.2
+      status: planned
+    - id: alg-plain-changes
+      number: '71.2'
+      title: Plain changes
+      sources: TA 7.2.1.2
+      status: planned
+    - id: alg-a-general-framework-for-generating-permutations
+      number: '71.3'
+      title: A general framework for generating permutations
+      sources: TA 7.2.1.2
+      status: planned
+    - id: alg-generating-all-topological-sorts
+      number: '71.4'
+      title: Generating all topological sorts
+      sources: TA 7.2.1.2
+      status: planned
+  - number: 72
+    title: Generating combinations
+    opening: generate all combinations of t items from n, in lexicographic order and in Gray-code orders.
+    sources: TA 7.2.1.3
+    sections:
+    - id: alg-lexicographic-generation-of-combinations
+      number: '72.1'
+      title: Lexicographic generation of combinations
+      sources: TA 7.2.1.3
+      status: planned
+    - id: alg-gray-codes-for-combinations
+      number: '72.2'
+      title: Gray codes for combinations
+      sources: TA 7.2.1.3
+      status: planned
+    - id: alg-chases-sequence
+      number: '72.3'
+      title: Chase's sequence
+      sources: TA 7.2.1.3
+      status: planned
+  - number: 73
+    title: Generating partitions
+    opening: generate the partitions of an integer and of a set, and to count them.
+    sources: TA 7.2.1.4, 7.2.1.5
+    sections:
+    - id: alg-partitions-of-an-integer
+      number: '73.1'
+      title: Partitions of an integer
+      sources: TA 7.2.1.4
+      status: planned
+    - id: alg-the-twelvefold-way
+      number: '73.2'
+      title: The twelvefold way
+      sources: TA 7.2.1.4
+      status: planned
+    - id: alg-set-partitions-and-restricted-growth-strings
+      number: '73.3'
+      title: Set partitions and restricted growth strings
+      sources: TA 7.2.1.5
+      status: planned
+  - number: 74
+    title: Generating trees
+    opening: generate all binary trees, forests and spanning trees of a given size, and to choose a tree at random.
+    sources: TA 7.2.1.6
+    sections:
+    - id: alg-nested-parentheses-and-binary-trees
+      number: '74.1'
+      title: Nested parentheses and binary trees
+      sources: TA 7.2.1.6
+      status: planned
+    - id: alg-oriented-trees-and-forests
+      number: '74.2'
+      title: Oriented trees and forests
+      sources: TA 7.2.1.6
+      status: planned
+    - id: alg-spanning-trees
+      number: '74.3'
+      title: Spanning trees
+      sources: TA 7.2.1.6
+      status: planned
+    - id: alg-random-trees
+      number: '74.4'
+      title: Random trees
+      sources: TA 7.2.1.6
+      status: planned
+- number: XVII
+  title: Backtracking
+  purpose: search systematically through very large spaces of possibilities, cutting off fruitless branches and estimating
+    how long a search will take.
+  chapters:
+  - number: 75
+    title: Backtrack programming
+    opening: organise an exhaustive search as backtracking, to choose good data structures and branching orders for it, and
+      to estimate its running time in advance.
+    sources: TA 7.2.2
+    sections:
+    - id: alg-backtracking
+      number: '75.1'
+      title: Backtracking
+      sources: TA 7.2.2
+      status: planned
+    - id: alg-the-n-queens-problem-and-langford-pairs
+      number: '75.2'
+      title: The n queens problem and Langford pairs
+      sources: TA 7.2.2
+      status: planned
+    - id: alg-data-structures-for-backtracking
+      number: '75.3'
+      title: Data structures for backtracking
+      sources: TA 7.2.2
+      status: planned
+    - id: alg-dynamic-ordering-of-choices
+      number: '75.4'
+      title: Dynamic ordering of choices
+      sources: TA 7.2.2
+      status: planned
+    - id: alg-word-rectangles-and-commafree-codes
+      number: '75.5'
+      title: Word rectangles and commafree codes
+      sources: TA 7.2.2
+      status: planned
+    - id: alg-estimating-the-cost-of-backtracking
+      number: '75.6'
+      title: Estimating the cost of backtracking
+      sources: TA 7.2.2
+      status: planned
+  - number: 76
+    title: Dancing links
+    opening: solve exact cover problems with dancing links and to extend the method to colours and multiplicities.
+    sources: TA 7.2.2.1 · KP
+    sections:
+    - id: alg-exact-cover-problems
+      number: '76.1'
+      title: Exact cover problems
+      sources: TA 7.2.2.1
+      status: planned
+    - id: alg-algorithm-x-and-dancing-links
+      number: '76.2'
+      title: Algorithm X and dancing links
+      sources: TA 7.2.2.1 · KP
+      status: planned
+    - id: alg-secondary-items-and-colours
+      number: '76.3'
+      title: Secondary items and colours
+      sources: TA 7.2.2.1 · KP
+      status: planned
+    - id: alg-multiplicities
+      number: '76.4'
+      title: Multiplicities
+      sources: TA 7.2.2.1 · KP
+      status: planned
+- number: XVIII
+  title: Satisfiability
+  purpose: express problems as Boolean formulas in conjunctive normal form and to build and use solvers that decide whether
+    such formulas can be satisfied.
+  chapters:
+  - number: 77
+    title: Satisfiability problems
+    opening: encode colouring, factoring, fault testing and hardware verification problems as sets of clauses.
+    sources: TA 7.2.2.2 · BI 2, 18, 27.4, 2.2, 28, 13
+    sections:
+    - id: alg-the-satisfiability-problem
+      number: '77.1'
+      title: The satisfiability problem
+      sources: TA 7.2.2.2
+      status: planned
+    - id: alg-encoding-problems-as-clauses
+      number: '77.2'
+      title: Encoding problems as clauses
+      sources: TA 7.2.2.2 · BI 2
+      status: planned
+    - id: alg-fault-testing-and-bounded-model-checking
+      number: '77.3'
+      title: Fault testing and bounded model checking
+      sources: TA 7.2.2.2 · BI 18, 27.4
+      status: planned
+    - id: alg-cardinality-constraints
+      number: '77.4'
+      title: Cardinality constraints
+      sources: TA 7.2.2.2 · BI 2.2, 28
+      status: planned
+    - id: alg-symmetry-breaking
+      number: '77.5'
+      title: Symmetry breaking
+      sources: TA 7.2.2.2 · BI 13
+      status: planned
+  - number: 78
+    title: Backtracking solvers
+    opening: decide satisfiability by backtracking with unit propagation, watched literals and lookahead.
+    sources: TA 7.2.2.2 · BI 3, 5
+    sections:
+    - id: alg-backtracking-for-satisfiability
+      number: '78.1'
+      title: Backtracking for satisfiability
+      sources: TA 7.2.2.2 · BI 3
+      status: planned
+    - id: alg-unit-propagation-and-watched-literals
+      number: '78.2'
+      title: Unit propagation and watched literals
+      sources: TA 7.2.2.2
+      status: planned
+    - id: alg-lookahead-solvers
+      number: '78.3'
+      title: Lookahead solvers
+      sources: TA 7.2.2.2 · BI 5
+      status: planned
+  - number: 79
+    title: Conflict-driven clause learning
+    opening: build solvers that learn new clauses from conflicts, simplify formulas and prove unsatisfiability.
+    sources: TA 7.2.2.2 · BI 4, 4.3, 9, 15
+    sections:
+    - id: alg-resolution
+      number: '79.1'
+      title: Resolution
+      sources: TA 7.2.2.2
+      status: planned
+    - id: alg-clause-learning
+      number: '79.2'
+      title: Clause learning
+      sources: TA 7.2.2.2 · BI 4
+      status: planned
+    - id: alg-restarts-and-clause-deletion
+      number: '79.3'
+      title: Restarts and clause deletion
+      sources: TA 7.2.2.2 · BI 4.3
+      status: planned
+    - id: alg-preprocessing
+      number: '79.4'
+      title: Preprocessing
+      sources: TA 7.2.2.2 · BI 9
+      status: planned
+    - id: alg-certificates-of-unsatisfiability
+      number: '79.5'
+      title: Certificates of unsatisfiability
+      sources: TA 7.2.2.2 · BI 15
+      status: planned
+  - number: 80
+    title: Random satisfiability and local search
+    opening: analyse random formulas, to find satisfying assignments by local search, and to compare solvers on benchmarks.
+    sources: TA 7.2.2.2 · BI 10, 6
+    sections:
+    - id: alg-random-satisfiability
+      number: '80.1'
+      title: Random satisfiability
+      sources: TA 7.2.2.2 · BI 10
+      status: planned
+    - id: alg-local-search
+      number: '80.2'
+      title: Local search
+      sources: TA 7.2.2.2 · BI 6
+      status: planned
+    - id: alg-measuring-solver-performance
+      number: '80.3'
+      title: Measuring solver performance
+      sources: TA 7.2.2.2
+      status: planned
