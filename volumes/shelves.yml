@@ -13,6 +13,8 @@ shelves:
         description: Learn the mathematics behind engineering and machine learning, starting from whole numbers and ending with tensors.
       - name: probability-and-statistics
         description: Learn to reason about uncertainty and data, starting from the rules of probability and ending with causal inference.
+      - name: set-theory
+        description: Learn to write rigorous proofs, to work with category theory and to understand the limits of computation, starting from proofs and ending with the incompleteness theorems.
   - title: Computer science
     books:
       - name: algorithms

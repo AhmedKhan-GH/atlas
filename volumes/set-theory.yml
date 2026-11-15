@@ -1,0 +1,2718 @@
+title: Set Theory from Proofs to Incompleteness
+author: Sternbild
+preface: |
+  This book teaches you to read and write rigorous mathematics, to work with category theory, and to understand the
+  limits of computation and proof. It starts with how to read a definition and ends with Gödel's incompleteness
+  theorems. You should read *Algebra from Arithmetic to Tensors* first.
+
+  The first half teaches proofs, sets, number systems, ordinals and cardinals, and axiomatic set theory, then the
+  lattices, groups, rings, modules and topological spaces that category theory uses, and category theory up to monads.
+  The second half teaches automata, computability, computational complexity, first-order logic and model theory, and
+  ends with the incompleteness theorems and what they mean for set theory.
+sources:
+- code: ML
+  reference: Mac Lane, *Categories for the Working Mathematician*, 2nd ed.
+- code: LE
+  reference: Leinster, *Basic Category Theory*
+- code: RI
+  reference: Riehl, *Category Theory in Context*, 2nd ed.
+- code: AW
+  reference: Awodey, *Category Theory*, 2nd ed.
+- code: PE
+  reference: Perrone, *Notes on Category Theory with examples from basic mathematics*
+- code: BW
+  reference: Barr and Wells, *Category Theory for Computing Science*, 3rd ed.
+- code: HA
+  reference: Halmos, *Naive Set Theory*
+- code: JE
+  reference: Jech, *Set Theory*, 3rd Millennium ed.
+- code: KR
+  reference: Krantz, *Real Analysis and Foundations*, 4th ed.
+- code: CH
+  reference: Chartrand, Polimeni and Zhang, *Mathematical Proofs*, 4th ed.
+- code: HM
+  reference: Hammack, *Book of Proof*, 3rd ed.
+- code: VE
+  reference: Velleman, *How to Prove It*, 3rd ed.
+- code: RN
+  reference: Rosen, *Discrete Mathematics and Its Applications*, 7th ed.
+- code: DP
+  reference: Davey and Priestley, *Introduction to Lattices and Order*, 2nd ed.
+- code: DF
+  reference: Dummit and Foote, *Abstract Algebra*, 3rd ed.
+- code: MU
+  reference: Munkres, *Topology*, 2nd ed.
+- code: SI
+  reference: Sipser, *Introduction to the Theory of Computation*, 3rd ed.
+- code: AB
+  reference: 'Arora and Barak, *Computational Complexity: A Modern Approach*'
+- code: ER
+  reference: Erickson, *Models of Computation*
+- code: OL
+  reference: Open Logic Project, *Open Logic Complete*
+- code: SH
+  reference: Shoenfield, *Mathematical Logic*
+- code: IGT
+  reference: Smith, *An Introduction to Gödel's Theorems*, 2nd ed.
+- code: GWT
+  reference: Smith, *Gödel Without (Too Many) Tears*, 2nd ed.
+- code: MA
+  reference: 'Marker, *Model Theory: An Introduction*'
+parts:
+- number: I
+  title: Logic and proof
+  purpose: read and write mathematics, read the logical form of any mathematical statement and write a proof whose structure
+    follows that form.
+  chapters:
+  - number: 1
+    title: Reading and writing mathematics
+    opening: read the definitions, theorems and proofs of a mathematics text and write mathematics in complete sentences.
+    sources: CH 0.1–0.7, 2.11, 8.1, 8.3 · HM Introduction, 1.1, 1.3, 1.9, 4 (introduction), 4.1–4.3, 5.3, 9 (introduction)
+      · VE Introduction, 1.3
+    sections:
+    - id: set-definitions
+      number: '1.1'
+      title: Definitions
+      sources: HM 4.2 · CH 2.11
+      status: planned
+    - id: set-theorems-lemmas-corollaries-and-conjectures
+      number: '1.2'
+      title: Theorems, lemmas, corollaries and conjectures
+      sources: HM 4.1 · CH 8.1 · VE Introduction
+      status: planned
+    - id: set-variables-and-notation
+      number: '1.3'
+      title: Variables and notation
+      sources: HM 1.1, 1.3, 1.9 · VE 1.3 · CH 0.4–0.5
+      status: planned
+    - id: set-proofs
+      number: '1.4'
+      title: Proofs
+      sources: HM Introduction, 4 (introduction), 4.3 · VE Introduction · CH 0.3
+      status: planned
+    - id: set-testing-conjectures
+      number: '1.5'
+      title: Testing conjectures
+      sources: VE Introduction · HM 9 (introduction) · CH 8.1, 8.3
+      status: planned
+    - id: set-mathematical-writing
+      number: '1.6'
+      title: Mathematical writing
+      sources: HM 5.3 · CH 0.1–0.7
+      status: planned
+  - number: 2
+    title: Statements and quantifiers
+    opening: write mathematical statements in logical notation and decide when two statements say the same thing.
+    sources: CH 2.1–2.11, 8.2 · RN 1.1, 1.3–1.5
+    sections:
+    - id: set-statements-and-connectives
+      number: '2.1'
+      title: Statements and connectives
+      sources: CH 2.1–2.6 · RN 1.1
+      status: planned
+    - id: set-truth-tables-tautologies-and-contradictions
+      number: '2.2'
+      title: Truth tables, tautologies and contradictions
+      sources: CH 2.7 · RN 1.3
+      status: planned
+    - id: set-logical-equivalence
+      number: '2.3'
+      title: Logical equivalence
+      sources: CH 2.8–2.9 · RN 1.3
+      status: planned
+    - id: set-predicates-and-quantifiers
+      number: '2.4'
+      title: Predicates and quantifiers
+      sources: CH 2.10 · RN 1.4
+      status: planned
+    - id: set-nested-quantifiers-and-their-negations
+      number: '2.5'
+      title: Nested quantifiers and their negations
+      sources: CH 2.10, 8.2 · RN 1.5
+      status: planned
+    - id: set-characterizations
+      number: '2.6'
+      title: Characterizations
+      sources: CH 2.11
+      status: planned
+  - number: 3
+    title: Methods of proof
+    opening: choose a method of proof from the form of a statement and write the proof so that a reader can check every step.
+    sources: CH 3.1–3.5, 5.1–5.5, 7.1–7.4, 8.2–8.3 · RN 1.6–1.8
+    sections:
+    - id: set-rules-of-inference
+      number: '3.1'
+      title: Rules of inference
+      sources: RN 1.6
+      status: planned
+    - id: set-direct-proof-and-proof-by-contrapositive
+      number: '3.2'
+      title: Direct proof and proof by contrapositive
+      sources: CH 3.1–3.3, 7.1 · RN 1.7
+      status: planned
+    - id: set-proof-by-cases
+      number: '3.3'
+      title: Proof by cases
+      sources: CH 3.4 · RN 1.8
+      status: planned
+    - id: set-proof-by-contradiction
+      number: '3.4'
+      title: Proof by contradiction
+      sources: CH 5.2–5.3, 7.2 · RN 1.7
+      status: planned
+    - id: set-existence-and-uniqueness-proofs
+      number: '3.5'
+      title: Existence and uniqueness proofs
+      sources: CH 5.4 · RN 1.8
+      status: planned
+    - id: set-counterexamples
+      number: '3.6'
+      title: Counterexamples
+      sources: CH 5.1, 5.5, 8.2–8.3
+      status: planned
+    - id: set-evaluating-proofs
+      number: '3.7'
+      title: Evaluating proofs
+      sources: CH 3.5, 7.4
+      status: planned
+  - number: 4
+    title: Induction and recursion
+    opening: prove statements about every natural number by induction and define sequences and structures by recursion.
+    sources: CH 6.1–6.4, 7.3 · RN 5.1–5.3
+    sections:
+    - id: set-mathematical-induction
+      number: '4.1'
+      title: Mathematical induction
+      sources: CH 6.1–6.2, 7.3 · RN 5.1
+      status: planned
+    - id: set-strong-induction
+      number: '4.2'
+      title: Strong induction
+      sources: CH 6.3 · RN 5.2
+      status: planned
+    - id: set-the-well-ordering-principle
+      number: '4.3'
+      title: The well-ordering principle
+      sources: CH 6.4 · RN 5.2
+      status: planned
+    - id: set-recursive-definitions
+      number: '4.4'
+      title: Recursive definitions
+      sources: RN 5.3
+      status: planned
+    - id: set-structural-induction
+      number: '4.5'
+      title: Structural induction
+      sources: RN 5.3
+      status: planned
+- number: II
+  title: Sets, relations and functions
+  purpose: build sets from the axioms of set theory and define relations, functions and orders as sets.
+  chapters:
+  - number: 5
+    title: Sets and the first axioms
+    opening: build new sets from old ones with the first axioms of set theory and prove identities between them.
+    sources: HA 1–5 · JE 1 (Extensionality, Separation Schema, Pairing, Union, Power Set) · CH 1.1–1.3, 4.4–4.5
+    sections:
+    - id: set-the-axiom-of-extension
+      number: '5.1'
+      title: The axiom of extension
+      sources: HA 1 · JE 1 (Extensionality) · CH 1.1–1.2
+      status: planned
+    - id: set-the-axiom-of-specification-and-russells-paradox
+      number: '5.2'
+      title: The axiom of specification and Russell's paradox
+      sources: HA 2 · JE 1 (Separation Schema)
+      status: planned
+    - id: set-pairs-unions-and-intersections
+      number: '5.3'
+      title: Pairs, unions and intersections
+      sources: HA 3–4 · JE 1 (Pairing, Union) · CH 1.3
+      status: planned
+    - id: set-complements-and-power-sets
+      number: '5.4'
+      title: Complements and power sets
+      sources: HA 5 · JE 1 (Power Set) · CH 1.3
+      status: planned
+    - id: set-set-identities
+      number: '5.5'
+      title: Set identities
+      sources: HA 4–5 · CH 4.4–4.5
+      status: planned
+  - number: 6
+    title: Relations
+    opening: represent a relation as a set of ordered pairs and classify the elements of a set with an equivalence relation.
+    sources: HA 6–7 · CH 1.5–1.6, 4.6, 9.1–9.6 · RN 9.1, 9.5
+    sections:
+    - id: set-ordered-pairs-and-cartesian-products
+      number: '6.1'
+      title: Ordered pairs and Cartesian products
+      sources: HA 6 · CH 1.6, 4.6
+      status: planned
+    - id: set-relations
+      number: '6.2'
+      title: Relations
+      sources: HA 7 · CH 9.1–9.2 · RN 9.1
+      status: planned
+    - id: set-equivalence-relations
+      number: '6.3'
+      title: Equivalence relations
+      sources: HA 7 · CH 9.3 · RN 9.5
+      status: planned
+    - id: set-partitions-and-quotient-sets
+      number: '6.4'
+      title: Partitions and quotient sets
+      sources: HA 7 · CH 1.5, 9.4
+      status: planned
+    - id: set-congruence-modulo-n
+      number: '6.5'
+      title: Congruence modulo n
+      sources: CH 9.5–9.6
+      status: planned
+  - number: 7
+    title: Functions
+    opening: treat a function as a set of ordered pairs and prove that a function is injective, surjective or bijective.
+    sources: HA 8–10 · CH 1.4, 10.1–10.5 · RN 2.3
+    sections:
+    - id: set-functions-as-relations
+      number: '7.1'
+      title: Functions as relations
+      sources: HA 8 · CH 10.1
+      status: planned
+    - id: set-injective-surjective-and-bijective-functions
+      number: '7.2'
+      title: Injective, surjective and bijective functions
+      sources: HA 8 · CH 10.2–10.3 · RN 2.3
+      status: planned
+    - id: set-composition-and-inverse-functions
+      number: '7.3'
+      title: Composition and inverse functions
+      sources: HA 10 · CH 10.4–10.5
+      status: planned
+    - id: set-images-and-inverse-images
+      number: '7.4'
+      title: Images and inverse images
+      sources: HA 10 · RN 2.3
+      status: planned
+    - id: set-families-of-sets
+      number: '7.5'
+      title: Families of sets
+      sources: HA 9 · CH 1.4
+      status: planned
+    - id: set-cartesian-products-of-families
+      number: '7.6'
+      title: Cartesian products of families
+      sources: HA 9
+      status: planned
+  - number: 8
+    title: Partial orders
+    opening: compare elements with partial and total orders and find bounds, suprema and maximal elements.
+    sources: HA 14 · DP 1 · JE 2 (Linear and Partial Ordering) · RN 9.6
+    sections:
+    - id: set-partial-orders-and-total-orders
+      number: '8.1'
+      title: Partial orders and total orders
+      sources: HA 14 · DP 1 (Ordered sets) · JE 2 (Linear and Partial Ordering) · RN 9.6
+      status: planned
+    - id: set-diagrams-of-ordered-sets
+      number: '8.2'
+      title: Diagrams of ordered sets
+      sources: 'DP 1 (Diagrams: the art of drawing ordered sets) · RN 9.6'
+      status: planned
+    - id: set-bounds-suprema-and-maximal-elements
+      number: '8.3'
+      title: Bounds, suprema and maximal elements
+      sources: HA 14 · RN 9.6
+      status: planned
+    - id: set-down-sets-and-up-sets
+      number: '8.4'
+      title: Down-sets and up-sets
+      sources: DP 1 (Down-sets and up-sets)
+      status: planned
+    - id: set-monotone-maps-and-order-isomorphisms
+      number: '8.5'
+      title: Monotone maps and order isomorphisms
+      sources: DP 1 (Maps between ordered sets)
+      status: planned
+    - id: set-products-of-ordered-sets
+      number: '8.6'
+      title: Products of ordered sets
+      sources: DP 1 (Constructing and de-constructing ordered sets)
+      status: planned
+- number: III
+  title: Number systems and countability
+  purpose: construct the natural, integer, rational and real numbers from sets and compare the sizes of infinite sets.
+  chapters:
+  - number: 9
+    title: The natural numbers
+    opening: construct the natural numbers from the axiom of infinity and define their arithmetic by recursion.
+    sources: HA 11–13 · JE 1 (Infinity) · KR Appendix I · CH 11.1
+    sections:
+    - id: set-the-axiom-of-infinity
+      number: '9.1'
+      title: The axiom of infinity
+      sources: HA 11 · JE 1 (Infinity)
+      status: planned
+    - id: set-the-peano-axioms
+      number: '9.2'
+      title: The Peano axioms
+      sources: HA 12 · KR Appendix I
+      status: planned
+    - id: set-the-recursion-theorem-the-natural-numbers
+      number: '9.3'
+      title: The recursion theorem
+      sources: HA 12
+      status: planned
+    - id: set-arithmetic-of-natural-numbers
+      number: '9.4'
+      title: Arithmetic of natural numbers
+      sources: HA 13 · KR Appendix I
+      status: planned
+    - id: set-finite-sets
+      number: '9.5'
+      title: Finite sets
+      sources: HA 13 · CH 11.1
+      status: planned
+  - number: 10
+    title: Integers, rationals and real numbers
+    opening: construct the integers and the rationals as quotient sets and the reals as Dedekind cuts, and prove that the
+      reals form a complete ordered field.
+    sources: KR Appendix I, 1.1 (with its appendix, "Construction of the Real Numbers") · CH 18.1–18.2 · JE 4 (The Ordering
+      of R)
+    sections:
+    - id: set-the-integers
+      number: '10.1'
+      title: The integers
+      sources: KR Appendix I
+      status: planned
+    - id: set-the-rational-numbers
+      number: '10.2'
+      title: The rational numbers
+      sources: KR Appendix I
+      status: planned
+    - id: set-ordered-fields
+      number: '10.3'
+      title: Ordered fields
+      sources: CH 18.1 · KR 1.1
+      status: planned
+    - id: set-dedekind-cuts
+      number: '10.4'
+      title: Dedekind cuts
+      sources: 'KR 1.1 (Appendix: Construction of the Real Numbers)'
+      status: planned
+    - id: set-the-completeness-of-the-real-numbers
+      number: '10.5'
+      title: The completeness of the real numbers
+      sources: KR 1.1 · CH 18.2 · JE 4 (The Ordering of R)
+      status: planned
+  - number: 11
+    title: Countable and uncountable sets
+    opening: compare the sizes of sets with injections and bijections and prove that some infinite sets are larger than others.
+    sources: HA 22–23 · CH 11.1–11.5 · JE 4 (The Cardinality of the Continuum)
+    sections:
+    - id: set-equinumerous-sets
+      number: '11.1'
+      title: Equinumerous sets
+      sources: HA 22 · CH 11.1
+      status: planned
+    - id: set-countable-sets
+      number: '11.2'
+      title: Countable sets
+      sources: HA 23 · CH 11.2
+      status: planned
+    - id: set-uncountable-sets-and-the-diagonal-argument
+      number: '11.3'
+      title: Uncountable sets and the diagonal argument
+      sources: CH 11.3 · JE 4 (The Cardinality of the Continuum)
+      status: planned
+    - id: set-cantors-theorem
+      number: '11.4'
+      title: Cantor's theorem
+      sources: HA 23 · CH 11.4
+      status: planned
+    - id: set-the-schroder-bernstein-theorem
+      number: '11.5'
+      title: The Schröder–Bernstein theorem
+      sources: HA 22 · CH 11.5
+      status: planned
+- number: IV
+  title: Ordinals, cardinals and choice
+  purpose: measure well-ordered sets with ordinals and arbitrary sets with cardinals, and use the axiom of choice and Zorn's
+    lemma.
+  chapters:
+  - number: 12
+    title: Well-ordered sets
+    opening: prove statements and define functions on any well-ordered set by transfinite induction and recursion.
+    sources: HA 17–18 · JE 2 (Well-Ordering, Induction and Recursion)
+    sections:
+    - id: set-well-ordered-sets
+      number: '12.1'
+      title: Well-ordered sets
+      sources: HA 17 · JE 2 (Well-Ordering)
+      status: planned
+    - id: set-initial-segments
+      number: '12.2'
+      title: Initial segments
+      sources: HA 17 · JE 2 (Well-Ordering)
+      status: planned
+    - id: set-transfinite-induction
+      number: '12.3'
+      title: Transfinite induction
+      sources: HA 17 · JE 2 (Induction and Recursion)
+      status: planned
+    - id: set-transfinite-recursion
+      number: '12.4'
+      title: Transfinite recursion
+      sources: HA 18 · JE 2 (Induction and Recursion)
+      status: planned
+    - id: set-comparison-of-well-ordered-sets
+      number: '12.5'
+      title: Comparison of well-ordered sets
+      sources: HA 18 · JE 2 (Well-Ordering)
+      status: planned
+  - number: 13
+    title: Ordinal numbers
+    opening: represent every well-ordered set by a unique ordinal number and add, multiply and exponentiate ordinals.
+    sources: HA 19–21 · JE 1 (Replacement Schema), 2 (Ordinal Numbers, Induction and Recursion, Ordinal Arithmetic)
+    sections:
+    - id: set-ordinal-numbers
+      number: '13.1'
+      title: Ordinal numbers
+      sources: HA 19 · JE 2 (Ordinal Numbers)
+      status: planned
+    - id: set-the-axiom-of-replacement
+      number: '13.2'
+      title: The axiom of replacement
+      sources: HA 19 · JE 1 (Replacement Schema)
+      status: planned
+    - id: set-sets-of-ordinal-numbers
+      number: '13.3'
+      title: Sets of ordinal numbers
+      sources: HA 20 · JE 2 (Ordinal Numbers)
+      status: planned
+    - id: set-transfinite-recursion-on-ordinals
+      number: '13.4'
+      title: Transfinite recursion on ordinals
+      sources: JE 2 (Induction and Recursion)
+      status: planned
+    - id: set-ordinal-arithmetic
+      number: '13.5'
+      title: Ordinal arithmetic
+      sources: HA 21 · JE 2 (Ordinal Arithmetic)
+      status: planned
+  - number: 14
+    title: The axiom of choice
+    opening: state the axiom of choice in its standard equivalent forms and use Zorn's lemma in proofs.
+    sources: HA 15–17 · JE 5 (The Axiom of Choice, Using the Axiom of Choice in Mathematics, The Countable Axiom of Choice)
+      · DP 10 (Do maximal elements exist? Zorn's Lemma and the Axiom of Choice)
+    sections:
+    - id: set-the-axiom-of-choice
+      number: '14.1'
+      title: The axiom of choice
+      sources: HA 15 · JE 5 (The Axiom of Choice)
+      status: planned
+    - id: set-zorns-lemma
+      number: '14.2'
+      title: Zorn's lemma
+      sources: HA 16 · DP 10 (Do maximal elements exist? Zorn's Lemma and the Axiom of Choice)
+      status: planned
+    - id: set-the-well-ordering-theorem
+      number: '14.3'
+      title: The well-ordering theorem
+      sources: HA 17 · JE 5 (The Axiom of Choice)
+      status: planned
+    - id: set-hamel-bases
+      number: '14.4'
+      title: Hamel bases
+      sources: JE 5 (Using the Axiom of Choice in Mathematics)
+      status: planned
+    - id: set-the-countable-axiom-of-choice
+      number: '14.5'
+      title: The countable axiom of choice
+      sources: JE 5 (The Countable Axiom of Choice)
+      status: planned
+  - number: 15
+    title: Cardinal numbers
+    opening: assign a cardinal number to every set and add, multiply and exponentiate cardinals.
+    sources: HA 24–25 · JE 3 (Cardinality, Alephs, The Canonical Well-Ordering of α × α, Cofinality), 5 (Cardinal Arithmetic,
+      The Continuum Function, Cardinal Exponentiation)
+    sections:
+    - id: set-cardinal-numbers
+      number: '15.1'
+      title: Cardinal numbers
+      sources: HA 25 · JE 3 (Cardinality)
+      status: planned
+    - id: set-alephs
+      number: '15.2'
+      title: Alephs
+      sources: JE 3 (Alephs)
+      status: planned
+    - id: set-cardinal-arithmetic
+      number: '15.3'
+      title: Cardinal arithmetic
+      sources: HA 24 · JE 3 (The Canonical Well-Ordering of α × α), 5 (Cardinal Arithmetic)
+      status: planned
+    - id: set-cofinality-and-regular-cardinals
+      number: '15.4'
+      title: Cofinality and regular cardinals
+      sources: JE 3 (Cofinality)
+      status: planned
+    - id: set-cardinal-exponentiation
+      number: '15.5'
+      title: Cardinal exponentiation
+      sources: JE 5 (The Continuum Function, Cardinal Exponentiation)
+      status: planned
+- number: V
+  title: Axiomatic set theory
+  purpose: collect the Zermelo–Fraenkel axioms, build the universe of sets in stages and use the universes that category theory
+    relies on.
+  chapters:
+  - number: 16
+    title: The cumulative hierarchy
+    opening: state the Zermelo–Fraenkel axioms as one list and build every set in stages from the empty set.
+    sources: JE 1 (Axioms of Zermelo–Fraenkel, Language of Set Theory, Formulas), 2 (Well-Founded Relations), 6 (The Cumulative
+      Hierarchy of Sets, ∈-Induction, Well-Founded Relations)
+    sections:
+    - id: set-the-zermelo-fraenkel-axioms
+      number: '16.1'
+      title: The Zermelo–Fraenkel axioms
+      sources: JE 1 (Axioms of Zermelo–Fraenkel, Language of Set Theory, Formulas)
+      status: planned
+    - id: set-the-axiom-of-regularity
+      number: '16.2'
+      title: The axiom of regularity
+      sources: JE 6
+      status: planned
+    - id: set-induction-and-well-founded-relations
+      number: '16.3'
+      title: ∈-induction and well-founded relations
+      sources: JE 2 (Well-Founded Relations), 6 (∈-Induction, Well-Founded Relations)
+      status: planned
+    - id: set-the-cumulative-hierarchy-and-rank
+      number: '16.4'
+      title: The cumulative hierarchy and rank
+      sources: JE 6 (The Cumulative Hierarchy of Sets)
+      status: planned
+  - number: 17
+    title: Classes and universes
+    opening: tell sets from proper classes and recognise the Grothendieck universes that inaccessible cardinals provide.
+    sources: JE 1 (Classes), 3 (Cofinality), 5 (Cardinal Exponentiation), 6 (The Cumulative Hierarchy of Sets, The Bernays–Gödel
+      Axiomatic Set Theory) · ML I.6 · LE 3.2 · RI 1.1
+    sections:
+    - id: set-classes
+      number: '17.1'
+      title: Classes
+      sources: JE 1 (Classes), 6 (The Bernays–Gödel Axiomatic Set Theory)
+      status: planned
+    - id: set-inaccessible-cardinals
+      number: '17.2'
+      title: Inaccessible cardinals
+      sources: JE 3 (Cofinality), 5 (Cardinal Exponentiation)
+      status: planned
+    - id: set-grothendieck-universes
+      number: '17.3'
+      title: Grothendieck universes
+      sources: ML I.6 · LE 3.2 · RI 1.1 · JE 6 (The Cumulative Hierarchy of Sets)
+      status: planned
+- number: VI
+  title: Lattices
+  purpose: work with lattices, Boolean algebras and Galois connections, the order structures that reappear in logic, algebra
+    and category theory.
+  chapters:
+  - number: 18
+    title: Lattices and complete lattices
+    opening: treat meets and joins as operations and find fixed points of monotone maps on complete lattices.
+    sources: DP 2, 8 (Fixpoint theorems)
+    sections:
+    - id: set-lattices-as-ordered-sets
+      number: '18.1'
+      title: Lattices as ordered sets
+      sources: DP 2 (Lattices as ordered sets)
+      status: planned
+    - id: set-lattices-as-algebraic-structures
+      number: '18.2'
+      title: Lattices as algebraic structures
+      sources: DP 2 (Lattices as algebraic structures)
+      status: planned
+    - id: set-sublattices-products-and-homomorphisms
+      number: '18.3'
+      title: Sublattices, products and homomorphisms
+      sources: DP 2 (Sublattices, products and homomorphisms)
+      status: planned
+    - id: set-complete-lattices
+      number: '18.4'
+      title: Complete lattices
+      sources: DP 2 (Complete lattices and ∩-structures)
+      status: planned
+    - id: set-the-knaster-tarski-fixed-point-theorem
+      number: '18.5'
+      title: The Knaster–Tarski fixed point theorem
+      sources: DP 2 (Complete lattices and ∩-structures), 8 (Fixpoint theorems)
+      status: planned
+  - number: 19
+    title: Boolean algebras
+    opening: recognise distributive lattices and Boolean algebras, find ultrafilters in them with Zorn's lemma and read classical
+      logic as a Boolean algebra.
+    sources: 'DP 2 (Ideals and filters), 4, 10 (Prime and maximal ideals), 11 (Meet LINDA: the Lindenbaum algebra) · JE 7
+      (Filters and Ultrafilters, Boolean Algebras, Ideals and Filters on Boolean Algebras)'
+    sections:
+    - id: set-distributive-lattices
+      number: '19.1'
+      title: Distributive lattices
+      sources: DP 4 (Lattices satisfying additional identities, The M3–N5 Theorem)
+      status: planned
+    - id: set-boolean-algebras
+      number: '19.2'
+      title: Boolean algebras
+      sources: DP 4 (Boolean lattices and Boolean algebras) · JE 7 (Boolean Algebras)
+      status: planned
+    - id: set-boolean-terms-and-disjunctive-normal-form
+      number: '19.3'
+      title: Boolean terms and disjunctive normal form
+      sources: DP 4 (Boolean terms and disjunctive normal form)
+      status: planned
+    - id: set-ideals-and-filters
+      number: '19.4'
+      title: Ideals and filters
+      sources: DP 2 (Ideals and filters) · JE 7 (Filters and Ultrafilters)
+      status: planned
+    - id: set-prime-ideals-and-ultrafilters
+      number: '19.5'
+      title: Prime ideals and ultrafilters
+      sources: DP 10 (Prime and maximal ideals) · JE 7 (Filters and Ultrafilters, Ideals and Filters on Boolean Algebras)
+      status: planned
+    - id: set-the-lindenbaum-algebra
+      number: '19.6'
+      title: The Lindenbaum algebra
+      sources: 'DP 4 (Boolean terms and disjunctive normal form), 11 (Meet LINDA: the Lindenbaum algebra)'
+      status: planned
+  - number: 20
+    title: Closure operators and Galois connections
+    opening: recognise pairs of maps between ordered sets that form Galois connections and use them to build closures and
+      completions.
+    sources: DP 7
+    sections:
+    - id: set-closure-operators
+      number: '20.1'
+      title: Closure operators
+      sources: DP 7 (Closure operators)
+      status: planned
+    - id: set-galois-connections
+      number: '20.2'
+      title: Galois connections
+      sources: DP 7 (Galois connections)
+      status: planned
+    - id: set-polarities
+      number: '20.3'
+      title: Polarities
+      sources: DP 7 (Galois connections)
+      status: planned
+    - id: set-completions-of-ordered-sets
+      number: '20.4'
+      title: Completions of ordered sets
+      sources: DP 7 (Completions)
+      status: planned
+- number: VII
+  title: Groups, rings and modules
+  purpose: work with the algebraic structures that supply most examples in category theory, together with their homomorphisms,
+    quotients and free constructions.
+  chapters:
+  - number: 21
+    title: Monoids and groups
+    opening: recognise monoids and groups and the homomorphisms that preserve their structure.
+    sources: DF 1.1–1.4, 1.6, 2.1–2.4 · CH 15.1–15.6 · PE 1.1 (1.1.10–1.1.12) · BW 2.3, 2.5 · ML I.2
+    sections:
+    - id: set-binary-operations-and-monoids
+      number: '21.1'
+      title: Binary operations and monoids
+      sources: CH 15.1 · DF 1.1 · PE 1.1 (1.1.10–1.1.12) · BW 2.3, 2.5 · ML I.2
+      status: planned
+    - id: set-groups
+      number: '21.2'
+      title: Groups
+      sources: DF 1.1 · CH 15.2, 15.4
+      status: planned
+    - id: set-symmetric-dihedral-and-matrix-groups
+      number: '21.3'
+      title: Symmetric, dihedral and matrix groups
+      sources: DF 1.2–1.4 · CH 15.3
+      status: planned
+    - id: set-homomorphisms-and-isomorphisms
+      number: '21.4'
+      title: Homomorphisms and isomorphisms
+      sources: DF 1.6 · CH 15.6
+      status: planned
+    - id: set-subgroups-and-kernels
+      number: '21.5'
+      title: Subgroups and kernels
+      sources: DF 2.1–2.2 · CH 15.5
+      status: planned
+    - id: set-subgroups-generated-by-a-subset
+      number: '21.6'
+      title: Subgroups generated by a subset
+      sources: DF 2.3–2.4
+      status: planned
+  - number: 22
+    title: Quotient groups
+    opening: divide a group by a normal subgroup and identify the quotient with the isomorphism theorems.
+    sources: DF 3.1–3.3, 5.1, 5.4
+    sections:
+    - id: set-cosets-and-lagranges-theorem
+      number: '22.1'
+      title: Cosets and Lagrange's theorem
+      sources: DF 3.1–3.2
+      status: planned
+    - id: set-normal-subgroups-and-quotient-groups
+      number: '22.2'
+      title: Normal subgroups and quotient groups
+      sources: DF 3.1
+      status: planned
+    - id: set-the-isomorphism-theorems
+      number: '22.3'
+      title: The isomorphism theorems
+      sources: DF 3.3
+      status: planned
+    - id: set-direct-products
+      number: '22.4'
+      title: Direct products
+      sources: DF 5.1
+      status: planned
+    - id: set-commutator-subgroups-and-abelianization
+      number: '22.5'
+      title: Commutator subgroups and abelianization
+      sources: DF 5.4
+      status: planned
+  - number: 23
+    title: Group actions and free groups
+    opening: study a group through its actions on sets and build groups freely from generators and relations.
+    sources: DF 1.7, 4.1–4.2, 6.3 · MU 69
+    sections:
+    - id: set-group-actions
+      number: '23.1'
+      title: Group actions
+      sources: DF 1.7, 4.1
+      status: planned
+    - id: set-orbits-and-stabilizers
+      number: '23.2'
+      title: Orbits and stabilizers
+      sources: DF 4.1
+      status: planned
+    - id: set-cayleys-theorem
+      number: '23.3'
+      title: Cayley's theorem
+      sources: DF 4.2
+      status: planned
+    - id: set-free-monoids-and-free-groups
+      number: '23.4'
+      title: Free monoids and free groups
+      sources: DF 6.3 · MU 69
+      status: planned
+    - id: set-generators-and-relations
+      number: '23.5'
+      title: Generators and relations
+      sources: DF 6.3
+      status: planned
+  - number: 24
+    title: Rings and ideals
+    opening: work with rings, ideals and quotient rings and build polynomial rings and fields of fractions.
+    sources: DF 7.1–7.5, 9.1 · CH 16.1–16.5
+    sections:
+    - id: set-rings
+      number: '24.1'
+      title: Rings
+      sources: DF 7.1 · CH 16.1–16.5
+      status: planned
+    - id: set-polynomial-rings-matrix-rings-and-group-rings
+      number: '24.2'
+      title: Polynomial rings, matrix rings and group rings
+      sources: DF 7.2, 9.1
+      status: planned
+    - id: set-ring-homomorphisms-and-quotient-rings
+      number: '24.3'
+      title: Ring homomorphisms and quotient rings
+      sources: DF 7.3
+      status: planned
+    - id: set-prime-and-maximal-ideals
+      number: '24.4'
+      title: Prime and maximal ideals
+      sources: DF 7.4
+      status: planned
+    - id: set-rings-of-fractions
+      number: '24.5'
+      title: Rings of fractions
+      sources: DF 7.5
+      status: planned
+  - number: 25
+    title: Modules
+    opening: extend linear algebra from fields to rings with modules, free modules and tensor products.
+    sources: DF 10.1–10.4
+    sections:
+    - id: set-modules
+      number: '25.1'
+      title: Modules
+      sources: DF 10.1
+      status: planned
+    - id: set-module-homomorphisms-and-quotient-modules
+      number: '25.2'
+      title: Module homomorphisms and quotient modules
+      sources: DF 10.2
+      status: planned
+    - id: set-direct-sums-and-free-modules
+      number: '25.3'
+      title: Direct sums and free modules
+      sources: DF 10.3
+      status: planned
+    - id: set-tensor-products-of-modules
+      number: '25.4'
+      title: Tensor products of modules
+      sources: DF 10.4
+      status: planned
+- number: VIII
+  title: Topological spaces
+  purpose: define spaces by their open sets, build subspaces, products and quotients and use compactness and the Hausdorff
+    condition.
+  chapters:
+  - number: 26
+    title: Topological spaces and continuous maps
+    opening: describe a space by its open sets and prove that maps between spaces are continuous.
+    sources: MU 12–13, 17–18, 20–21 · CH 19.1–19.5
+    sections:
+    - id: set-topological-spaces
+      number: '26.1'
+      title: Topological spaces
+      sources: MU 12 · CH 19.4
+      status: planned
+    - id: set-bases-for-a-topology
+      number: '26.2'
+      title: Bases for a topology
+      sources: MU 13
+      status: planned
+    - id: set-closed-sets-and-limit-points
+      number: '26.3'
+      title: Closed sets and limit points
+      sources: MU 17
+      status: planned
+    - id: set-continuous-functions-and-homeomorphisms
+      number: '26.4'
+      title: Continuous functions and homeomorphisms
+      sources: MU 18 · CH 19.5
+      status: planned
+    - id: set-metric-spaces
+      number: '26.5'
+      title: Metric spaces
+      sources: MU 20–21 · CH 19.1–19.3
+      status: planned
+  - number: 27
+    title: Subspaces, products and quotients
+    opening: build new spaces from old ones and characterise each construction by the continuous maps into or out of it.
+    sources: MU 12, 15–16, 19, 22
+    sections:
+    - id: set-discrete-and-indiscrete-topologies
+      number: '27.1'
+      title: Discrete and indiscrete topologies
+      sources: MU 12
+      status: planned
+    - id: set-the-subspace-topology
+      number: '27.2'
+      title: The subspace topology
+      sources: MU 16
+      status: planned
+    - id: set-the-product-topology
+      number: '27.3'
+      title: The product topology
+      sources: MU 15, 19
+      status: planned
+    - id: set-the-quotient-topology
+      number: '27.4'
+      title: The quotient topology
+      sources: MU 22
+      status: planned
+  - number: 28
+    title: Compactness and the Hausdorff property
+    opening: use the Hausdorff condition and compactness, separate points of a compact Hausdorff space by continuous functions
+      and prove Tychonoff's theorem with Zorn's lemma.
+    sources: MU 17, 26–27, 32–33, 37 · CH 18.4
+    sections:
+    - id: set-hausdorff-spaces
+      number: '28.1'
+      title: Hausdorff spaces
+      sources: MU 17
+      status: planned
+    - id: set-compact-spaces
+      number: '28.2'
+      title: Compact spaces
+      sources: MU 26
+      status: planned
+    - id: set-compact-subspaces-of-the-real-line
+      number: '28.3'
+      title: Compact subspaces of the real line
+      sources: MU 27 · CH 18.4
+      status: planned
+    - id: set-compact-hausdorff-spaces
+      number: '28.4'
+      title: Compact Hausdorff spaces
+      sources: MU 26
+      status: planned
+    - id: set-normal-spaces-and-the-urysohn-lemma
+      number: '28.5'
+      title: Normal spaces and the Urysohn lemma
+      sources: MU 32–33
+      status: planned
+    - id: set-the-tychonoff-theorem
+      number: '28.6'
+      title: The Tychonoff theorem
+      sources: MU 37
+      status: planned
+- number: IX
+  title: Categories, functors and natural transformations
+  purpose: describe mathematical structures as categories and compare categories with functors and natural transformations.
+  chapters:
+  - number: 29
+    title: Categories
+    opening: recognise categories throughout mathematics and reason about objects through the arrows between them.
+    sources: ML I.1–I.2, I.5–I.8 · LE 1.1, 2.1, 3.2, 5.1–5.2
+    sections:
+    - id: set-axioms-for-categories
+      number: '29.1'
+      title: Axioms for categories
+      sources: ML I.1 · LE 1.1
+      status: planned
+    - id: set-examples-of-categories
+      number: '29.2'
+      title: Examples of categories
+      sources: ML I.2 · LE 1.1
+      status: planned
+    - id: set-isomorphisms
+      number: '29.3'
+      title: Isomorphisms
+      sources: ML I.5 · LE 1.1
+      status: planned
+    - id: set-monomorphisms-and-epimorphisms
+      number: '29.4'
+      title: Monomorphisms and epimorphisms
+      sources: ML I.5 · LE 5.1, 5.2
+      status: planned
+    - id: set-initial-terminal-and-zero-objects
+      number: '29.5'
+      title: Initial, terminal and zero objects
+      sources: ML I.5 · LE 2.1
+      status: planned
+    - id: set-small-and-large-categories
+      number: '29.6'
+      title: Small and large categories
+      sources: ML I.6–I.8 · LE 3.2
+      status: planned
+  - number: 30
+    title: Functors
+    opening: define functors between categories and recognise the forgetful, free, contravariant and hom-functors that occur
+      in every field.
+    sources: ML I.3, I.8, II.1–II.3 · LE 1.2 · RI 1.3
+    sections:
+    - id: set-functors
+      number: '30.1'
+      title: Functors
+      sources: ML I.3 · LE 1.2
+      status: planned
+    - id: set-forgetful-and-free-functors
+      number: '30.2'
+      title: Forgetful and free functors
+      sources: ML I.3 · LE 1.2
+      status: planned
+    - id: set-full-and-faithful-functors
+      number: '30.3'
+      title: Full and faithful functors
+      sources: ML I.3 · LE 1.2
+      status: planned
+    - id: set-duality-and-opposite-categories
+      number: '30.4'
+      title: Duality and opposite categories
+      sources: ML II.1–II.2 · LE 1.2
+      status: planned
+    - id: set-products-of-categories-and-bifunctors
+      number: '30.5'
+      title: Products of categories and bifunctors
+      sources: ML II.3 · RI 1.3
+      status: planned
+    - id: set-hom-functors
+      number: '30.6'
+      title: Hom-functors
+      sources: ML I.8, II.3 · RI 1.3
+      status: planned
+  - number: 31
+    title: Natural transformations
+    opening: compare functors with natural transformations and decide when two categories are equivalent.
+    sources: ML I.4, II.4–II.5, IV.4 · LE 1.3 · RI 1.5, 1.7 · PE 1.5.1
+    sections:
+    - id: set-natural-transformations
+      number: '31.1'
+      title: Natural transformations
+      sources: ML I.4 · LE 1.3
+      status: planned
+    - id: set-examples-of-natural-transformations
+      number: '31.2'
+      title: Examples of natural transformations
+      sources: ML I.4 · LE 1.3
+      status: planned
+    - id: set-functor-categories
+      number: '31.3'
+      title: Functor categories
+      sources: ML II.4 · LE 1.3
+      status: planned
+    - id: set-the-category-of-categories
+      number: '31.4'
+      title: The category of categories
+      sources: ML II.5 · RI 1.7 · PE 1.5.1
+      status: planned
+    - id: set-equivalence-of-categories
+      number: '31.5'
+      title: Equivalence of categories
+      sources: LE 1.3 · ML IV.4 · RI 1.5
+      status: planned
+  - number: 32
+    title: Constructions on categories
+    opening: build new categories from old ones as comma categories, slice categories, free categories and quotient categories.
+    sources: ML II.6–II.8 · LE 2.3 · AW 1.7 · BW 3.5
+    sections:
+    - id: set-comma-categories
+      number: '32.1'
+      title: Comma categories
+      sources: ML II.6 · LE 2.3
+      status: planned
+    - id: set-slice-categories
+      number: '32.2'
+      title: Slice categories
+      sources: ML II.6 · LE 2.3
+      status: planned
+    - id: set-graphs-and-free-categories
+      number: '32.3'
+      title: Graphs and free categories
+      sources: ML II.7 · AW 1.7
+      status: planned
+    - id: set-quotient-categories
+      number: '32.4'
+      title: Quotient categories
+      sources: ML II.8 · BW 3.5
+      status: planned
+- number: X
+  title: Universal properties and limits
+  purpose: state universal properties precisely, prove the Yoneda lemma and construct limits and colimits.
+  chapters:
+  - number: 33
+    title: Universal arrows
+    opening: state a universal property as a universal arrow and prove that it determines an object up to unique isomorphism.
+    sources: ML III.1 · LE Introduction · RI 2.3
+    sections:
+    - id: set-universal-arrows
+      number: '33.1'
+      title: Universal arrows
+      sources: ML III.1 · RI 2.3
+      status: planned
+    - id: set-free-objects
+      number: '33.2'
+      title: Free objects
+      sources: ML III.1 · LE Introduction
+      status: planned
+    - id: set-quotients-and-tensor-products
+      number: '33.3'
+      title: Quotients and tensor products
+      sources: ML III.1 · LE Introduction
+      status: planned
+    - id: set-universal-elements
+      number: '33.4'
+      title: Universal elements
+      sources: ML III.1 · RI 2.3
+      status: planned
+  - number: 34
+    title: The Yoneda lemma
+    opening: recognise representable functors and use the Yoneda lemma to identify an object through the functor it represents.
+    sources: ML III.2 · LE 4.1–4.3
+    sections:
+    - id: set-representable-functors
+      number: '34.1'
+      title: Representable functors
+      sources: ML III.2 · LE 4.1, 4.3
+      status: planned
+    - id: set-the-yoneda-lemma
+      number: '34.2'
+      title: The Yoneda lemma
+      sources: ML III.2 · LE 4.2
+      status: planned
+    - id: set-the-yoneda-embedding
+      number: '34.3'
+      title: The Yoneda embedding
+      sources: ML III.2 · LE 4.3
+      status: planned
+  - number: 35
+    title: Products, equalizers, pullbacks and their duals
+    opening: construct products, equalizers, pullbacks and their duals in the standard categories and use their universal
+      properties.
+    sources: ML III.3–III.6 · LE 5.1–5.2 · AW 2.6, 4.1
+    sections:
+    - id: set-products
+      number: '35.1'
+      title: Products
+      sources: ML III.4 · LE 5.1
+      status: planned
+    - id: set-equalizers-and-pullbacks
+      number: '35.2'
+      title: Equalizers and pullbacks
+      sources: ML III.4 · LE 5.1
+      status: planned
+    - id: set-coproducts
+      number: '35.3'
+      title: Coproducts
+      sources: ML III.3 · LE 5.2
+      status: planned
+    - id: set-coequalizers-and-pushouts
+      number: '35.4'
+      title: Coequalizers and pushouts
+      sources: ML III.3 · LE 5.2
+      status: planned
+    - id: set-categories-with-finite-products
+      number: '35.5'
+      title: Categories with finite products
+      sources: ML III.5 · AW 2.6
+      status: planned
+    - id: set-group-objects
+      number: '35.6'
+      title: Group objects
+      sources: ML III.6 · AW 4.1
+      status: planned
+  - number: 36
+    title: Limits and colimits
+    opening: define the limit and colimit of any diagram and compute them in sets, groups and topological spaces.
+    sources: ML III.3–III.4, III.7 · LE 5.1–5.2, 6.2
+    sections:
+    - id: set-diagrams-and-cones
+      number: '36.1'
+      title: Diagrams and cones
+      sources: ML III.4 · LE 5.1
+      status: planned
+    - id: set-limits
+      number: '36.2'
+      title: Limits
+      sources: ML III.4 · LE 5.1
+      status: planned
+    - id: set-colimits
+      number: '36.3'
+      title: Colimits
+      sources: ML III.3 · LE 5.2
+      status: planned
+    - id: set-limits-and-colimits-in-sets-groups-and-spaces
+      number: '36.4'
+      title: Limits and colimits in sets, groups and spaces
+      sources: LE 5.1, 5.2
+      status: planned
+    - id: set-colimits-of-representable-functors
+      number: '36.5'
+      title: Colimits of representable functors
+      sources: ML III.7 · LE 6.2
+      status: planned
+- number: XI
+  title: Adjunctions
+  purpose: recognise adjoint functors, move between their equivalent definitions and use them in algebra, order theory, topology
+    and logic.
+  chapters:
+  - number: 37
+    title: Adjoint functors
+    opening: recognise adjoint pairs of functors and move between the hom-set, unit–counit and universal-arrow descriptions
+      of an adjunction.
+    sources: ML IV.1–IV.2, IV.5 · LE 2.1–2.3 · AW 9.3–9.5
+    sections:
+    - id: set-adjunctions
+      number: '37.1'
+      title: Adjunctions
+      sources: ML IV.1 · LE 2.1
+      status: planned
+    - id: set-units-and-counits
+      number: '37.2'
+      title: Units and counits
+      sources: ML IV.1 · LE 2.2
+      status: planned
+    - id: set-adjunctions-from-universal-arrows
+      number: '37.3'
+      title: Adjunctions from universal arrows
+      sources: ML IV.1 · LE 2.3
+      status: planned
+    - id: set-examples-of-adjoints
+      number: '37.4'
+      title: Examples of adjoints
+      sources: ML IV.2 · LE 2.1 · AW 9.3, 9.5
+      status: planned
+    - id: set-adjoints-for-preorders
+      number: '37.5'
+      title: Adjoints for preorders
+      sources: ML IV.5 · LE 2.2 · AW 9.4
+      status: planned
+  - number: 38
+    title: Reflective subcategories and equivalences
+    opening: recognise reflective subcategories and adjoint equivalences and compose and compare adjunctions.
+    sources: ML IV.3–IV.4, IV.7–IV.8 · LE 2.2 · RI 4.3, 4.5
+    sections:
+    - id: set-reflective-subcategories
+      number: '38.1'
+      title: Reflective subcategories
+      sources: ML IV.3 · RI 4.5
+      status: planned
+    - id: set-adjoint-equivalences
+      number: '38.2'
+      title: Adjoint equivalences
+      sources: ML IV.4 · LE 2.2
+      status: planned
+    - id: set-transformations-of-adjoints
+      number: '38.3'
+      title: Transformations of adjoints
+      sources: ML IV.7 · RI 4.3
+      status: planned
+    - id: set-composition-of-adjoints
+      number: '38.4'
+      title: Composition of adjoints
+      sources: ML IV.8 · RI 4.3
+      status: planned
+  - number: 39
+    title: Cartesian closed categories
+    opening: recognise categories with exponentials and see the category of sets as a cartesian closed category with a subobject
+      classifier.
+    sources: ML IV.6, IV.9–IV.10 · LE 3.1, 6.3 · AW 6.2–6.3
+    sections:
+    - id: set-cartesian-closed-categories
+      number: '39.1'
+      title: Cartesian closed categories
+      sources: ML IV.6 · LE 6.3 · AW 6.2
+      status: planned
+    - id: set-heyting-algebras
+      number: '39.2'
+      title: Heyting algebras
+      sources: ML IV.6 · AW 6.3
+      status: planned
+    - id: set-subsets-and-characteristic-functions
+      number: '39.3'
+      title: Subsets and characteristic functions
+      sources: ML IV.9 · LE 6.3
+      status: planned
+    - id: set-axioms-for-the-category-of-sets
+      number: '39.4'
+      title: Axioms for the category of sets
+      sources: ML IV.10 · LE 3.1
+      status: planned
+- number: XII
+  title: Limits and adjoints
+  purpose: see how adjoint functors interact with limits, construct adjoint functors with the adjoint functor theorems and
+    extend functors along other functors with Kan extensions.
+  chapters:
+  - number: 40
+    title: Construction and preservation of limits
+    opening: build every limit from products and equalizers and tell when a functor preserves or creates limits.
+    sources: ML V.1–V.4 · LE 5.1, 5.3, 6.1–6.2
+    sections:
+    - id: set-limits-from-products-and-equalizers
+      number: '40.1'
+      title: Limits from products and equalizers
+      sources: ML V.2 · LE 5.1
+      status: planned
+    - id: set-preservation-of-limits
+      number: '40.2'
+      title: Preservation of limits
+      sources: ML V.4 · LE 5.3
+      status: planned
+    - id: set-creation-of-limits
+      number: '40.3'
+      title: Creation of limits
+      sources: ML V.1 · LE 5.3
+      status: planned
+    - id: set-limits-in-functor-categories
+      number: '40.4'
+      title: Limits in functor categories
+      sources: ML V.3 · LE 6.2
+      status: planned
+    - id: set-limits-in-terms-of-representables
+      number: '40.5'
+      title: Limits in terms of representables
+      sources: ML V.4 · LE 6.1
+      status: planned
+  - number: 41
+    title: Adjoint functor theorems
+    opening: prove that right adjoints preserve limits and construct adjoints from limits with the general and special adjoint
+      functor theorems.
+    sources: ML V.5–V.9 · LE 6.3, Appendix · RI 4.7 · MU 38
+    sections:
+    - id: set-adjoints-and-limits
+      number: '41.1'
+      title: Adjoints and limits
+      sources: ML V.5 · LE 6.3
+      status: planned
+    - id: set-freyds-adjoint-functor-theorem
+      number: '41.2'
+      title: Freyd's adjoint functor theorem
+      sources: ML V.6 · LE 6.3, Appendix
+      status: planned
+    - id: set-subobjects-and-generators
+      number: '41.3'
+      title: Subobjects and generators
+      sources: ML V.7 · RI 4.7
+      status: planned
+    - id: set-the-special-adjoint-functor-theorem
+      number: '41.4'
+      title: The special adjoint functor theorem
+      sources: ML V.8 · LE 6.3
+      status: planned
+    - id: set-the-stone-cech-compactification
+      number: '41.5'
+      title: The Stone–Čech compactification
+      sources: ML V.8 · LE 6.3 · RI 4.7 · MU 38
+      status: planned
+    - id: set-initial-and-final-topologies
+      number: '41.6'
+      title: Initial and final topologies
+      sources: ML V.9
+      status: planned
+  - number: 42
+    title: Kan extensions
+    opening: extend a functor along another functor by a Kan extension and compute it as a limit or a colimit.
+    sources: RI 6.1–6.3, 6.5 · ML X.3, X.5–X.7
+    sections:
+    - id: set-kan-extensions
+      number: '42.1'
+      title: Kan extensions
+      sources: RI 6.1 · ML X.3
+      status: planned
+    - id: set-kan-extensions-as-limits-and-colimits
+      number: '42.2'
+      title: Kan extensions as limits and colimits
+      sources: RI 6.2 · ML X.3
+      status: planned
+    - id: set-pointwise-kan-extensions
+      number: '42.3'
+      title: Pointwise Kan extensions
+      sources: RI 6.3 · ML X.5
+      status: planned
+    - id: set-adjoints-and-limits-as-kan-extensions
+      number: '42.4'
+      title: Adjoints and limits as Kan extensions
+      sources: RI 6.5 · ML X.7
+      status: planned
+    - id: set-density
+      number: '42.5'
+      title: Density
+      sources: RI 6.5 · ML X.6
+      status: planned
+- number: XIII
+  title: Monads and algebras
+  purpose: obtain monads from adjunctions and describe algebraic structures as the algebras of a monad.
+  chapters:
+  - number: 43
+    title: Monads
+    opening: recognise monads and obtain a monad from every adjunction.
+    sources: ML VI.1, VI.5 · RI 5.1–5.2
+    sections:
+    - id: set-monads-in-a-category
+      number: '43.1'
+      title: Monads in a category
+      sources: ML VI.1 · RI 5.1
+      status: planned
+    - id: set-monads-from-adjunctions
+      number: '43.2'
+      title: Monads from adjunctions
+      sources: ML VI.1 · RI 5.1
+      status: planned
+    - id: set-monads-on-the-category-of-sets
+      number: '43.3'
+      title: Monads on the category of sets
+      sources: RI 5.1
+      status: planned
+    - id: set-the-kleisli-category
+      number: '43.4'
+      title: The Kleisli category
+      sources: ML VI.5 · RI 5.2
+      status: planned
+  - number: 44
+    title: Algebras for a monad
+    opening: describe algebraic structures as algebras for a monad and compare any adjunction with the category of algebras
+      of its monad.
+    sources: ML VI.2–VI.4 · RI 5.2
+    sections:
+    - id: set-algebras-for-a-monad
+      number: '44.1'
+      title: Algebras for a monad
+      sources: ML VI.2 · RI 5.2
+      status: planned
+    - id: set-the-comparison-functor
+      number: '44.2'
+      title: The comparison functor
+      sources: ML VI.3 · RI 5.2
+      status: planned
+    - id: set-words-and-free-semigroups
+      number: '44.3'
+      title: Words and free semigroups
+      sources: ML VI.4
+      status: planned
+  - number: 45
+    title: Monadic functors
+    opening: decide with Beck's theorem whether a functor is monadic and apply the theorem to algebraic structures and compact
+      Hausdorff spaces.
+    sources: ML VI.3, VI.6–VI.9 · RI 5.1, 5.3–5.5
+    sections:
+    - id: set-monadic-functors
+      number: '45.1'
+      title: Monadic functors
+      sources: ML VI.3 · RI 5.3
+      status: planned
+    - id: set-split-coequalizers
+      number: '45.2'
+      title: Split coequalizers
+      sources: ML VI.6 · RI 5.4
+      status: planned
+    - id: set-canonical-presentations-of-algebras
+      number: '45.3'
+      title: Canonical presentations of algebras
+      sources: RI 5.4
+      status: planned
+    - id: set-becks-monadicity-theorem
+      number: '45.4'
+      title: Beck's monadicity theorem
+      sources: ML VI.7 · RI 5.5
+      status: planned
+    - id: set-varieties-of-algebras
+      number: '45.5'
+      title: Varieties of algebras
+      sources: ML VI.8 · RI 5.5
+      status: planned
+    - id: set-the-ultrafilter-monad
+      number: '45.6'
+      title: The ultrafilter monad
+      sources: ML VI.9 · RI 5.1, 5.5
+      status: planned
+- number: XIV
+  title: Automata and formal languages
+  purpose: describe sets of strings with finite automata, regular expressions, grammars and pushdown automata, and prove which
+    sets each kind of description can and cannot define.
+  chapters:
+  - number: 46
+    title: Strings and languages
+    opening: treat the strings over an alphabet as the elements of a free monoid and define and prove facts about strings
+      and languages by recursion and induction.
+    sources: SI 0.2 (Strings and languages), 1.1 (The regular operations) · ER 1.1–1.3, 2.1–2.2 · RN 5.3
+    sections:
+    - id: set-alphabets-strings-and-languages
+      number: '46.1'
+      title: Alphabets, strings and languages
+      sources: SI 0.2 (Strings and languages) · ER 1.1–1.3, 2.1 · RN 5.3
+      status: planned
+    - id: set-operations-on-languages
+      number: '46.2'
+      title: Operations on languages
+      sources: SI 1.1 (The regular operations) · ER 2.2
+      status: planned
+    - id: set-string-order
+      number: '46.3'
+      title: String order
+      sources: SI 0.2 (Strings and languages)
+      status: planned
+  - number: 47
+    title: Graphs
+    opening: define graphs, directed graphs, paths and trees precisely enough to use them as state diagrams, parse trees and
+      problem instances.
+    sources: SI 0.2 (Graphs) · RN 10.1–10.4, 11.1
+    sections:
+    - id: set-graphs-and-graph-isomorphism
+      number: '47.1'
+      title: Graphs and graph isomorphism
+      sources: SI 0.2 (Graphs) · RN 10.1–10.3
+      status: planned
+    - id: set-paths-cycles-and-connectivity
+      number: '47.2'
+      title: Paths, cycles and connectivity
+      sources: SI 0.2 (Graphs) · RN 10.4
+      status: planned
+    - id: set-directed-graphs-and-reachability
+      number: '47.3'
+      title: Directed graphs and reachability
+      sources: SI 0.2 (Graphs) · RN 10.1, 10.4
+      status: planned
+    - id: set-trees
+      number: '47.4'
+      title: Trees
+      sources: SI 0.2 (Graphs) · RN 11.1
+      status: planned
+  - number: 48
+    title: Finite automata
+    opening: define a deterministic finite automaton, design one that recognizes a given language and combine two automata
+      into one.
+    sources: SI 1.1 · ER 3.1–3.7 · RN 13.3
+    sections:
+    - id: set-deterministic-finite-automata
+      number: '48.1'
+      title: Deterministic finite automata
+      sources: SI 1.1 (Formal definition of a finite automaton) · ER 3.1–3.2 · RN 13.3
+      status: planned
+    - id: set-the-language-of-an-automaton
+      number: '48.2'
+      title: The language of an automaton
+      sources: SI 1.1 (Formal definition of computation) · ER 3.2–3.3
+      status: planned
+    - id: set-designing-finite-automata
+      number: '48.3'
+      title: Designing finite automata
+      sources: SI 1.1 (Designing finite automata) · ER 3.5
+      status: planned
+    - id: set-the-product-construction
+      number: '48.4'
+      title: The product construction
+      sources: SI 1.1 (The regular operations) · ER 3.6–3.7
+      status: planned
+  - number: 49
+    title: Nondeterministic finite automata
+    opening: design automata that make nondeterministic choices and convert every nondeterministic automaton into a deterministic
+      one.
+    sources: SI 1.2 · ER 4.1–4.6
+    sections:
+    - id: set-nondeterministic-finite-automata
+      number: '49.1'
+      title: Nondeterministic finite automata
+      sources: SI 1.2 (Formal definition of a nondeterministic finite automaton) · ER 4.1–4.3
+      status: planned
+    - id: set-the-subset-construction
+      number: '49.2'
+      title: The subset construction
+      sources: SI 1.2 (Equivalence of NFAs and DFAs) · ER 4.5
+      status: planned
+    - id: set-closure-under-the-regular-operations
+      number: '49.3'
+      title: Closure under the regular operations
+      sources: SI 1.2 (Closure under the regular operations) · ER 4.6
+      status: planned
+  - number: 50
+    title: Regular expressions
+    opening: describe regular languages with regular expressions and convert between regular expressions and finite automata
+      in both directions.
+    sources: SI 1.3 · ER 2.3–2.5, 4.6, 4.8
+    sections:
+    - id: set-regular-expressions
+      number: '50.1'
+      title: Regular expressions
+      sources: SI 1.3 (Formal definition of a regular expression) · ER 2.3, 2.5
+      status: planned
+    - id: set-from-regular-expressions-to-automata
+      number: '50.2'
+      title: From regular expressions to automata
+      sources: SI 1.3 (Equivalence with finite automata) · ER 4.6
+      status: planned
+    - id: set-from-automata-to-regular-expressions
+      number: '50.3'
+      title: From automata to regular expressions
+      sources: SI 1.3 (Equivalence with finite automata) · ER 4.8
+      status: planned
+  - number: 51
+    title: Nonregular languages
+    opening: prove that a language is not regular, characterize the regular languages by the Myhill–Nerode theorem and build
+      the smallest automaton for a regular language.
+    sources: SI 1.4, Problems 1.51–1.52 · ER 3.8–3.10
+    sections:
+    - id: set-the-pumping-lemma-for-regular-languages
+      number: '51.1'
+      title: The pumping lemma for regular languages
+      sources: SI 1.4 (The pumping lemma for regular languages) · ER 3.8
+      status: planned
+    - id: set-the-myhill-nerode-theorem
+      number: '51.2'
+      title: The Myhill–Nerode theorem
+      sources: SI Problems 1.51–1.52 · ER 3.9
+      status: planned
+    - id: set-minimal-automata
+      number: '51.3'
+      title: Minimal automata
+      sources: ER 3.10 · SI Problem 1.52
+      status: planned
+  - number: 52
+    title: Context-free grammars
+    opening: generate languages with context-free grammars, read derivations as parse trees and put a grammar into Chomsky
+      normal form.
+    sources: SI 2.1 · ER 5.1–5.4, 5.8–5.9
+    sections:
+    - id: set-context-free-grammars
+      number: '52.1'
+      title: Context-free grammars
+      sources: SI 2.1 (Formal definition of a context-free grammar, Designing context-free grammars) · ER 5.1, 5.4
+      status: planned
+    - id: set-derivations-and-parse-trees
+      number: '52.2'
+      title: Derivations and parse trees
+      sources: SI 2.1 · ER 5.2–5.3
+      status: planned
+    - id: set-ambiguity
+      number: '52.3'
+      title: Ambiguity
+      sources: SI 2.1 (Ambiguity)
+      status: planned
+    - id: set-chomsky-normal-form
+      number: '52.4'
+      title: Chomsky normal form
+      sources: SI 2.1 (Chomsky normal form) · ER 5.8–5.9
+      status: planned
+  - number: 53
+    title: Context-free languages
+    opening: recognize context-free languages with pushdown automata, prove that a language is not context-free and decide
+      which operations preserve context-free languages.
+    sources: SI 2.2–2.3, Exercises 2.2 and 2.16, Problem 2.18 · ER 5.5
+    sections:
+    - id: set-pushdown-automata
+      number: '53.1'
+      title: Pushdown automata
+      sources: SI 2.2 (Formal definition of a pushdown automaton)
+      status: planned
+    - id: set-from-grammars-to-pushdown-automata
+      number: '53.2'
+      title: From grammars to pushdown automata
+      sources: SI 2.2 (Equivalence with context-free grammars)
+      status: planned
+    - id: set-from-pushdown-automata-to-grammars
+      number: '53.3'
+      title: From pushdown automata to grammars
+      sources: SI 2.2 (Equivalence with context-free grammars)
+      status: planned
+    - id: set-the-pumping-lemma-for-context-free-languages
+      number: '53.4'
+      title: The pumping lemma for context-free languages
+      sources: SI 2.3 (The pumping lemma for context-free languages)
+      status: planned
+    - id: set-closure-properties-of-context-free-languages
+      number: '53.5'
+      title: Closure properties of context-free languages
+      sources: SI 2.2 (Corollary 2.32), Exercises 2.2 and 2.16, Problem 2.18 · ER 5.5
+      status: planned
+- number: XV
+  title: Computability
+  purpose: define computation with Turing machines and recursive functions, prove that some problems have no algorithm and
+    compare problems by reductions.
+  chapters:
+  - number: 54
+    title: Turing machines
+    opening: define a Turing machine, follow its computation step by step and program one to decide a language or compute
+      a function.
+    sources: SI 3.1, 5.3 (Computable functions) · OL 31.1–31.8 · ER 6.1–6.5, 7.1
+    sections:
+    - id: set-turing-machines
+      number: '54.1'
+      title: Turing machines
+      sources: SI 3.1 (Formal definition of a Turing machine) · OL 31.1–31.4 · ER 6.1–6.2
+      status: planned
+    - id: set-recognizable-and-decidable-languages
+      number: '54.2'
+      title: Recognizable and decidable languages
+      sources: SI 3.1 · ER 7.1
+      status: planned
+    - id: set-designing-turing-machines
+      number: '54.3'
+      title: Designing Turing machines
+      sources: SI 3.1 (Examples of Turing machines) · OL 31.7–31.8 · ER 6.3
+      status: planned
+    - id: set-computable-functions
+      number: '54.4'
+      title: Computable functions
+      sources: SI 5.3 (Computable functions) · OL 31.5 · ER 6.5
+      status: planned
+  - number: 55
+    title: The Church–Turing thesis
+    opening: prove that the standard variants of the Turing machine recognize the same languages and describe algorithms at
+      a high level, with encoded objects as inputs.
+    sources: SI 3.2–3.3 · OL 31.10 · ER 6.4, 6.6
+    sections:
+    - id: set-multitape-turing-machines
+      number: '55.1'
+      title: Multitape Turing machines
+      sources: SI 3.2 (Multitape Turing machines) · ER 6.6
+      status: planned
+    - id: set-nondeterministic-turing-machines
+      number: '55.2'
+      title: Nondeterministic Turing machines
+      sources: SI 3.2 (Nondeterministic Turing machines)
+      status: planned
+    - id: set-enumerators
+      number: '55.3'
+      title: Enumerators
+      sources: SI 3.2 (Enumerators)
+      status: planned
+    - id: set-the-church-turing-thesis
+      number: '55.4'
+      title: The Church–Turing thesis
+      sources: SI 3.2 (Equivalence with other models), 3.3 (Hilbert's problems) · OL 31.10
+      status: planned
+    - id: set-encodings-and-descriptions-of-algorithms
+      number: '55.5'
+      title: Encodings and descriptions of algorithms
+      sources: SI 3.3 (Terminology for describing Turing machines)
+      status: planned
+  - number: 56
+    title: Decidability
+    opening: decide questions about automata and grammars by algorithms that read their descriptions and prove with the diagonal
+      argument that the halting problem has no algorithm.
+    sources: SI 4.1–4.2 · OL 32.1–32.4 · ER 6.8, 7.3–7.7
+    sections:
+    - id: set-decidable-problems-about-regular-languages
+      number: '56.1'
+      title: Decidable problems about regular languages
+      sources: SI 4.1 (Decidable problems concerning regular languages)
+      status: planned
+    - id: set-decidable-problems-about-context-free-languages
+      number: '56.2'
+      title: Decidable problems about context-free languages
+      sources: SI 4.1 (Decidable problems concerning context-free languages)
+      status: planned
+    - id: set-languages-that-no-turing-machine-recognizes
+      number: '56.3'
+      title: Languages that no Turing machine recognizes
+      sources: SI 4.2 (The diagonalization method)
+      status: planned
+    - id: set-universal-turing-machines
+      number: '56.4'
+      title: Universal Turing machines
+      sources: SI 4.2 (introduction) · OL 32.2–32.3 · ER 6.8, 7.4
+      status: planned
+    - id: set-the-halting-problem
+      number: '56.5'
+      title: The halting problem
+      sources: SI 4.2 (An undecidable language) · OL 32.4 · ER 7.5
+      status: planned
+    - id: set-unrecognizable-languages
+      number: '56.6'
+      title: Unrecognizable languages
+      sources: SI 4.2 (A Turing-unrecognizable language) · ER 7.3, 7.7
+      status: planned
+  - number: 57
+    title: Reducibility
+    opening: transfer undecidability from one problem to another by reductions and compare problems by mapping reducibility
+      and by oracle machines.
+    sources: SI 5.1–5.3, 6.3, Problem 5.28 · ER 7.9–7.11
+    sections:
+    - id: set-undecidable-problems-about-turing-machines
+      number: '57.1'
+      title: Undecidable problems about Turing machines
+      sources: SI 5.1 (Undecidable problems from language theory) · ER 7.9–7.10
+      status: planned
+    - id: set-computation-histories
+      number: '57.2'
+      title: Computation histories
+      sources: SI 5.1 (Reductions via computation histories)
+      status: planned
+    - id: set-the-post-correspondence-problem
+      number: '57.3'
+      title: The Post correspondence problem
+      sources: SI 5.2
+      status: planned
+    - id: set-mapping-reducibility
+      number: '57.4'
+      title: Mapping reducibility
+      sources: SI 5.3 (Formal definition of mapping reducibility)
+      status: planned
+    - id: set-rices-theorem
+      number: '57.5'
+      title: Rice's theorem
+      sources: SI Problem 5.28 · ER 7.11
+      status: planned
+    - id: set-oracle-machines-and-turing-reducibility
+      number: '57.6'
+      title: Oracle machines and Turing reducibility
+      sources: SI 6.3
+      status: planned
+  - number: 58
+    title: Primitive recursive functions
+    opening: define functions on the natural numbers by composition and primitive recursion and prove that the arithmetic
+      functions and relations used to code syntax are primitive recursive.
+    sources: OL 29.1–29.14 · IGT 14, 38.3–38.4
+    sections:
+    - id: set-primitive-recursive-functions
+      number: '58.1'
+      title: Primitive recursive functions
+      sources: OL 29.2–29.7 · IGT 14
+      status: planned
+    - id: set-primitive-recursive-relations-and-bounded-minimization
+      number: '58.2'
+      title: Primitive recursive relations and bounded minimization
+      sources: OL 29.8–29.10
+      status: planned
+    - id: set-coding-sequences
+      number: '58.3'
+      title: Coding sequences
+      sources: OL 29.11, 29.13
+      status: planned
+    - id: set-functions-that-are-not-primitive-recursive
+      number: '58.4'
+      title: Functions that are not primitive recursive
+      sources: OL 29.14 · IGT 14.5, 38.3–38.4
+      status: planned
+  - number: 59
+    title: Partial recursive functions
+    opening: add unbounded search to primitive recursion and prove that the resulting functions are exactly those that Turing
+      machines compute.
+    sources: OL 29.15–29.18, 30.1–30.3 · IGT 38.1–38.2, 42, 43.1, 43.6
+    sections:
+    - id: set-partial-recursive-functions
+      number: '59.1'
+      title: Partial recursive functions
+      sources: OL 29.15, 29.18 · IGT 38.1–38.2
+      status: planned
+    - id: set-turing-computability-of-partial-recursive-functions
+      number: '59.2'
+      title: Turing computability of partial recursive functions
+      sources: IGT 42.1–42.2
+      status: planned
+    - id: set-equivalence-of-turing-machines-and-recursive-functions
+      number: '59.3'
+      title: Equivalence of Turing machines and recursive functions
+      sources: IGT 42.3–42.4
+      status: planned
+    - id: set-kleenes-normal-form-theorem
+      number: '59.4'
+      title: Kleene's normal form theorem
+      sources: OL 29.16, 30.2–30.3 · IGT 43.1, 43.6
+      status: planned
+  - number: 60
+    title: Computably enumerable sets
+    opening: number the partial computable functions, characterize the computably enumerable sets in several equivalent ways
+      and compare sets by many-one reducibility.
+    sources: OL 30.4–30.20 · SI 3.2 (Enumerators), 4.2
+    sections:
+    - id: set-the-universal-partial-computable-function
+      number: '60.1'
+      title: The universal partial computable function
+      sources: OL 30.5–30.6
+      status: planned
+    - id: set-the-s-m-n-theorem
+      number: '60.2'
+      title: The s-m-n theorem
+      sources: OL 30.4
+      status: planned
+    - id: set-computable-and-computably-enumerable-sets
+      number: '60.3'
+      title: Computable and computably enumerable sets
+      sources: OL 30.9–30.13 · SI 3.2 (Enumerators)
+      status: planned
+    - id: set-the-halting-set
+      number: '60.4'
+      title: The halting set
+      sources: OL 30.7, 30.14 · SI 4.2 (A Turing-unrecognizable language)
+      status: planned
+    - id: set-complete-computably-enumerable-sets
+      number: '60.5'
+      title: Complete computably enumerable sets
+      sources: OL 30.15–30.20
+      status: planned
+  - number: 61
+    title: The recursion theorem
+    opening: build machines that obtain their own descriptions and use the recursion theorem to prove results about computability.
+    sources: SI 6.1 · OL 30.21–30.23
+    sections:
+    - id: set-self-reference
+      number: '61.1'
+      title: Self-reference
+      sources: SI 6.1 (Self-reference)
+      status: planned
+    - id: set-the-recursion-theorem-the-recursion-theorem
+      number: '61.2'
+      title: The recursion theorem
+      sources: SI 6.1 (Terminology for the recursion theorem) · OL 30.21
+      status: planned
+    - id: set-applications-of-the-recursion-theorem
+      number: '61.3'
+      title: Applications of the recursion theorem
+      sources: SI 6.1 (Applications) · OL 30.22–30.23
+      status: planned
+- number: XVI
+  title: Computational complexity
+  purpose: classify decidable problems by the time, space and randomness they need, prove that a problem is complete for a
+    class and separate classes by diagonal arguments.
+  chapters:
+  - number: 62
+    title: Time complexity
+    opening: measure the running time of a Turing machine as a function of the length of its input and compare growth rates
+      with big-O and small-o notation.
+    sources: SI 7.1 · AB 0.3, 1.3 · RN 3.2
+    sections:
+    - id: set-big-o-and-small-o-notation
+      number: '62.1'
+      title: Big-O and small-o notation
+      sources: SI 7.1 (Big-O and small-o notation) · AB 0.3 · RN 3.2
+      status: planned
+    - id: set-running-time-of-a-turing-machine
+      number: '62.2'
+      title: Running time of a Turing machine
+      sources: SI 7.1 (introduction; Analyzing algorithms) · AB 1.3
+      status: planned
+    - id: set-time-on-multitape-and-nondeterministic-machines
+      number: '62.3'
+      title: Time on multitape and nondeterministic machines
+      sources: SI 7.1 (Complexity relationships among models)
+      status: planned
+  - number: 63
+    title: The class P
+    opening: define the problems that can be solved in polynomial time and prove that a problem is one of them by bounding
+      the steps of an algorithm.
+    sources: SI 7.2 · AB 1.6
+    sections:
+    - id: set-polynomial-time
+      number: '63.1'
+      title: Polynomial time
+      sources: SI 7.2 (Polynomial time) · AB 1.6
+      status: planned
+    - id: set-examples-of-problems-in-p
+      number: '63.2'
+      title: Examples of problems in P
+      sources: SI 7.2 (Examples of problems in P) · AB 1.6
+      status: planned
+    - id: set-the-cyk-algorithm
+      number: '63.3'
+      title: The CYK algorithm
+      sources: SI 7.2 (Examples of problems in P)
+      status: planned
+  - number: 64
+    title: The class NP
+    opening: describe the class NP by polynomial-time verifiers and by nondeterministic machines and state the P versus NP
+      question.
+    sources: SI 7.3 · AB 2.1, 2.7
+    sections:
+    - id: set-verifiers
+      number: '64.1'
+      title: Verifiers
+      sources: SI 7.3 · AB 2.1
+      status: planned
+    - id: set-nondeterministic-polynomial-time
+      number: '64.2'
+      title: Nondeterministic polynomial time
+      sources: SI 7.3 · AB 2.1
+      status: planned
+    - id: set-examples-of-problems-in-np
+      number: '64.3'
+      title: Examples of problems in NP
+      sources: SI 7.3 (Examples of problems in NP) · AB 2.1
+      status: planned
+    - id: set-the-p-versus-np-question
+      number: '64.4'
+      title: The P versus NP question
+      sources: SI 7.3 (The P versus NP question) · AB 2.7
+      status: planned
+  - number: 65
+    title: NP-completeness
+    opening: compare problems by polynomial-time reductions and prove with the Cook–Levin theorem that satisfiability is NP-complete.
+    sources: SI 7.3–7.4 · AB 2.2–2.3, 2.6
+    sections:
+    - id: set-satisfiability-and-conjunctive-normal-form
+      number: '65.1'
+      title: Satisfiability and conjunctive normal form
+      sources: SI 7.4 (introduction; Polynomial time reducibility) · AB 2.3
+      status: planned
+    - id: set-polynomial-time-reductions
+      number: '65.2'
+      title: Polynomial-time reductions
+      sources: SI 7.4 (Polynomial time reducibility) · AB 2.2
+      status: planned
+    - id: set-np-completeness
+      number: '65.3'
+      title: NP-completeness
+      sources: SI 7.4 (Definition of NP-completeness) · AB 2.2
+      status: planned
+    - id: set-the-cook-levin-theorem
+      number: '65.4'
+      title: The Cook–Levin theorem
+      sources: SI 7.4 (The Cook–Levin theorem) · AB 2.3
+      status: planned
+    - id: set-the-class-conp
+      number: '65.5'
+      title: The class coNP
+      sources: AB 2.6 · SI 7.3 (Examples of problems in NP)
+      status: planned
+  - number: 66
+    title: NP-complete problems
+    opening: prove that a problem is NP-complete by reducing a known NP-complete problem to it.
+    sources: SI 7.4–7.5 · AB 2.4–2.5
+    sections:
+    - id: set-cliques-independent-sets-and-vertex-covers
+      number: '66.1'
+      title: Cliques, independent sets and vertex covers
+      sources: SI 7.4, 7.5 (The vertex cover problem) · AB 2.4
+      status: planned
+    - id: set-hamiltonian-paths
+      number: '66.2'
+      title: Hamiltonian paths
+      sources: SI 7.5 (The Hamiltonian path problem) · AB 2.4
+      status: planned
+    - id: set-subset-sum
+      number: '66.3'
+      title: Subset sum
+      sources: SI 7.5 (The subset sum problem)
+      status: planned
+    - id: set-decision-and-search-problems
+      number: '66.4'
+      title: Decision and search problems
+      sources: AB 2.5
+      status: planned
+  - number: 67
+    title: Space complexity
+    opening: measure the memory that a Turing machine uses and prove with Savitch's theorem that nondeterminism saves at most
+      a square in space.
+    sources: SI 8 (introduction), 8.1–8.2 · AB 4.1, 4.2
+    sections:
+    - id: set-space-complexity
+      number: '67.1'
+      title: Space complexity
+      sources: SI 8 (introduction) · AB 4.1
+      status: planned
+    - id: set-savitchs-theorem
+      number: '67.2'
+      title: Savitch's theorem
+      sources: SI 8.1 · AB 4.2
+      status: planned
+    - id: set-the-class-pspace
+      number: '67.3'
+      title: The class PSPACE
+      sources: SI 8.2 · AB 4.1
+      status: planned
+  - number: 68
+    title: PSPACE-completeness
+    opening: prove that deciding quantified Boolean formulas and finding winning strategies in some games are as hard as any
+      problem that can be solved in polynomial space.
+    sources: SI 8.3 · AB 4.2
+    sections:
+    - id: set-quantified-boolean-formulas
+      number: '68.1'
+      title: Quantified Boolean formulas
+      sources: SI 8.3 (The TQBF problem) · AB 4.2
+      status: planned
+    - id: set-pspace-completeness
+      number: '68.2'
+      title: PSPACE-completeness
+      sources: SI 8.3 (introduction; The TQBF problem) · AB 4.2
+      status: planned
+    - id: set-winning-strategies-for-games
+      number: '68.3'
+      title: Winning strategies for games
+      sources: SI 8.3 (Winning strategies for games) · AB 4.2
+      status: planned
+    - id: set-generalized-geography
+      number: '68.4'
+      title: Generalized geography
+      sources: SI 8.3 (Generalized geography)
+      status: planned
+  - number: 69
+    title: Logarithmic space
+    opening: measure space smaller than the input, show that reachability in directed graphs is complete for nondeterministic
+      logarithmic space and prove that this class is closed under complement.
+    sources: SI 8.4–8.6 · AB 4.1, 4.3
+    sections:
+    - id: set-the-classes-l-and-nl
+      number: '69.1'
+      title: The classes L and NL
+      sources: SI 8.4 · AB 4.1, 4.3
+      status: planned
+    - id: set-nl-completeness
+      number: '69.2'
+      title: NL-completeness
+      sources: SI 8.5 · AB 4.3
+      status: planned
+    - id: set-the-immerman-szelepcsenyi-theorem
+      number: '69.3'
+      title: The Immerman–Szelepcsényi theorem
+      sources: SI 8.6 · AB 4.3
+      status: planned
+  - number: 70
+    title: Hierarchy theorems and relativization
+    opening: prove by diagonalization that more time or more space decides more languages and show that no argument of this
+      kind can settle whether P equals NP.
+    sources: SI 9.1–9.2 · AB 3.1, 3.4, 4.1
+    sections:
+    - id: set-the-space-hierarchy-theorem
+      number: '70.1'
+      title: The space hierarchy theorem
+      sources: SI 9.1 · AB 4.1
+      status: planned
+    - id: set-the-time-hierarchy-theorem
+      number: '70.2'
+      title: The time hierarchy theorem
+      sources: SI 9.1 · AB 3.1
+      status: planned
+    - id: set-relativized-complexity-classes
+      number: '70.3'
+      title: Relativized complexity classes
+      sources: SI 9.2 · AB 3.4
+      status: planned
+    - id: set-the-baker-gill-solovay-theorem
+      number: '70.4'
+      title: The Baker–Gill–Solovay theorem
+      sources: SI 9.2 · AB 3.4
+      status: planned
+  - number: 71
+    title: Discrete probability
+    opening: compute probabilities and expected values on finite sample spaces and bound the probability that a random quantity
+      is large.
+    sources: RN 7.1–7.2, 7.4 · AB A.2
+    sections:
+    - id: set-probability-distributions
+      number: '71.1'
+      title: Probability distributions
+      sources: RN 7.1–7.2 · AB A.2
+      status: planned
+    - id: set-independence-and-repeated-trials
+      number: '71.2'
+      title: Independence and repeated trials
+      sources: RN 7.2 · AB A.2
+      status: planned
+    - id: set-expected-value-and-markovs-inequality
+      number: '71.3'
+      title: Expected value and Markov's inequality
+      sources: RN 7.4 · AB A.2 (Lemma A.7)
+      status: planned
+  - number: 72
+    title: Probabilistic computation
+    opening: define efficient computation with random choices, reduce its error by repetition and test primality and polynomial
+      identities with it.
+    sources: SI 10.2 · AB 7.1–7.4
+    sections:
+    - id: set-probabilistic-turing-machines-and-bpp
+      number: '72.1'
+      title: Probabilistic Turing machines and BPP
+      sources: SI 10.2 (The class BPP) · AB 7.1
+      status: planned
+    - id: set-error-reduction
+      number: '72.2'
+      title: Error reduction
+      sources: SI 10.2 (The class BPP) · AB 7.4
+      status: planned
+    - id: set-fermats-little-theorem-and-pseudoprimes
+      number: '72.3'
+      title: Fermat's little theorem and pseudoprimes
+      sources: SI 10.2 (Primality)
+      status: planned
+    - id: set-probabilistic-primality-testing
+      number: '72.4'
+      title: Probabilistic primality testing
+      sources: SI 10.2 (Primality)
+      status: planned
+    - id: set-one-sided-and-zero-error
+      number: '72.5'
+      title: One-sided and zero error
+      sources: SI 10.2 (Primality), Problem 10.20 · AB 7.3
+      status: planned
+    - id: set-polynomial-identity-testing
+      number: '72.6'
+      title: Polynomial identity testing
+      sources: SI 10.2 (Read-once branching programs) · AB 7.2
+      status: planned
+  - number: 73
+    title: Interactive proofs
+    opening: define interactive proof systems, give a protocol for graph nonisomorphism and prove that every language in PSPACE
+      has an interactive proof.
+    sources: SI 10.4 · AB 8.1, 8.3
+    sections:
+    - id: set-graph-nonisomorphism
+      number: '73.1'
+      title: Graph nonisomorphism
+      sources: SI 10.4 (Graph nonisomorphism) · AB 8.1
+      status: planned
+    - id: set-the-class-ip
+      number: '73.2'
+      title: The class IP
+      sources: SI 10.4 (Definition of the model) · AB 8.1
+      status: planned
+    - id: set-arithmetization-and-the-sumcheck-protocol
+      number: '73.3'
+      title: Arithmetization and the sumcheck protocol
+      sources: SI 10.4 (IP = PSPACE) · AB 8.3
+      status: planned
+    - id: set-shamirs-theorem
+      number: '73.4'
+      title: Shamir's theorem
+      sources: SI 10.4 (IP = PSPACE) · AB 8.3
+      status: planned
+- number: XVII
+  title: First-order logic
+  purpose: state mathematical theories in first-order languages, derive theorems from them by natural deduction and prove
+    that a sentence is derivable from a theory exactly when it holds in every model of the theory.
+  chapters:
+  - number: 74
+    title: First-order languages
+    opening: build the terms and formulas of a first-order language and read their structure without ambiguity.
+    sources: OL 15.1–15.9 · SH 2.1, 2.3–2.4 · JE 1 (Language of Set Theory, Formulas)
+    sections:
+    - id: set-first-order-languages
+      number: '74.1'
+      title: First-order languages
+      sources: OL 15.2 · SH 2.1, 2.4
+      status: planned
+    - id: set-terms-and-formulas
+      number: '74.2'
+      title: Terms and formulas
+      sources: OL 15.3 · SH 2.3
+      status: planned
+    - id: set-unique-readability
+      number: '74.3'
+      title: Unique readability
+      sources: OL 15.4–15.7
+      status: planned
+    - id: set-free-variables-and-sentences
+      number: '74.4'
+      title: Free variables and sentences
+      sources: OL 15.8
+      status: planned
+    - id: set-substitution
+      number: '74.5'
+      title: Substitution
+      sources: OL 15.9
+      status: planned
+  - number: 75
+    title: Structures and satisfaction
+    opening: interpret a first-order language in a structure and define precisely when a formula is true in it.
+    sources: OL 16.1–16.7 · SH 2.5 · JE 12 (Review of Model Theory)
+    sections:
+    - id: set-structures
+      number: '75.1'
+      title: Structures
+      sources: OL 16.1–16.3 · SH 2.5 · JE 12 (Review of Model Theory)
+      status: planned
+    - id: set-satisfaction
+      number: '75.2'
+      title: Satisfaction
+      sources: OL 16.4
+      status: planned
+    - id: set-variable-assignments-and-substitution
+      number: '75.3'
+      title: Variable assignments and substitution
+      sources: OL 16.4–16.6
+      status: planned
+    - id: set-validity-entailment-and-satisfiability
+      number: '75.4'
+      title: Validity, entailment and satisfiability
+      sources: OL 16.7
+      status: planned
+  - number: 76
+    title: Theories and models
+    opening: describe classes of structures by sets of sentences and see what first-order sentences can and cannot express.
+    sources: OL 17.1–17.6 · JE 1 (Axioms of Zermelo–Fraenkel, Language of Set Theory, Formulas)
+    sections:
+    - id: set-theories-and-models
+      number: '76.1'
+      title: Theories and models
+      sources: OL 17.1–17.2
+      status: planned
+    - id: set-examples-of-first-order-theories
+      number: '76.2'
+      title: Examples of first-order theories
+      sources: OL 17.3
+      status: planned
+    - id: set-definable-relations
+      number: '76.3'
+      title: Definable relations
+      sources: OL 17.4
+      status: planned
+    - id: set-zermelo-fraenkel-set-theory-as-a-first-order-theory
+      number: '76.4'
+      title: Zermelo–Fraenkel set theory as a first-order theory
+      sources: OL 17.5 · JE 1 (Axioms of Zermelo–Fraenkel, Language of Set Theory, Formulas)
+      status: planned
+    - id: set-expressing-the-size-of-a-structure
+      number: '76.5'
+      title: Expressing the size of a structure
+      sources: OL 17.6
+      status: planned
+  - number: 77
+    title: Natural deduction
+    opening: derive sentences from assumptions with the rules of natural deduction and prove that every derivable sentence
+      holds wherever its assumptions hold.
+    sources: OL 18.1, 20.1–20.13
+    sections:
+    - id: set-rules-for-the-connectives
+      number: '77.1'
+      title: Rules for the connectives
+      sources: OL 20.1–20.2, 20.4–20.5
+      status: planned
+    - id: set-rules-for-the-quantifiers
+      number: '77.2'
+      title: Rules for the quantifiers
+      sources: OL 20.3, 20.6
+      status: planned
+    - id: set-rules-for-identity
+      number: '77.3'
+      title: Rules for identity
+      sources: OL 20.12
+      status: planned
+    - id: set-derivability-and-consistency
+      number: '77.4'
+      title: Derivability and consistency
+      sources: OL 20.7–20.10
+      status: planned
+    - id: set-soundness
+      number: '77.5'
+      title: Soundness
+      sources: OL 20.11, 20.13
+      status: planned
+  - number: 78
+    title: Completeness and compactness
+    opening: build a model of every consistent set of sentences and use compactness to construct structures with prescribed
+      properties.
+    sources: OL 23.1–23.11, 25.3 · SH 4.2, 5.1
+    sections:
+    - id: set-complete-consistent-sets
+      number: '78.1'
+      title: Complete consistent sets
+      sources: OL 23.1–23.3, 23.5
+      status: planned
+    - id: set-henkin-expansion
+      number: '78.2'
+      title: Henkin expansion
+      sources: OL 23.4 · SH 4.2
+      status: planned
+    - id: set-the-term-model
+      number: '78.3'
+      title: The term model
+      sources: OL 23.6–23.7
+      status: planned
+    - id: set-the-completeness-theorem
+      number: '78.4'
+      title: The completeness theorem
+      sources: OL 23.8 · SH 4.2
+      status: planned
+    - id: set-the-compactness-theorem
+      number: '78.5'
+      title: The compactness theorem
+      sources: OL 23.9–23.10 · SH 5.1
+      status: planned
+    - id: set-applications-of-compactness
+      number: '78.6'
+      title: Applications of compactness
+      sources: OL 23.9, 25.3 (Theorem 25.5, Proposition 25.6) · SH 5.1
+      status: planned
+    - id: set-the-lowenheim-skolem-theorem
+      number: '78.7'
+      title: The Löwenheim–Skolem theorem
+      sources: OL 23.11
+      status: planned
+- number: XVIII
+  title: Model theory
+  purpose: compare structures by the sentences they satisfy, build new models with ultraproducts and treat set theory as a
+    theory with models of its own.
+  chapters:
+  - number: 79
+    title: Elementary embeddings
+    opening: compare structures by embeddings and by the sentences they satisfy and find elementary substructures of every
+      infinite size.
+    sources: OL 25.1–25.5 · JE 12 (Review of Model Theory) · SH 5.2–5.3 · MA 2.3
+    sections:
+    - id: set-substructures-reducts-and-expansions
+      number: '79.1'
+      title: Substructures, reducts and expansions
+      sources: OL 25.1–25.2 · SH 5.2
+      status: planned
+    - id: set-embeddings-and-isomorphisms
+      number: '79.2'
+      title: Embeddings and isomorphisms
+      sources: OL 25.4 · JE 12 (Review of Model Theory) · SH 5.2
+      status: planned
+    - id: set-elementary-equivalence
+      number: '79.3'
+      title: Elementary equivalence
+      sources: OL 25.4–25.5 · SH 5.2
+      status: planned
+    - id: set-elementary-substructures
+      number: '79.4'
+      title: Elementary substructures
+      sources: JE 12 (Review of Model Theory) · SH 5.2
+      status: planned
+    - id: set-the-tarski-vaught-test
+      number: '79.5'
+      title: The Tarski–Vaught test
+      sources: JE 12 (Review of Model Theory) · MA 2.3
+      status: planned
+    - id: set-the-downward-lowenheim-skolem-tarski-theorem
+      number: '79.6'
+      title: The downward Löwenheim–Skolem–Tarski theorem
+      sources: JE 12 (Review of Model Theory) · SH 5.3 · MA 2.3
+      status: planned
+  - number: 80
+    title: Ultraproducts
+    opening: take products of structures modulo an ultrafilter and prove with Łoś's theorem that the product satisfies exactly
+      the sentences that hold in almost every factor.
+    sources: JE 12 (Reduced Products and Ultraproducts), 7 (Filters and Ultrafilters) · SH 4.2, 5.1, 5.3 · MA 2.3
+    sections:
+    - id: set-ultraproducts
+      number: '80.1'
+      title: Ultraproducts
+      sources: JE 12 (Reduced Products and Ultraproducts), 7 (Filters and Ultrafilters)
+      status: planned
+    - id: set-oss-theorem
+      number: '80.2'
+      title: Łoś's theorem
+      sources: JE 12 (Reduced Products and Ultraproducts)
+      status: planned
+    - id: set-ultrapowers
+      number: '80.3'
+      title: Ultrapowers
+      sources: JE 12 (Reduced Products and Ultraproducts)
+      status: planned
+    - id: set-compactness-for-languages-of-any-size
+      number: '80.4'
+      title: Compactness for languages of any size
+      sources: SH 4.2, 5.1 · JE 7 (Filters and Ultrafilters), 12 (Reduced Products and Ultraproducts)
+      status: planned
+    - id: set-the-upward-lowenheim-skolem-theorem
+      number: '80.5'
+      title: The upward Löwenheim–Skolem theorem
+      sources: SH 5.3 · MA 2.3
+      status: planned
+  - number: 81
+    title: Complete theories
+    opening: decide when a theory settles every sentence of its language, by back-and-forth arguments and by comparing its
+      models of one size.
+    sources: OL 25.5–25.7 · SH 5.5–5.6 · MA 2.2, 2.4
+    sections:
+    - id: set-complete-theories
+      number: '81.1'
+      title: Complete theories
+      sources: OL 25.5 · SH 5.5 · MA 2.2
+      status: planned
+    - id: set-back-and-forth-and-dense-linear-orders
+      number: '81.2'
+      title: Back and forth and dense linear orders
+      sources: OL 25.6–25.7 · MA 2.4
+      status: planned
+    - id: set-categoricity-and-the-os-vaught-test
+      number: '81.3'
+      title: Categoricity and the Łoś–Vaught test
+      sources: SH 5.6 · MA 2.2
+      status: planned
+  - number: 82
+    title: Nonstandard models
+    opening: build structures that satisfy every sentence true in the natural numbers or in the real numbers but contain infinite
+      or infinitesimal elements.
+    sources: OL 23.9, 26.1–26.3, 26.5 · JE 12 (Reduced Products and Ultraproducts)
+    sections:
+    - id: set-the-standard-model-of-arithmetic
+      number: '82.1'
+      title: The standard model of arithmetic
+      sources: OL 26.1–26.2
+      status: planned
+    - id: set-nonstandard-models-of-arithmetic
+      number: '82.2'
+      title: Nonstandard models of arithmetic
+      sources: OL 26.3, 23.9
+      status: planned
+    - id: set-the-order-of-a-nonstandard-model
+      number: '82.3'
+      title: The order of a nonstandard model
+      sources: OL 26.5
+      status: planned
+    - id: set-the-hyperreal-numbers
+      number: '82.4'
+      title: The hyperreal numbers
+      sources: OL 23.9 · JE 12 (Reduced Products and Ultraproducts)
+      status: planned
+  - number: 83
+    title: Models of set theory
+    opening: interpret the axioms of set theory in sets and classes, prove that V_κ is a model of ZFC when κ is inaccessible
+      and explain why a countable model of ZFC is no paradox.
+    sources: JE 12 (Models of Set Theory and Relativization, Relative Consistency, Transitive Models and Δ0 Formulas, Inaccessibility
+      of Inaccessible Cardinals, Exercises 12.7–12.9) · OL 23.11 · SH 4.7, 5.3, 9.5
+    sections:
+    - id: set-relativization
+      number: '83.1'
+      title: Relativization
+      sources: JE 12 (Models of Set Theory and Relativization) · SH 4.7
+      status: planned
+    - id: set-transitive-models-and-absoluteness
+      number: '83.2'
+      title: Transitive models and absoluteness
+      sources: JE 12 (Transitive Models and Δ0 Formulas)
+      status: planned
+    - id: set-skolems-paradox
+      number: '83.3'
+      title: Skolem's paradox
+      sources: OL 23.11 · SH 5.3 · JE 12 (Transitive Models and Δ0 Formulas)
+      status: planned
+    - id: set-the-models-v
+      number: '83.4'
+      title: The models V_α
+      sources: JE 12 (Exercises 12.7–12.9)
+      status: planned
+    - id: set-relative-consistency
+      number: '83.5'
+      title: Relative consistency
+      sources: JE 12 (Relative Consistency) · SH 4.7, 9.5
+      status: planned
+    - id: set-inaccessible-cardinals-and-models-of-zfc
+      number: '83.6'
+      title: Inaccessible cardinals and models of ZFC
+      sources: JE 12 (Inaccessibility of Inaccessible Cardinals)
+      status: planned
+- number: XIX
+  title: Incompleteness
+  purpose: prove Gödel's incompleteness theorems for arithmetic and apply them to ZFC.
+  chapters:
+  - number: 84
+    title: Arithmetic theories
+    opening: state the axioms of Robinson arithmetic and Peano arithmetic, say when a theory is axiomatizable, complete or
+      decidable and prove that Robinson arithmetic proves every true Σ1 sentence.
+    sources: OL 33.1–33.4, 35.1, 36.5–36.6 · SH 8.1 · IGT 4, 10–11, 13 · GWT 5–8
+    sections:
+    - id: set-robinson-arithmetic-and-peano-arithmetic
+      number: '84.1'
+      title: Robinson arithmetic and Peano arithmetic
+      sources: OL 33.2, 35.1 · SH 8.1 · IGT 10, 13 · GWT 6–7
+      status: planned
+    - id: set-axiomatizable-complete-and-decidable-theories
+      number: '84.2'
+      title: Axiomatizable, complete and decidable theories
+      sources: OL 33.2, 36.5–36.6 · IGT 4 · GWT 5
+      status: planned
+    - id: set-1-completeness-of-robinson-arithmetic
+      number: '84.3'
+      title: Σ1-completeness of Robinson arithmetic
+      sources: IGT 11 · GWT 8.3–8.4
+      status: planned
+  - number: 85
+    title: Arithmetization of syntax
+    opening: code symbols, formulas and derivations as numbers and show that the basic relations of syntax are primitive recursive.
+    sources: OL 34.1–34.5, 34.7 · SH 6.6 · IGT 19–20 · GWT 11
+    sections:
+    - id: set-godel-numbers
+      number: '85.1'
+      title: Gödel numbers
+      sources: OL 34.1–34.2 · IGT 19 · GWT 11
+      status: planned
+    - id: set-coding-terms-and-formulas
+      number: '85.2'
+      title: Coding terms and formulas
+      sources: OL 34.3–34.5 · SH 6.6 · IGT 19–20 · GWT 11
+      status: planned
+    - id: set-coding-derivations
+      number: '85.3'
+      title: Coding derivations
+      sources: OL 34.7 · IGT 20
+      status: planned
+  - number: 86
+    title: Representability
+    opening: show that Robinson arithmetic proves the correct values of every computable function and decides every computable
+      relation.
+    sources: OL 35.1–35.9 · SH 6.7 · IGT 15–17, 39 · GWT 10
+    sections:
+    - id: set-representable-functions-and-relations
+      number: '86.1'
+      title: Representable functions and relations
+      sources: OL 35.1–35.2, 35.9 · SH 6.7 · IGT 16
+      status: planned
+    - id: set-representability-of-the-basic-functions
+      number: '86.2'
+      title: Representability of the basic functions
+      sources: OL 35.5 · SH 6.7 · IGT 17
+      status: planned
+    - id: set-representability-of-composition-and-minimization
+      number: '86.3'
+      title: Representability of composition and minimization
+      sources: OL 35.6–35.7 · IGT 39
+      status: planned
+    - id: set-godels-function
+      number: '86.4'
+      title: Gödel's β-function
+      sources: OL 35.3–35.4 · IGT 15 · GWT 10
+      status: planned
+    - id: set-representability-of-the-computable-functions
+      number: '86.5'
+      title: Representability of the computable functions
+      sources: OL 35.8 · IGT 39
+      status: planned
+  - number: 87
+    title: Undecidable theories
+    opening: prove that Robinson arithmetic and every consistent theory that contains it are undecidable, deduce Church's
+      theorem that first-order validity is undecidable and decide Presburger arithmetic with automata.
+    sources: OL 32.5–32.8, 33.4, 35.10, 36.1–36.10 · SH 6.8–6.9 · IGT 40 · GWT 18 · SI 6.2
+    sections:
+    - id: set-the-undecidability-of-robinson-arithmetic
+      number: '87.1'
+      title: The undecidability of Robinson arithmetic
+      sources: OL 35.10, 36.2 · SH 6.8 · IGT 40
+      status: planned
+    - id: set-consistent-extensions-of-robinson-arithmetic
+      number: '87.2'
+      title: Consistent extensions of Robinson arithmetic
+      sources: OL 36.3–36.4, 36.8–36.9 · IGT 40
+      status: planned
+    - id: set-complete-axiomatizable-theories
+      number: '87.3'
+      title: Complete axiomatizable theories
+      sources: OL 33.4, 36.6–36.7 · IGT 40 · SI 6.2 (Theorems 6.15–6.16)
+      status: planned
+    - id: set-churchs-theorem
+      number: '87.4'
+      title: Church's theorem
+      sources: OL 32.5–32.8, 35.10 · SH 6.8–6.9 · IGT 40 · GWT 18
+      status: planned
+    - id: set-presburger-arithmetic
+      number: '87.5'
+      title: Presburger arithmetic
+      sources: SI 6.2 (Theorem 6.12) · OL 33.4
+      status: planned
+  - number: 88
+    title: The first incompleteness theorem
+    opening: build a sentence that says of itself that it is unprovable and prove that no consistent, computably axiomatized
+      theory containing Robinson arithmetic is complete.
+    sources: OL 37.1–37.4, 37.9 · SH 6.8 · IGT 21–25, 27 · GWT 12–16 · SI 6.2 · JE 12 (Models of Set Theory and Relativization)
+    sections:
+    - id: set-the-diagonal-lemma
+      number: '88.1'
+      title: The diagonal lemma
+      sources: OL 37.2 · IGT 24 · GWT 14
+      status: planned
+    - id: set-godels-first-incompleteness-theorem
+      number: '88.2'
+      title: Gödel's first incompleteness theorem
+      sources: OL 37.1, 37.3 · SH 6.8 · IGT 21–22 · GWT 12–13 · SI 6.2 (Theorem 6.17)
+      status: planned
+    - id: set-rossers-theorem
+      number: '88.3'
+      title: Rosser's theorem
+      sources: OL 37.4 · IGT 25 · GWT 15
+      status: planned
+    - id: set-tarskis-undefinability-theorem
+      number: '88.4'
+      title: Tarski's undefinability theorem
+      sources: OL 37.9 · IGT 27 · GWT 16 · JE 12 (Models of Set Theory and Relativization)
+      status: planned
+  - number: 89
+    title: The second incompleteness theorem
+    opening: express the consistency of a theory as a sentence of arithmetic and prove that Peano arithmetic cannot prove
+      its own consistency.
+    sources: OL 37.5–37.8 · SH 8.2 · IGT 31, 33–35 · GWT 19–21
+    sections:
+    - id: set-the-derivability-conditions
+      number: '89.1'
+      title: The derivability conditions
+      sources: OL 37.6 · SH 8.2 · IGT 33, 35 · GWT 20
+      status: planned
+    - id: set-godels-second-incompleteness-theorem
+      number: '89.2'
+      title: Gödel's second incompleteness theorem
+      sources: OL 37.7 · SH 8.2 · IGT 31 · GWT 19, 21
+      status: planned
+    - id: set-lobs-theorem
+      number: '89.3'
+      title: Löb's theorem
+      sources: OL 37.8 · IGT 34 · GWT 20.5
+      status: planned
+  - number: 90
+    title: Incompleteness and set theory
+    opening: apply the incompleteness theorems to ZFC and prove that, if ZFC is consistent, it proves neither its own consistency
+      nor the existence of an inaccessible cardinal.
+    sources: OL 36.10 · JE 12 (Gödel's Theorems, Relative Consistency, Inaccessibility of Inaccessible Cardinals) · SH 8.2, 9.5,
+      9.10
+    sections:
+    - id: set-the-incompleteness-of-zfc
+      number: '90.1'
+      title: The incompleteness of ZFC
+      sources: OL 36.10 · JE 12 (Gödel's Theorems) · SH 9.5
+      status: planned
+    - id: set-the-unprovability-of-the-consistency-of-zfc
+      number: '90.2'
+      title: The unprovability of the consistency of ZFC
+      sources: JE 12 (Gödel's Theorems, Relative Consistency) · SH 8.2, 9.5
+      status: planned
+    - id: set-the-unprovability-of-inaccessible-cardinals
+      number: '90.3'
+      title: The unprovability of inaccessible cardinals
+      sources: JE 12 (Inaccessibility of Inaccessible Cardinals) · SH 9.10
+      status: planned
