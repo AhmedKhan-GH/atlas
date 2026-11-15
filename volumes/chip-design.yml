@@ -34,8 +34,8 @@ parts:
   chapters:
   - number: 1
     title: Voltage, current and the circuit laws
-    opening: analyse a resistive circuit with Ohm's and Kirchhoff's laws.
-    sources: NI 1–4
+    opening: analyse a resistive circuit, including one with an ideal op-amp, with Ohm's and Kirchhoff's laws.
+    sources: NI 1–5
     sections:
     - id: vlsi-voltage-current-and-power
       number: '1.1'
@@ -69,13 +69,23 @@ parts:
       status: planned
     - id: vlsi-thevenin-equivalent-circuits-and-superposition
       number: '1.7'
-      title: Thévenin equivalent circuits and superposition
-      sources: NI 4
+      title: Thévenin equivalent circuits
+      sources: NI 4.10, 4.11
+      status: planned
+    - id: vlsi-superposition
+      number: '1.8'
+      title: Superposition
+      sources: NI 4.13
+      status: planned
+    - id: vlsi-the-ideal-operational-amplifier
+      number: '1.9'
+      title: The ideal operational amplifier
+      sources: NI 5.1–5.6
       status: planned
   - number: 2
-    title: Capacitors, RC circuits and frequency response
-    opening: predict how an RC circuit responds in time and to signals of different frequencies.
-    sources: NI 6–7, 9, 14, App. E
+    title: Capacitors, inductors and frequency response
+    opening: predict how RC, RL and RLC circuits respond in time and how RC circuits respond to signals of different frequencies.
+    sources: NI 6–9, 14, App. E
     sections:
     - id: vlsi-the-capacitor-and-its-current-voltage-relation
       number: '2.1'
@@ -89,32 +99,47 @@ parts:
       status: planned
     - id: vlsi-the-step-and-natural-response-of-an-rc-circuit
       number: '2.3'
-      title: The step and natural response of an RC circuit
-      sources: NI 7
+      title: The natural response of an RC circuit
+      sources: NI 7.2
+      status: planned
+    - id: vlsi-the-step-response-of-an-rc-circuit
+      number: '2.4'
+      title: The step response of an RC circuit
+      sources: NI 7.3, 7.4
+      status: planned
+    - id: vlsi-the-inductor-and-its-current-voltage-relation
+      number: '2.5'
+      title: The inductor and its current-voltage relation
+      sources: NI 6.1, 6.3
+      status: planned
+    - id: vlsi-rl-and-rlc-circuit-responses
+      number: '2.6'
+      title: RL and RLC circuit responses
+      sources: NI 7.1, 7.3, 8.1–8.4
       status: planned
     - id: vlsi-sinusoids-and-phasors
-      number: '2.4'
+      number: '2.7'
       title: Sinusoids and phasors
       sources: NI 9
       status: planned
     - id: vlsi-impedance-and-the-transfer-function
-      number: '2.5'
+      number: '2.8'
       title: Impedance and the transfer function
       sources: NI 9, 14
       status: planned
     - id: vlsi-low-pass-and-high-pass-rc-filters
-      number: '2.6'
+      number: '2.9'
       title: Low-pass and high-pass RC filters
       sources: NI 14
       status: planned
     - id: vlsi-bode-plots
-      number: '2.7'
+      number: '2.10'
       title: Bode plots
       sources: NI 14, App. E
       status: planned
   - number: 3
-    title: Semiconductors and the pn junction
-    opening: explain how doped silicon conducts and how a pn junction behaves.
+    title: Semiconductors, the pn junction and the bipolar transistor
+    opening: explain how doped silicon conducts, how a pn junction behaves and how a bipolar transistor works.
     sources: HA 1 · RA 3
     sections:
     - id: vlsi-silicon-electrons-and-holes
@@ -152,10 +177,15 @@ parts:
       title: Ohmic contacts and Schottky diodes
       sources: HA 1
       status: planned
+    - id: vlsi-the-bipolar-transistor
+      number: '3.8'
+      title: The bipolar transistor
+      sources: HA 1.3
+      status: planned
   - number: 4
     title: The MOS transistor
     opening: describe how an nMOS or pMOS transistor switches and conducts current.
-    sources: RA 3 · BA 6 · HA 1
+    sources: RA 3 · BA 6 · HA 1, 12
     sections:
     - id: vlsi-the-structure-of-an-nmos-transistor
       number: '4.1'
@@ -182,10 +212,20 @@ parts:
       title: The pMOS transistor
       sources: BA 6, RA 3
       status: planned
-    - id: vlsi-channel-length-modulation-and-short-channel-effects
+    - id: vlsi-mosfet-capacitances
       number: '4.6'
-      title: Channel-length modulation and short-channel effects
-      sources: BA 6, RA 3
+      title: MOSFET capacitances
+      sources: BA 6.1, RA 3.3.2
+      status: planned
+    - id: vlsi-channel-length-modulation-and-short-channel-effects
+      number: '4.7'
+      title: Channel-length modulation
+      sources: BA 6.3.2, RA 3.3.2, HA 12.1.3
+      status: planned
+    - id: vlsi-velocity-saturation-and-short-channel-effects
+      number: '4.8'
+      title: Velocity saturation and short-channel effects
+      sources: BA 6.5, RA 3.3.2, RA 3.3.3, HA 12.1.3
       status: planned
   - number: 5
     title: Simulating circuits with xschem and ngspice
@@ -264,7 +304,7 @@ parts:
   - number: 7
     title: Layers, masks and the SG13G2 design kit
     opening: name the layers a layout is drawn in and find them in the SG13G2 kit.
-    sources: BA 2–4 · HA 4 · KL · IH
+    sources: BA 2–4 · HA 3–4 · KL · IH
     sections:
     - id: vlsi-layout-as-a-set-of-mask-layers
       number: '7.1'
@@ -294,7 +334,7 @@ parts:
     - id: vlsi-the-layer-map-of-sg13g2
       number: '7.6'
       title: The layer map of SG13G2
-      sources: IH, KL
+      sources: IH 2, KL
       status: planned
   - number: 8
     title: Design rules and why they exist
@@ -329,7 +369,7 @@ parts:
     - id: vlsi-density-rules-and-other-global-rules
       number: '8.6'
       title: Density rules and other global rules
-      sources: IH
+      sources: IH 3.1, 5.6, 5.9, 5.16–5.18, 5.22, 5.25
       status: planned
 - number: III
   title: Layout in KLayout
@@ -338,35 +378,25 @@ parts:
   - number: 9
     title: Working in KLayout
     opening: open, view and edit layout in KLayout.
-    sources: BA 1 · HA 3 · KL · IH
+    sources: HA 3 · KL · IH
     sections:
-    - id: vlsi-installing-and-starting-klayout
-      number: '9.1'
-      title: Installing and starting KLayout
-      sources: KL
-      status: planned
     - id: vlsi-the-window-the-layer-list-and-the-cell-tree
-      number: '9.2'
-      title: The window, the layer list and the cell tree
-      sources: KL
+      number: '9.1'
+      title: Installing KLayout and touring its window
+      sources: KL, IH
       status: planned
     - id: vlsi-coordinates-the-grid-and-basic-shapes
-      number: '9.3'
+      number: '9.2'
       title: Coordinates, the grid and basic shapes
       sources: HA 3, KL
       status: planned
     - id: vlsi-cells-instances-and-arrays
-      number: '9.4'
+      number: '9.3'
       title: Cells, instances and arrays
       sources: HA 3, KL
       status: planned
-    - id: vlsi-loading-the-sg13g2-layer-properties
-      number: '9.5'
-      title: Loading the SG13G2 layer properties
-      sources: KL, IH
-      status: planned
     - id: vlsi-saving-layout-as-gdsii-and-oasis
-      number: '9.6'
+      number: '9.4'
       title: Saving layout as GDSII and OASIS
       sources: HA 3, KL
       status: planned
@@ -561,8 +591,8 @@ parts:
       status: planned
     - id: vlsi-capacitances-and-propagation-delay
       number: '15.4'
-      title: Capacitances and propagation delay
-      sources: RA 5, BA 11
+      title: Load capacitance and propagation delay
+      sources: RA 5.4.1, RA 5.4.2, BA 11.2
       status: planned
     - id: vlsi-sizing-an-inverter-to-drive-a-large-load
       number: '15.5'
@@ -579,40 +609,35 @@ parts:
     opening: design and lay out NAND, NOR and complex gates.
     sources: RA 6, Insert D · BA 12, 15 · KL
     sections:
-    - id: vlsi-the-nand-and-nor-gates
-      number: '16.1'
-      title: The NAND and NOR gates
-      sources: BA 12, RA 6
-      status: planned
     - id: vlsi-complementary-cmos-pull-up-and-pull-down-networks
-      number: '16.2'
+      number: '16.1'
       title: Complementary CMOS pull-up and pull-down networks
-      sources: RA 6, BA 12
+      sources: RA 6.2.1, BA 12.1
       status: planned
     - id: vlsi-complex-gates
-      number: '16.3'
+      number: '16.2'
       title: Complex gates
       sources: RA 6, BA 12
       status: planned
     - id: vlsi-ratioed-logic
-      number: '16.4'
+      number: '16.3'
       title: Ratioed logic
       sources: RA 6
       status: planned
     - id: vlsi-layout-of-nand-and-nor-gates
-      number: '16.5'
+      number: '16.4'
       title: Layout of NAND and NOR gates
       sources: BA 12, BA 15, KL
       status: planned
     - id: vlsi-layout-techniques-for-complex-gates
-      number: '16.6'
+      number: '16.5'
       title: Layout techniques for complex gates
       sources: RA Insert D, BA 15
       status: planned
   - number: 17
     title: Delay and logical effort
     opening: estimate the delay of a gate and size a chain of gates for speed.
-    sources: RA 6 · BA 12
+    sources: RA 5–6 · BA 11–12
     sections:
     - id: vlsi-the-delay-of-a-nand-or-nor-gate
       number: '17.1'
@@ -637,12 +662,7 @@ parts:
     - id: vlsi-the-effort-of-a-path-and-the-best-gate-sizes
       number: '17.5'
       title: The effort of a path and the best gate sizes
-      sources: RA 6
-      status: planned
-    - id: vlsi-choosing-the-number-of-stages
-      number: '17.6'
-      title: Choosing the number of stages
-      sources: RA 6
+      sources: RA 5.4.3, RA 6.2.1, BA 11.4
       status: planned
   - number: 18
     title: Power
@@ -721,36 +741,31 @@ parts:
     sections:
     - id: vlsi-pass-transistor-logic-and-the-threshold-drop
       number: '20.1'
-      title: Pass-transistor logic and the threshold drop
-      sources: RA 6, BA 10
-      status: planned
-    - id: vlsi-transmission-gate-logic
-      number: '20.2'
-      title: Transmission-gate logic
-      sources: RA 6, BA 13
+      title: Pass-transistor and transmission-gate logic
+      sources: RA 6.2.3, BA 10, BA 13.1–13.2
       status: planned
     - id: vlsi-the-principle-of-dynamic-logic
-      number: '20.3'
+      number: '20.2'
       title: The principle of dynamic logic
       sources: RA 6, BA 14
       status: planned
     - id: vlsi-charge-sharing-and-leakage-in-dynamic-gates
-      number: '20.4'
+      number: '20.3'
       title: Charge sharing and leakage in dynamic gates
       sources: RA 6
       status: planned
     - id: vlsi-cascading-dynamic-gates-with-domino-logic
-      number: '20.5'
+      number: '20.4'
       title: Cascading dynamic gates with domino logic
       sources: RA 6, BA 14
       status: planned
     - id: vlsi-clocked-cmos-logic
-      number: '20.6'
+      number: '20.5'
       title: Clocked CMOS logic
       sources: BA 14
       status: planned
     - id: vlsi-choosing-a-logic-style
-      number: '20.7'
+      number: '20.6'
       title: Choosing a logic style
       sources: RA 6
       status: planned
@@ -821,35 +836,30 @@ parts:
   - number: 23
     title: Characterising cells for timing and power
     opening: measure the delay, setup time and power of each cell and write them in a Liberty file.
-    sources: RA Insert E, 5–7 · NS · LL
+    sources: RA 5, 7, Insert E · NS · LL
     sections:
-    - id: vlsi-what-characterisation-measures
-      number: '23.1'
-      title: What characterisation measures
-      sources: RA Insert E
-      status: planned
     - id: vlsi-delay-tables-indexed-by-input-slew-and-load
-      number: '23.2'
+      number: '23.1'
       title: Delay tables indexed by input slew and load
       sources: RA Insert E, RA 5
       status: planned
     - id: vlsi-setup-and-hold-tables-for-flip-flops
-      number: '23.3'
+      number: '23.2'
       title: Setup and hold tables for flip-flops
       sources: RA Insert E, RA 7
       status: planned
     - id: vlsi-power-tables
-      number: '23.4'
+      number: '23.3'
       title: Power tables
       sources: RA Insert E, RA 5
       status: planned
     - id: vlsi-a-characterisation-script-for-ngspice
-      number: '23.5'
+      number: '23.4'
       title: A characterisation script for ngspice
       sources: NS
       status: planned
     - id: vlsi-the-liberty-file-format
-      number: '23.6'
+      number: '23.5'
       title: The Liberty file format
       sources: RA Insert E, LL
       status: planned
@@ -858,28 +868,23 @@ parts:
     opening: produce the LEF and Liberty files that place-and-route tools read.
     sources: RA 8 · KL · IH · LL
     sections:
-    - id: vlsi-why-the-tools-need-abstract-views
-      number: '24.1'
-      title: Why the tools need abstract views
-      sources: RA 8
-      status: planned
     - id: vlsi-the-lef-format
-      number: '24.2'
+      number: '24.1'
       title: The LEF format
-      sources: LL
+      sources: RA 8, LL
       status: planned
     - id: vlsi-generating-a-cell-abstract-from-layout
-      number: '24.3'
+      number: '24.2'
       title: Generating a cell abstract from layout
       sources: KL, LL
       status: planned
     - id: vlsi-the-technology-lef-and-the-metal-stack
-      number: '24.4'
+      number: '24.3'
       title: The technology LEF and the metal stack
       sources: IH, LL
       status: planned
     - id: vlsi-verilog-models-and-timing-views-of-a-cell
-      number: '24.5'
+      number: '24.4'
       title: Verilog models and timing views of a cell
       sources: RA 8, LL
       status: planned
@@ -925,7 +930,7 @@ parts:
   - number: 26
     title: Power distribution and IR drop
     opening: size the supply wires so that the voltage stays within limits.
-    sources: RA 9 · LL
+    sources: RA 9 · NS
     sections:
     - id: vlsi-resistive-voltage-drop-in-supply-wires
       number: '26.1'
@@ -937,50 +942,45 @@ parts:
       title: Supply bounce from switching current
       sources: RA 9
       status: planned
-    - id: vlsi-power-rails-stripes-and-grids
-      number: '26.3'
-      title: Power rails, stripes and grids
-      sources: RA 9, LL
-      status: planned
     - id: vlsi-decoupling-capacitors
-      number: '26.4'
+      number: '26.3'
       title: Decoupling capacitors
       sources: RA 9
       status: planned
     - id: vlsi-simulating-ir-drop-in-a-supply-grid
-      number: '26.5'
+      number: '26.4'
       title: Simulating IR drop in a supply grid with ngspice
       sources: RA 9, NS
       status: planned
   - number: 27
-    title: Electromigration
-    opening: size wires and vias so that they last.
-    sources: HA 5 · RA 9 · IH
+    title: Electromigration and wear-out
+    opening: size wires and vias so that they last, and explain how oxides and transistors age.
+    sources: HA 5 · RA 9 · IH · BA 6
     sections:
     - id: vlsi-how-electromigration-damages-a-wire
       number: '27.1'
       title: How electromigration damages a wire
-      sources: HA 5, RA 9
+      sources: HA 5.1.3, RA 9
       status: planned
     - id: vlsi-current-density-limits
       number: '27.2'
-      title: Current density limits
-      sources: HA 5, IH
-      status: planned
-    - id: vlsi-the-blech-length-and-bamboo-structure
-      number: '27.3'
-      title: The Blech length and bamboo structure
-      sources: HA 5
+      title: Current density limits and wire sizing
+      sources: HA 5.1.3, IH
       status: planned
     - id: vlsi-vias-and-contacts-under-current
-      number: '27.4'
+      number: '27.3'
       title: Vias and contacts under current
-      sources: HA 5
+      sources: HA 5.1.3
       status: planned
-    - id: vlsi-sizing-a-wire-for-its-current
+    - id: vlsi-dielectric-breakdown-and-self-heating
+      number: '27.4'
+      title: Dielectric breakdown and self-heating
+      sources: HA 5.1.1, HA 5.1.4
+      status: planned
+    - id: vlsi-hot-carrier-injection-and-nbti
       number: '27.5'
-      title: Sizing a wire for its current
-      sources: HA 5, IH
+      title: Hot-carrier injection and negative-bias temperature instability
+      sources: HA 5.3.1, HA 5.3.4, BA 6.5
       status: planned
   - number: 28
     title: Antenna effects, latch-up and guard rings
@@ -1000,20 +1000,15 @@ parts:
     - id: vlsi-parasitic-bipolar-transistors-and-latch-up
       number: '28.3'
       title: Parasitic bipolar transistors and latch-up
-      sources: HA 5, BA 11, RA 3
-      status: planned
-    - id: vlsi-substrate-and-well-contacts
-      number: '28.4'
-      title: Substrate and well contacts
-      sources: BA 5, BA 11
+      sources: HA 5.4.2, BA 5, BA 11.3, RA 3.3.3
       status: planned
     - id: vlsi-guard-rings
-      number: '28.5'
+      number: '28.4'
       title: Guard rings
       sources: HA 5, BA 5
       status: planned
     - id: vlsi-antenna-and-latch-up-rules-in-sg13g2
-      number: '28.6'
+      number: '28.5'
       title: Antenna and latch-up rules in SG13G2
       sources: IH, KL
       status: planned
@@ -1055,7 +1050,7 @@ parts:
   - number: 30
     title: Process variation, corners and Monte Carlo
     opening: check that a circuit works across process variation.
-    sources: HA 8, 13 · BA 20, 22 · NS · IH
+    sources: HA 8 · BA 20 · NS · IH
     sections:
     - id: vlsi-sources-of-variation
       number: '30.1'
@@ -1065,27 +1060,17 @@ parts:
     - id: vlsi-process-voltage-and-temperature-corners
       number: '30.2'
       title: Process, voltage and temperature corners
-      sources: IH, NS
-      status: planned
-    - id: vlsi-running-corner-simulations
-      number: '30.3'
-      title: Running corner simulations
-      sources: NS, IH
+      sources: IH, NS 2.10, 11.1
       status: planned
     - id: vlsi-random-mismatch-and-device-area
-      number: '30.4'
+      number: '30.3'
       title: Random mismatch and device area
       sources: HA 8, BA 20
       status: planned
     - id: vlsi-monte-carlo-simulation-in-ngspice
-      number: '30.5'
+      number: '30.4'
       title: Monte Carlo simulation in ngspice
-      sources: NS, IH
-      status: planned
-    - id: vlsi-reading-yield-and-spread-from-the-results
-      number: '30.6'
-      title: Reading yield and spread from the results
-      sources: NS
+      sources: NS 18.2, 18.5, IH
       status: planned
 - number: VII
   title: Analog circuits
@@ -1116,13 +1101,23 @@ parts:
       title: A common-source amplifier with a current-source load
       sources: BA 21
       status: planned
-    - id: vlsi-the-push-pull-amplifier
+    - id: vlsi-source-follower-and-common-gate-amplifiers
       number: '31.5'
+      title: Source follower and common-gate amplifiers
+      sources: BA 21.1.2, 21.1.3, 21.2.3, 21.2.4
+      status: planned
+    - id: vlsi-the-cascode-amplifier
+      number: '31.6'
+      title: The cascode amplifier
+      sources: BA 21.2.2
+      status: planned
+    - id: vlsi-the-push-pull-amplifier
+      number: '31.7'
       title: The push-pull amplifier
       sources: BA 21
       status: planned
     - id: vlsi-simulating-gain-and-bandwidth-in-ngspice
-      number: '31.6'
+      number: '31.8'
       title: Simulating gain and bandwidth in ngspice
       sources: BA 21, NS
       status: planned
@@ -1131,35 +1126,25 @@ parts:
     opening: choose the width, length and current of a transistor from a specification.
     sources: BA 6, 9 · NS · IH
     sections:
-    - id: vlsi-transconductance-and-drain-current
-      number: '32.1'
-      title: Transconductance and drain current
-      sources: BA 9
-      status: planned
     - id: vlsi-weak-moderate-and-strong-inversion
-      number: '32.2'
+      number: '32.1'
       title: Weak, moderate and strong inversion
-      sources: BA 6, BA 9
+      sources: BA 6.4.2, BA 9.1.2
       status: planned
     - id: vlsi-the-gm-id-ratio-and-what-it-tells-you
-      number: '32.3'
+      number: '32.2'
       title: The gm/ID ratio and what it tells you
-      sources: BA 9, NS
+      sources: BA 9.1.2, NS
       status: planned
     - id: vlsi-generating-gm-id-curves-from-the-sg13g2-models
-      number: '32.4'
+      number: '32.3'
       title: Generating gm/ID curves from the SG13G2 models
-      sources: NS, IH
+      sources: NS 11.3.2, IH
       status: planned
     - id: vlsi-sizing-a-stage-from-gain-and-bandwidth-targets
-      number: '32.5'
+      number: '32.4'
       title: Sizing a stage from gain and bandwidth targets
-      sources: BA 9, NS
-      status: planned
-    - id: vlsi-checking-the-sizing-in-simulation
-      number: '32.6'
-      title: Checking the sizing in simulation
-      sources: NS
+      sources: BA 9.1.2, NS 11.3
       status: planned
   - number: 33
     title: Current mirrors and biasing
@@ -1232,147 +1217,167 @@ parts:
       sources: BA 22
       status: planned
   - number: 35
-    title: Operational amplifiers and stability
-    opening: design a two-stage op-amp that is stable in a feedback loop.
-    sources: BA 24, 26, 31 · NS
+    title: Feedback and stability
+    opening: analyse a feedback amplifier and check that it is stable.
+    sources: BA 31
     sections:
-    - id: vlsi-op-amp-specifications
-      number: '35.1'
-      title: Op-amp specifications
-      sources: BA 26
-      status: planned
     - id: vlsi-the-feedback-equation-and-loop-gain
-      number: '35.2'
+      number: '35.1'
       title: The feedback equation and loop gain
-      sources: BA 31
+      sources: BA 31.1
+      status: planned
+    - id: vlsi-properties-of-negative-feedback
+      number: '35.2'
+      title: Properties of negative feedback
+      sources: BA 31.2
       status: planned
     - id: vlsi-phase-margin-and-stability
       number: '35.3'
       title: Phase margin and stability
-      sources: BA 31
+      sources: BA 31.8
+      status: planned
+  - number: 36
+    title: Operational amplifiers
+    opening: design a two-stage op-amp and compensate it so that it is stable.
+    sources: BA 24, 26 · NS
+    sections:
+    - id: vlsi-op-amp-specifications
+      number: '36.1'
+      title: Op-amp specifications
+      sources: BA 26
       status: planned
     - id: vlsi-the-two-stage-op-amp
-      number: '35.4'
+      number: '36.2'
       title: The two-stage op-amp
       sources: BA 24
       status: planned
     - id: vlsi-miller-compensation
-      number: '35.5'
+      number: '36.3'
       title: Miller compensation
       sources: BA 24, BA 26
       status: planned
+    - id: vlsi-slew-rate-cmrr-and-psrr
+      number: '36.4'
+      title: Slew rate, CMRR and PSRR
+      sources: BA 24.1
+      status: planned
+    - id: vlsi-output-stages-and-the-ota
+      number: '36.5'
+      title: Output stages and the OTA
+      sources: BA 24.2, BA 24.3
+      status: planned
     - id: vlsi-simulating-the-open-loop-response-and-phase-margin
-      number: '35.6'
+      number: '36.6'
       title: Simulating the open-loop response and phase margin
       sources: BA 26, NS
       status: planned
-  - number: 36
+  - number: 37
     title: Noise
     opening: estimate the noise of an amplifier and what limits its resolution.
     sources: BA 8–9 · NS
     sections:
     - id: vlsi-signals-and-noise
-      number: '36.1'
+      number: '37.1'
       title: Signals and noise
       sources: BA 8
       status: planned
     - id: vlsi-thermal-noise
-      number: '36.2'
+      number: '37.2'
       title: Thermal noise
       sources: BA 8
       status: planned
     - id: vlsi-flicker-noise
-      number: '36.3'
+      number: '37.3'
       title: Flicker noise
       sources: BA 8, BA 9
       status: planned
     - id: vlsi-mosfet-noise-models
-      number: '36.4'
+      number: '37.4'
       title: MOSFET noise models
       sources: BA 9
       status: planned
     - id: vlsi-input-referred-noise-of-an-amplifier
-      number: '36.5'
+      number: '37.5'
       title: Input-referred noise of an amplifier
       sources: BA 8
       status: planned
     - id: vlsi-simulating-noise-in-ngspice
-      number: '36.6'
+      number: '37.6'
       title: Simulating noise in ngspice
       sources: NS
       status: planned
-  - number: 37
+  - number: 38
     title: Comparators
     opening: design a comparator that decides reliably on a small input.
     sources: BA 25, 27 · NS · IH
     sections:
     - id: vlsi-the-mosfet-switch
-      number: '37.1'
+      number: '38.1'
       title: The MOSFET switch
       sources: BA 25
       status: planned
     - id: vlsi-a-basic-cmos-comparator
-      number: '37.2'
+      number: '38.2'
       title: A basic CMOS comparator
       sources: BA 27
       status: planned
     - id: vlsi-offset-and-decision-time
-      number: '37.3'
+      number: '38.3'
       title: Offset and decision time
       sources: BA 27
       status: planned
     - id: vlsi-offset-cancellation-with-switched-capacitors
-      number: '37.4'
+      number: '38.4'
       title: Offset cancellation with switched capacitors
       sources: BA 25
       status: planned
     - id: vlsi-designing-the-comparator-for-the-sar-adc
-      number: '37.5'
+      number: '38.5'
       title: Designing the comparator for the SAR ADC
       sources: BA 27, NS, IH
       status: planned
     - id: vlsi-simulating-the-comparator-across-corners
-      number: '37.6'
+      number: '38.6'
       title: Simulating the comparator across corners
       sources: NS, IH
       status: planned
-  - number: 38
+  - number: 39
     title: Voltage references
     opening: design a reference voltage that stays steady with supply and temperature.
     sources: BA 23 · HA 9–10 · NS · IH
     sections:
     - id: vlsi-why-a-circuit-needs-a-reference
-      number: '38.1'
+      number: '39.1'
       title: Why a circuit needs a reference
       sources: BA 23
       status: planned
     - id: vlsi-mosfet-and-resistor-references
-      number: '38.2'
+      number: '39.2'
       title: MOSFET and resistor references
       sources: BA 23
       status: planned
     - id: vlsi-diodes-and-bipolar-transistors-in-cmos
-      number: '38.3'
+      number: '39.3'
       title: Diodes and bipolar transistors in CMOS
       sources: HA 9, BA 23
       status: planned
     - id: vlsi-the-bandgap-principle
-      number: '38.4'
+      number: '39.4'
       title: The bandgap principle
       sources: BA 23, HA 10
       status: planned
     - id: vlsi-a-bandgap-reference-circuit
-      number: '38.5'
+      number: '39.5'
       title: A bandgap reference circuit
       sources: BA 23
       status: planned
     - id: vlsi-matching-in-bipolar-devices
-      number: '38.6'
+      number: '39.6'
       title: Matching in bipolar devices
       sources: HA 10
       status: planned
     - id: vlsi-simulating-the-reference-over-temperature-and-supply
-      number: '38.7'
+      number: '39.7'
       title: Simulating the reference over temperature and supply
       sources: NS, IH
       status: planned
@@ -1380,457 +1385,442 @@ parts:
   title: Analog layout
   purpose: lay out analog circuits so that matched devices match and the circuit survives.
   chapters:
-  - number: 39
+  - number: 40
     title: Resistors and capacitors on chip
     opening: pick and draw resistors and capacitors from the SG13G2 devices.
     sources: HA 6–7 · BA 5 · IH · KL
     sections:
     - id: vlsi-sheet-resistance-and-resistor-layout
-      number: '39.1'
+      number: '40.1'
       title: Sheet resistance and resistor layout
       sources: HA 6, BA 5
       status: planned
     - id: vlsi-the-resistor-types-in-sg13g2
-      number: '39.2'
+      number: '40.2'
       title: The resistor types in SG13G2
       sources: HA 6, IH
       status: planned
     - id: vlsi-resistor-variation-and-parasitics
-      number: '39.3'
+      number: '40.3'
       title: Resistor variation and parasitics
       sources: HA 6
       status: planned
     - id: vlsi-capacitance-and-fringing
-      number: '39.4'
+      number: '40.4'
       title: Capacitance and fringing
       sources: HA 7, BA 5
       status: planned
     - id: vlsi-the-capacitor-types-in-sg13g2
-      number: '39.5'
+      number: '40.5'
       title: The capacitor types in SG13G2
       sources: HA 7, IH
       status: planned
     - id: vlsi-capacitor-variation-and-parasitics
-      number: '39.6'
+      number: '40.6'
       title: Capacitor variation and parasitics
       sources: HA 7
       status: planned
-  - number: 40
+  - number: 41
     title: Matching and common-centroid layout
     opening: draw devices that match each other despite gradients.
     sources: HA 8, 13 · BA 5 · KL · IH
     sections:
     - id: vlsi-random-and-systematic-mismatch
-      number: '40.1'
-      title: Random and systematic mismatch
-      sources: HA 8
+      number: '41.1'
+      title: Systematic mismatch
+      sources: HA 8.2.2–8.2.8, 13.2.5
       status: planned
     - id: vlsi-gradients-and-centroids
-      number: '40.2'
+      number: '41.2'
       title: Gradients and centroids
       sources: HA 8
       status: planned
     - id: vlsi-common-centroid-layout-of-capacitors
-      number: '40.3'
+      number: '41.3'
       title: Common-centroid layout of capacitors
       sources: HA 8, BA 5
       status: planned
     - id: vlsi-common-centroid-layout-of-resistors
-      number: '40.4'
+      number: '41.4'
       title: Common-centroid layout of resistors
       sources: HA 8
       status: planned
     - id: vlsi-common-centroid-layout-of-transistors
-      number: '40.5'
+      number: '41.5'
       title: Common-centroid layout of transistors
       sources: HA 13, BA 5
       status: planned
     - id: vlsi-dummy-devices-and-matching-rules
-      number: '40.6'
+      number: '41.6'
       title: Dummy devices and matching rules
       sources: HA 8, 13
       status: planned
     - id: vlsi-drawing-the-capacitor-array-for-the-sar-adc
-      number: '40.7'
+      number: '41.7'
       title: Drawing the capacitor array for the SAR ADC
       sources: HA 8, KL, IH
       status: planned
-  - number: 41
+  - number: 42
     title: Well proximity, stress and shielding
     opening: protect matched devices from stress, neighbours and noise.
     sources: HA 8, 13, 15 · BA 28
     sections:
     - id: vlsi-the-well-proximity-effect
-      number: '41.1'
+      number: '42.1'
       title: The well proximity effect
       sources: HA 8, 13
       status: planned
     - id: vlsi-mechanical-stress-and-piezoresistance
-      number: '41.2'
+      number: '42.2'
       title: Mechanical stress and piezoresistance
       sources: HA 8, 13
       status: planned
     - id: vlsi-shallow-trench-isolation-and-diffusion-length-effects
-      number: '41.3'
+      number: '42.3'
       title: Shallow trench isolation and diffusion length effects
       sources: HA 13
       status: planned
     - id: vlsi-thermal-gradients-and-hot-devices
-      number: '41.4'
+      number: '42.4'
       title: Thermal gradients and hot devices
       sources: HA 8, 13
       status: planned
     - id: vlsi-shielding-sensitive-signals
-      number: '41.5'
+      number: '42.5'
       title: Shielding sensitive signals
       sources: HA 15, BA 28
       status: planned
-    - id: vlsi-isolating-analog-circuits-from-substrate-noise
-      number: '41.6'
-      title: Isolating analog circuits from substrate noise
-      sources: BA 28
-      status: planned
-  - number: 42
+  - number: 43
     title: Laying out an operational amplifier
     opening: draw the two-stage op-amp with matched devices and a clean signal flow.
     sources: HA 7, 13, 15 · BA 24 · KL · IH · NS
     sections:
     - id: vlsi-planning-the-floor-plan-and-the-signal-flow
-      number: '42.1'
+      number: '43.1'
       title: Planning the floor plan and the signal flow
       sources: HA 13, BA 24
       status: planned
     - id: vlsi-the-input-pair-and-the-current-mirrors
-      number: '42.2'
+      number: '43.2'
       title: The input pair and the current mirrors
       sources: HA 13
       status: planned
     - id: vlsi-the-compensation-capacitor-and-resistor
-      number: '42.3'
+      number: '43.3'
       title: The compensation capacitor and resistor
       sources: HA 7, BA 24
       status: planned
     - id: vlsi-routing-signals-and-supplies
-      number: '42.4'
+      number: '43.4'
       title: Routing signals and supplies
       sources: HA 15
       status: planned
     - id: vlsi-checking-the-layout-with-drc-lvs-and-extraction
-      number: '42.5'
-      title: Checking the layout with DRC, LVS and extraction
-      sources: KL, IH
-      status: planned
-    - id: vlsi-simulating-the-extracted-op-amp
-      number: '42.6'
-      title: Simulating the extracted op-amp
-      sources: BA 24, NS
+      number: '43.5'
+      title: Verifying the op-amp layout
+      sources: KL, IH, BA 24, NS
       status: planned
 - number: IX
   title: From RTL to layout
   purpose: turn Verilog into a routed block that meets timing.
   chapters:
-  - number: 43
+  - number: 44
     title: Synthesis and timing constraints
     opening: turn Verilog into a gate-level netlist and tell the tools what timing to meet.
     sources: RA Insert F, 10 · LL · IH
     sections:
     - id: vlsi-what-logic-synthesis-does
-      number: '43.1'
+      number: '44.1'
       title: What logic synthesis does
       sources: RA Insert F
       status: planned
-    - id: vlsi-reading-verilog-into-yosys
-      number: '43.2'
-      title: Reading Verilog into Yosys
-      sources: LL
-      status: planned
     - id: vlsi-mapping-to-the-sg13g2-standard-cells
-      number: '43.3'
+      number: '44.2'
       title: Mapping to the SG13G2 standard cells
       sources: RA Insert F, LL, IH
       status: planned
     - id: vlsi-clocks-and-input-and-output-delays-in-sdc
-      number: '43.4'
+      number: '44.3'
       title: Clocks and input and output delays in SDC
       sources: RA 10, LL
       status: planned
     - id: vlsi-trading-area-against-speed
-      number: '43.5'
+      number: '44.4'
       title: Trading area against speed
       sources: RA Insert F, LL
       status: planned
     - id: vlsi-reading-the-synthesis-reports
-      number: '43.6'
+      number: '44.5'
       title: Reading the synthesis reports
       sources: LL
       status: planned
-  - number: 44
+  - number: 45
     title: Floorplanning and power planning
     opening: set the die size, place macros and lay out the power grid.
     sources: RA 8–9 · LL · IH · KL
     sections:
     - id: vlsi-die-area-and-core-utilisation
-      number: '44.1'
+      number: '45.1'
       title: Die area and core utilisation
       sources: RA 8, LL
       status: planned
     - id: vlsi-pin-placement-and-aspect-ratio
-      number: '44.2'
+      number: '45.2'
       title: Pin placement and aspect ratio
       sources: LL
       status: planned
     - id: vlsi-placing-macros
-      number: '44.3'
+      number: '45.3'
       title: Placing macros
       sources: RA 8, LL
       status: planned
     - id: vlsi-power-rails-and-stripes
-      number: '44.4'
+      number: '45.4'
       title: Power rails and stripes
       sources: RA 9, LL, IH
       status: planned
     - id: vlsi-tap-cells-and-well-ties
-      number: '44.5'
+      number: '45.5'
       title: Tap cells and well ties
       sources: LL, IH
       status: planned
     - id: vlsi-inspecting-the-floorplan-in-klayout
-      number: '44.6'
+      number: '45.6'
       title: Inspecting the floorplan in KLayout
       sources: KL, LL
       status: planned
-  - number: 45
+  - number: 46
     title: Placement
     opening: place every cell and check the result.
     sources: RA 8 · LL
     sections:
-    - id: vlsi-the-goals-of-placement
-      number: '45.1'
-      title: The goals of placement
-      sources: RA 8, LL
-      status: planned
     - id: vlsi-global-placement
-      number: '45.2'
+      number: '46.1'
       title: Global placement
       sources: RA 8, LL
       status: planned
     - id: vlsi-legalisation-and-detailed-placement
-      number: '45.3'
+      number: '46.2'
       title: Legalisation and detailed placement
       sources: LL
       status: planned
     - id: vlsi-timing-driven-and-congestion-driven-placement
-      number: '45.4'
+      number: '46.3'
       title: Timing-driven and congestion-driven placement
       sources: LL
       status: planned
     - id: vlsi-reading-the-placement-reports
-      number: '45.5'
+      number: '46.4'
       title: Reading the placement reports
       sources: LL
       status: planned
-  - number: 46
+  - number: 47
     title: Clock tree synthesis
     opening: build a clock tree with low skew.
     sources: RA 10 · LL
     sections:
     - id: vlsi-why-a-clock-needs-a-tree
-      number: '46.1'
+      number: '47.1'
       title: Why a clock needs a tree
       sources: RA 10
       status: planned
     - id: vlsi-skew-and-jitter
-      number: '46.2'
+      number: '47.2'
       title: Skew and jitter
       sources: RA 10
       status: planned
     - id: vlsi-clock-distribution-networks
-      number: '46.3'
+      number: '47.3'
       title: Clock distribution networks
       sources: RA 10
       status: planned
     - id: vlsi-building-a-tree-with-tritoncts
-      number: '46.4'
+      number: '47.4'
       title: Building a tree with TritonCTS
       sources: LL
       status: planned
     - id: vlsi-reading-the-clock-reports
-      number: '46.5'
+      number: '47.5'
       title: Reading the clock reports
       sources: RA 10, LL
       status: planned
     - id: vlsi-repairing-timing-after-the-clock-tree
-      number: '46.6'
+      number: '47.6'
       title: Repairing timing after the clock tree
       sources: LL
       status: planned
-  - number: 47
+  - number: 48
     title: Routing
     opening: connect the cells with wires on the metal layers.
     sources: RA 8 · LL · IH · KL
     sections:
     - id: vlsi-routing-layers-tracks-and-preferred-directions
-      number: '47.1'
+      number: '48.1'
       title: Routing layers, tracks and preferred directions
       sources: RA 8, LL, IH
       status: planned
     - id: vlsi-global-routing
-      number: '47.2'
+      number: '48.2'
       title: Global routing
       sources: RA 8, LL
       status: planned
     - id: vlsi-detailed-routing
-      number: '47.3'
+      number: '48.3'
       title: Detailed routing
       sources: LL
       status: planned
     - id: vlsi-antenna-and-design-rule-repair
-      number: '47.4'
+      number: '48.4'
       title: Antenna and design rule repair
       sources: LL, IH
       status: planned
     - id: vlsi-checking-the-routed-layout-in-klayout
-      number: '47.5'
+      number: '48.5'
       title: Checking the routed layout in KLayout
       sources: KL, LL
       status: planned
-  - number: 48
+  - number: 49
     title: Static timing analysis and signoff
     opening: prove that a design meets its timing in every corner.
     sources: RA 10 · LL · IH
     sections:
     - id: vlsi-timing-paths-launch-and-capture
-      number: '48.1'
+      number: '49.1'
       title: Timing paths, launch and capture
       sources: RA 10
       status: planned
     - id: vlsi-setup-and-hold-slack
-      number: '48.2'
+      number: '49.2'
       title: Setup and hold slack
       sources: RA 10, LL
       status: planned
-    - id: vlsi-clock-uncertainty-and-skew-in-the-analysis
-      number: '48.3'
-      title: Clock uncertainty and skew in the analysis
-      sources: RA 10
-      status: planned
     - id: vlsi-timing-corners-and-derating
-      number: '48.4'
+      number: '49.3'
       title: Timing corners and derating
       sources: LL, IH
       status: planned
     - id: vlsi-reading-a-timing-report-from-opensta
-      number: '48.5'
+      number: '49.4'
       title: Reading a timing report from OpenSTA
       sources: LL
       status: planned
     - id: vlsi-fixing-violations-and-the-signoff-checks
-      number: '48.6'
+      number: '49.5'
       title: Fixing violations and the signoff checks
       sources: LL
       status: planned
-  - number: 49
+  - number: 50
     title: Design for test
     opening: add the structures that let a manufactured chip be tested.
     sources: RA Insert H · LL
     sections:
     - id: vlsi-testing-manufactured-circuits
-      number: '49.1'
+      number: '50.1'
       title: Testing manufactured circuits
       sources: RA Insert H
       status: planned
     - id: vlsi-fault-models
-      number: '49.2'
+      number: '50.2'
       title: Fault models
       sources: RA Insert H
       status: planned
     - id: vlsi-scan-chains
-      number: '49.3'
+      number: '50.3'
       title: Scan chains
       sources: RA Insert H
       status: planned
     - id: vlsi-test-pattern-generation-and-fault-simulation
-      number: '49.4'
+      number: '50.4'
       title: Test-pattern generation and fault simulation
       sources: RA Insert H
       status: planned
     - id: vlsi-boundary-scan-and-built-in-self-test
-      number: '49.5'
+      number: '50.5'
       title: Boundary scan and built-in self-test
       sources: RA Insert H
       status: planned
     - id: vlsi-inserting-scan-chains-in-the-open-flow
-      number: '49.6'
+      number: '50.6'
       title: Inserting scan chains in the open flow
       sources: LL
       status: planned
-  - number: 50
+  - number: 51
     title: Memories and SRAM macros
     opening: explain how an SRAM works and use a memory macro in a design.
     sources: RA 12 · BA 16 · LL · IH
     sections:
     - id: vlsi-memory-classification-and-architecture
-      number: '50.1'
+      number: '51.1'
       title: Memory classification and architecture
       sources: RA 12, BA 16
       status: planned
     - id: vlsi-the-sram-cell
-      number: '50.2'
+      number: '51.2'
       title: The SRAM cell
       sources: RA 12, BA 16
       status: planned
+    - id: vlsi-rom-flash-and-dram-cells
+      number: '51.3'
+      title: ROM, flash and DRAM cells
+      sources: RA 12.2.1, RA 12.2.2, RA 12.2.3, BA 16.1.1, BA 16.3.2, BA 16.3.3
+      status: planned
     - id: vlsi-decoders-sense-amplifiers-and-other-peripheral-circuits
-      number: '50.3'
-      title: Decoders, sense amplifiers and other peripheral circuits
-      sources: RA 12, BA 16
+      number: '51.4'
+      title: Decoders and row drivers
+      sources: RA 12.3.1, RA 12.3.4, BA 16.2.2, BA 16.2.3
+      status: planned
+    - id: vlsi-sense-amplifiers
+      number: '51.5'
+      title: Sense amplifiers
+      sources: RA 12.3.2, BA 16.2.1
       status: planned
     - id: vlsi-memory-timing-and-power
-      number: '50.4'
+      number: '51.6'
       title: Memory timing and power
       sources: RA 12
       status: planned
     - id: vlsi-the-sram-macros-of-sg13g2
-      number: '50.5'
+      number: '51.7'
       title: The SRAM macros of SG13G2
       sources: IH, LL
       status: planned
     - id: vlsi-placing-and-powering-a-macro
-      number: '50.6'
+      number: '51.8'
       title: Placing and powering a macro
       sources: LL
       status: planned
-  - number: 51
+  - number: 52
     title: Running the whole flow in LibreLane
     opening: run the full flow from Verilog to a checked layout.
     sources: RA 8 · LL · KL · IH
     sections:
     - id: vlsi-the-steps-of-the-flow-from-verilog-to-gdsii
-      number: '51.1'
+      number: '52.1'
       title: The steps of the flow from Verilog to GDSII
       sources: RA 8, LL
       status: planned
     - id: vlsi-the-configuration-file
-      number: '51.2'
+      number: '52.2'
       title: The configuration file
       sources: LL
       status: planned
     - id: vlsi-running-the-flow-on-a-counter
-      number: '51.3'
+      number: '52.3'
       title: Running the flow on a counter
       sources: LL
       status: planned
     - id: vlsi-reading-the-logs-and-reports
-      number: '51.4'
+      number: '52.4'
       title: Reading the logs and reports
       sources: LL
       status: planned
     - id: vlsi-final-drc-and-lvs-in-klayout
-      number: '51.5'
+      number: '52.5'
       title: Final DRC and LVS in KLayout
       sources: LL, KL, IH
       status: planned
     - id: vlsi-hardening-the-sar-control-logic
-      number: '51.6'
+      number: '52.6'
       title: Hardening the SAR control logic
       sources: LL
       status: planned
@@ -1838,108 +1828,123 @@ parts:
   title: A mixed-signal block
   purpose: join analog and digital circuits into one working block.
   chapters:
-  - number: 52
+  - number: 53
     title: Data converter basics
     opening: specify a converter by its resolution, accuracy and speed.
-    sources: BA 28 · NS
+    sources: BA 8, 25, 28 · NS
     sections:
     - id: vlsi-sampling-and-discrete-time-signals
-      number: '52.1'
+      number: '53.1'
       title: Sampling and discrete-time signals
       sources: BA 28
       status: planned
     - id: vlsi-quantisation-and-resolution
-      number: '52.2'
+      number: '53.2'
       title: Quantisation and resolution
       sources: BA 28
       status: planned
     - id: vlsi-sample-and-hold-circuits
-      number: '52.3'
+      number: '53.3'
       title: Sample-and-hold circuits
       sources: BA 28
       status: planned
+    - id: vlsi-kt-c-noise
+      number: '53.4'
+      title: kT/C noise
+      sources: BA 8.2.2, BA 25.1.1
+      status: planned
     - id: vlsi-dac-specifications
-      number: '52.4'
+      number: '53.5'
       title: DAC specifications
       sources: BA 28
       status: planned
     - id: vlsi-adc-specifications
-      number: '52.5'
+      number: '53.6'
       title: ADC specifications
       sources: BA 28
       status: planned
     - id: vlsi-measuring-inl-and-dnl-in-simulation
-      number: '52.6'
+      number: '53.7'
       title: Measuring INL and DNL in simulation
       sources: BA 28, NS
       status: planned
-  - number: 53
+  - number: 54
     title: A successive-approximation ADC
     opening: design a SAR ADC and simulate it as a whole.
-    sources: BA 25, 29–30 · NS · IH
+    sources: BA 25, 29–30 · NS
     sections:
+    - id: vlsi-dac-architectures
+      number: '54.1'
+      title: DAC architectures
+      sources: BA 29.1
+      status: planned
     - id: vlsi-converter-architectures-and-why-a-sar-adc-suits-a-small-design
-      number: '53.1'
-      title: Converter architectures and why a SAR ADC suits a small design
-      sources: BA 29
+      number: '54.2'
+      title: ADC architectures
+      sources: BA 29.2
+      status: planned
+    - id: vlsi-why-a-sar-adc-suits-a-small-design
+      number: '54.3'
+      title: Why a SAR ADC suits a small design
+      sources: BA 29.2.5
       status: planned
     - id: vlsi-the-binary-search-algorithm
-      number: '53.2'
+      number: '54.4'
       title: The binary search algorithm
       sources: BA 29
       status: planned
     - id: vlsi-the-capacitive-dac
-      number: '53.3'
+      number: '54.5'
       title: The capacitive DAC
       sources: BA 29, BA 30
       status: planned
     - id: vlsi-sampling-with-switches
-      number: '53.4'
+      number: '54.6'
       title: Sampling with switches
       sources: BA 25, BA 30
       status: planned
     - id: vlsi-the-sar-control-logic
-      number: '53.5'
+      number: '54.7'
       title: The SAR control logic
       sources: BA 29, BA 30
       status: planned
     - id: vlsi-simulating-the-complete-adc
-      number: '53.6'
+      number: '54.8'
       title: Simulating the complete ADC
       sources: BA 30, NS
       status: planned
-  - number: 54
+  - number: 55
     title: Joining analog and digital blocks
     opening: place and wire the analog and digital parts of the ADC without letting them disturb each other.
-    sources: HA 15 · BA 28, 30 · KL · LL · NS · IH
+    sources: HA 15 · BA 28 · KL · LL · NS · IH
     sections:
     - id: vlsi-partitioning-a-mixed-signal-floor-plan
-      number: '54.1'
+      number: '55.1'
       title: Partitioning a mixed-signal floor plan
       sources: HA 15, BA 28
       status: planned
     - id: vlsi-how-digital-noise-reaches-analog-circuits
-      number: '54.2'
+      number: '55.2'
       title: How digital noise reaches analog circuits
-      sources: BA 28
+      sources: BA 28.6
       status: planned
     - id: vlsi-separate-supplies-and-guard-rings
-      number: '54.3'
+      number: '55.3'
       title: Separate supplies and guard rings
       sources: BA 28, HA 15
       status: planned
     - id: vlsi-using-the-hardened-digital-block-as-a-macro
-      number: '54.4'
+      number: '55.4'
       title: Using the hardened digital block as a macro
       sources: LL, KL
       status: planned
     - id: vlsi-assembling-the-adc-layout-in-klayout
-      number: '54.5'
+      number: '55.5'
       title: Assembling the ADC layout in KLayout
       sources: KL, HA 15
       status: planned
     - id: vlsi-verifying-the-complete-adc
-      number: '54.6'
+      number: '55.6'
       title: Verifying the complete ADC
       sources: KL, IH, NS
       status: planned
@@ -1947,98 +1952,83 @@ parts:
   title: Tapeout
   purpose: assemble a full chip and send it to a foundry.
   chapters:
-  - number: 55
+  - number: 56
     title: The pad ring and IO cells
     opening: place bond pads and IO cells around a design.
     sources: HA 14–15 · BA 3 · IH · LL · TT
     sections:
     - id: vlsi-bond-pads
-      number: '55.1'
+      number: '56.1'
       title: Bond pads
       sources: HA 15, BA 3
       status: planned
     - id: vlsi-the-pad-ring-and-its-io-cells
-      number: '55.2'
+      number: '56.2'
       title: The pad ring and its IO cells
       sources: HA 15, IH
       status: planned
     - id: vlsi-power-pads-and-esd-protection-in-the-ring
-      number: '55.3'
+      number: '56.3'
       title: Power pads and ESD protection in the ring
       sources: HA 14, IH
       status: planned
     - id: vlsi-the-tiny-tapeout-tile-and-its-pins
-      number: '55.4'
-      title: The Tiny Tapeout tile and its pins
+      number: '56.4'
+      title: The Tiny Tapeout shuttle, tile and pins
       sources: TT
       status: planned
     - id: vlsi-running-a-design-with-io-cells-in-librelane
-      number: '55.5'
+      number: '56.5'
       title: Running a design with IO cells in LibreLane
       sources: LL, IH
       status: planned
-  - number: 56
+  - number: 57
     title: Seal ring, fill and full-chip checks
     opening: finish the chip and check it as a whole.
     sources: HA 15 · RA 2 · KL · IH
     sections:
     - id: vlsi-scribe-streets-and-the-seal-ring
-      number: '56.1'
+      number: '57.1'
       title: Scribe streets and the seal ring
       sources: HA 15, RA 2
       status: planned
     - id: vlsi-metal-density-and-fill
-      number: '56.2'
+      number: '57.2'
       title: Metal density and fill
-      sources: IH, KL
-      status: planned
-    - id: vlsi-adding-fill-with-a-klayout-script
-      number: '56.3'
-      title: Adding fill with a KLayout script
-      sources: KL, IH
+      sources: KL, IH 5.6, 5.9, 5.16–5.18, 5.22–5.26
       status: planned
     - id: vlsi-full-chip-drc
-      number: '56.4'
-      title: Full-chip DRC
-      sources: KL, IH
-      status: planned
-    - id: vlsi-full-chip-lvs-and-antenna-checks
-      number: '56.5'
-      title: Full-chip LVS and antenna checks
-      sources: KL, IH
+      number: '57.3'
+      title: Full-chip signoff checks
+      sources: KL, IH 5–7
       status: planned
     - id: vlsi-the-final-layout-checklist
-      number: '56.6'
+      number: '57.4'
       title: The final layout checklist
       sources: HA 15
       status: planned
-  - number: 57
+  - number: 58
     title: Submitting a design
     opening: prepare, check and submit a design to a Tiny Tapeout shuttle.
     sources: TT · IH · LL
     sections:
-    - id: vlsi-what-a-tiny-tapeout-shuttle-provides
-      number: '57.1'
-      title: What a Tiny Tapeout shuttle provides
-      sources: TT
-      status: planned
     - id: vlsi-preparing-the-project-files
-      number: '57.2'
+      number: '58.1'
       title: Preparing the project files
       sources: TT
       status: planned
     - id: vlsi-hardening-the-design-with-the-tiny-tapeout-flow
-      number: '57.3'
+      number: '58.2'
       title: Hardening the design with the Tiny Tapeout flow
       sources: TT, LL
       status: planned
     - id: vlsi-the-checks-a-submission-must-pass
-      number: '57.4'
+      number: '58.3'
       title: The checks a submission must pass
       sources: TT, IH
       status: planned
     - id: vlsi-submitting-and-what-to-expect-afterwards
-      number: '57.5'
+      number: '58.4'
       title: Submitting and what to expect afterwards
       sources: TT
       status: planned
@@ -2046,98 +2036,88 @@ parts:
   title: Bring-up
   purpose: test the chip that comes back and compare it with simulation.
   chapters:
-  - number: 58
+  - number: 59
     title: Packaging and bonding
     opening: describe how a die is packaged and what the package adds.
     sources: RA 2 · HA 2, 15 · TT
     sections:
     - id: vlsi-package-types
-      number: '58.1'
+      number: '59.1'
       title: Package types
       sources: RA 2
       status: planned
     - id: vlsi-die-attach-and-wire-bonding
-      number: '58.2'
+      number: '59.2'
       title: Die attach and wire bonding
       sources: HA 2, HA 15
       status: planned
     - id: vlsi-thermal-behaviour-of-a-package
-      number: '58.3'
+      number: '59.3'
       title: Thermal behaviour of a package
       sources: RA 2
       status: planned
     - id: vlsi-bond-wire-inductance-and-supply-bounce
-      number: '58.4'
+      number: '59.4'
       title: Bond wire inductance and supply bounce
       sources: RA 2
       status: planned
     - id: vlsi-the-chip-and-carrier-board-you-receive
-      number: '58.5'
+      number: '59.5'
       title: The chip and carrier board you receive
       sources: TT
       status: planned
-  - number: 59
+  - number: 60
     title: Test boards and measurement
     opening: power up the chip and take measurements.
     sources: RA Insert H · TT
     sections:
     - id: vlsi-the-test-procedure-and-the-equipment
-      number: '59.1'
+      number: '60.1'
       title: The test procedure and the equipment
       sources: RA Insert H
       status: planned
     - id: vlsi-powering-up-safely
-      number: '59.2'
+      number: '60.2'
       title: Powering up safely
       sources: TT
       status: planned
     - id: vlsi-testing-the-digital-logic
-      number: '59.3'
+      number: '60.3'
       title: Testing the digital logic
       sources: TT, RA Insert H
       status: planned
     - id: vlsi-measuring-the-analog-inputs-and-outputs
-      number: '59.4'
+      number: '60.4'
       title: Measuring the analog inputs and outputs
       sources: TT
       status: planned
     - id: vlsi-recording-measurements-with-scripts
-      number: '59.5'
+      number: '60.5'
       title: Recording measurements with scripts
       sources: TT
       status: planned
     - id: vlsi-debugging-a-chip-that-does-not-work
-      number: '59.6'
+      number: '60.6'
       title: Debugging a chip that does not work
       sources: RA Insert H, TT
       status: planned
-  - number: 60
+  - number: 61
     title: Comparing silicon with simulation
     opening: explain where measurements and simulations differ.
-    sources: HA 8 · BA 28, 30 · NS
+    sources: HA 8 · BA 28 · NS
     sections:
-    - id: vlsi-what-to-compare-in-an-adc
-      number: '60.1'
-      title: What to compare in an ADC
-      sources: BA 28, BA 30
-      status: planned
     - id: vlsi-measuring-inl-and-dnl-on-silicon
-      number: '60.2'
+      number: '61.1'
       title: Measuring INL and DNL on silicon
-      sources: BA 28
+      sources: BA 28.5
       status: planned
     - id: vlsi-corners-parasitics-and-other-sources-of-difference
-      number: '60.3'
+      number: '61.2'
       title: Corners, parasitics and other sources of difference
       sources: HA 8, NS
       status: planned
     - id: vlsi-mismatch-in-the-capacitor-array
-      number: '60.4'
+      number: '61.3'
       title: Mismatch in the capacitor array
       sources: HA 8
-      status: planned
-    - id: vlsi-updating-the-models-and-recording-the-lessons
-      number: '60.5'
-      title: Updating the models and recording the lessons
-      sources: BA 30, NS
       status: planned
