@@ -67,7 +67,7 @@ parts:
       title: The node-voltage method
       sources: NI 4
       status: planned
-    - id: vlsi-thevenin-equivalent-circuits-and-superposition
+    - id: vlsi-thevenin-equivalent-circuits
       number: '1.7'
       title: Thévenin equivalent circuits
       sources: NI 4.10, 4.11
@@ -97,7 +97,7 @@ parts:
       title: Capacitors in series and parallel
       sources: NI 6
       status: planned
-    - id: vlsi-the-step-and-natural-response-of-an-rc-circuit
+    - id: vlsi-the-natural-response-of-an-rc-circuit
       number: '2.3'
       title: The natural response of an RC circuit
       sources: NI 7.2
@@ -217,7 +217,7 @@ parts:
       title: MOSFET capacitances
       sources: BA 6.1, RA 3.3.2
       status: planned
-    - id: vlsi-channel-length-modulation-and-short-channel-effects
+    - id: vlsi-channel-length-modulation
       number: '4.7'
       title: Channel-length modulation
       sources: BA 6.3.2, RA 3.3.2, HA 12.1.3
@@ -380,7 +380,7 @@ parts:
     opening: open, view and edit layout in KLayout.
     sources: HA 3 · KL · IH
     sections:
-    - id: vlsi-the-window-the-layer-list-and-the-cell-tree
+    - id: vlsi-installing-klayout-and-touring-its-window
       number: '9.1'
       title: Installing KLayout and touring its window
       sources: KL, IH
@@ -589,7 +589,7 @@ parts:
       title: Switching threshold and noise margins
       sources: RA 5, BA 11
       status: planned
-    - id: vlsi-capacitances-and-propagation-delay
+    - id: vlsi-load-capacitance-and-propagation-delay
       number: '15.4'
       title: Load capacitance and propagation delay
       sources: RA 5.4.1, RA 5.4.2, BA 11.2
@@ -739,7 +739,7 @@ parts:
     opening: design logic with pass transistors and with clocked dynamic gates.
     sources: RA 6 · BA 10, 13–14
     sections:
-    - id: vlsi-pass-transistor-logic-and-the-threshold-drop
+    - id: vlsi-pass-transistor-and-transmission-gate-logic
       number: '20.1'
       title: Pass-transistor and transmission-gate logic
       sources: RA 6.2.3, BA 10, BA 13.1–13.2
@@ -947,7 +947,7 @@ parts:
       title: Decoupling capacitors
       sources: RA 9
       status: planned
-    - id: vlsi-simulating-ir-drop-in-a-supply-grid
+    - id: vlsi-simulating-ir-drop-in-a-supply-grid-with-ngspice
       number: '26.4'
       title: Simulating IR drop in a supply grid with ngspice
       sources: RA 9, NS
@@ -962,7 +962,7 @@ parts:
       title: How electromigration damages a wire
       sources: HA 5.1.3, RA 9
       status: planned
-    - id: vlsi-current-density-limits
+    - id: vlsi-current-density-limits-and-wire-sizing
       number: '27.2'
       title: Current density limits and wire sizing
       sources: HA 5.1.3, IH
@@ -977,7 +977,7 @@ parts:
       title: Dielectric breakdown and self-heating
       sources: HA 5.1.1, HA 5.1.4
       status: planned
-    - id: vlsi-hot-carrier-injection-and-nbti
+    - id: vlsi-hot-carrier-injection-and-negative-bias-temperature-instability
       number: '27.5'
       title: Hot-carrier injection and negative-bias temperature instability
       sources: HA 5.3.1, HA 5.3.4, BA 6.5
@@ -1425,7 +1425,7 @@ parts:
     opening: draw devices that match each other despite gradients.
     sources: HA 8, 13 · BA 5 · KL · IH
     sections:
-    - id: vlsi-random-and-systematic-mismatch
+    - id: vlsi-systematic-mismatch
       number: '41.1'
       title: Systematic mismatch
       sources: HA 8.2.2–8.2.8, 13.2.5
@@ -1515,7 +1515,7 @@ parts:
       title: Routing signals and supplies
       sources: HA 15
       status: planned
-    - id: vlsi-checking-the-layout-with-drc-lvs-and-extraction
+    - id: vlsi-verifying-the-op-amp-layout
       number: '43.5'
       title: Verifying the op-amp layout
       sources: KL, IH, BA 24, NS
@@ -1764,7 +1764,7 @@ parts:
       title: ROM, flash and DRAM cells
       sources: RA 12.2.1, RA 12.2.2, RA 12.2.3, BA 16.1.1, BA 16.3.2, BA 16.3.3
       status: planned
-    - id: vlsi-decoders-sense-amplifiers-and-other-peripheral-circuits
+    - id: vlsi-decoders-and-row-drivers
       number: '51.4'
       title: Decoders and row drivers
       sources: RA 12.3.1, RA 12.3.4, BA 16.2.2, BA 16.2.3
@@ -1878,7 +1878,7 @@ parts:
       title: DAC architectures
       sources: BA 29.1
       status: planned
-    - id: vlsi-converter-architectures-and-why-a-sar-adc-suits-a-small-design
+    - id: vlsi-adc-architectures
       number: '54.2'
       title: ADC architectures
       sources: BA 29.2
@@ -1972,7 +1972,7 @@ parts:
       title: Power pads and ESD protection in the ring
       sources: HA 14, IH
       status: planned
-    - id: vlsi-the-tiny-tapeout-tile-and-its-pins
+    - id: vlsi-the-tiny-tapeout-shuttle-tile-and-pins
       number: '56.4'
       title: The Tiny Tapeout shuttle, tile and pins
       sources: TT
@@ -1997,7 +1997,7 @@ parts:
       title: Metal density and fill
       sources: KL, IH 5.6, 5.9, 5.16–5.18, 5.22–5.26
       status: planned
-    - id: vlsi-full-chip-drc
+    - id: vlsi-full-chip-signoff-checks
       number: '57.3'
       title: Full-chip signoff checks
       sources: KL, IH 5–7
