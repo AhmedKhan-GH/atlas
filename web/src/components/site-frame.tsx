@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { AppFrame, CommandBar, Spacer, StatusBar, StatusItem, ThemeSwitch, Wordmark } from "@compass-ui";
 import { Nav } from "./nav";
 
-/** The Atlas icon, copied unchanged from quarto/theme/atlas-icon.svg. */
-export const MARK_SRC = "/atlas-icon.svg";
+/** The Atlas icon, copied unchanged from quarto/theme/atlas-icon-minerals.svg. */
+export const MARK_SRC = "/atlas-icon-minerals.svg";
 
 /**
  * The frame of every page, as Compass draws it: the command bar with the mark, the wordmark and the sections, the

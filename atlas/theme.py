@@ -22,9 +22,9 @@ def apply_theme(config: dict) -> dict:
     """The config with the light Sternbild theme (dark on the toggle), the Atlas icon in the top bar and as the favicon."""
     config = dict(config)
     site = dict(config.get("website") or {})
-    site["favicon"] = f"{THEME}/atlas-icon.svg"
+    site["favicon"] = f"{THEME}/atlas-icon-minerals.svg"
     navbar = dict(site.get("navbar") or {})
-    navbar.update({"logo": f"{THEME}/atlas-icon.svg", "logo-alt": "Atlas", "pinned": False, "background": "light", "search": True})
+    navbar.update({"logo": f"{THEME}/atlas-icon-minerals.svg", "logo-alt": "Atlas", "pinned": False, "background": "light", "search": True})
     site["navbar"] = navbar
     config["website"] = site
     html = dict((config.get("format") or {}).get("html") or {})
