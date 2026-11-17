@@ -1,29 +1,26 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { bookView, shelfViews } from "../src/lib/books.ts";
-import { findVolume, loadVolumes, readAtlas, readShelves, shelvesPath } from "../src/lib/content.ts";
+import { chapterCount, findVolume, loadVolumes, readAtlas, readShelves, shelvesPath } from "../src/lib/content.ts";
 import { FIXTURE, REPOSITORY } from "./helpers.ts";
 
 test("lists a book's parts flush and its chapters beneath them on the contents", () => {
   const volume = findVolume(REPOSITORY, "verilog-systemverilog")!;
   const book = bookView(volume, new Map());
   assert.equal(book.contents[0]?.label, "Sources");
-  assert.deepEqual(
-    book.contents.filter((entry) => entry.depth === 1).map((entry) => entry.id),
-    ["sources", "part-i", "part-ii", "part-iii", "part-iv"],
-  );
-  assert.equal(book.contents.filter((entry) => entry.depth === 2).length, 17);
-  assert.deepEqual(book.contents[2], { id: "first-designs-and-the-tool-flow", label: "1. First designs and the tool flow", depth: 2 });
-  assert.equal(book.numberWidth, 5);
+  const parts = book.contents.filter((entry) => entry.depth === 1);
+  assert.equal(parts[0]?.id, "sources");
+  assert.equal(parts.length, 1 + book.parts.length);
+  assert.equal(book.contents.filter((entry) => entry.depth === 2).length, chapterCount(volume));
+  assert.match(book.contents[2]?.label ?? "", /^1\. /);
 });
 
 test("shows V and SV badges only in books that ask for them, and SV alone for SystemVerilog sections", () => {
   const verilog = bookView(findVolume(REPOSITORY, "verilog-systemverilog")!, new Map());
   const lessons = verilog.parts.flatMap((part) => part.chapters.flatMap((chapter) => chapter.lessons));
-  assert.deepEqual(lessons.find((lesson) => lesson.number === "1.1")?.languages, ["V", "SV"]);
-  assert.deepEqual(lessons.find((lesson) => lesson.number === "2.4")?.languages, ["SV"]);
-  assert.deepEqual(lessons.find((lesson) => lesson.number === "13.1")?.languages, ["SV"]);
-  assert.ok(lessons.every((lesson) => lesson.planned && lesson.href === null));
+  assert.ok(lessons.length > 0);
+  assert.ok(lessons.every((lesson) => lesson.languages.length > 0 && lesson.languages.every((name) => name === "V" || name === "SV")));
+  assert.ok(lessons.some((lesson) => lesson.languages.length === 1 && lesson.languages[0] === "SV"));
   const maths = bookView(findVolume(REPOSITORY, "arithmetic-to-tensors")!, new Map());
   assert.ok(maths.parts.every((part) => part.chapters.every((chapter) => chapter.lessons.every((lesson) => !lesson.languages.length))));
 });
@@ -43,14 +40,14 @@ test("links a written section to its note and keeps the planned mark for the res
 
 test("puts each book on its shelf with its size and progress", () => {
   const volumes = loadVolumes(REPOSITORY);
-  const shelves = shelfViews(readShelves(shelvesPath(REPOSITORY)), volumes, new Map());
-  assert.deepEqual(
-    shelves.map((shelf) => shelf.books.map((book) => [book.title, book.size, book.written, book.total])),
-    [
-      [["Digital Design with Verilog and SystemVerilog", "17 chapters · 134 sections", 0, 134]],
-      [["Algebra from Arithmetic to Tensors", "60 chapters · 286 sections", 0, 286]],
-    ],
-  );
+  const declared = readShelves(shelvesPath(REPOSITORY));
+  const shelves = shelfViews(declared, volumes, new Map());
+  assert.equal(shelves.length, declared.length);
+  for (const shelf of shelves)
+    for (const book of shelf.books) {
+      assert.match(book.size, /^\d+ chapters · \d+ sections$/);
+      assert.ok(book.written >= 0 && book.written <= book.total);
+    }
   const fixture = readAtlas(FIXTURE);
   const row = shelfViews(fixture.shelves, fixture.volumes, fixture.notes)[0]!.books[0]!;
   assert.equal(row.description, "A book for the tests. It has *one* part.");

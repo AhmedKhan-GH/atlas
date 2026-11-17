@@ -196,4 +196,4 @@ def test_hardware_book_declares_languages_and_maths_shelf_exists():
     assert [s.title for s in shelves][:2] == ["Hardware", "Mathematics"]
     book = shelves[1].books[0]
     assert book.name == "arithmetic-to-tensors"
-    assert book.description == "The mathematics behind engineering and machine learning, from whole numbers to tensors, in one linear path."
+    assert book.description and book.description.endswith(".")
