@@ -216,7 +216,7 @@ $$
 with equality at $\omega = 0$, so $\|H\|_\infty = 1$. Robust control keeps the $H_\infty$ norm of a loop small, so that no frequency is amplified beyond a chosen bound.
 :::
 
-## Unit vectors
+## Unit vectors and normalisation
 
 Two nonzero vectors point the same way when one is a positive multiple of the other, so scaling a vector by a positive number changes its size and keeps its direction. In any normed space $(V, \|\cdot\|)$ over $\mathbb{R}$ or $\mathbb{C}$, scaling a nonzero vector $\mathbf{v}$ by $1/\|\mathbf{v}\|$ therefore keeps its direction and, by absolute homogeneity, gives it norm $1$:
 
@@ -240,11 +240,37 @@ The unit vectors of a normed space form its unit sphere, which is the shape that
 The **unit sphere** of a normed space $(V, \|\cdot\|)$ is the set $S = \{\mathbf{v} \in V : \|\mathbf{v}\| = 1\}$ of its unit vectors, and its **unit ball** is the set $B = \{\mathbf{v} \in V : \|\mathbf{v}\| \le 1\}$.
 :::
 
+Normalising every nonzero vector at once defines a function from the space, without its zero vector, onto the unit sphere.
+
+::: {#def-normalisation}
+## Normalisation
+
+Let $(V, \|\cdot\|)$ be a normed space over $\mathbb{R}$ or $\mathbb{C}$ with unit sphere $S$. **Normalisation** is the function $N \colon V \setminus \{\mathbf{0}\} \to S$ given by
+
+$$
+N(\mathbf{v}) = \frac{\mathbf{v}}{\|\mathbf{v}\|}.
+$$
+
+The unit vector $N(\mathbf{v})$ is the **direction** of $\mathbf{v}$.
+:::
+
+Every law of normalisation follows from absolute homogeneity. Scaling by $c > 0$ gives $N(c\mathbf{v}) = c\mathbf{v}/(c\,\|\mathbf{v}\|) = N(\mathbf{v})$, reversing gives $N(-\mathbf{v}) = -\mathbf{v}/\|\mathbf{v}\| = -N(\mathbf{v})$, and a unit vector is its own normalisation because it is divided by $1$. @tbl-normalisation-laws lists the laws for every nonzero $\mathbf{v} \in V$.
+
+| Law | Rule | In words |
+|:--|:--|:--|
+| Unit norm | $\Vert N(\mathbf{v}) \Vert = 1$ | Every direction lies on the unit sphere. |
+| Idempotence | $N(N(\mathbf{v})) = N(\mathbf{v})$ | Normalising a unit vector leaves it unchanged. |
+| Positive scale invariance | $N(c\mathbf{v}) = N(\mathbf{v})$ for $c > 0$ | Scaling by a positive number keeps the direction. |
+| Oddness | $N(-\mathbf{v}) = -N(\mathbf{v})$ | Reversing a vector reverses its direction. |
+| Polar decomposition | $\mathbf{v} = \Vert \mathbf{v} \Vert\, N(\mathbf{v})$ | Every vector is its norm times its direction. |
+
+: The laws of normalisation. {#tbl-normalisation-laws}
+
 Stewart, Clegg and Watson give the same definition [@stewart2021calculus, p. 842]:
 
 > A unit vector is a vector whose length is 1.
 
-The standard basis vectors are unit vectors under every $p$-norm and the Chebyshev norm, since each has one component $1$ and the others $0$. Writing $\mathbf{u} = \mathbf{v}/\|\mathbf{v}\|$, the associative law of scaling rebuilds $\mathbf{v}$ as its norm times its direction:
+The standard basis vectors are unit vectors under every $p$-norm and the Chebyshev norm, since each has one component $1$ and the others $0$. The associative law of scaling proves the polar decomposition, rebuilding $\mathbf{v}$ from $\mathbf{u} = N(\mathbf{v})$ as its norm times its direction:
 
 $$
 \|\mathbf{v}\|\,\mathbf{u} = \left(\|\mathbf{v}\| \cdot \frac{1}{\|\mathbf{v}\|}\right)\mathbf{v} = 1\mathbf{v} = \mathbf{v}.
@@ -269,10 +295,10 @@ Scaling $\mathbf{u}$ by any $r > 0$ gives the vector of magnitude $r$ pointing a
 ::: {#exm-normalising-three-norms}
 ## One vector normalised under three norms
 
-The vector $\mathbf{v} = (3, -4)$ has $\|\mathbf{v}\|_1 = 7$, $\|\mathbf{v}\|_2 = 5$ and $\|\mathbf{v}\|_\infty = 4$, so normalising it under each norm gives a different unit vector on the same ray:
+Each named norm has its own normalisation, $N_1$, $N_2$ and $N_\infty$. The vector $\mathbf{v} = (3, -4)$ has $\|\mathbf{v}\|_1 = 7$, $\|\mathbf{v}\|_2 = 5$ and $\|\mathbf{v}\|_\infty = 4$, so the three give three different unit vectors on the same ray:
 
 $$
-\frac{\mathbf{v}}{\|\mathbf{v}\|_1} = \begin{bmatrix} 3/7 \\ -4/7 \end{bmatrix}, \qquad \frac{\mathbf{v}}{\|\mathbf{v}\|_2} = \begin{bmatrix} 3/5 \\ -4/5 \end{bmatrix}, \qquad \frac{\mathbf{v}}{\|\mathbf{v}\|_\infty} = \begin{bmatrix} 3/4 \\ -1 \end{bmatrix}.
+N_1(\mathbf{v}) = \begin{bmatrix} 3/7 \\ -4/7 \end{bmatrix}, \qquad N_2(\mathbf{v}) = \begin{bmatrix} 3/5 \\ -4/5 \end{bmatrix}, \qquad N_\infty(\mathbf{v}) = \begin{bmatrix} 3/4 \\ -1 \end{bmatrix}.
 $$
 
 Each lies on its own norm's unit sphere: $\frac{3}{7} + \frac{4}{7} = 1$ on the diamond, $\frac{9}{25} + \frac{16}{25} = 1$ on the circle, and $\max\left(\frac{3}{4}, 1\right) = 1$ on the square.
