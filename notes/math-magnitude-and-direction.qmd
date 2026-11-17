@@ -164,6 +164,32 @@ The vectors of norm $1$ in $\mathbb{R}^2$ form a different shape for each norm: 
 
 A normed space is therefore a vector space together with a choice of norm, and the same space $\mathbb{R}^2$ with $\|\cdot\|_1$ or with $\|\cdot\|_2$ gives two different normed spaces. Written without a subscript, $\|\mathbf{v}\|$ means the Euclidean norm.
 
+The shape of the unit ball decides which vector a norm counts as smallest. Among all vectors $\mathbf{x} \in \mathbb{R}^2$ on the line $x_1 + 2x_2 = 2$, the smallest under a norm is where its ball, grown from the origin, first touches the line. The circle touches at $(2/5, 4/5)$, where both components are nonzero, the square touches at its corner $(2/3, 2/3)$, where the components are equal, and the diamond touches at its corner $(0, 1)$, where the first component is $0$.
+
+![The smallest vector on a line under the Euclidean, Manhattan and Chebyshev norms.](/figures/out/norm-sparsity){#fig-norm-sparsity}
+
+::: {#exm-smallest-on-a-line}
+## The smallest vector on a line under three norms
+
+Every vector on the line $x_1 + 2x_2 = 2$ has the form $\mathbf{x} = (2 - 2t, t)$ for some $t \in \mathbb{R}$. Its squared Euclidean norm is a quadratic in $t$, and completing the square finds its least value:
+
+$$
+\|\mathbf{x}\|_2^2 = (2 - 2t)^2 + t^2 = 5\left(t - \frac{4}{5}\right)^2 + \frac{4}{5},
+$$
+
+so the smallest vector is $(2/5, 4/5)$, with $\|\mathbf{x}\|_2 = 2/\sqrt{5} \approx 0.894$. Its Manhattan norm $|2 - 2t| + |t|$ is linear between the values of $t$ where a component changes sign:
+
+$$
+\|\mathbf{x}\|_1 = \begin{cases} 2 - 3t, & t < 0, \\ 2 - t, & 0 \le t \le 1, \\ 3t - 2, & t > 1, \end{cases}
+$$
+
+so it decreases until $t = 1$ and increases after it, and the smallest vector is $(0, 1)$, with $\|\mathbf{x}\|_1 = 1$.
+
+Its Chebyshev norm is at least $2/3$, because $2 = x_1 + 2x_2 \le |x_1| + 2|x_2| \le 3\|\mathbf{x}\|_\infty$, and $(2/3, 2/3)$ lies on the line with $\|\mathbf{x}\|_\infty = 2/3$. Only the Manhattan norm gives a smallest vector with a component equal to $0$.
+:::
+
+The corners of the diamond lie on the axes, and in $\mathbb{R}^n$ the corners of the Manhattan ball are the vectors $\pm\mathbf{e}_i$, so the smallest vector under the Manhattan norm tends to have many components equal to $0$. A vector with most of its components $0$ is **sparse**, and minimising $\|\mathbf{x}\|_1$ is the standard way to find a sparse vector that satisfies a system of equations with more unknowns than equations. Compressed sensing reconstructs an MRI scan from fewer measurements than the image has pixels, because the scan is sparse in a suitable basis and the reconstruction with the smallest Manhattan norm of its components recovers it. Lasso regression adds $\lambda\|\mathbf{w}\|_1$ to the error of a fitted model, which sets the weights of irrelevant inputs to exactly $0$ and so selects the inputs that matter, while the Euclidean penalty $\lambda\|\mathbf{w}\|_2^2$ of ridge regression shrinks every weight and sets none to $0$.
+
 ## Norms over other fields
 
 A norm takes its values in $\mathbb{R}_{\ge 0}$, whatever the field of the vector space, because its laws compare sizes with $\ge$ and $\le$ and only an ordered set allows that. In $\mathbb{C}^n$ the scalars are complex, yet the Euclidean norm $\|\mathbf{v}\| = \left(\sum_i |v_i|^2\right)^{1/2}$ is real, so $\|(3, 4i)\| = \sqrt{9 + 16} = 5$. The law $\|c\mathbf{v}\| = |c|\,\|\mathbf{v}\|$ also needs a size for every scalar, which a field supplies through an absolute value.
@@ -280,6 +306,24 @@ This factorisation is unique in every normed space: if $\mathbf{v} = r\mathbf{w}
 
 Normalising needs the value $\|\mathbf{v}\| \in \mathbb{R}_{\ge 0}$ to be a scalar of the space, so it works over $\mathbb{R}$ and $\mathbb{C}$ but not over every field with an absolute value. The words of $\mathbb{F}_2^{\,n}$ of Hamming weight $1$ are unit vectors, yet a word of weight $3$ cannot be divided by $3$, because $3$ is not an element of $\mathbb{F}_2$. In a complex space a nonzero vector also has more than one unit vector along it, because multiplying $\mathbf{u}$ by any $c \in \mathbb{C}$ with $|c| = 1$ keeps $\|c\mathbf{u}\| = 1$, so direction there means a complex line through $\mathbf{0}$ rather than a single ray.
 
+::: {#exm-normalising-transfer-function}
+## Normalising a transfer function to unit peak gain
+
+The $H_\infty$ norm of a stable transfer function is a real number, and every real number is a constant rational function, so dividing by it stays inside $\mathbb{R}(s)$. The filter $H(s) = 4/(s + 2)$ has gain
+
+$$
+|H(i\omega)| = \frac{4}{|2 + i\omega|} = \frac{4}{\sqrt{4 + \omega^2}} \le 2,
+$$
+
+with equality at $\omega = 0$, so $\|H\|_\infty = 2$ and normalising gives
+
+$$
+\frac{H}{\|H\|_\infty} = \frac{2}{s + 2}.
+$$
+
+The normalised filter has the same frequency response halved at every frequency, so its peak gain is $1$, or $0$ decibels. By positive scale invariance the filter $1/(s + 2)$, whose peak gain is $1/2$, normalises to the same $2/(s + 2)$, so the normalisation of a transfer function keeps the shape of its frequency response and discards its overall gain. Filter designers normalise filters to a peak gain of $1$ in this way, and robust control writes each uncertain part of a model as a weight times an uncertainty $\Delta$ with $\|\Delta\|_\infty \le 1$, an uncertainty normalised into the unit ball of the $H_\infty$ norm.
+:::
+
 ::: {#exm-normalising}
 ## Normalising a vector
 
@@ -303,6 +347,16 @@ $$
 
 Each lies on its own norm's unit sphere: $\frac{3}{7} + \frac{4}{7} = 1$ on the diamond, $\frac{9}{25} + \frac{16}{25} = 1$ on the circle, and $\max\left(\frac{3}{4}, 1\right) = 1$ on the square.
 :::
+
+Each normalisation keeps the direction of a vector and fixes a different size at $1$, so the choice of norm depends on what must equal $1$ afterwards. $N_1$ makes the absolute values of the components sum to $1$, which turns non-negative counts into probabilities and a portfolio with short positions into weights whose absolute values sum to $1$. $N_2$ makes the length $1$, so vectors compared after $N_2$ differ only in direction. $N_\infty$ makes the largest absolute component $1$, which scales a signal to a peak of exactly $1$. @tbl-normalisation-uses lists where each one is used.
+
+| Normalisation | What equals $1$ | Use | Example |
+|:--|:--|:--|:--|
+| $N_1$ | The sum $\sum_i \vert v_i \vert$ | Amounts become shares: counts become probabilities in histograms and word frequencies, and holdings become portfolio weights, each the share of the gross exposure, the money at risk, in one asset | Holdings $(600, -300, 100)$ in dollars, with $300$ dollars sold short, have gross exposure $\Vert \mathbf{h} \Vert_1 = 1000$ and weights $(0.6, -0.3, 0.1)$, while their net exposure is only $400$ |
+| $N_2$ | The length $\Vert \mathbf{v} \Vert_2$ | Directions in physics and graphics, comparison of documents, images and words by their feature vectors in search and machine learning, quantum states | The state $(1, i)$ of a qubit becomes $(1/\sqrt{2}, i/\sqrt{2})$ |
+| $N_\infty$ | The peak $\max_i \vert v_i \vert$ | Peak normalisation of audio and images, rescaling at each step of iterative methods so that numbers stay in range | Samples $(0.2, -0.5, 0.25)$ become $(0.4, -1, 0.5)$ |
+
+: Uses of normalisation. {#tbl-normalisation-uses}
 
 ## Direction in the plane
 

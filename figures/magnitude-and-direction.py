@@ -130,3 +130,21 @@ for y, text, colour in ((0.6, r"$\|\mathbf{v}\|_\infty = 1$", V), (0.0, r"$\|\ma
     ax.plot([1.55, 1.85], [y, y], color=colour, lw=2.2)
     ax.text(1.98, y, text, color=colour, ha="left", va="center", fontsize=13)
 save(fig, "norm-unit-balls")
+
+# 6. The smallest vector on a line under three norms: each norm's ball grown until it touches x1 + 2 x2 = 2.
+fig, ax = canvas(5.6, 4.4, (-1.2, 2.7), (-1.15, 1.55))
+line(ax, (-1.15, 0), (2.65, 0), GREY, width=0.8)
+line(ax, (0, -1.1), (0, 1.5), GREY, width=0.8)
+ax.plot([-0.9, 2.6], [1.45, -0.3], color=GREY, lw=1.6)
+label(ax, (2.05, -0.1), r"$x_1 + 2x_2 = 2$", GREY, dx=0.0, dy=-0.25, size=12)
+ax.plot([1, 0, -1, 0, 1], [0, 1, 0, -1, 0], color=U, lw=2.0)
+r2 = 2 / math.sqrt(5)
+ax.plot([r2 * math.cos(a) for a in t], [r2 * math.sin(a) for a in t], color=R, lw=2.0)
+c = 2 / 3
+ax.plot([c, -c, -c, c, c], [c, c, -c, -c, c], color=V, lw=2.0)
+for (x, y), colour in (((0, 1), U), ((0.4, 0.8), R), ((c, c), V)):
+    ax.plot(x, y, "o", color=colour, ms=7, zorder=5)
+label(ax, (0, 1), r"$(0, 1)$", U, dx=-0.3, dy=0.32, size=12)
+label(ax, (0.4, 0.8), r"$(\frac{2}{5}, \frac{4}{5})$", R, dx=0.12, dy=0.42, size=12)
+label(ax, (c, c), r"$(\frac{2}{3}, \frac{2}{3})$", V, dx=0.62, dy=0.1, size=12)
+save(fig, "norm-sparsity")
