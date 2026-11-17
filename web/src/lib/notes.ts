@@ -44,18 +44,19 @@ export function noteReferences(notes: ReadonlyMap<string, Note>, places: Map<str
 }
 
 /** Labelled equations and figures in a note's text, which the tomes number through the chapter. */
-export function countLabels(body: string): { eq: number; fig: number } {
+export function countLabels(body: string): { eq: number; fig: number; tbl: number } {
   const text = prepare(body).replace(/^(`{3,}|~{3,})[\s\S]*?^\1/gm, "");
   return {
     eq: (text.match(/^\s*\{#eq-[^}]*\}\s*$/gm) ?? []).length,
     fig: (text.match(/!\[[^\]]*\]\([^)]*\)\{#fig-[^}]*\}/g) ?? []).length,
+    tbl: (text.match(/^:\s.*\{#tbl-[^}]*\}\s*$/gm) ?? []).length,
   };
 }
 
 export function renderNote(note: Note, notes: ReadonlyMap<string, Note>, volumes: Volume[]): Rendered & { place?: Placement } {
   const places = placements(volumes);
   const place = places.get(note.id);
-  const before = { eq: 0, fig: 0 };
+  const before = { eq: 0, fig: 0, tbl: 0 };
   for (const section of place?.chapter.sections ?? []) {
     if (section.id === note.id) break;
     const earlier = notes.get(section.id);
@@ -63,6 +64,7 @@ export function renderNote(note: Note, notes: ReadonlyMap<string, Note>, volumes
     const counted = countLabels(earlier.body);
     before.eq += counted.eq;
     before.fig += counted.fig;
+    before.tbl += counted.tbl;
   }
   const rendered = renderNoteBody(note.body, {
     section: place?.section.number ?? "",

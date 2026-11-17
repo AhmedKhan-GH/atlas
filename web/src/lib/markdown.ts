@@ -16,6 +16,7 @@ import type {
   Link,
   List,
   Nodes,
+  Paragraph,
   Parent,
   PhrasingContent,
   Root,
@@ -49,7 +50,7 @@ export const BLOCK_KINDS: Record<string, { name: string; className: string }> = 
 /** Blocks without a number, by class: `::: {.proof}`. A proof ends with a filled square, as in the tomes. */
 export const UNNUMBERED_KINDS: Record<string, string> = { proof: "Proof", remark: "Remark", solution: "Solution" };
 
-const CROSS_REFERENCE_PREFIXES = new Set([...Object.keys(BLOCK_KINDS), "eq", "fig", "sec"]);
+const CROSS_REFERENCE_PREFIXES = new Set([...Object.keys(BLOCK_KINDS), "eq", "fig", "tbl", "sec"]);
 
 export type Reference = { label: string; number: string; href: string };
 
@@ -62,7 +63,7 @@ export type NoteContext = {
    */
   chapter?: string;
   /** Equations and figures in the chapter's earlier sections, so the count goes on from them. */
-  before?: { eq: number; fig: number };
+  before?: { eq: number; fig: number; tbl?: number };
   /** References outside the note, for `@sec-<note id>`. */
   external?: (id: string) => Reference | undefined;
 };
@@ -88,6 +89,18 @@ const LETTERED = /^(\s*)(\(([a-z])\)|([a-z])([.)]))(\s+)(?=\S)/;
 const LETTERED_MARK = /^<!-- atlas:lettered (paren|period|bracket) -->$/;
 const TRAILING_ATTRIBUTES = /\s*\{([^{}]*)\}\s*$/;
 const ATTRIBUTES_ONLY = /^\s*\{([^{}]*)\}\s*$/;
+/** A Quarto table caption on the line after a table: `: Caption {#tbl-id .class}`. */
+const TABLE_CAPTION = /^:\s+([\s\S]*?)\s*\{([^{}]*)\}\s*$/;
+
+/** The caption's inline content without the leading ": " and the trailing `{...}`. */
+function captionInline(paragraph: Paragraph): PhrasingContent[] {
+  const parts = structuredClone(paragraph.children) as PhrasingContent[];
+  const first = parts[0];
+  if (first?.type === "text") first.value = first.value.replace(/^:\s+/, "");
+  const last = parts.at(-1);
+  if (last?.type === "text") last.value = last.value.replace(/\s*\{[^{}]*\}\s*$/, "");
+  return parts.filter((part) => part.type !== "text" || part.value !== "");
+}
 
 /**
  * Rewrites the source so CommonMark sees Pandoc's constructs: every fence line of a div stands alone between blank
@@ -216,6 +229,24 @@ function equationsAndFigures(tree: Root, file: VFile): void {
     for (let index = 0; index < children.length; index++) {
       const child = children[index]!;
       const previous = children[index - 1];
+      if (child.type === "paragraph" && previous?.type === "table") {
+        const caption = TABLE_CAPTION.exec(sourceOf(child, file));
+        if (caption) {
+          const attributes = parseAttributes(caption[2] ?? "");
+          const inline = captionInline(child);
+          const figure: Blockquote = {
+            type: "blockquote",
+            data: { hName: "figure", atlasDiv: { ...attributes, classes: ["atlas-table", ...attributes.classes] } },
+            children: [
+              { type: "paragraph", data: { hName: "figcaption" }, children: inline },
+              previous as unknown as Paragraph,
+            ],
+          };
+          children.splice(index - 1, 2, figure as unknown as RootContent);
+          index--;
+          continue;
+        }
+      }
       if (child.type === "paragraph" && previous?.type === "math") {
         const label = ATTRIBUTES_ONLY.exec(sourceOf(child, file));
         if (label) {
@@ -410,11 +441,12 @@ function atlas(context: NoteContext, result: { headings: HeadingEntry[]; referen
     const counts = new Map<string, number>([
       ["eq", context.before?.eq ?? 0],
       ["fig", context.before?.fig ?? 0],
+      ["tbl", context.before?.tbl ?? 0],
     ]);
     const next = (kind: string) => {
       const count = (counts.get(kind) ?? 0) + 1;
       counts.set(kind, count);
-      const within = kind === "eq" || kind === "fig" ? (context.chapter ?? "") : (context.section ?? "");
+      const within = kind === "eq" || kind === "fig" || kind === "tbl" ? (context.chapter ?? "") : (context.section ?? "");
       return within ? `${within}.${count}` : String(count);
     };
     const heads: Array<() => void> = [];
@@ -452,6 +484,13 @@ function atlas(context: NoteContext, result: { headings: HeadingEntry[]; referen
       if (div.data?.hName === "figure") {
         setId(div, attributes.id);
         classes(div, ...attributes.classes);
+        if (prefix === "tbl" && attributes.id) {
+          const number = next("tbl");
+          result.references.set(attributes.id, { label: `Table ${number}`, number, href: `#${attributes.id}` });
+          const caption = div.children[0];
+          const label = span("atlas-block-label", [text(`Table ${number}`)]);
+          if (caption?.type === "paragraph") caption.children.unshift(label, text(". "));
+        }
         if (prefix === "fig" && attributes.id) {
           const number = next("fig");
           result.references.set(attributes.id, { label: `Figure ${number}`, number, href: `#${attributes.id}` });

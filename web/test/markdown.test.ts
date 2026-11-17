@@ -132,3 +132,11 @@ test("cites from references.bib with a locator, and keeps an unknown key raw", (
   const unknown = renderInline("See [@nobody1999missing, p. 3].");
   assert.ok(unknown.includes("[nobody1999missing, p. 3]"), unknown);
 });
+
+test("numbers a captioned table by chapter and lets the text refer to it", () => {
+  const { html } = renderNoteBody("See @tbl-laws.\n\n| a | b |\n|--|--|\n| 1 | 2 |\n\n: The laws {#tbl-laws .nowrap}\n", { chapter: "19", section: "19.1" });
+  const text = textOf(html);
+  assert.ok(text.includes("See Table 19.1."), text);
+  assert.ok(text.includes("Table 19.1. The laws"), text);
+  assert.ok(/<figure[^>]*id="tbl-laws"[^>]*class="[^"]*atlas-table[^"]*nowrap/.test(html) || /<figure[^>]*class="[^"]*atlas-table[^"]*nowrap[^"]*"[^>]*id="tbl-laws"/.test(html), html);
+});

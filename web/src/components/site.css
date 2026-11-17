@@ -272,6 +272,35 @@
   text-align: center;
 }
 
+/* Numbered tables: the caption above, the table left-aligned and scrolling sideways rather than wrapping when it is
+   wider than the text. A table marked .nowrap keeps every cell on one line. */
+.atlas-prose figure.atlas-table {
+  text-align: left;
+  overflow-x: auto;
+}
+
+/* The caption reads like a block's lead: the label, then the title in bold. */
+.atlas-prose figure.atlas-table figcaption {
+  margin-bottom: var(--sb-space-2);
+  font-weight: 600;
+  color: var(--sb-text);
+}
+
+/* Numbered tables span the full text width. */
+.atlas-prose figure.atlas-table table {
+  width: 100%;
+}
+
+.atlas-prose figure.atlas-table.nowrap td,
+.atlas-prose figure.atlas-table.nowrap th {
+  white-space: nowrap;
+  padding-right: var(--sb-space-3);
+}
+
+.atlas-prose figure.atlas-table.nowrap table {
+  font-size: 0.92em;
+}
+
 .atlas-prose figure img {
   display: block;
   max-width: min(100%, 440px);
