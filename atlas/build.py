@@ -24,6 +24,8 @@ def copy_shared(root: Path, dest: Path) -> None:
     """Bibliography and rendered figures, which both the site and the tomes use."""
     bib = root / "references.bib"
     (dest / "references.bib").write_text(bib.read_text(encoding="utf-8") if bib.exists() else "", encoding="utf-8")
+    for css in (root / "quarto").glob("*.css"):
+        shutil.copyfile(css, dest / css.name)
     out = root / "figures" / "out"
     if out.is_dir():
         shutil.copytree(out, dest / "figures" / "out")

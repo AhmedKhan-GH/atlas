@@ -1,0 +1,2 @@
+/* Proofs end with a filled square, as in the tomes. */
+.proof > p:last-child::after { content: "\220E"; float: right; }
