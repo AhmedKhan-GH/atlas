@@ -14,3 +14,16 @@
 \makeatother
 \setkomafont{subtitle}{\rmfamily\itshape\Large}
 \titlehead{\centering\includegraphics[width=42mm]{latex/atlas-mark.png}}
+% Exercises: lettered parts on separate lines, with a little room between them.
+\usepackage{enumitem}
+\setlist[enumerate]{itemsep=0.35em, topsep=0.5em}
+% Proofs end with a filled square.
+\AtBeginDocument{\renewcommand{\qedsymbol}{$\blacksquare$}}
+
+% Numbering by section, as in Knuth: in Section 1.2 the first example is Example 1.2.1, the first
+% definition Definition 1.2.1, the first exercise Exercise 1.2.1. Each kind keeps its own count.
+\makeatletter
+\AtBeginDocument{%
+  \@for\atlas@env:={definition,lemma,proposition,theorem,corollary,example,exercise,refremark,refsolution}\do{%
+    \@ifundefined{c@\atlas@env}{}{\counterwithin{\atlas@env}{section}}}}
+\makeatother
