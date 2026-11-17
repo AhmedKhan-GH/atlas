@@ -291,6 +291,16 @@
   width: 100%;
 }
 
+/* A formula in a table cell stays on one line; the prose columns wrap around it. */
+.atlas-prose figure.atlas-table td .katex {
+  white-space: nowrap;
+}
+
+/* Table headers are set in capitals, but maths inside them keeps its case: p stays p. */
+.atlas-prose th .katex {
+  text-transform: none;
+}
+
 .atlas-prose figure.atlas-table.nowrap td,
 .atlas-prose figure.atlas-table.nowrap th {
   white-space: nowrap;
