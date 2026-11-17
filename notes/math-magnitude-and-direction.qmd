@@ -10,11 +10,17 @@ status: draft
 created: 2026-11-17
 ---
 
-The **magnitude** of a vector $\mathbf{v}$, written $\|\mathbf{v}\|$, is the length of any arrow that represents it. Every arrow representing $\mathbf{v}$ has the same length, so the magnitude depends on $\mathbf{v}$ alone. Components describe a vector numerically, while magnitude and direction describe it geometrically, and moving between the two descriptions turns arithmetic on components into answers about length, distance and heading.
+Every nonzero vector has a magnitude and a direction. Components describe a vector numerically, while magnitude and direction describe it geometrically, and moving between the two descriptions turns arithmetic on components into answers about length, distance and heading.
 
 A tugboat pulling a barge with forces of 3 kilonewtons east and 4 kilonewtons north exerts one combined pull along its towline, and the towline must be rated for the magnitude of that pull rather than for either component. In the same way, radar tracks an aircraft through the east and north components of its velocity, while the cockpit reports airspeed and heading, which are the magnitude and direction of that velocity.
 
-Stewart, Clegg and Watson give the same definition in their *Calculus* [@stewart2021calculus, p. 839]:
+::: {#def-magnitude}
+## Magnitude
+
+The **magnitude** is the function $\|\cdot\| \colon \mathbb{R}^n \to \mathbb{R}_{\ge 0}$, where $\mathbb{R}_{\ge 0} = \{x \in \mathbb{R} : x \ge 0\}$, that assigns to each vector $\mathbf{v}$ the length $\|\mathbf{v}\|$ of any arrow representing it.
+:::
+
+Every arrow representing $\mathbf{v}$ has the same length, so $\|\mathbf{v}\|$ depends on $\mathbf{v}$ alone and the function is well defined. Stewart, Clegg and Watson give the same definition in their *Calculus* [@stewart2021calculus, p. 839]:
 
 > The magnitude or length of the vector $\mathbf{v}$ is the length of any of its representations and is denoted by the symbol $|\mathbf{v}|$ or $\|\mathbf{v}\|$.
 
@@ -38,11 +44,15 @@ $$
 \|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2}.
 $$
 
+::: {#exm-magnitude-in-space}
+## Magnitude of a vector in space
+
 Squaring removes every minus sign, so $\mathbf{v} = (2, -3, 6)$ has magnitude $7$:
 
 $$
 \|\mathbf{v}\| = \sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{49} = 7.
 $$
+:::
 
 The displacement from $A = (x_0, y_0, z_0)$ to $B = (x_1, y_1, z_1)$ has components $(x_1 - x_0, y_1 - y_0, z_1 - z_0)$, so its magnitude is the straight-line distance between $A$ and $B$:
 
@@ -74,9 +84,141 @@ $$
 
 Equality holds exactly when one vector is a non-negative multiple of the other, since the two steps then lie along one ray.
 
+Magnitude therefore obeys three laws, which hold for all $\mathbf{u}, \mathbf{v} \in \mathbb{R}^n$ and all $c \in \mathbb{R}$ and which @tbl-magnitude-laws lists.
+
+| Law | Rule | In words |
+|:--|:--|:--|
+| Positive definiteness | $\Vert \mathbf{v}\Vert  \ge 0$, and $\Vert \mathbf{v}\Vert  = 0$ only when $\mathbf{v} = \mathbf{0}$ | Every vector except $\mathbf{0}$ has positive magnitude. |
+| Absolute homogeneity | $\Vert c\mathbf{v}\Vert  = \vert c\vert \,\Vert \mathbf{v}\Vert $ | Scaling a vector scales its magnitude by the absolute value of the scalar. |
+| Triangle inequality | $\Vert \mathbf{u} + \mathbf{v}\Vert  \le \Vert \mathbf{u}\Vert  + \Vert \mathbf{v}\Vert $ | The magnitude of a sum never exceeds the sum of the magnitudes. |
+
+: The laws of magnitude. {#tbl-magnitude-laws}
+
+## Norms
+
+The square-root formula is one way to measure vectors, and the three laws of @tbl-magnitude-laws are what any measure of size must obey. A function that obeys them is a norm, and the magnitude is one norm among several.
+
+::: {#def-norm}
+## Norm
+
+Let $(V, +, \cdot)$ be a vector space over $\mathbb{F} = \mathbb{R}$ or $\mathbb{F} = \mathbb{C}$. A **norm** on $V$ is a function $\|\cdot\| \colon V \to \mathbb{R}_{\ge 0}$ that satisfies the three laws of @tbl-magnitude-laws for all $\mathbf{u}, \mathbf{v} \in V$ and all $c \in \mathbb{F}$. A **normed space** is a pair $(V, \|\cdot\|)$ of a vector space and a norm on it.
+:::
+
+A norm needs the absolute value $|c|$ of every scalar, so norms live on real and complex vector spaces. The field $\mathbb{F}_2$ has no absolute value of this kind, and the space of data words $\mathbb{F}_2^{\,n}$ carries no norm in this sense.
+
+The square-root formula is the case $p = 2$ of a whole family of norms on $\mathbb{R}^n$, one for each real number $p \ge 1$.
+
+::: {#def-p-norm}
+## $p$-norm
+
+For a real number $p \ge 1$, the **$p$-norm** on $\mathbb{R}^n$ is the function $\|\cdot\|_p \colon \mathbb{R}^n \to \mathbb{R}_{\ge 0}$ given by
+
+$$
+\|\mathbf{v}\|_p = \left(\sum_{i=1}^{n} |v_i|^p\right)^{1/p}.
+$$
+:::
+
+Three norms are in daily use, and @tbl-named-norms lists them. The **Manhattan norm** is the case $p = 1$, which adds the absolute values of the components, and the **Euclidean norm** is the case $p = 2$, which is the magnitude. The **Chebyshev norm** $\|\mathbf{v}\|_\infty$ takes the largest absolute component instead of a sum. Raising each $|v_i|$ to a large power $p$ lets the largest one dominate the sum, so $\|\mathbf{v}\|_p$ approaches $\|\mathbf{v}\|_\infty$ as $p$ grows, which is why the Chebyshev norm carries the subscript $\infty$.
+
+| Norm | Order | Formula on $\mathbb{R}^n$ | Formula on $\mathbb{R}^2$ | Distance it measures | Typical use |
+|:--|:--|:--|:--|:--|:--|
+| Manhattan | $p = 1$ | $\Vert \mathbf{v} \Vert_1 = \sum_{i=1}^{n} \vert v_i \vert$ | $\vert v_1 \vert + \vert v_2 \vert$ | The length of a path along a grid of perpendicular streets | Total error summed over components, and routes on grids |
+| Euclidean | $p = 2$ | $\Vert \mathbf{v} \Vert_2 = \left(\sum_{i=1}^{n} v_i^2\right)^{1/2}$ | $\sqrt{v_1^2 + v_2^2}$ | The straight-line length | Physical length, distance and speed |
+| Chebyshev | $p = \infty$ | $\Vert \mathbf{v} \Vert_\infty = \max_{1 \le i \le n} \vert v_i \vert$ | $\max(\vert v_1 \vert, \vert v_2 \vert)$ | The number of moves of a chess king between two squares | Worst-case error and tolerances |
+
+: Named norms on $\mathbb{R}^n$. {#tbl-named-norms}
+
+Each norm measures distance as the norm of a difference. The **Minkowski distance** of order $p$ between $\mathbf{u}, \mathbf{v} \in \mathbb{R}^n$ is $\|\mathbf{u} - \mathbf{v}\|_p$, and the Manhattan, Euclidean and Chebyshev distances are its cases $p = 1$, $p = 2$ and $p = \infty$:
+
+$$
+d_p(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|_p = \left(\sum_{i=1}^{n} |u_i - v_i|^p\right)^{1/p}.
+$$
+
+The first two laws of @tbl-magnitude-laws hold for every $p$, because $|v_i|^p \ge 0$ with equality only when $v_i = 0$, and $|c\,v_i|^p = |c|^p\,|v_i|^p$ lets $|c|$ come out of the sum and the $p$-th root. The triangle inequality for the Manhattan norm holds because each component obeys it, since $|u_i + v_i| \le |u_i| + |v_i|$ for real numbers, and summing over $i$ gives $\|\mathbf{u} + \mathbf{v}\|_1 \le \|\mathbf{u}\|_1 + \|\mathbf{v}\|_1$. For a general $p \ge 1$ the triangle inequality is **Minkowski's inequality**. The restriction $p \ge 1$ is essential, because for $p = \frac{1}{2}$ the vectors $\mathbf{u} = (1, 0)$ and $\mathbf{v} = (0, 1)$ break the triangle inequality:
+
+$$
+\|\mathbf{u} + \mathbf{v}\|_{1/2} = \left(1 + 1\right)^2 = 4 > 2 = \|\mathbf{u}\|_{1/2} + \|\mathbf{v}\|_{1/2}.
+$$
+
+::: {#exm-three-norms}
+## The $p$-norms of one vector
+
+The norms of the family give different sizes to the same vector, and for $\mathbf{v} = (3, -4)$ they fall from the Manhattan value towards the largest component as $p$ grows:
+
+| $p$ | $1$ | $2$ | $3$ | $10$ | $\infty$ |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| $\Vert \mathbf{v}\Vert _p$ | $7$ | $5$ | $\approx 4.498$ | $\approx 4.022$ | $4$ |
+
+: The $p$-norms of $(3, -4)$. {#tbl-p-norms}
+:::
+
+::: {#exm-norms-in-practice}
+## Norms in practice
+
+Each norm answers a practical question. The walk of 4 blocks east and 6 north through a grid of streets covers $\|(4, 6)\|_1 = 10$ blocks on foot, while a bird flies $\|(4, 6)\|_2 = \sqrt{52} \approx 7.2$ blocks. A machined part whose position errors are $\mathbf{e} = (0.03, -0.08, 0.05)$ millimetres meets a tolerance of $0.1$ millimetres in every direction exactly when $\|\mathbf{e}\|_\infty \le 0.1$, and here $\|\mathbf{e}\|_\infty = 0.08$.
+:::
+
+The vectors of norm $1$ in $\mathbb{R}^2$ form a different shape for each norm: a circle for the Euclidean norm, a diamond for the Manhattan norm and a square for the Chebyshev norm.
+
+![The vectors of norm one under the Euclidean, Manhattan and Chebyshev norms.](/figures/out/norm-unit-balls){#fig-norm-unit-balls}
+
+A normed space is therefore a vector space together with a choice of norm, and the same space $\mathbb{R}^2$ with $\|\cdot\|_1$ or with $\|\cdot\|_2$ gives two different normed spaces. Written without a subscript, $\|\mathbf{v}\|$ means the Euclidean norm.
+
+## Norms over other fields
+
+A norm takes its values in $\mathbb{R}_{\ge 0}$, whatever the field of the vector space, because its laws compare sizes with $\ge$ and $\le$ and only an ordered set allows that. In $\mathbb{C}^n$ the scalars are complex, yet the Euclidean norm $\|\mathbf{v}\| = \left(\sum_i |v_i|^2\right)^{1/2}$ is real, so $\|(3, 4i)\| = \sqrt{9 + 16} = 5$. The law $\|c\mathbf{v}\| = |c|\,\|\mathbf{v}\|$ also needs a size for every scalar, which a field supplies through an absolute value.
+
+::: {#def-absolute-value}
+## Absolute value on a field
+
+An **absolute value** on a field $\mathbb{F}$ is a function $|\cdot| \colon \mathbb{F} \to \mathbb{R}_{\ge 0}$ that satisfies the laws of @tbl-absolute-value-laws for all $a, b \in \mathbb{F}$.
+
+| Law | Rule |
+|:--|:--|
+| Positive definiteness | $\vert a \vert \ge 0$, and $\vert a \vert = 0$ only when $a = 0$ |
+| Multiplicativity | $\vert ab \vert = \vert a \vert\,\vert b \vert$ |
+| Triangle inequality | $\vert a + b \vert \le \vert a \vert + \vert b \vert$ |
+
+: The laws of an absolute value. {#tbl-absolute-value-laws}
+:::
+
+The definition of a norm carries over word for word to any field with an absolute value. The fields $\mathbb{R}$ and $\mathbb{C}$ have their familiar absolute values, while the field of bits has only the **trivial absolute value**, with $|0| = 0$ and $|1| = 1$.
+
+::: {#exm-hamming-weight}
+## Hamming weight on data words
+
+The **Hamming weight** $w(\mathbf{d})$ of a word $\mathbf{d} \in \mathbb{F}_2^{\,n}$ is the number of its bits equal to $1$, and it is a norm on $\mathbb{F}_2^{\,n}$ for the trivial absolute value. A word has weight $0$ only when every bit is $0$, and scaling by $1$ keeps the weight while scaling by $0$ makes it $0$, so $w(c\,\mathbf{d}) = |c|\,w(\mathbf{d})$. The sum $\mathbf{d} \veebar \mathbf{e}$ has a $1$ only where exactly one of $\mathbf{d}$ and $\mathbf{e}$ does, so $w(\mathbf{d} \veebar \mathbf{e}) \le w(\mathbf{d}) + w(\mathbf{e})$.
+
+The **Hamming distance** between two words is the weight of their sum, which counts the places where they differ:
+
+$$
+w(10110010 \veebar 01100110) = w(11010100) = 4.
+$$
+
+Error-correcting codes rest on this distance. A code whose codewords lie at least $3$ apart can correct any single flipped bit, because a received word $\mathbf{r}$ at distance $1$ from its codeword $\mathbf{c}$ lies at distance at least $3 - 1 = 2$ from every other codeword $\mathbf{c}'$, by the triangle inequality $w(\mathbf{c} \veebar \mathbf{c}') \le w(\mathbf{c} \veebar \mathbf{r}) + w(\mathbf{r} \veebar \mathbf{c}')$.
+:::
+
+::: {#exm-h-infinity-norm}
+## The H-infinity norm of a transfer function
+
+Control engineers measure a transfer function $H \in \mathbb{R}(s)$ by its largest gain over all frequencies $\omega \in \mathbb{R}$, found by evaluating $H$ at the imaginary number $i\omega$:
+
+$$
+\|H\|_\infty = \max_{\omega \in \mathbb{R}} |H(i\omega)|.
+$$
+
+The maximum exists for **stable** transfer functions, whose denominators have no roots with real part $\ge 0$. The stable transfer functions form a vector space over $\mathbb{R}$, and $\|\cdot\|_\infty$ is a norm on it, called the **$H_\infty$ norm**. The low-pass filter $H(s) = 1/(s + 1)$ has gain
+
+$$
+|H(i\omega)| = \frac{1}{|1 + i\omega|} = \frac{1}{\sqrt{1 + \omega^2}} \le 1,
+$$
+
+with equality at $\omega = 0$, so $\|H\|_\infty = 1$. Robust control keeps the $H_\infty$ norm of a loop small, so that no frequency is amplified beyond a chosen bound.
+:::
+
 ## Unit vectors
 
-Two nonzero vectors point the same way when one is a positive multiple of the other, so scaling a vector by a positive number changes its magnitude and keeps its direction. Scaling a nonzero vector $\mathbf{v}$ by $1/\|\mathbf{v}\|$ therefore keeps its direction and, by the scaling law, gives it magnitude $1$:
+Two nonzero vectors point the same way when one is a positive multiple of the other, so scaling a vector by a positive number changes its size and keeps its direction. In any normed space $(V, \|\cdot\|)$ over $\mathbb{R}$ or $\mathbb{C}$, scaling a nonzero vector $\mathbf{v}$ by $1/\|\mathbf{v}\|$ therefore keeps its direction and, by absolute homogeneity, gives it norm $1$:
 
 $$
 \left\|\frac{\mathbf{v}}{\|\mathbf{v}\|}\right\| = \frac{1}{\|\mathbf{v}\|}\,\|\mathbf{v}\| = 1.
@@ -87,20 +229,33 @@ $$
 ::: {#def-unit-vector}
 ## Unit vector
 
-A **unit vector** is a vector $\mathbf{u}$ with $\|\mathbf{u}\| = 1$. **Normalising** a nonzero vector $\mathbf{v}$ produces the unit vector $\mathbf{u} = \mathbf{v}/\|\mathbf{v}\| = (1/\|\mathbf{v}\|)\mathbf{v}$, which has magnitude $1$ and points in the same direction as $\mathbf{v}$.
+A **unit vector** of a normed space $(V, \|\cdot\|)$ is a vector $\mathbf{u} \in V$ with $\|\mathbf{u}\| = 1$. **Normalising** a nonzero vector $\mathbf{v}$ produces the unit vector $\mathbf{u} = \mathbf{v}/\|\mathbf{v}\| = (1/\|\mathbf{v}\|)\mathbf{v}$, which has norm $1$ and points in the same direction as $\mathbf{v}$.
+:::
+
+The unit vectors of a normed space form its unit sphere, which is the shape that @fig-norm-unit-balls draws for three norms on $\mathbb{R}^2$.
+
+::: {#def-unit-sphere}
+## Unit sphere and unit ball
+
+The **unit sphere** of a normed space $(V, \|\cdot\|)$ is the set $S = \{\mathbf{v} \in V : \|\mathbf{v}\| = 1\}$ of its unit vectors, and its **unit ball** is the set $B = \{\mathbf{v} \in V : \|\mathbf{v}\| \le 1\}$.
 :::
 
 Stewart, Clegg and Watson give the same definition [@stewart2021calculus, p. 842]:
 
 > A unit vector is a vector whose length is 1.
 
-The standard basis vectors are unit vectors, since each has one component $1$ and the others $0$. Writing $\mathbf{u} = \mathbf{v}/\|\mathbf{v}\|$, the associative law of scaling rebuilds $\mathbf{v}$ as its magnitude times its direction:
+The standard basis vectors are unit vectors under every $p$-norm and the Chebyshev norm, since each has one component $1$ and the others $0$. Writing $\mathbf{u} = \mathbf{v}/\|\mathbf{v}\|$, the associative law of scaling rebuilds $\mathbf{v}$ as its norm times its direction:
 
 $$
 \|\mathbf{v}\|\,\mathbf{u} = \left(\|\mathbf{v}\| \cdot \frac{1}{\|\mathbf{v}\|}\right)\mathbf{v} = 1\mathbf{v} = \mathbf{v}.
 $$
 
-This factorisation is unique: if $\mathbf{v} = r\mathbf{w}$ with $r > 0$ and $\|\mathbf{w}\| = 1$, then $\|\mathbf{v}\| = r$ and $\mathbf{w} = \mathbf{v}/\|\mathbf{v}\|$. The zero vector has no direction and cannot be normalised, because $\|\mathbf{0}\| = 0$ has no multiplicative inverse.
+This factorisation is unique in every normed space: if $\mathbf{v} = r\mathbf{w}$ with $r > 0$ and $\|\mathbf{w}\| = 1$, then $\|\mathbf{v}\| = r$ by absolute homogeneity and $\mathbf{w} = \mathbf{v}/\|\mathbf{v}\|$. The zero vector has no direction and cannot be normalised, because $\|\mathbf{0}\| = 0$ has no multiplicative inverse. The unit vector depends on the norm, since dividing by $\|\mathbf{v}\|_1$, $\|\mathbf{v}\|_2$ or $\|\mathbf{v}\|_\infty$ gives three different vectors along the same ray.
+
+Normalising needs the value $\|\mathbf{v}\| \in \mathbb{R}_{\ge 0}$ to be a scalar of the space, so it works over $\mathbb{R}$ and $\mathbb{C}$ but not over every field with an absolute value. The words of $\mathbb{F}_2^{\,n}$ of Hamming weight $1$ are unit vectors, yet a word of weight $3$ cannot be divided by $3$, because $3$ is not an element of $\mathbb{F}_2$. In a complex space a nonzero vector also has more than one unit vector along it, because multiplying $\mathbf{u}$ by any $c \in \mathbb{C}$ with $|c| = 1$ keeps $\|c\mathbf{u}\| = 1$, so direction there means a complex line through $\mathbf{0}$ rather than a single ray.
+
+::: {#exm-normalising}
+## Normalising a vector
 
 Normalising $\mathbf{v} = (2, -3, 6)$, whose magnitude is $7$, divides every component by $7$:
 
@@ -109,6 +264,19 @@ $$
 $$
 
 Scaling $\mathbf{u}$ by any $r > 0$ gives the vector of magnitude $r$ pointing along $\mathbf{v}$, so a force of 35 newtons along $\mathbf{v}$ is $35\mathbf{u} = (10, -15, 30)$ and a force of 35 newtons the opposite way is $-35\mathbf{u} = (-10, 15, -30)$.
+:::
+
+::: {#exm-normalising-three-norms}
+## One vector normalised under three norms
+
+The vector $\mathbf{v} = (3, -4)$ has $\|\mathbf{v}\|_1 = 7$, $\|\mathbf{v}\|_2 = 5$ and $\|\mathbf{v}\|_\infty = 4$, so normalising it under each norm gives a different unit vector on the same ray:
+
+$$
+\frac{\mathbf{v}}{\|\mathbf{v}\|_1} = \begin{bmatrix} 3/7 \\ -4/7 \end{bmatrix}, \qquad \frac{\mathbf{v}}{\|\mathbf{v}\|_2} = \begin{bmatrix} 3/5 \\ -4/5 \end{bmatrix}, \qquad \frac{\mathbf{v}}{\|\mathbf{v}\|_\infty} = \begin{bmatrix} 3/4 \\ -1 \end{bmatrix}.
+$$
+
+Each lies on its own norm's unit sphere: $\frac{3}{7} + \frac{4}{7} = 1$ on the diamond, $\frac{9}{25} + \frac{16}{25} = 1$ on the circle, and $\max\left(\frac{3}{4}, 1\right) = 1$ on the square.
+:::
 
 ## Direction in the plane
 
@@ -134,7 +302,13 @@ $$
 \cos\theta = \frac{v_1}{\|\mathbf{v}\|}, \qquad \sin\theta = \frac{v_2}{\|\mathbf{v}\|}.
 $$
 
-The tangent $v_2/v_1$ alone cannot fix the angle, because $\mathbf{v}$ and $-\mathbf{v}$ have the same tangent, so both signs are needed. The vector $(-2, 2\sqrt{3})$ has magnitude $4$, $\cos\theta = -\frac{1}{2}$ and $\sin\theta = \frac{\sqrt{3}}{2}$, which place it in the second quadrant at $\theta = \frac{2\pi}{3}$, while $(2, -2\sqrt{3})$ has the same tangent and lies in the fourth quadrant at $\theta = \frac{5\pi}{3}$.
+The tangent $v_2/v_1$ alone cannot fix the angle, because $\mathbf{v}$ and $-\mathbf{v}$ have the same tangent, so both signs are needed.
+
+::: {#exm-direction-quadrants}
+## Direction angles in two quadrants
+
+The vector $(-2, 2\sqrt{3})$ has magnitude $4$, $\cos\theta = -\frac{1}{2}$ and $\sin\theta = \frac{\sqrt{3}}{2}$, which place it in the second quadrant at $\theta = \frac{2\pi}{3}$, while $(2, -2\sqrt{3})$ has the same tangent and lies in the fourth quadrant at $\theta = \frac{5\pi}{3}$.
+:::
 
 Velocities and forces add by components, while speed and load are magnitudes, so practical problems move between the two descriptions.
 

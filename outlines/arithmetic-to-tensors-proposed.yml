@@ -1,0 +1,3544 @@
+title: Algebra from Arithmetic to Tensors
+author: Sternbild
+preface: |
+  This book teaches the mathematics behind engineering and machine learning. It starts with whole numbers and ends with
+  tensors.
+  
+  After arithmetic, the book covers algebra and then the language of proof: sets, logic, and the proofs of the basic facts
+  about divisibility. It goes on to functions, polynomials and the complex numbers, and describes the number systems by
+  their laws as fields. Trigonometry and the calculus of one variable follow. The book then defines vectors, vector spaces
+  over a field, norms and inner products, and studies linear maps and the matrices that represent them. You learn to solve
+  systems of linear equations, to fit data by least squares, and to break a matrix into simpler parts with eigenvalues, the
+  Jordan form and the singular value decomposition. You also learn to carry out these computations accurately in
+  floating-point arithmetic. Calculus then extends to several variables, to vectors and matrices, and to the minimisation
+  of functions. Near the end, the book studies dual spaces and bilinear forms, constructs tensor products, and measures
+  and approximates tensors by their rank and decompositions.
+sources:
+- code: PA
+  reference: Rusczyk, *Prealgebra* (Art of Problem Solving)
+- code: IA
+  reference: Rusczyk, *Introduction to Algebra* (Art of Problem Solving)
+- code: IM
+  reference: Rusczyk, *Intermediate Algebra* (Art of Problem Solving)
+- code: PC
+  reference: Rusczyk, *Precalculus*, 2nd ed. (Art of Problem Solving)
+- code: NT
+  reference: Crawford, *Introduction to Number Theory*, 2nd ed. (Art of Problem Solving)
+- code: CP
+  reference: Patrick, *Introduction to Counting & Probability*, 2nd ed. (Art of Problem Solving)
+- code: GE
+  reference: Rusczyk, *Introduction to Geometry*, 2nd ed. (Art of Problem Solving)
+- code: CA
+  reference: Patrick, *Calculus*, 2nd ed. (Art of Problem Solving)
+- code: SW
+  reference: 'Stewart, Clegg and Watson, *Calculus: Early Transcendentals*, 9th ed.'
+- code: CH
+  reference: Chartrand, Polimeni and Zhang, *Mathematical Proofs*, 4th ed.
+- code: LA
+  reference: Lay, Lay and McDonald, *Linear Algebra and Its Applications*, 6th ed.
+- code: AX
+  reference: Axler, *Linear Algebra Done Right*, 4th ed.
+- code: RO
+  reference: Roman, *Advanced Linear Algebra*, 3rd ed.
+- code: DE
+  reference: Deisenroth, Faisal and Ong, *Mathematics for Machine Learning*
+- code: GV
+  reference: Golub and Van Loan, *Matrix Computations*, 4th ed.
+- code: TB
+  reference: Trefethen and Bau, *Numerical Linear Algebra*, 25th anniversary ed.
+- code: ME
+  reference: Meyer, *Matrix Analysis and Applied Linear Algebra*, 2nd ed.
+- code: HJ
+  reference: Horn and Johnson, *Matrix Analysis*, 2nd ed.
+- code: HI
+  reference: 'Higham, *Functions of Matrices: Theory and Computation*'
+- code: MN
+  reference: Magnus and Neudecker, *Matrix Differential Calculus with Applications in Statistics and Econometrics*, 3rd ed.
+- code: HH
+  reference: Hubbard and Hubbard, *Vector Calculus, Linear Algebra, and Differential Forms*, 5th ed.
+- code: WR
+  reference: Wright and Recht, *Optimization for Data Analysis*
+- code: BV
+  reference: Boyd and Vandenberghe, *Convex Optimization*
+- code: NW
+  reference: Nocedal and Wright, *Numerical Optimization*, 2nd ed.
+- code: SP
+  reference: Spielman, *Spectral and Algebraic Graph Theory*
+- code: DB
+  reference: Dörfler and Bullo, "Kron reduction of graphs with applications to electrical networks" (2013)
+- code: KD
+  reference: 'Kron, *Diakoptics: The Piecewise Solution of Large-Scale Systems* (1963)'
+- code: KT
+  reference: Kron, *Tensor Analysis of Networks* (1939)
+- code: GY
+  reference: 'Gray, *Toeplitz and Circulant Matrices: A Review*'
+- code: HMT
+  reference: Halko, Martinsson and Tropp, "Finding structure with randomness" (2011)
+- code: LP
+  reference: 'Lynch and Park, *Modern Robotics: Mechanics, Planning, and Control*'
+- code: HZ
+  reference: Hartley and Zisserman, *Multiple View Geometry in Computer Vision*, 2nd ed.
+- code: GR
+  reference: Grinfeld, *Introduction to Tensor Analysis and the Calculus of Moving Surfaces*
+- code: BK
+  reference: Ballard and Kolda, *Tensor Decompositions for Data Science*
+- code: MS
+  reference: Michałek and Sturmfels, *Invitation to Nonlinear Algebra*
+parts:
+- number: I
+  title: Arithmetic
+  purpose: calculate exactly and estimate reliably with numbers, quantities and units.
+  chapters:
+  - number: 1
+    title: Integers
+    opening: compute with whole and negative numbers using the laws of arithmetic.
+    sources: PA 1–2 · IA 1
+    sections:
+    - id: math-whole-numbers-and-the-four-operations
+      number: '1.1'
+      title: Whole numbers and the four operations
+      sources: PA 1.2–1.3, 1.7
+      status: planned
+    - id: math-the-commutative-associative-and-distributive-laws
+      number: '1.2'
+      title: The commutative and associative laws
+      sources: PA 1.2–1.3
+      status: planned
+    - id: math-the-distributive-law
+      number: '1.3'
+      title: The distributive law
+      sources: PA 1.3 · IA 1.4
+      status: planned
+    - id: math-zero-and-one
+      number: '1.4'
+      title: Zero and one
+      sources: PA 1.2–1.3
+      status: planned
+    - id: math-negative-numbers-and-the-number-line
+      number: '1.5'
+      title: Negative numbers and the number line
+      sources: PA 1.4
+      status: planned
+    - id: math-negation-and-subtraction
+      number: '1.6'
+      title: Negation and subtraction
+      sources: PA 1.4–1.5
+      status: planned
+    - id: math-multiplying-and-dividing-negative-numbers
+      number: '1.7'
+      title: Multiplying and dividing negative numbers
+      sources: PA 1.4, 1.7
+      status: planned
+    - id: math-powers
+      number: '1.8'
+      title: Powers
+      sources: PA 2.1–2.2
+      status: planned
+    - id: math-laws-of-exponents
+      number: '1.9'
+      title: Laws of exponents
+      sources: PA 2.2
+      status: planned
+    - id: math-order-of-operations
+      number: '1.10'
+      title: Order of operations
+      sources: IA 1.2–1.3
+      status: planned
+  - number: 2
+    title: Factors and primes
+    opening: break whole numbers into primes and find their common divisors and multiples.
+    sources: PA 3 · NT 1–4
+    sections:
+    - id: math-factors-and-multiples
+      number: '2.1'
+      title: Factors and multiples
+      sources: PA 3.1, 3.6 · NT 1.3–1.5
+      status: planned
+    - id: math-prime-numbers
+      number: '2.2'
+      title: Prime numbers
+      sources: PA 3.3 · NT 2.2–2.4
+      status: planned
+    - id: math-prime-factorisation
+      number: '2.3'
+      title: Prime factorisation
+      sources: PA 3.4 · NT 4.2
+      status: planned
+    - id: math-greatest-common-divisor-and-least-common-multiple
+      number: '2.4'
+      title: Greatest common divisor
+      sources: PA 3.7 · NT 3.2–3.3
+      status: planned
+    - id: math-least-common-multiple
+      number: '2.5'
+      title: Least common multiple
+      sources: PA 3.5 · NT 3.4
+      status: planned
+    - id: math-division-with-remainder
+      number: '2.6'
+      title: Division with remainder
+      sources: NT 3.5
+      status: planned
+  - number: 3
+    title: Fractions
+    opening: compute with fractions, reciprocals and integer exponents.
+    sources: PA 1.6–1.7, 2, 4
+    sections:
+    - id: math-fractions
+      number: '3.1'
+      title: Fractions
+      sources: PA 4.1
+      status: planned
+    - id: math-simplest-form-of-a-fraction
+      number: '3.2'
+      title: Simplest form of a fraction
+      sources: PA 4.5 · NT 4.5
+      status: planned
+    - id: math-multiplying-fractions
+      number: '3.3'
+      title: Multiplying fractions
+      sources: PA 4.2, 4.4
+      status: planned
+    - id: math-reciprocals-and-division
+      number: '3.4'
+      title: Reciprocals and division
+      sources: PA 1.6–1.7, 4.3
+      status: planned
+    - id: math-comparing-fractions
+      number: '3.5'
+      title: Comparing fractions
+      sources: PA 4.6
+      status: planned
+    - id: math-arithmetic-with-fractions
+      number: '3.6'
+      title: Adding and subtracting fractions
+      sources: PA 4.7
+      status: planned
+    - id: math-integer-exponents
+      number: '3.7'
+      title: Integer exponents
+      sources: PA 2.3–2.4
+      status: planned
+  - number: 4
+    title: Decimals and percentages
+    opening: write numbers as decimals, round and estimate, work with percentages, and write very large and very small numbers.
+    sources: PA 2, 6, 8 · NT 11
+    sections:
+    - id: math-decimals-place-value-and-rounding
+      number: '4.1'
+      title: Place value and decimals
+      sources: PA 6.1
+      status: planned
+    - id: math-arithmetic-with-decimals
+      number: '4.2'
+      title: Arithmetic with decimals
+      sources: PA 6.1
+      status: planned
+    - id: math-rounding-and-estimation
+      number: '4.3'
+      title: Rounding and estimation
+      sources: PA 6.2
+      status: planned
+    - id: math-fractions-as-decimals
+      number: '4.4'
+      title: Fractions as decimals
+      sources: PA 6.3–6.4 · NT 11.2–11.4
+      status: planned
+    - id: math-percentages
+      number: '4.5'
+      title: Percentages
+      sources: PA 8.1–8.2
+      status: planned
+    - id: math-percent-change
+      number: '4.6'
+      title: Percent change
+      sources: PA 8.3
+      status: planned
+    - id: math-scientific-notation-and-significant-figures
+      number: '4.7'
+      title: Scientific notation
+      sources: PA 2.4, 6.1
+      status: planned
+    - id: math-significant-figures
+      number: '4.8'
+      title: Significant figures
+      sources: ours
+      status: planned
+  - number: 5
+    title: Ratios, rates and units
+    opening: relate quantities to each other and convert between units.
+    sources: PA 7 · IA 6–7
+    sections:
+    - id: math-ratios-and-proportions
+      number: '5.1'
+      title: Ratios and proportions
+      sources: PA 7.1–7.3 · IA 6.1–6.2
+      status: planned
+    - id: math-direct-and-inverse-proportion
+      number: '5.2'
+      title: Direct and inverse proportion
+      sources: IA 7.1–7.3
+      status: planned
+    - id: math-rates
+      number: '5.3'
+      title: Rates
+      sources: PA 7.5–7.6 · IA 7.4
+      status: planned
+    - id: math-unit-conversion-and-dimensional-analysis
+      number: '5.4'
+      title: Unit conversion
+      sources: PA 7.4 · IA 6.3
+      status: planned
+    - id: math-dimensional-analysis
+      number: '5.5'
+      title: Dimensional analysis
+      sources: ours
+      status: planned
+  - number: 6
+    title: Square roots and real numbers
+    opening: work with square roots and irrational numbers, and place every real number on the number line.
+    sources: PA 9 · SW Appendix A
+    sections:
+    - id: math-square-roots
+      number: '6.1'
+      title: Square roots
+      sources: PA 9.1
+      status: planned
+    - id: math-simplifying-radicals
+      number: '6.2'
+      title: Simplifying radicals
+      sources: PA 9.2–9.3 · IA 11.4
+      status: planned
+    - id: math-irrational-numbers-sets-and-intervals
+      number: '6.3'
+      title: Irrational numbers
+      sources: PA 9.2
+      status: planned
+    - id: math-the-real-number-line
+      number: '6.4'
+      title: The real number line
+      sources: SW Appendix A · CA 1.2
+      status: planned
+    - id: math-absolute-value
+      number: '6.5'
+      title: Absolute value
+      sources: SW Appendix A · IM 16.2
+      status: planned
+  - number: 7
+    title: Angles and triangles
+    opening: measure angles and find the unknown sides of triangles.
+    sources: PA 10, 12 · GE 2, 5–6
+    sections:
+    - id: math-angles
+      number: '7.1'
+      title: Angles
+      sources: PA 10.1 · GE 2.1–2.3
+      status: planned
+    - id: math-angles-in-triangles-and-polygons
+      number: '7.2'
+      title: Angles in triangles and polygons
+      sources: PA 10.2–10.3 · GE 2.4–2.6, 9.2
+      status: planned
+    - id: math-similar-triangles
+      number: '7.3'
+      title: Similar triangles
+      sources: GE 5.1–5.5
+      status: planned
+    - id: math-the-pythagorean-theorem
+      number: '7.4'
+      title: The Pythagorean theorem
+      sources: PA 12.1 · GE 6.1
+      status: planned
+    - id: math-special-right-triangles
+      number: '7.5'
+      title: Special right triangles
+      sources: PA 12.2 · GE 6.2
+      status: planned
+  - number: 8
+    title: Area and volume
+    opening: measure the areas of plane figures and the volumes and surface areas of solids.
+    sources: PA 11 · GE 4, 11, 14–15
+    sections:
+    - id: math-perimeter-and-area
+      number: '8.1'
+      title: Perimeter and area
+      sources: PA 11.1–11.2 · GE 4.1–4.2
+      status: planned
+    - id: math-areas-of-triangles-and-parallelograms
+      number: '8.2'
+      title: Areas of triangles and parallelograms
+      sources: GE 4.2–4.3, 8.3
+      status: planned
+    - id: math-circles
+      number: '8.3'
+      title: Circles
+      sources: PA 11.3 · GE 11.1–11.2
+      status: planned
+    - id: math-volume-and-surface-area
+      number: '8.4'
+      title: Volume
+      sources: GE 14.2–14.3, 15.1–15.3
+      status: planned
+    - id: math-surface-area
+      number: '8.5'
+      title: Surface area
+      sources: GE 14.2–14.3, 15.1–15.3
+      status: planned
+  - number: 9
+    title: Describing data
+    opening: summarise a list of data by its centre and spread, and measure how two lists vary together.
+    sources: PA 13 · DE 6.4 · MN 12.5
+    sections:
+    - id: math-describing-data
+      number: '9.1'
+      title: Mean, median and mode
+      sources: PA 13.1–13.2
+      status: planned
+    - id: math-variance-standard-deviation-and-covariance
+      number: '9.2'
+      title: Variance and standard deviation
+      sources: DE 6.4 · MN 12.5
+      status: planned
+    - id: math-covariance-and-correlation
+      number: '9.3'
+      title: Covariance and correlation
+      sources: DE 6.4 · MN 12.5
+      status: planned
+  - number: 10
+    title: Counting and probability
+    opening: count the ways an event can happen, and compute probabilities and expected values.
+    sources: PA 14 · CP 1–4, 7–8, 11
+    sections:
+    - id: math-counting-by-cases
+      number: '10.1'
+      title: Counting by cases
+      sources: PA 14.1, 14.3 · CP 1.2–1.3, 2.2–2.3
+      status: planned
+    - id: math-the-multiplication-principle
+      number: '10.2'
+      title: The multiplication principle
+      sources: PA 14.2 · CP 1.4
+      status: planned
+    - id: math-permutations-and-combinations
+      number: '10.3'
+      title: Permutations
+      sources: CP 1.5, 3.2
+      status: planned
+    - id: math-combinations
+      number: '10.4'
+      title: Combinations
+      sources: PA 14.4 · CP 4.2–4.3
+      status: planned
+    - id: math-elementary-probability
+      number: '10.5'
+      title: Elementary probability
+      sources: PA 14.5 · CP 7.2–7.4
+      status: planned
+    - id: math-combining-probabilities
+      number: '10.6'
+      title: Combining probabilities
+      sources: CP 8.2–8.5
+      status: planned
+    - id: math-expected-value
+      number: '10.7'
+      title: Expected value
+      sources: CP 11.2–11.3
+      status: planned
+- number: II
+  title: Algebra
+  purpose: describe relationships with equations and inequalities, and solve them for unknown quantities.
+  chapters:
+  - number: 11
+    title: Variables and expressions
+    opening: write general statements about numbers with variables, and expand, factor and sum expressions.
+    sources: IA 1–2, 4, 11 · IM 10.5
+    sections:
+    - id: math-algebraic-expressions
+      number: '11.1'
+      title: Variables and expressions
+      sources: IA 2.1, 4.1
+      status: planned
+    - id: math-combining-like-terms
+      number: '11.2'
+      title: Combining like terms
+      sources: IA 2.2, 4.2
+      status: planned
+    - id: math-expanding-products
+      number: '11.3'
+      title: Expanding products
+      sources: IA 2.3, 4.3
+      status: planned
+    - id: math-special-products
+      number: '11.4'
+      title: Special products
+      sources: IA 11.1–11.3
+      status: planned
+    - id: math-factoring-out-a-common-factor
+      number: '11.5'
+      title: Factoring out a common factor
+      sources: IA 1.4, 2.3, 4.3
+      status: planned
+    - id: math-summation-notation
+      number: '11.6'
+      title: Summation notation
+      sources: IM 10.5 · SW Appendix E
+      status: planned
+  - number: 12
+    title: Linear equations
+    opening: solve equations in one unknown and model problems with them.
+    sources: IA 1.5, 3, 4.5 · PA 5
+    sections:
+    - id: math-equations-and-solutions
+      number: '12.1'
+      title: Equations and solutions
+      sources: IA 1.5
+      status: planned
+    - id: math-linear-equations
+      number: '12.2'
+      title: Linear equations
+      sources: IA 3.1–3.2 · PA 5.2–5.3
+      status: planned
+    - id: math-rearranging-formulas
+      number: '12.3'
+      title: Rearranging formulas
+      sources: IA 4.5
+      status: planned
+    - id: math-modelling-with-linear-equations
+      number: '12.4'
+      title: Modelling with linear equations
+      sources: IA 3.3 · PA 5.4
+      status: planned
+  - number: 13
+    title: Sets
+    opening: collect numbers and other objects into sets and describe them precisely.
+    sources: CH 1 · CA 1.1–1.2
+    sections:
+    - id: math-sets
+      number: '13.1'
+      title: Sets and elements
+      sources: CH 1.1 · CA 1.1
+      status: planned
+    - id: math-set-builder-notation
+      number: '13.2'
+      title: Set-builder notation
+      sources: CH 1.1 · CA 1.1
+      status: planned
+    - id: math-subsets
+      number: '13.3'
+      title: Subsets and equal sets
+      sources: CH 1.2
+      status: planned
+    - id: math-intervals
+      number: '13.4'
+      title: Intervals
+      sources: CA 1.2 · SW Appendix A
+      status: planned
+    - id: math-union-intersection-and-difference
+      number: '13.5'
+      title: Union, intersection and difference
+      sources: CH 1.3
+      status: planned
+    - id: math-ordered-pairs-and-cartesian-products
+      number: '13.6'
+      title: Ordered pairs and Cartesian products
+      sources: CH 1.6
+      status: planned
+  - number: 14
+    title: Inequalities and absolute value
+    opening: solve inequalities and absolute-value equations, and describe their solutions as sets.
+    sources: IA 9, 15 · IM 12, 16
+    sections:
+    - id: math-algebraic-inequalities
+      number: '14.1'
+      title: Properties of inequalities
+      sources: IA 9.1–9.2 · IM 12.1
+      status: planned
+    - id: math-linear-inequalities
+      number: '14.2'
+      title: Linear inequalities
+      sources: IA 9.3 · PA 5.5
+      status: planned
+    - id: math-compound-inequalities
+      number: '14.3'
+      title: Compound inequalities
+      sources: IA 9.3
+      status: planned
+    - id: math-equations-with-absolute-values
+      number: '14.4'
+      title: Equations with absolute values
+      sources: IM 16.2 · IA 20.2
+      status: planned
+    - id: math-inequalities-with-absolute-values
+      number: '14.5'
+      title: Inequalities with absolute values
+      sources: IM 16.2 · SW Appendix A
+      status: planned
+    - id: math-the-am-gm-and-cauchy-schwarz-inequalities
+      number: '14.6'
+      title: The AM–GM inequality
+      sources: IA 15.3 · IM 12.2–12.3
+      status: planned
+  - number: 15
+    title: Lines in the plane
+    opening: graph equations in two variables and describe lines by their slopes and equations.
+    sources: IA 8–9 · GE 17 · SW Appendix B
+    sections:
+    - id: math-the-cartesian-plane
+      number: '15.1'
+      title: The Cartesian plane
+      sources: IA 8.1 · SW Appendix B
+      status: planned
+    - id: math-distance-and-midpoint
+      number: '15.2'
+      title: Distance and midpoint
+      sources: GE 17.3 · SW Appendix B
+      status: planned
+    - id: math-slope
+      number: '15.3'
+      title: Slope
+      sources: IA 8.2–8.3
+      status: planned
+    - id: math-equations-of-a-line
+      number: '15.4'
+      title: Equations of a line
+      sources: IA 8.4–8.5
+      status: planned
+    - id: math-parallel-and-perpendicular-lines
+      number: '15.5'
+      title: Parallel and perpendicular lines
+      sources: IA 8.6 · GE 17.1
+      status: planned
+    - id: math-regions-defined-by-inequalities
+      number: '15.6'
+      title: Regions defined by inequalities
+      sources: IA 9.4
+      status: planned
+  - number: 16
+    title: Systems of linear equations
+    opening: solve several linear equations in several unknowns at once.
+    sources: IA 5 · IM 1
+    sections:
+    - id: math-systems-of-linear-equations
+      number: '16.1'
+      title: Systems of linear equations
+      sources: IA 5.1 · IM 1.1
+      status: planned
+    - id: math-substitution
+      number: '16.2'
+      title: Substitution
+      sources: IA 5.2 · IM 1.2
+      status: planned
+    - id: math-elimination
+      number: '16.3'
+      title: Elimination
+      sources: IA 5.3 · IM 1.3
+      status: planned
+    - id: math-inconsistent-and-dependent-systems
+      number: '16.4'
+      title: Inconsistent and dependent systems
+      sources: IA 5.1, 5.5
+      status: planned
+    - id: math-systems-in-three-unknowns
+      number: '16.5'
+      title: Systems in three unknowns
+      sources: IA 5.6 · IM 1.4
+      status: planned
+  - number: 17
+    title: Quadratic equations
+    opening: factor, solve and graph quadratic equations and inequalities.
+    sources: IA 10, 13–15 · IM 4–5
+    sections:
+    - id: math-factoring-polynomials
+      number: '17.1'
+      title: Factoring quadratics
+      sources: IA 10.2–10.3 · IM 4.1
+      status: planned
+    - id: math-solving-quadratic-equations-by-factoring
+      number: '17.2'
+      title: Solving quadratic equations by factoring
+      sources: IA 10.1–10.3
+      status: planned
+    - id: math-completing-the-square
+      number: '17.3'
+      title: Completing the square
+      sources: IA 13.1–13.2 · IM 4.3
+      status: planned
+    - id: math-the-quadratic-formula
+      number: '17.4'
+      title: The quadratic formula
+      sources: IA 13.3
+      status: planned
+    - id: math-the-discriminant
+      number: '17.5'
+      title: The discriminant
+      sources: IM 4.4
+      status: planned
+    - id: math-parabolas
+      number: '17.6'
+      title: Parabolas
+      sources: IA 14.1 · IM 5.1–5.3
+      status: planned
+    - id: math-quadratic-inequalities
+      number: '17.7'
+      title: Quadratic inequalities
+      sources: IA 15.1 · IM 4.5
+      status: planned
+- number: III
+  title: Proof
+  purpose: state mathematical claims precisely, prove them, and prove the basic facts about divisibility and congruence.
+  chapters:
+  - number: 18
+    title: Logic
+    opening: write mathematical statements precisely and decide when two statements say the same thing.
+    sources: CH 2 · HH 0.2
+    sections:
+    - id: math-statements-connectives-and-quantifiers
+      number: '18.1'
+      title: Statements
+      sources: CH 2.1
+      status: planned
+    - id: math-negation-conjunction-and-disjunction
+      number: '18.2'
+      title: Negation, conjunction and disjunction
+      sources: CH 2.2–2.3
+      status: planned
+    - id: math-conditional-statements
+      number: '18.3'
+      title: Conditional statements
+      sources: CH 2.4–2.5
+      status: planned
+    - id: math-biconditionals-and-logical-equivalence
+      number: '18.4'
+      title: Biconditionals and logical equivalence
+      sources: CH 2.6–2.9
+      status: planned
+    - id: math-quantifiers
+      number: '18.5'
+      title: Quantifiers
+      sources: CH 2.10
+      status: planned
+    - id: math-negating-quantified-statements
+      number: '18.6'
+      title: Negating quantified statements
+      sources: CH 2.10, 8.2 · HH 0.2
+      status: planned
+  - number: 19
+    title: Proof
+    opening: prove statements directly, by contradiction and by induction.
+    sources: CH 3–6, 8
+    sections:
+    - id: math-direct-proof-and-proof-by-contrapositive
+      number: '19.1'
+      title: Direct proof
+      sources: CH 3.1–3.2, 4.1
+      status: planned
+    - id: math-proof-by-contrapositive
+      number: '19.2'
+      title: Proof by contrapositive
+      sources: CH 3.3
+      status: planned
+    - id: math-proof-by-cases
+      number: '19.3'
+      title: Proof by cases
+      sources: CH 3.4
+      status: planned
+    - id: math-proof-by-contradiction-and-existence-proofs
+      number: '19.4'
+      title: Proof by contradiction
+      sources: CH 5.2
+      status: planned
+    - id: math-existence-and-uniqueness-proofs
+      number: '19.5'
+      title: Existence and uniqueness proofs
+      sources: CH 5.4–5.5
+      status: planned
+    - id: math-counterexamples
+      number: '19.6'
+      title: Counterexamples
+      sources: CH 5.1, 8.1–8.3
+      status: planned
+    - id: math-proofs-about-sets
+      number: '19.7'
+      title: Proofs about sets
+      sources: CH 4.4–4.6
+      status: planned
+    - id: math-mathematical-induction
+      number: '19.8'
+      title: Mathematical induction
+      sources: CH 6.1–6.2 · IM 11.3
+      status: planned
+    - id: math-strong-induction
+      number: '19.9'
+      title: Strong induction
+      sources: CH 6.3–6.4
+      status: planned
+  - number: 20
+    title: Divisibility
+    opening: prove the basic facts about divisibility, greatest common divisors and prime factorisation.
+    sources: CH 4.1, 12 · NT 3–4
+    sections:
+    - id: math-properties-of-divisibility
+      number: '20.1'
+      title: Properties of divisibility
+      sources: CH 4.1, 12.1 · NT 1.4
+      status: planned
+    - id: math-the-division-algorithm
+      number: '20.2'
+      title: The division algorithm
+      sources: CH 12.2
+      status: planned
+    - id: math-the-euclidean-algorithm
+      number: '20.3'
+      title: The Euclidean algorithm
+      sources: CH 12.3–12.4 · NT 3.7
+      status: planned
+    - id: math-bezouts-identity
+      number: '20.4'
+      title: Bézout's identity
+      sources: CH 12.3, 12.5
+      status: planned
+    - id: math-unique-prime-factorisation
+      number: '20.5'
+      title: Unique prime factorisation
+      sources: CH 12.6 · NT 4.3–4.4
+      status: planned
+  - number: 21
+    title: Congruences
+    opening: compute with remainders, and treat the integers modulo n as a number system of their own.
+    sources: CH 4.2, 9 · NT 12, 14
+    sections:
+    - id: math-modular-arithmetic
+      number: '21.1'
+      title: Congruence modulo n
+      sources: CH 4.2, 9.5 · NT 12.2–12.3
+      status: planned
+    - id: math-arithmetic-modulo-n
+      number: '21.2'
+      title: Arithmetic modulo n
+      sources: NT 12.4–12.5
+      status: planned
+    - id: math-inverses-modulo-n
+      number: '21.3'
+      title: Inverses modulo n
+      sources: NT 14.2–14.3
+      status: planned
+    - id: math-equivalence-relations
+      number: '21.4'
+      title: Equivalence relations
+      sources: CH 9.1–9.3
+      status: planned
+    - id: math-equivalence-classes
+      number: '21.5'
+      title: Equivalence classes
+      sources: CH 9.4, 1.5
+      status: planned
+    - id: math-the-integers-modulo-n
+      number: '21.6'
+      title: The integers modulo n
+      sources: CH 9.6
+      status: planned
+- number: IV
+  title: Functions and number systems
+  purpose: describe how one quantity depends on another, study the polynomial, exponential and rational families, and extend the numbers to the complex numbers and to fields.
+  chapters:
+  - number: 22
+    title: Functions
+    opening: describe one quantity as depending on another, and combine and invert such dependencies.
+    sources: CH 10 · IA 16–17 · IM 2, 15–16 · PC 1
+    sections:
+    - id: math-functions-domain-and-range
+      number: '22.1'
+      title: Functions, domain and range
+      sources: CH 10.1 · IA 16.1 · IM 2.1 · PC 1.1
+      status: planned
+    - id: math-graphs-of-functions
+      number: '22.2'
+      title: Graphs of functions
+      sources: IA 17.1 · IM 2.2 · PC 1.2
+      status: planned
+    - id: math-piecewise-defined-functions
+      number: '22.3'
+      title: Piecewise-defined functions
+      sources: IM 16.1, 16.3–16.4
+      status: planned
+    - id: math-even-and-odd-functions
+      number: '22.4'
+      title: Even and odd functions
+      sources: IM 15.3
+      status: planned
+    - id: math-increasing-and-decreasing-functions
+      number: '22.5'
+      title: Increasing and decreasing functions
+      sources: IM 15.4
+      status: planned
+    - id: math-transformations-of-graphs
+      number: '22.6'
+      title: Transformations of graphs
+      sources: IA 17.2 · IM 2.2 · PC 1.2
+      status: planned
+    - id: math-composition-of-functions
+      number: '22.7'
+      title: Composition of functions
+      sources: CH 10.4 · IA 16.2–16.3 · IM 2.3 · PC 1.3
+      status: planned
+    - id: math-one-to-one-and-onto-functions
+      number: '22.8'
+      title: One-to-one functions
+      sources: CH 10.2
+      status: planned
+    - id: math-onto-functions
+      number: '22.9'
+      title: Onto functions
+      sources: CH 10.2
+      status: planned
+    - id: math-inverse-functions
+      number: '22.10'
+      title: Inverse functions
+      sources: CH 10.3, 10.5 · IA 16.4, 17.3 · IM 2.4 · PC 1.4
+      status: planned
+  - number: 23
+    title: Exponential and logarithmic functions
+    opening: extend exponents to every real number, and model growth and decay.
+    sources: IM 13–14 · IA 19 · SW 1.4–1.5
+    sections:
+    - id: math-rational-exponents-and-radicals
+      number: '23.1'
+      title: Rational exponents
+      sources: IM 14.1–14.2
+      status: planned
+    - id: math-exponential-functions
+      number: '23.2'
+      title: Exponential functions
+      sources: IM 13.1 · SW 1.4
+      status: planned
+    - id: math-exponential-growth-and-decay
+      number: '23.3'
+      title: Exponential growth and decay
+      sources: IA 19.2–19.3 · IM 13.6
+      status: planned
+    - id: math-logarithms
+      number: '23.4'
+      title: Logarithms
+      sources: IM 13.2, 13.5 · SW 1.5
+      status: planned
+    - id: math-laws-of-logarithms
+      number: '23.5'
+      title: Laws of logarithms
+      sources: IM 13.3–13.4
+      status: planned
+    - id: math-the-number-e-and-natural-logarithms
+      number: '23.6'
+      title: The number e and natural logarithms
+      sources: IM 13.6 · SW 1.4–1.5
+      status: planned
+  - number: 24
+    title: Polynomials and rational functions
+    opening: divide, factor and find the roots of polynomials, and analyse quotients of polynomials.
+    sources: IM 6–9, 15 · IA 18, 20.4
+    sections:
+    - id: math-polynomials
+      number: '24.1'
+      title: Polynomials
+      sources: IM 6.1 · IA 18.1–18.2
+      status: planned
+    - id: math-polynomial-division
+      number: '24.2'
+      title: Polynomial division
+      sources: IM 6.2–6.3
+      status: planned
+    - id: math-the-remainder-theorem
+      number: '24.3'
+      title: The remainder theorem
+      sources: IM 6.4
+      status: planned
+    - id: math-roots-and-factors
+      number: '24.4'
+      title: The factor theorem
+      sources: IM 7.1
+      status: planned
+    - id: math-the-rational-root-theorem
+      number: '24.5'
+      title: The rational root theorem
+      sources: IM 7.2–7.4
+      status: planned
+    - id: math-vietas-formulas
+      number: '24.6'
+      title: Vieta's formulas
+      sources: IM 8.3–8.4 · IA 10.4
+      status: planned
+    - id: math-polynomials-in-several-variables
+      number: '24.7'
+      title: Polynomials in several variables
+      sources: IM 9.1–9.3
+      status: planned
+    - id: math-rational-functions-and-asymptotes
+      number: '24.8'
+      title: Rational functions
+      sources: IM 15.1 · IA 20.4
+      status: planned
+    - id: math-graphs-of-rational-functions
+      number: '24.9'
+      title: Graphs of rational functions
+      sources: IM 15.1–15.2
+      status: planned
+  - number: 25
+    title: Sequences and series
+    opening: describe sequences by rules, sum them, and expand powers of a sum.
+    sources: IM 10–11, 17 · IA 21 · CP 12, 14 · CH 13
+    sections:
+    - id: math-sequences
+      number: '25.1'
+      title: Sequences
+      sources: IM 10.5, 17.1
+      status: planned
+    - id: math-arithmetic-sequences
+      number: '25.2'
+      title: Arithmetic sequences
+      sources: IM 10.1 · IA 21.1
+      status: planned
+    - id: math-arithmetic-series
+      number: '25.3'
+      title: Arithmetic series
+      sources: IM 10.2 · IA 21.2
+      status: planned
+    - id: math-geometric-sequences-and-series
+      number: '25.4'
+      title: Geometric sequences
+      sources: IM 10.3 · IA 21.3
+      status: planned
+    - id: math-geometric-series
+      number: '25.5'
+      title: Geometric series
+      sources: IM 10.4 · IA 21.4
+      status: planned
+    - id: math-telescoping-sums-and-sums-of-powers
+      number: '25.6'
+      title: Telescoping sums
+      sources: IM 17.2 · IA 21.5
+      status: planned
+    - id: math-sums-of-powers
+      number: '25.7'
+      title: Sums of powers
+      sources: IM 17.3
+      status: planned
+    - id: math-pascals-triangle
+      number: '25.8'
+      title: Pascal's triangle
+      sources: CP 12.2–12.4 · CH 13.5
+      status: planned
+    - id: math-the-binomial-theorem
+      number: '25.9'
+      title: The binomial theorem
+      sources: IM 11.4 · CP 14.3 · CH 13.6
+      status: planned
+  - number: 26
+    title: Complex numbers
+    opening: extend the numbers so that every polynomial has a root.
+    sources: IA 12 · IM 3, 7–8 · PC 6
+    sections:
+    - id: math-the-imaginary-unit
+      number: '26.1'
+      title: The imaginary unit
+      sources: IA 12.2 · IM 3.1
+      status: planned
+    - id: math-complex-arithmetic
+      number: '26.2'
+      title: Complex arithmetic
+      sources: IA 12.3 · IM 3.1 · PC 6.1
+      status: planned
+    - id: math-the-complex-conjugate
+      number: '26.3'
+      title: The complex conjugate
+      sources: IM 3.3 · PC 6.1, 6.3
+      status: planned
+    - id: math-the-complex-plane
+      number: '26.4'
+      title: The complex plane
+      sources: IM 3.2, 3.4 · PC 6.2
+      status: planned
+    - id: math-the-fundamental-theorem-of-algebra-and-nonreal-roots
+      number: '26.5'
+      title: The fundamental theorem of algebra
+      sources: IM 7.5–7.6
+      status: planned
+    - id: math-nonreal-roots-of-real-polynomials
+      number: '26.6'
+      title: Nonreal roots of real polynomials
+      sources: IM 8.2 · PC 6.4
+      status: planned
+  - number: 27
+    title: Number systems and fields
+    opening: describe the number systems by their laws, and meet number systems whose elements are not numbers.
+    sources: CH 16, 18 · AX 1A · RO 0 · NT 14
+    sections:
+    - id: math-the-number-systems
+      number: '27.1'
+      title: The number systems
+      sources: IA 12.1 · CH 18.1
+      status: planned
+    - id: math-fields
+      number: '27.2'
+      title: Fields
+      sources: AX 1A · CH 16.5 · RO 0
+      status: planned
+    - id: math-consequences-of-the-field-laws
+      number: '27.3'
+      title: Consequences of the field laws
+      sources: CH 16.2, 16.5
+      status: planned
+    - id: math-the-field-with-two-elements
+      number: '27.4'
+      title: The field with two elements
+      sources: CH 16.5 · ours
+      status: planned
+    - id: math-the-integers-modulo-a-prime
+      number: '27.5'
+      title: The integers modulo a prime
+      sources: CH 16.5 · NT 14.2
+      status: planned
+    - id: math-polynomials-over-a-field
+      number: '27.6'
+      title: Polynomials over a field
+      sources: AX 4 · RO 0
+      status: planned
+    - id: math-fields-of-rational-functions
+      number: '27.7'
+      title: Fields of rational functions
+      sources: RO 0 · ours
+      status: planned
+    - id: math-ordered-fields
+      number: '27.8'
+      title: Ordered fields
+      sources: CH 18.1
+      status: planned
+    - id: math-the-completeness-of-the-real-numbers
+      number: '27.9'
+      title: The completeness of the real numbers
+      sources: CH 18.2 · SW 11.1
+      status: planned
+- number: V
+  title: Trigonometry and curves
+  purpose: describe angles, rotations and oscillations, describe curves in the plane, and multiply complex numbers as rotations.
+  chapters:
+  - number: 28
+    title: Trigonometric functions
+    opening: measure angles by arc length, and define the sine, cosine and tangent of every angle.
+    sources: PC 2, 4.1 · GE 18.1
+    sections:
+    - id: math-radian-measure
+      number: '28.1'
+      title: Radian measure
+      sources: PC 2.2
+      status: planned
+    - id: math-the-trigonometric-functions
+      number: '28.2'
+      title: The trigonometric functions
+      sources: PC 2.1
+      status: planned
+    - id: math-right-triangles-and-the-laws-of-sines-and-cosines
+      number: '28.3'
+      title: Right-triangle trigonometry
+      sources: PC 4.1 · GE 18.1
+      status: planned
+    - id: math-graphs-of-the-trigonometric-functions
+      number: '28.4'
+      title: Graphs of the trigonometric functions
+      sources: PC 2.3
+      status: planned
+    - id: math-inverse-trigonometric-functions
+      number: '28.5'
+      title: Inverse trigonometric functions
+      sources: PC 2.5
+      status: planned
+  - number: 29
+    title: Trigonometric identities
+    opening: prove and use the identities that relate the trigonometric functions.
+    sources: PC 2.4, 3
+    sections:
+    - id: math-basic-trigonometric-identities
+      number: '29.1'
+      title: Basic trigonometric identities
+      sources: PC 3.1, 3.5
+      status: planned
+    - id: math-angle-sum-and-double-angle-formulas
+      number: '29.2'
+      title: Angle-sum formulas
+      sources: PC 3.2
+      status: planned
+    - id: math-double-angle-and-half-angle-formulas
+      number: '29.3'
+      title: Double-angle and half-angle formulas
+      sources: PC 3.3
+      status: planned
+    - id: math-product-to-sum-formulas
+      number: '29.4'
+      title: Product-to-sum formulas
+      sources: PC 3.4
+      status: planned
+    - id: math-sinusoidal-functions
+      number: '29.5'
+      title: Sinusoidal functions
+      sources: PC 2.4 · ours
+      status: planned
+  - number: 30
+    title: Triangles
+    opening: find the sides, angles and area of a triangle that has no right angle.
+    sources: PC 4.2–4.4 · GE 18.2–18.3
+    sections:
+    - id: math-the-law-of-cosines
+      number: '30.1'
+      title: The law of cosines
+      sources: PC 4.2 · GE 18.3
+      status: planned
+    - id: math-the-law-of-sines
+      number: '30.2'
+      title: The law of sines
+      sources: PC 4.3 · GE 18.3
+      status: planned
+    - id: math-the-area-of-a-triangle
+      number: '30.3'
+      title: The area of a triangle
+      sources: PC 4.4 · GE 6.5
+      status: planned
+  - number: 31
+    title: Curves in the plane
+    opening: describe circles, ellipses and hyperbolas by equations, and curves by parameters and by polar coordinates.
+    sources: IM 5.4–5.6 · PC 5 · SW 10 · CA 8
+    sections:
+    - id: math-equations-of-circles
+      number: '31.1'
+      title: Equations of circles
+      sources: IM 5.4 · IA 14.2 · GE 17.2
+      status: planned
+    - id: math-conic-sections
+      number: '31.2'
+      title: Ellipses
+      sources: IM 5.5 · SW 10.5
+      status: planned
+    - id: math-hyperbolas
+      number: '31.3'
+      title: Hyperbolas
+      sources: IM 5.6 · SW 10.5
+      status: planned
+    - id: math-parametric-curves
+      number: '31.4'
+      title: Parametric curves
+      sources: PC 5.1 · SW 10.1 · CA 8.1
+      status: planned
+    - id: math-polar-coordinates-and-polar-curves
+      number: '31.5'
+      title: Polar coordinates
+      sources: PC 5.2 · SW 10.3 · CA 8.2
+      status: planned
+    - id: math-polar-curves
+      number: '31.6'
+      title: Polar curves
+      sources: SW 10.3 · CA 8.2
+      status: planned
+  - number: 32
+    title: Complex numbers in polar form
+    opening: treat complex multiplication as rotation and scaling, and find the roots of complex numbers.
+    sources: PC 7–8
+    sections:
+    - id: math-polar-form
+      number: '32.1'
+      title: Polar form
+      sources: PC 7.1
+      status: planned
+    - id: math-multiplication-and-division-in-polar-form
+      number: '32.2'
+      title: Multiplication and division in polar form
+      sources: PC 7.1, 8.1
+      status: planned
+    - id: math-de-moivres-theorem-and-roots-of-unity
+      number: '32.3'
+      title: De Moivre's theorem
+      sources: PC 7.1 · CH 18.6
+      status: planned
+    - id: math-roots-of-unity
+      number: '32.4'
+      title: Roots of unity
+      sources: PC 7.3–7.4
+      status: planned
+- number: VI
+  title: Calculus of one variable
+  purpose: measure rates of change, find maxima and minima, compute accumulated quantities and approximate functions.
+  chapters:
+  - number: 33
+    title: Limits and continuity
+    opening: make precise what it means for a function to approach a value, including as the input grows without bound.
+    sources: CA 2, 6 · SW 2 · CH 14
+    sections:
+    - id: math-average-and-instantaneous-rates-of-change
+      number: '33.1'
+      title: Average and instantaneous rates of change
+      sources: CA 3.1 · SW 2.1
+      status: planned
+    - id: math-limits
+      number: '33.2'
+      title: Limits
+      sources: CA 2.1 · SW 2.2
+      status: planned
+    - id: math-the-precise-definition-of-a-limit
+      number: '33.3'
+      title: The precise definition of a limit
+      sources: SW 2.4 · CH 14.3
+      status: planned
+    - id: math-limit-laws
+      number: '33.4'
+      title: Limit laws
+      sources: SW 2.3 · CH 14.4
+      status: planned
+    - id: math-the-squeeze-theorem
+      number: '33.5'
+      title: The squeeze theorem
+      sources: SW 2.3
+      status: planned
+    - id: math-continuity
+      number: '33.6'
+      title: Continuity
+      sources: CA 2.2 · SW 2.5 · CH 14.5
+      status: planned
+    - id: math-the-intermediate-value-theorem
+      number: '33.7'
+      title: The intermediate value theorem
+      sources: SW 2.5 · CA 2.A
+      status: planned
+    - id: math-limits-at-infinity
+      number: '33.8'
+      title: Limits at infinity
+      sources: CA 6.1–6.2 · SW 2.6
+      status: planned
+  - number: 34
+    title: Differentiation
+    opening: compute the derivative of every elementary function.
+    sources: CA 3 · SW 2.7–3.6
+    sections:
+    - id: math-the-derivative
+      number: '34.1'
+      title: The derivative
+      sources: CA 3.2 · SW 2.7
+      status: planned
+    - id: math-the-derivative-as-a-function
+      number: '34.2'
+      title: The derivative as a function
+      sources: SW 2.8 · CH 14.6
+      status: planned
+    - id: math-rules-of-differentiation
+      number: '34.3'
+      title: The power, sum and constant multiple rules
+      sources: CA 3.3 · SW 3.1
+      status: planned
+    - id: math-the-product-and-quotient-rules
+      number: '34.4'
+      title: The product and quotient rules
+      sources: CA 3.3 · SW 3.2
+      status: planned
+    - id: math-the-chain-rule
+      number: '34.5'
+      title: The chain rule
+      sources: CA 3.4, 3.A · SW 3.4
+      status: planned
+    - id: math-derivatives-of-exponentials-and-logarithms
+      number: '34.6'
+      title: Derivatives of exponentials and logarithms
+      sources: CA 3.3 · SW 3.1, 3.6
+      status: planned
+    - id: math-derivatives-of-trigonometric-functions
+      number: '34.7'
+      title: Derivatives of trigonometric functions
+      sources: CA 3.3 · SW 3.3
+      status: planned
+    - id: math-derivatives-of-inverse-functions
+      number: '34.8'
+      title: Derivatives of inverse functions
+      sources: SW 3.6 · CA 3.3
+      status: planned
+    - id: math-implicit-differentiation
+      number: '34.9'
+      title: Implicit differentiation
+      sources: CA 3.6 · SW 3.5
+      status: planned
+    - id: math-related-rates
+      number: '34.10'
+      title: Related rates
+      sources: CA 4.6 · SW 3.9
+      status: planned
+  - number: 35
+    title: Applications of the derivative
+    opening: locate maxima and minima, approximate functions near a point, and evaluate indeterminate limits.
+    sources: CA 3.5, 4, 6 · SW 3.10, 4
+    sections:
+    - id: math-extrema
+      number: '35.1'
+      title: Maximum and minimum values
+      sources: CA 4.2 · SW 4.1
+      status: planned
+    - id: math-the-mean-value-theorem
+      number: '35.2'
+      title: The mean value theorem
+      sources: CA 3.5, 3.B · SW 4.2
+      status: planned
+    - id: math-the-first-derivative-test
+      number: '35.3'
+      title: The first derivative test
+      sources: CA 4.1 · SW 4.3
+      status: planned
+    - id: math-concavity-and-the-second-derivative-test
+      number: '35.4'
+      title: Concavity and the second derivative test
+      sources: CA 4.1 · SW 4.3
+      status: planned
+    - id: math-optimisation
+      number: '35.5'
+      title: Optimisation
+      sources: CA 4.2 · SW 4.7
+      status: planned
+    - id: math-linear-approximation
+      number: '35.6'
+      title: Linear approximation
+      sources: CA 4.4 · SW 3.10
+      status: planned
+    - id: math-newtons-method
+      number: '35.7'
+      title: Newton's method
+      sources: CA 4.5 · SW 4.8
+      status: planned
+    - id: math-indeterminate-forms-and-lhopitals-rule
+      number: '35.8'
+      title: Indeterminate forms and l'Hôpital's rule
+      sources: CA 6.3–6.4, 6.A · SW 4.4
+      status: planned
+    - id: math-antiderivatives
+      number: '35.9'
+      title: Antiderivatives
+      sources: CA 5.3.1–5.3.2 · SW 4.9
+      status: planned
+  - number: 36
+    title: Integration
+    opening: define the definite integral, relate it to antiderivatives, and compute integrals.
+    sources: CA 5–6 · SW 5, 7
+    sections:
+    - id: math-the-definite-integral
+      number: '36.1'
+      title: The definite integral
+      sources: CA 5.1 · SW 5.1–5.2
+      status: planned
+    - id: math-properties-of-the-definite-integral
+      number: '36.2'
+      title: Properties of the definite integral
+      sources: SW 5.2
+      status: planned
+    - id: math-the-fundamental-theorem-of-calculus
+      number: '36.3'
+      title: The fundamental theorem of calculus
+      sources: CA 5.2 · SW 5.3–5.4
+      status: planned
+    - id: math-integration-by-substitution
+      number: '36.4'
+      title: Integration by substitution
+      sources: CA 5.3.5 · SW 5.5
+      status: planned
+    - id: math-integration-by-parts
+      number: '36.5'
+      title: Integration by parts
+      sources: CA 5.3.4 · SW 7.1
+      status: planned
+    - id: math-integration-by-partial-fractions
+      number: '36.6'
+      title: Integration by partial fractions
+      sources: CA 5.3.6 · SW 7.4
+      status: planned
+    - id: math-improper-integrals
+      number: '36.7'
+      title: Improper integrals
+      sources: CA 6.5 · SW 7.8
+      status: planned
+  - number: 37
+    title: Applications of the integral
+    opening: compute areas, volumes, lengths and average values, and solve differential equations by separating variables.
+    sources: CA 5.4, 9 · SW 6, 8.1, 9.3
+    sections:
+    - id: math-applications-of-the-integral
+      number: '37.1'
+      title: Area between curves
+      sources: CA 5.4.1 · SW 6.1
+      status: planned
+    - id: math-volumes-of-solids
+      number: '37.2'
+      title: Volumes of solids
+      sources: CA 5.4.2 · SW 6.2–6.3
+      status: planned
+    - id: math-arc-length
+      number: '37.3'
+      title: Arc length
+      sources: CA 5.4.3 · SW 8.1
+      status: planned
+    - id: math-average-value-of-a-function
+      number: '37.4'
+      title: Average value of a function
+      sources: CA 5.4.4 · SW 6.5
+      status: planned
+    - id: math-separable-differential-equations
+      number: '37.5'
+      title: Separable differential equations
+      sources: CA 9.1 · SW 9.3
+      status: planned
+  - number: 38
+    title: Infinite series
+    opening: decide when an infinite sum has a value.
+    sources: CA 7.1–7.4 · SW 11.1–11.6 · CH 14.1–14.2
+    sections:
+    - id: math-limits-of-sequences
+      number: '38.1'
+      title: Limits of sequences
+      sources: CA 7.1 · SW 11.1 · CH 14.1
+      status: planned
+    - id: math-infinite-series
+      number: '38.2'
+      title: Infinite series
+      sources: CA 7.2 · SW 11.2 · CH 14.2
+      status: planned
+    - id: math-convergence-tests
+      number: '38.3'
+      title: The integral and comparison tests
+      sources: CA 7.3 · SW 11.3–11.4
+      status: planned
+    - id: math-alternating-series
+      number: '38.4'
+      title: Alternating series
+      sources: CA 7.4 · SW 11.5
+      status: planned
+    - id: math-absolute-convergence-and-the-ratio-test
+      number: '38.5'
+      title: Absolute convergence and the ratio test
+      sources: SW 11.5–11.6
+      status: planned
+  - number: 39
+    title: Power series and Taylor series
+    opening: represent functions as power series and bound the error of polynomial approximations.
+    sources: CA 7.5–7.6 · SW 11.8–11.11 · PC 7.2
+    sections:
+    - id: math-power-series
+      number: '39.1'
+      title: Power series
+      sources: CA 7.6 · SW 11.8
+      status: planned
+    - id: math-differentiating-and-integrating-power-series
+      number: '39.2'
+      title: Differentiating and integrating power series
+      sources: SW 11.9
+      status: planned
+    - id: math-taylor-series
+      number: '39.3'
+      title: Taylor series
+      sources: CA 7.6 · SW 11.10
+      status: planned
+    - id: math-taylors-theorem-and-error-bounds
+      number: '39.4'
+      title: Taylor's theorem and error bounds
+      sources: CA 7.5 · SW 11.11
+      status: planned
+    - id: math-eulers-formula
+      number: '39.5'
+      title: Euler's formula
+      sources: PC 7.2 · CA 1.A · CH 18.6
+      status: planned
+- number: VII
+  title: Vectors and vector spaces
+  purpose: represent quantities with magnitude and direction as vectors, describe them by components relative to a basis, define vector spaces over a field, and measure vectors with norms.
+  chapters:
+  - number: 40
+    title: Vectors
+    opening: add and scale arrows in the plane and in space, and combine them linearly.
+    sources: SW 12.1–12.2 · PC 5.3, 9.1
+    sections:
+    - id: math-coordinates-in-space
+      number: '40.1'
+      title: Coordinates in space
+      sources: SW 12.1 · PC 5.3
+      status: planned
+    - id: math-vectors
+      number: '40.2'
+      title: Vectors
+      sources: SW 12.2 · PC 9.1
+      status: planned
+    - id: math-vector-addition
+      number: '40.3'
+      title: Vector addition
+      sources: SW 12.2 · PC 9.1
+      status: planned
+    - id: math-scalar-multiples-and-subtraction
+      number: '40.4'
+      title: Scalar multiples and subtraction
+      sources: SW 12.2 · PC 9.1
+      status: planned
+    - id: math-the-laws-of-vector-arithmetic
+      number: '40.5'
+      title: The laws of vector arithmetic
+      sources: SW 12.2 · AX 1B
+      status: planned
+    - id: math-linear-combinations
+      number: '40.6'
+      title: Linear combinations
+      sources: LA 1.3 · PC 9.3
+      status: planned
+  - number: 41
+    title: Bases and components
+    opening: describe vectors by components relative to a basis, and change from one basis to another.
+    sources: SW 12.2 · PC 9.1, 11.1 · LA 4.3–4.6
+    sections:
+    - id: math-bases-and-components
+      number: '41.1'
+      title: Bases and components
+      sources: LA 4.3–4.4 · AX 2B
+      status: planned
+    - id: math-the-standard-basis
+      number: '41.2'
+      title: The standard basis
+      sources: SW 12.2 · PC 11.1
+      status: planned
+    - id: math-vector-arithmetic
+      number: '41.3'
+      title: Vector arithmetic in components
+      sources: PC 9.1, 11.1 · SW 12.2
+      status: planned
+    - id: math-change-of-basis
+      number: '41.4'
+      title: Change of basis
+      sources: LA 4.4, 4.6
+      status: planned
+  - number: 42
+    title: Vector spaces
+    opening: define vector spaces over a field by their operations and laws, and recognise lists, functions and polynomials as vectors.
+    sources: AX 1A–1B · LA 4.1 · RO 1 · DE 2.4
+    sections:
+    - id: math-vector-spaces-over-a-field
+      number: '42.1'
+      title: Vector spaces
+      sources: AX 1B · LA 4.1 · RO 1
+      status: planned
+    - id: math-vectors-addition-and-scalar-multiplication
+      number: '42.2'
+      title: The spaces Fⁿ
+      sources: AX 1A · LA 1.3 · DE 2.4
+      status: planned
+    - id: math-function-spaces
+      number: '42.3'
+      title: Function spaces
+      sources: AX 1B · LA 4.1
+      status: planned
+    - id: math-polynomial-spaces
+      number: '42.4'
+      title: Polynomial spaces
+      sources: AX 1B · LA 4.1
+      status: planned
+    - id: math-changing-the-field-of-scalars
+      number: '42.5'
+      title: Changing the field of scalars
+      sources: AX 1B · RO 1
+      status: planned
+    - id: math-positive-numbers-as-a-vector-space
+      number: '42.6'
+      title: Positive numbers as a vector space
+      sources: ours
+      status: planned
+    - id: math-consequences-of-the-vector-space-laws
+      number: '42.7'
+      title: Consequences of the vector space laws
+      sources: AX 1B
+      status: planned
+  - number: 43
+    title: Magnitude and direction
+    opening: measure the magnitude of a vector, define norms, and describe a direction by a unit vector or an angle.
+    sources: SW 12.2 · PC 9.1 · DE 3.1 · GV 2.2 · BV A.1
+    sections:
+    - id: math-magnitude-and-direction
+      number: '43.1'
+      title: Magnitude
+      sources: SW 12.2 · PC 9.1
+      status: planned
+    - id: math-properties-of-magnitude
+      number: '43.2'
+      title: Properties of magnitude
+      sources: SW 12.2 · GE 10.3
+      status: planned
+    - id: math-norms
+      number: '43.3'
+      title: Norms
+      sources: DE 3.1 · GV 2.2 · BV A.1 · AX 6A
+      status: planned
+    - id: math-unit-vectors
+      number: '43.4'
+      title: Unit vectors
+      sources: SW 12.2 · PC 9.1
+      status: planned
+    - id: math-direction-angles
+      number: '43.5'
+      title: Direction angles in the plane
+      sources: PC 9.1 · SW 12.2
+      status: planned
+  - number: 44
+    title: Subspaces
+    opening: find vector spaces inside other vector spaces, and combine them by sums.
+    sources: AX 1C · LA 2.8, 4.1 · RO 1
+    sections:
+    - id: math-subspaces
+      number: '44.1'
+      title: Subspaces
+      sources: AX 1C · LA 2.8, 4.1
+      status: planned
+    - id: math-subspaces-of-function-spaces
+      number: '44.2'
+      title: Subspaces of function spaces
+      sources: AX 1C · LA 4.1
+      status: planned
+    - id: math-sinusoids-of-one-frequency
+      number: '44.3'
+      title: Sinusoids of one frequency
+      sources: LA 4.7 · ours
+      status: planned
+    - id: math-magic-squares
+      number: '44.4'
+      title: Magic squares
+      sources: ours
+      status: planned
+    - id: math-subspaces-and-direct-sums
+      number: '44.5'
+      title: Sums and direct sums
+      sources: AX 1C · RO 1
+      status: planned
+  - number: 45
+    title: Span, independence and dimension
+    opening: build every vector of a space from a finite list, and measure the size of a space by its dimension.
+    sources: AX 2 · LA 1.7, 4.3–4.5 · RO 1
+    sections:
+    - id: math-span
+      number: '45.1'
+      title: Span
+      sources: AX 2A · LA 1.3
+      status: planned
+    - id: math-linear-independence
+      number: '45.2'
+      title: Linear independence
+      sources: AX 2A · LA 1.7, 4.3
+      status: planned
+    - id: math-the-linear-dependence-lemma
+      number: '45.3'
+      title: The linear dependence lemma
+      sources: AX 2A
+      status: planned
+    - id: math-span-linear-independence-and-bases
+      number: '45.4'
+      title: Bases of a vector space
+      sources: AX 2B · LA 4.3
+      status: planned
+    - id: math-reducing-and-extending-to-a-basis
+      number: '45.5'
+      title: Reducing and extending to a basis
+      sources: AX 2B
+      status: planned
+    - id: math-dimension
+      number: '45.6'
+      title: Dimension
+      sources: AX 2C · LA 4.5
+      status: planned
+    - id: math-dimensions-of-subspaces
+      number: '45.7'
+      title: Dimensions of subspaces
+      sources: AX 2C
+      status: planned
+- number: VIII
+  title: Inner products and geometry
+  purpose: measure lengths and angles with the dot product and with inner products, and describe lines and planes in space.
+  chapters:
+  - number: 46
+    title: The dot product
+    opening: multiply two vectors to a scalar that measures their lengths and the angle between them.
+    sources: SW 12.3 · PC 9.2, 9.4 · LA 6.1 · MN 11.2
+    sections:
+    - id: math-the-dot-product-vectors-in-rn
+      number: '46.1'
+      title: The dot product
+      sources: LA 6.1 · SW 12.3
+      status: planned
+    - id: math-the-dot-product-vectors-in-two-and-three-dimensions
+      number: '46.2'
+      title: The dot product and angles in the plane and space
+      sources: SW 12.3 · PC 9.2
+      status: planned
+    - id: math-the-cauchy-schwarz-inequality
+      number: '46.3'
+      title: The Cauchy–Schwarz inequality
+      sources: IM 12.5 · MN 11.2
+      status: planned
+    - id: math-norms-distances-and-angles
+      number: '46.4'
+      title: Angles in Rⁿ
+      sources: LA 6.1 · DE 3.4
+      status: planned
+    - id: math-projection-onto-a-vector
+      number: '46.5'
+      title: Projection onto a vector
+      sources: SW 12.3 · PC 9.4
+      status: planned
+  - number: 47
+    title: Lines and planes
+    opening: describe lines and planes by vector equations, and compute areas, volumes and distances in space.
+    sources: SW 12.4–12.5 · PC 12 · LA 8.4
+    sections:
+    - id: math-the-cross-product
+      number: '47.1'
+      title: The cross product
+      sources: SW 12.4 · PC 12.3
+      status: planned
+    - id: math-the-cross-product-and-area
+      number: '47.2'
+      title: The cross product and area
+      sources: SW 12.4 · PC 12.3
+      status: planned
+    - id: math-the-scalar-triple-product
+      number: '47.3'
+      title: The scalar triple product
+      sources: SW 12.4 · PC 12.4
+      status: planned
+    - id: math-lines-and-planes-in-space
+      number: '47.4'
+      title: Lines in space
+      sources: SW 12.5 · PC 12.1
+      status: planned
+    - id: math-planes-in-space
+      number: '47.5'
+      title: Planes in space
+      sources: SW 12.5 · PC 12.1–12.2
+      status: planned
+    - id: math-distances-to-lines-and-planes
+      number: '47.6'
+      title: Distances to lines and planes
+      sources: SW 12.5 · GE 17.5
+      status: planned
+    - id: math-hyperplanes
+      number: '47.7'
+      title: Hyperplanes in Rⁿ
+      sources: LA 8.4 · BV 2.2
+      status: planned
+  - number: 48
+    title: Inner product spaces
+    opening: measure lengths and angles in any real or complex vector space that has an inner product.
+    sources: AX 6A · LA 6.7–6.8 · DE 3.2–3.4, 3.7
+    sections:
+    - id: math-inner-products-and-norms
+      number: '48.1'
+      title: Inner products
+      sources: AX 6A · LA 6.7 · DE 3.2
+      status: planned
+    - id: math-cauchy-schwarz-in-inner-product-spaces
+      number: '48.2'
+      title: The Cauchy–Schwarz inequality in inner product spaces
+      sources: AX 6A
+      status: planned
+    - id: math-the-norm-induced-by-an-inner-product
+      number: '48.3'
+      title: The norm induced by an inner product
+      sources: AX 6A · DE 3.3
+      status: planned
+    - id: math-angles-and-orthogonality-in-inner-product-spaces
+      number: '48.4'
+      title: Angles and orthogonality in inner product spaces
+      sources: AX 6A · DE 3.4
+      status: planned
+    - id: math-the-parallelogram-law
+      number: '48.5'
+      title: The parallelogram law
+      sources: AX 6A
+      status: planned
+    - id: math-inner-products-of-functions
+      number: '48.6'
+      title: Inner products of functions
+      sources: DE 3.7 · LA 6.7–6.8
+      status: planned
+- number: IX
+  title: Linear maps and matrices
+  purpose: study the maps that preserve addition and scaling, represent them by matrices, and compute with matrices and arrays entry by entry.
+  chapters:
+  - number: 49
+    title: Linear maps
+    opening: define linear maps between vector spaces, and measure what they send to zero and what they reach.
+    sources: AX 3A–3B, 3D · LA 1.8, 4.4 · RO 2
+    sections:
+    - id: math-linear-transformations-of-the-plane
+      number: '49.1'
+      title: Linear transformations of the plane
+      sources: PC 10.3 · LA 1.8 · GE 16
+      status: planned
+    - id: math-linear-maps-matrices-and-linear-maps
+      number: '49.2'
+      title: Linear maps
+      sources: AX 3A · LA 1.8 · RO 2
+      status: planned
+    - id: math-linear-maps-and-bases
+      number: '49.3'
+      title: Linear maps and bases
+      sources: AX 3A
+      status: planned
+    - id: math-linear-maps-linear-maps
+      number: '49.4'
+      title: The vector space of linear maps
+      sources: AX 3A
+      status: planned
+    - id: math-null-spaces-and-ranges
+      number: '49.5'
+      title: Null space and range
+      sources: AX 3B · RO 2
+      status: planned
+    - id: math-the-rank-nullity-theorem
+      number: '49.6'
+      title: The rank–nullity theorem
+      sources: AX 3B · RO 2
+      status: planned
+    - id: math-invertibility-and-isomorphism
+      number: '49.7'
+      title: Invertibility and isomorphism
+      sources: AX 3D · RO 2
+      status: planned
+    - id: math-bases-and-coordinates
+      number: '49.8'
+      title: Coordinate maps
+      sources: AX 3D · LA 4.4 · RO 1
+      status: planned
+    - id: math-affine-maps
+      number: '49.9'
+      title: Affine maps
+      sources: LA 8.1 · DE 2.8 · RO 16
+      status: planned
+  - number: 50
+    title: Matrices
+    opening: represent linear maps by matrices relative to bases, and multiply matrices by composing the maps.
+    sources: AX 3C–3D · LA 1.4, 1.9, 2.1–2.2, 4.6 · RO 2
+    sections:
+    - id: math-matrices-and-matrix-arithmetic
+      number: '50.1'
+      title: Matrices
+      sources: AX 3C · LA 2.1 · DE 2.2
+      status: planned
+    - id: math-matrices-entries-and-the-transpose
+      number: '50.2'
+      title: The transpose
+      sources: LA 2.1 · DE 2.2 · MN 1.4
+      status: planned
+    - id: math-the-matrix-vector-product
+      number: '50.3'
+      title: The matrix–vector product
+      sources: LA 1.4 · TB 1
+      status: planned
+    - id: math-the-matrix-of-a-linear-map
+      number: '50.4'
+      title: The matrix of a linear map
+      sources: AX 3C · LA 1.9 · RO 2
+      status: planned
+    - id: math-composition-and-the-matrix-product
+      number: '50.5'
+      title: Composition and the matrix product
+      sources: AX 3C · LA 2.1
+      status: planned
+    - id: math-matrix-multiplication
+      number: '50.6'
+      title: Properties of matrix multiplication
+      sources: LA 2.1 · DE 2.2 · PC 10.2
+      status: planned
+    - id: math-the-inverse-of-a-matrix
+      number: '50.7'
+      title: The inverse of a matrix
+      sources: LA 2.2 · AX 3D
+      status: planned
+    - id: math-change-of-basis-subspaces-of-rn
+      number: '50.8'
+      title: Change-of-basis matrices
+      sources: AX 3D · LA 4.6 · RO 2
+      status: planned
+    - id: math-change-of-basis-trace-and-determinant-of-operators
+      number: '50.9'
+      title: Similar matrices
+      sources: AX 3D · LA 5.4 · RO 2
+      status: planned
+  - number: 51
+    title: Index notation
+    opening: write and prove matrix identities entry by entry.
+    sources: GR 4, 7 · GV 1 · MN 1 · IM 10.6
+    sections:
+    - id: math-indexed-entries
+      number: '51.1'
+      title: Indexed entries
+      sources: GR 4.9 · GV 1.1
+      status: planned
+    - id: math-the-kronecker-delta
+      number: '51.2'
+      title: The Kronecker delta
+      sources: GR 4.9
+      status: planned
+    - id: math-sums-over-indices-and-their-order
+      number: '51.3'
+      title: Sums over indices and their order
+      sources: IM 10.6 · GR 4.9
+      status: planned
+    - id: math-the-summation-convention
+      number: '51.4'
+      title: The summation convention
+      sources: GR 4.9, 7.2
+      status: planned
+    - id: math-proofs-of-matrix-identities-by-index-calculation
+      number: '51.5'
+      title: Proofs of matrix identities by index calculation
+      sources: GR 7.2–7.3 · MN 1.3–1.4
+      status: planned
+  - number: 52
+    title: Multidimensional arrays
+    opening: store and manipulate data with more than two axes.
+    sources: BK 1–3 · GV 12.4
+    sections:
+    - id: math-arrays-of-any-order
+      number: '52.1'
+      title: Arrays of any order
+      sources: BK 1.1 · GV 12.4
+      status: planned
+    - id: math-slices-and-fibres
+      number: '52.2'
+      title: Slices and fibres
+      sources: BK 1.2–1.3
+      status: planned
+    - id: math-reshaping-and-unfolding
+      number: '52.3'
+      title: Reshaping and vectorisation
+      sources: BK 2.1–2.2 · MN 2.4
+      status: planned
+    - id: math-unfolding
+      number: '52.4'
+      title: Unfolding
+      sources: BK 1.4, 2.3 · GV 12.4
+      status: planned
+    - id: math-contraction-of-indices
+      number: '52.5'
+      title: Contraction of indices
+      sources: BK 3.8 · GV 12.4 · GR 6.6
+      status: planned
+    - id: math-the-mode-n-product
+      number: '52.6'
+      title: The mode-n product
+      sources: BK 3.3–3.4 · GV 12.4
+      status: planned
+  - number: 53
+    title: Matrix products
+    opening: know every way that matrices and vectors combine, and what each one computes.
+    sources: LA 2.1, 2.4 · MN 2–3 · GV 1, 12.3 · BK 3
+    sections:
+    - id: math-the-outer-product
+      number: '53.1'
+      title: The outer product
+      sources: LA 2.1 · BK 3.2
+      status: planned
+    - id: math-the-matrix-product-as-a-sum-of-outer-products
+      number: '53.2'
+      title: The matrix product as a sum of outer products
+      sources: LA 2.4 · GV 1.1
+      status: planned
+    - id: math-sums-and-repeats-with-the-ones-vector
+      number: '53.3'
+      title: Sums and repeats with the ones vector
+      sources: LA 2.1 · ours
+      status: planned
+    - id: math-diagonal-matrices
+      number: '53.4'
+      title: Diagonal matrices
+      sources: GV 1.2 · ours
+      status: planned
+    - id: math-the-hadamard-product
+      number: '53.5'
+      title: The Hadamard product
+      sources: MN 3.6
+      status: planned
+    - id: math-entrywise-functions-of-matrices
+      number: '53.6'
+      title: Entrywise functions of matrices
+      sources: MN 8.2 · ours
+      status: planned
+    - id: math-the-kronecker-product-and-the-vec-operator
+      number: '53.7'
+      title: The Kronecker product
+      sources: MN 2.2–2.3 · GV 12.3
+      status: planned
+    - id: math-the-kronecker-product-and-vectorisation
+      number: '53.8'
+      title: The Kronecker product and vectorisation
+      sources: MN 2.4 · GV 12.3
+      status: planned
+    - id: math-the-khatri-rao-product
+      number: '53.9'
+      title: The Khatri–Rao product
+      sources: BK 3.5 · GV 12.3
+      status: planned
+  - number: 54
+    title: Inner products of matrices
+    opening: measure and compare whole matrices, and move a matrix from one side of an inner product to the other.
+    sources: MN 1.10 · GV 2.3 · DE 4.1 · AX 8D
+    sections:
+    - id: math-the-frobenius-inner-product
+      number: '54.1'
+      title: The Frobenius inner product
+      sources: MN 1.10 · GV 2.3
+      status: planned
+    - id: math-the-trace-and-its-cyclic-property
+      number: '54.2'
+      title: The trace and its cyclic property
+      sources: MN 1.10 · DE 4.1
+      status: planned
+    - id: math-the-frobenius-norm
+      number: '54.3'
+      title: The Frobenius norm
+      sources: GV 2.3
+      status: planned
+    - id: math-the-transpose-as-an-adjoint
+      number: '54.4'
+      title: The transpose in inner products
+      sources: LA 6.1 · ours
+      status: planned
+    - id: math-the-trace-of-an-operator
+      number: '54.5'
+      title: The trace of an operator
+      sources: AX 8D
+      status: planned
+- number: X
+  title: Linear systems and determinants
+  purpose: solve systems of linear equations exactly, factor matrices to solve them efficiently, compute determinants, and solve the systems that networks produce.
+  chapters:
+  - number: 55
+    title: Solving linear systems
+    opening: solve every system of linear equations by row reduction, and describe all its solutions.
+    sources: LA 1.1–1.7, 1.10 · ME 2
+    sections:
+    - id: math-augmented-matrices
+      number: '55.1'
+      title: Augmented matrices
+      sources: LA 1.1, 1.4
+      status: planned
+    - id: math-row-operations
+      number: '55.2'
+      title: Row operations
+      sources: LA 1.1
+      status: planned
+    - id: math-echelon-forms
+      number: '55.3'
+      title: Echelon forms
+      sources: LA 1.2 · LA Appendix A
+      status: planned
+    - id: math-row-reduction
+      number: '55.4'
+      title: Row reduction
+      sources: LA 1.2 · ME 2.1
+      status: planned
+    - id: math-existence-and-uniqueness-of-solutions
+      number: '55.5'
+      title: Existence and uniqueness of solutions
+      sources: LA 1.2, 1.4
+      status: planned
+    - id: math-the-structure-of-solution-sets
+      number: '55.6'
+      title: The structure of solution sets
+      sources: LA 1.5
+      status: planned
+    - id: math-pivots-spanning-and-independence
+      number: '55.7'
+      title: Pivots, spanning and independence
+      sources: LA 1.4, 1.7
+      status: planned
+    - id: math-linear-systems-from-networks
+      number: '55.8'
+      title: Linear systems from networks
+      sources: LA 1.6, 1.10
+      status: planned
+  - number: 56
+    title: The four fundamental subspaces
+    opening: compute bases for the column space, null space and row space of a matrix, and its rank.
+    sources: LA 2.8–2.9, 4.2 · AX 3C
+    sections:
+    - id: math-null-space-column-space-and-row-space
+      number: '56.1'
+      title: Column space and null space
+      sources: LA 2.8, 4.2
+      status: planned
+    - id: math-row-space-and-left-null-space
+      number: '56.2'
+      title: Row space and left null space
+      sources: LA 4.2 · RO 1
+      status: planned
+    - id: math-dimension-and-rank
+      number: '56.3'
+      title: Rank
+      sources: LA 2.9 · AX 3C
+      status: planned
+  - number: 57
+    title: Inverses and LU
+    opening: decide when a matrix can be inverted, compute its inverse, and factor it to solve systems efficiently.
+    sources: LA 2.2–2.3, 2.5 · GV 3 · TB 17, 20–21
+    sections:
+    - id: math-elementary-matrices
+      number: '57.1'
+      title: Elementary matrices
+      sources: LA 2.2
+      status: planned
+    - id: math-computing-inverses-by-row-reduction
+      number: '57.2'
+      title: Computing inverses by row reduction
+      sources: LA 2.2
+      status: planned
+    - id: math-the-invertible-matrix-theorem
+      number: '57.3'
+      title: The invertible matrix theorem
+      sources: LA 2.3
+      status: planned
+    - id: math-triangular-systems
+      number: '57.4'
+      title: Triangular systems
+      sources: GV 3.1 · TB 17
+      status: planned
+    - id: math-the-lu-factorisation
+      number: '57.5'
+      title: The LU factorisation
+      sources: LA 2.5 · GV 3.2 · TB 20
+      status: planned
+    - id: math-permutation-matrices-and-pivoting
+      number: '57.6'
+      title: Permutation matrices and pivoting
+      sources: GV 3.4 · TB 21
+      status: planned
+  - number: 58
+    title: Determinants
+    opening: measure how a linear map scales volume, and decide invertibility, with the determinant.
+    sources: LA 3 · AX 9B–9C · PC 10.4–10.5, 11.3, 12.4 · GR 9
+    sections:
+    - id: math-determinants-of-22-and-33-matrices
+      number: '58.1'
+      title: Determinants of 2×2 and 3×3 matrices
+      sources: PC 10.4–10.5, 11.3, 12.4
+      status: planned
+    - id: math-permutations-and-their-signs
+      number: '58.2'
+      title: Permutations and their signs
+      sources: AX 9B · GR 9.2 · CH 15.3
+      status: planned
+    - id: math-the-determinant
+      number: '58.3'
+      title: The determinant
+      sources: AX 9C · GR 9.3
+      status: planned
+    - id: math-properties-of-determinants
+      number: '58.4'
+      title: Properties of determinants
+      sources: LA 3.2 · AX 9C
+      status: planned
+    - id: math-cofactor-expansion
+      number: '58.5'
+      title: Cofactor expansion
+      sources: LA 3.1 · GR 9.6
+      status: planned
+    - id: math-the-determinant-of-a-product
+      number: '58.6'
+      title: The determinant of a product
+      sources: LA 3.2 · AX 9C · GR 9.5
+      status: planned
+    - id: math-cramers-rule-and-the-adjugate
+      number: '58.7'
+      title: Cramer's rule and the adjugate
+      sources: LA 3.3 · MN 3.2
+      status: planned
+    - id: math-determinants-and-volume
+      number: '58.8'
+      title: Determinants and volume
+      sources: LA 3.3
+      status: planned
+    - id: math-the-determinant-of-an-operator
+      number: '58.9'
+      title: The determinant of an operator
+      sources: AX 9C
+      status: planned
+  - number: 59
+    title: Matrices of graphs
+    opening: represent networks by matrices, and solve for the currents and potentials in a network.
+    sources: SP · LA 1.6 · ME 2 · DB
+    sections:
+    - id: math-graphs-and-adjacency-matrices
+      number: '59.1'
+      title: Graphs and adjacency matrices
+      sources: SP · ME 2
+      status: planned
+    - id: math-walks-and-powers-of-the-adjacency-matrix
+      number: '59.2'
+      title: Walks and powers of the adjacency matrix
+      sources: SP
+      status: planned
+    - id: math-incidence-matrices
+      number: '59.3'
+      title: Incidence matrices
+      sources: SP · LA 1.6
+      status: planned
+    - id: math-the-graph-laplacian
+      number: '59.4'
+      title: The graph Laplacian
+      sources: SP · DB
+      status: planned
+    - id: math-resistor-networks
+      number: '59.5'
+      title: Resistor networks
+      sources: DB · ME 2 · LA 1.6
+      status: planned
+  - number: 60
+    title: Partitioned systems and tearing
+    opening: compute with matrices split into blocks, and solve large systems by tearing them into parts.
+    sources: LA 2.4 · GV 1.3, 2.1, 4.5–4.8, 11.1 · HJ 0 · KD · DB · GY
+    sections:
+    - id: math-block-matrices
+      number: '60.1'
+      title: Block matrices
+      sources: LA 2.4 · GV 1.3
+      status: planned
+    - id: math-the-schur-complement
+      number: '60.2'
+      title: The Schur complement
+      sources: LA 2.4 · GV 4.5 · HJ 0
+      status: planned
+    - id: math-the-woodbury-identity
+      number: '60.3'
+      title: The Woodbury identity
+      sources: GV 2.1 · HJ 0
+      status: planned
+    - id: math-kron-reduction
+      number: '60.4'
+      title: Kron reduction
+      sources: DB · KD
+      status: planned
+    - id: math-diakoptics
+      number: '60.5'
+      title: Diakoptics
+      sources: KD
+      status: planned
+    - id: math-toeplitz-and-circulant-matrices
+      number: '60.6'
+      title: Toeplitz and circulant matrices
+      sources: GV 4.7–4.8 · GY 3–4
+      status: planned
+    - id: math-sparse-matrices
+      number: '60.7'
+      title: Sparse matrices
+      sources: GV 11.1
+      status: planned
+- number: XI
+  title: Orthogonality and least squares
+  purpose: build orthonormal bases, project onto subspaces, and fit linear models by least squares.
+  chapters:
+  - number: 61
+    title: Orthogonality
+    opening: build orthonormal bases, and use them to factor matrices and to split spaces into perpendicular parts.
+    sources: AX 6B–6C, 7D · LA 6.1–6.4 · TB 2, 7–8
+    sections:
+    - id: math-orthogonal-sets-and-bases
+      number: '61.1'
+      title: Orthogonal lists
+      sources: LA 6.2 · AX 6B
+      status: planned
+    - id: math-orthonormal-bases
+      number: '61.2'
+      title: Orthonormal bases
+      sources: AX 6B · LA 6.2 · DE 3.5
+      status: planned
+    - id: math-orthogonal-matrices
+      number: '61.3'
+      title: Orthogonal matrices
+      sources: LA 6.2 · TB 2 · DE 3.9
+      status: planned
+    - id: math-the-gram-schmidt-process-and-the-qr-factorisation
+      number: '61.4'
+      title: The Gram–Schmidt process
+      sources: AX 6B · LA 6.4 · TB 8
+      status: planned
+    - id: math-the-qr-factorisation
+      number: '61.5'
+      title: The QR factorisation
+      sources: LA 6.4 · AX 7D · TB 7
+      status: planned
+    - id: math-orthogonal-complements
+      number: '61.6'
+      title: Orthogonal complements
+      sources: AX 6C · LA 6.1 · DE 3.6
+      status: planned
+    - id: math-orthogonality-of-the-fundamental-subspaces
+      number: '61.7'
+      title: Orthogonality of the four fundamental subspaces
+      sources: LA 6.1 · AX 7A
+      status: planned
+  - number: 62
+    title: Projections and adjoints
+    opening: project onto subspaces, find best approximations, and move a linear map across an inner product.
+    sources: AX 6B–6C, 7A · LA 6.3 · TB 6 · RO 9–10
+    sections:
+    - id: math-orthogonal-projection
+      number: '62.1'
+      title: Orthogonal projection
+      sources: AX 6C · LA 6.3 · TB 6 · DE 3.8
+      status: planned
+    - id: math-orthogonal-projection-and-minimisation
+      number: '62.2'
+      title: Best approximation
+      sources: AX 6C · LA 6.3
+      status: planned
+    - id: math-the-riesz-representation-theorem
+      number: '62.3'
+      title: The Riesz representation theorem
+      sources: AX 6B · RO 9
+      status: planned
+    - id: math-linear-functionals-and-adjoints
+      number: '62.4'
+      title: Adjoints
+      sources: AX 7A · RO 10
+      status: planned
+  - number: 63
+    title: Least squares
+    opening: find the best approximate solution of an inconsistent system, and fit models to data.
+    sources: LA 6.5–6.6 · GV 5.3, 6.1 · TB 11 · DE 9 · BV 6
+    sections:
+    - id: math-least-squares-problems
+      number: '63.1'
+      title: Least-squares problems
+      sources: LA 6.5 · GV 5.3 · TB 11
+      status: planned
+    - id: math-least-squares-by-qr
+      number: '63.2'
+      title: Least squares by QR
+      sources: GV 5.3 · TB 11
+      status: planned
+    - id: math-linear-regression
+      number: '63.3'
+      title: Linear regression
+      sources: LA 6.6 · DE 9.1–9.2 · MN 13
+      status: planned
+    - id: math-fitting-curves-by-least-squares
+      number: '63.4'
+      title: Fitting curves by least squares
+      sources: LA 6.6, 6.8 · BV 6.5
+      status: planned
+    - id: math-regularised-least-squares
+      number: '63.5'
+      title: Regularised least squares
+      sources: GV 6.1 · BV 6.3 · DE 9.2
+      status: planned
+- number: XII
+  title: Eigenvalues and decompositions
+  purpose: find the directions and scales that a matrix acts along, and use them to factor, analyse, compress and approximate.
+  chapters:
+  - number: 64
+    title: Eigenvalues and eigenvectors
+    opening: find the directions an operator only scales, and triangularise every complex matrix.
+    sources: LA 5.1–5.2, 5.5 · AX 5A, 5C–5D, 6B · RO 8
+    sections:
+    - id: math-eigenvectors-and-eigenvalues
+      number: '64.1'
+      title: Eigenvalues and eigenvectors
+      sources: LA 5.1 · AX 5A
+      status: planned
+    - id: math-eigenspaces
+      number: '64.2'
+      title: Eigenspaces
+      sources: LA 5.1 · AX 5A
+      status: planned
+    - id: math-invariant-subspaces
+      number: '64.3'
+      title: Invariant subspaces
+      sources: AX 5A · RO 2
+      status: planned
+    - id: math-the-characteristic-polynomial
+      number: '64.4'
+      title: The characteristic polynomial
+      sources: LA 5.2 · MN 1.13
+      status: planned
+    - id: math-complex-eigenvalues
+      number: '64.5'
+      title: Complex eigenvalues
+      sources: LA 5.5
+      status: planned
+    - id: math-upper-triangular-matrices
+      number: '64.6'
+      title: Upper-triangular matrices
+      sources: AX 5C · RO 8
+      status: planned
+    - id: math-schurs-theorem
+      number: '64.7'
+      title: Schur's theorem
+      sources: AX 6B · MN 1.14 · RO 8
+      status: planned
+    - id: math-gershgorin-discs
+      number: '64.8'
+      title: The Gershgorin disc theorem
+      sources: AX 5D · HJ 6
+      status: planned
+  - number: 65
+    title: Diagonalisation
+    opening: diagonalise operators, and use the diagonal form to compute powers and follow dynamical systems.
+    sources: LA 4.8, 5.3–5.6 · AX 5D
+    sections:
+    - id: math-diagonalisation
+      number: '65.1'
+      title: Diagonalisation
+      sources: LA 5.3–5.4 · AX 5D
+      status: planned
+    - id: math-diagonalisable-operators
+      number: '65.2'
+      title: Conditions for diagonalisability
+      sources: AX 5D · RO 8
+      status: planned
+    - id: math-discrete-dynamical-systems
+      number: '65.3'
+      title: Discrete dynamical systems
+      sources: LA 5.6
+      status: planned
+    - id: math-linear-recurrences
+      number: '65.4'
+      title: Linear recurrences
+      sources: LA 4.8 · IM 17.1
+      status: planned
+  - number: 66
+    title: Symmetric matrices
+    opening: diagonalise symmetric matrices with orthonormal bases, classify quadratic forms, and factor positive definite matrices.
+    sources: LA 7.1–7.3 · AX 7A–7D · GV 4.2 · MN 1.18, 11 · DE 4.3
+    sections:
+    - id: math-self-adjoint-and-normal-operators
+      number: '66.1'
+      title: Self-adjoint operators
+      sources: AX 7A · LA 7.1
+      status: planned
+    - id: math-the-spectral-theorem-for-symmetric-matrices
+      number: '66.2'
+      title: The real spectral theorem
+      sources: AX 7B · LA 7.1
+      status: planned
+    - id: math-quadratic-forms-symmetric-matrices-and-quadratic-forms
+      number: '66.3'
+      title: Quadratic forms
+      sources: LA 7.2 · MN 1.6
+      status: planned
+    - id: math-principal-axes
+      number: '66.4'
+      title: Principal axes
+      sources: LA 7.2 · SW 12.6
+      status: planned
+    - id: math-positive-definite-matrices
+      number: '66.5'
+      title: Positive definite matrices
+      sources: LA 7.2 · AX 7C · GV 4.2 · MN 1.18
+      status: planned
+    - id: math-positive-operators
+      number: '66.6'
+      title: Square roots of positive semidefinite matrices
+      sources: AX 7C · HI 6
+      status: planned
+    - id: math-the-cholesky-factorisation
+      number: '66.7'
+      title: The Cholesky factorisation
+      sources: DE 4.3 · GV 4.2 · AX 7D · TB 23
+      status: planned
+    - id: math-constrained-optimisation-of-quadratic-forms
+      number: '66.8'
+      title: The Rayleigh quotient
+      sources: LA 7.3 · MN 11.5
+      status: planned
+    - id: math-the-courant-fischer-theorem
+      number: '66.9'
+      title: The Courant–Fischer theorem
+      sources: MN 11.7–11.8 · HJ 4
+      status: planned
+  - number: 67
+    title: Unitary and normal matrices
+    opening: diagonalise normal matrices with orthonormal bases of complex vectors, and transform signals with the discrete Fourier transform.
+    sources: AX 7A–7B, 7D · RO 10 · GV 1.4, 4.8 · GY 3
+    sections:
+    - id: math-isometries
+      number: '67.1'
+      title: Isometries and unitary matrices
+      sources: AX 7D · RO 10
+      status: planned
+    - id: math-normal-operators
+      number: '67.2'
+      title: Normal operators
+      sources: AX 7A · RO 10
+      status: planned
+    - id: math-the-spectral-theorem
+      number: '67.3'
+      title: The complex spectral theorem
+      sources: AX 7B · RO 10
+      status: planned
+    - id: math-the-discrete-fourier-transform
+      number: '67.4'
+      title: The discrete Fourier transform
+      sources: GV 1.4 · GY 3
+      status: planned
+    - id: math-diagonalising-circulant-matrices
+      number: '67.5'
+      title: Diagonalising circulant matrices
+      sources: GV 4.8 · GY 3
+      status: planned
+  - number: 68
+    title: The singular value decomposition
+    opening: factor every matrix into rotations and scalings, and find its best low-rank approximations.
+    sources: AX 6C, 7E–7F · LA 7.4–7.5 · DE 4.5–4.6, 10 · GV 2.3–2.4, 5.5 · TB 3–5 · MN 2
+    sections:
+    - id: math-singular-values
+      number: '68.1'
+      title: Singular values
+      sources: AX 7E · TB 4
+      status: planned
+    - id: math-the-singular-value-decomposition
+      number: '68.2'
+      title: The singular value decomposition
+      sources: AX 7E · LA 7.4 · DE 4.5 · TB 4–5
+      status: planned
+    - id: math-matrix-norms-and-condition-numbers
+      number: '68.3'
+      title: Operator norms
+      sources: AX 7F · GV 2.3 · TB 3
+      status: planned
+    - id: math-the-eckart-young-theorem-and-low-rank-approximation
+      number: '68.4'
+      title: The Eckart–Young theorem
+      sources: AX 7F · DE 4.6 · GV 2.4
+      status: planned
+    - id: math-principal-component-analysis
+      number: '68.5'
+      title: Principal component analysis
+      sources: LA 7.5 · DE 10
+      status: planned
+    - id: math-the-moore-penrose-pseudoinverse
+      number: '68.6'
+      title: The Moore–Penrose pseudoinverse
+      sources: AX 6C · GV 5.5 · MN 2.5–2.9 · RO 17
+      status: planned
+    - id: math-the-polar-decomposition-and-singular-values
+      number: '68.7'
+      title: The polar decomposition
+      sources: AX 7F · RO 10 · HI 8
+      status: planned
+    - id: math-volume-and-singular-values
+      number: '68.8'
+      title: Volume and singular values
+      sources: AX 7F
+      status: planned
+  - number: 69
+    title: Markov chains and graph spectra
+    opening: follow random processes with stochastic matrices, and read the structure of a graph from its eigenvalues.
+    sources: LA 5.9, 10 · ME 7 · HJ 8 · SP
+    sections:
+    - id: math-markov-chains
+      number: '69.1'
+      title: Markov chains
+      sources: LA 5.9, 10.1
+      status: planned
+    - id: math-stationary-distributions
+      number: '69.2'
+      title: Stationary distributions
+      sources: LA 10.2
+      status: planned
+    - id: math-the-perron-frobenius-theorem
+      number: '69.3'
+      title: The Perron–Frobenius theorem
+      sources: ME 7.4 · HJ 8
+      status: planned
+    - id: math-pagerank
+      number: '69.4'
+      title: PageRank
+      sources: LA 10.2
+      status: planned
+    - id: math-eigenvalues-of-the-graph-laplacian
+      number: '69.5'
+      title: Eigenvalues of the graph Laplacian
+      sources: SP
+      status: planned
+- number: XIII
+  title: Linear operators
+  purpose: describe every operator on a finite-dimensional space up to change of basis, evaluate functions of matrices, and represent rotations and rigid motions.
+  chapters:
+  - number: 70
+    title: Polynomials of operators
+    opening: apply polynomials to operators, and find the minimal polynomial that every operator satisfies.
+    sources: AX 5A–5B, 5E · RO 7
+    sections:
+    - id: math-polynomials-applied-to-operators
+      number: '70.1'
+      title: Polynomials applied to operators
+      sources: AX 5A
+      status: planned
+    - id: math-the-characteristic-and-minimal-polynomials
+      number: '70.2'
+      title: The minimal polynomial
+      sources: AX 5B · RO 7
+      status: planned
+    - id: math-eigenvalues-of-operators
+      number: '70.3'
+      title: Eigenvalues and the minimal polynomial
+      sources: AX 5B
+      status: planned
+    - id: math-commuting-operators
+      number: '70.4'
+      title: Commuting operators
+      sources: AX 5E
+      status: planned
+  - number: 71
+    title: The Jordan form
+    opening: describe every operator on a finite-dimensional space up to change of basis.
+    sources: AX 8 · RO 7–8 · MN 1.15
+    sections:
+    - id: math-generalised-eigenvectors
+      number: '71.1'
+      title: Generalised eigenvectors
+      sources: AX 8A
+      status: planned
+    - id: math-nilpotent-operators
+      number: '71.2'
+      title: Nilpotent operators
+      sources: AX 8A
+      status: planned
+    - id: math-the-generalised-eigenspace-decomposition
+      number: '71.3'
+      title: The generalised eigenspace decomposition
+      sources: AX 8B
+      status: planned
+    - id: math-the-cayley-hamilton-theorem
+      number: '71.4'
+      title: The Cayley–Hamilton theorem
+      sources: AX 8B · RO 7
+      status: planned
+    - id: math-the-jordan-form
+      number: '71.5'
+      title: The Jordan form
+      sources: AX 8C · RO 8
+      status: planned
+    - id: math-operators-on-real-vector-spaces
+      number: '71.6'
+      title: Operators on real vector spaces
+      sources: RO 1, 2 · AX 5B
+      status: planned
+  - number: 72
+    title: Functions of matrices
+    opening: evaluate polynomials, power series and other functions at a matrix, and solve linear differential equations with the matrix exponential.
+    sources: HI 1, 4, 10 · GV 9 · LA 5.7
+    sections:
+    - id: math-functions-of-a-matrix
+      number: '72.1'
+      title: Functions of a matrix
+      sources: HI 1.2 · GV 9.1
+      status: planned
+    - id: math-the-matrix-exponential
+      number: '72.2'
+      title: The matrix exponential
+      sources: HI 10.1 · GV 9.3
+      status: planned
+    - id: math-systems-of-linear-differential-equations
+      number: '72.3'
+      title: Systems of linear differential equations
+      sources: LA 5.7 · HI 2.1
+      status: planned
+    - id: math-stability-of-linear-systems
+      number: '72.4'
+      title: Stability of linear systems
+      sources: LA 5.7 · HI 2.4
+      status: planned
+    - id: math-computing-the-matrix-exponential
+      number: '72.5'
+      title: Computing the matrix exponential
+      sources: HI 10.3 · GV 9.3
+      status: planned
+  - number: 73
+    title: Rotations and rigid motions
+    opening: represent rotations and rigid motions by matrices and quaternions, and move points with homogeneous coordinates.
+    sources: LP 3, Appendix B · HZ 2 · CH 15 · DE 3.9
+    sections:
+    - id: math-groups
+      number: '73.1'
+      title: Groups
+      sources: CH 15.1–15.2, 15.4
+      status: planned
+    - id: math-rotation-matrices
+      number: '73.2'
+      title: Rotation matrices
+      sources: LP 3.2 · DE 3.9
+      status: planned
+    - id: math-the-axis-and-angle-of-a-rotation
+      number: '73.3'
+      title: The axis and angle of a rotation
+      sources: LP 3.2
+      status: planned
+    - id: math-quaternions
+      number: '73.4'
+      title: Quaternions
+      sources: LP Appendix B.3
+      status: planned
+    - id: math-homogeneous-coordinates
+      number: '73.5'
+      title: Homogeneous coordinates
+      sources: LP 3.3 · HZ 2.2
+      status: planned
+    - id: math-projective-transformations
+      number: '73.6'
+      title: Projective transformations
+      sources: HZ 2.3–2.4
+      status: planned
+- number: XIV
+  title: Numerical linear algebra
+  purpose: compute with matrices in floating-point arithmetic accurately and efficiently, and judge how far a computed answer can be trusted.
+  chapters:
+  - number: 74
+    title: Conditioning and stability
+    opening: measure how sensitive a problem is to its data, and how much error an algorithm adds.
+    sources: TB 12–15 · GV 2.6–2.7
+    sections:
+    - id: math-floating-point-arithmetic
+      number: '74.1'
+      title: Floating-point arithmetic
+      sources: TB 13 · GV 2.7
+      status: planned
+    - id: math-conditioning
+      number: '74.2'
+      title: Conditioning of a problem
+      sources: TB 12
+      status: planned
+    - id: math-the-condition-number-of-a-matrix
+      number: '74.3'
+      title: The condition number of a matrix
+      sources: TB 12 · GV 2.6
+      status: planned
+    - id: math-stability-of-algorithms
+      number: '74.4'
+      title: Stability of algorithms
+      sources: TB 14–15
+      status: planned
+  - number: 75
+    title: Direct methods
+    opening: solve linear systems and least-squares problems stably, and count the work they take.
+    sources: TB 10, 16–22 · GV 1.1–1.2, 3.3–3.4, 5.1–5.3
+    sections:
+    - id: math-operation-counts
+      number: '75.1'
+      title: Operation counts
+      sources: GV 1.1–1.2
+      status: planned
+    - id: math-stability-of-gaussian-elimination
+      number: '75.2'
+      title: Stability of Gaussian elimination
+      sources: TB 20–22 · GV 3.3–3.4
+      status: planned
+    - id: math-householder-reflections
+      number: '75.3'
+      title: Householder reflections
+      sources: TB 10 · GV 5.1
+      status: planned
+    - id: math-givens-rotations
+      number: '75.4'
+      title: Givens rotations
+      sources: GV 5.1
+      status: planned
+    - id: math-stability-of-least-squares-algorithms
+      number: '75.5'
+      title: Stability of least-squares algorithms
+      sources: TB 18–19 · GV 5.3
+      status: planned
+  - number: 76
+    title: Computing eigenvalues
+    opening: compute eigenvalues and singular values by iteration.
+    sources: TB 24–31 · GV 7–8 · LA 5.8
+    sections:
+    - id: math-the-power-method
+      number: '76.1'
+      title: The power method
+      sources: LA 5.8 · GV 7.3 · TB 27
+      status: planned
+    - id: math-inverse-iteration
+      number: '76.2'
+      title: Inverse iteration and Rayleigh quotient iteration
+      sources: TB 27 · GV 8.2
+      status: planned
+    - id: math-reduction-to-hessenberg-form
+      number: '76.3'
+      title: Reduction to Hessenberg form
+      sources: TB 26 · GV 7.4
+      status: planned
+    - id: math-computing-eigenvalues
+      number: '76.4'
+      title: The QR algorithm
+      sources: TB 28–29 · GV 7.5, 8.3
+      status: planned
+    - id: math-computing-the-singular-value-decomposition
+      number: '76.5'
+      title: Computing the singular value decomposition
+      sources: TB 31 · GV 8.6
+      status: planned
+  - number: 77
+    title: Iterative methods
+    opening: solve large sparse systems and eigenvalue problems with Krylov subspaces and random sampling.
+    sources: TB 32–40 · GV 10–11 · NW 5.1 · HMT
+    sections:
+    - id: math-krylov-subspaces-and-the-arnoldi-iteration
+      number: '77.1'
+      title: Krylov subspaces and the Arnoldi iteration
+      sources: TB 32–34 · GV 10.5
+      status: planned
+    - id: math-gmres
+      number: '77.2'
+      title: GMRES
+      sources: TB 35 · GV 11.4
+      status: planned
+    - id: math-the-lanczos-iteration
+      number: '77.3'
+      title: The Lanczos iteration
+      sources: TB 36 · GV 10.1
+      status: planned
+    - id: math-the-conjugate-gradient-method
+      number: '77.4'
+      title: The conjugate gradient method
+      sources: TB 38 · GV 11.3 · NW 5.1
+      status: planned
+    - id: math-preconditioning
+      number: '77.5'
+      title: Preconditioning
+      sources: TB 40 · GV 11.5
+      status: planned
+    - id: math-randomised-low-rank-approximation
+      number: '77.6'
+      title: Randomised low-rank approximation
+      sources: HMT
+      status: planned
+- number: XV
+  title: Multivariable calculus
+  purpose: differentiate and integrate functions of several variables, and relate integrals over regions to integrals over their boundaries.
+  chapters:
+  - number: 78
+    title: Differentiation in several variables
+    opening: differentiate functions of several variables as linear maps.
+    sources: SW 14.1–14.6 · HH 1.5–1.8, 2.10 · DE 5.2–5.3 · MN 5
+    sections:
+    - id: math-functions-of-several-variables
+      number: '78.1'
+      title: Functions of several variables
+      sources: SW 14.1 · DE 5.2
+      status: planned
+    - id: math-limits-and-continuity-in-several-variables
+      number: '78.2'
+      title: Limits and continuity in several variables
+      sources: SW 14.2 · HH 1.5
+      status: planned
+    - id: math-partial-derivatives
+      number: '78.3'
+      title: Partial derivatives
+      sources: SW 14.3 · DE 5.2
+      status: planned
+    - id: math-higher-partial-derivatives
+      number: '78.4'
+      title: Higher partial derivatives
+      sources: SW 14.3 · MN 6.2
+      status: planned
+    - id: math-the-derivative-as-a-linear-map
+      number: '78.5'
+      title: The derivative as a linear map
+      sources: HH 1.7 · MN 5.3–5.4 · SW 14.4
+      status: planned
+    - id: math-the-gradient-and-directional-derivatives
+      number: '78.6'
+      title: The gradient
+      sources: SW 14.6 · DE 5.2
+      status: planned
+    - id: math-directional-derivatives
+      number: '78.7'
+      title: Directional derivatives
+      sources: SW 14.6
+      status: planned
+    - id: math-the-jacobian-matrix
+      number: '78.8'
+      title: The Jacobian matrix
+      sources: DE 5.3 · MN 5.4 · HH 1.7
+      status: planned
+    - id: math-the-chain-rule-in-several-variables
+      number: '78.9'
+      title: The chain rule in several variables
+      sources: SW 14.5 · DE 5.2–5.3 · MN 5.12 · HH 1.8
+      status: planned
+    - id: math-the-implicit-function-theorem
+      number: '78.10'
+      title: The implicit function theorem
+      sources: HH 2.10
+      status: planned
+  - number: 79
+    title: Extrema in several variables
+    opening: locate and classify the extrema of functions of several variables, with and without constraints.
+    sources: SW 14.7–14.8 · MN 6–7 · DE 5.7–5.8 · HH 3.3–3.7
+    sections:
+    - id: math-extrema-of-functions-of-several-variables
+      number: '79.1'
+      title: Critical points
+      sources: SW 14.7 · MN 7.2–7.4
+      status: planned
+    - id: math-the-hessian-matrix
+      number: '79.2'
+      title: The Hessian matrix
+      sources: MN 6.3 · DE 5.7
+      status: planned
+    - id: math-linearisation-and-taylors-theorem-in-several-variables
+      number: '79.3'
+      title: Taylor's theorem in several variables
+      sources: DE 5.8 · HH 3.3 · MN 6.12
+      status: planned
+    - id: math-the-second-derivative-test
+      number: '79.4'
+      title: The second-derivative test
+      sources: SW 14.7 · MN 7.6 · HH 3.6
+      status: planned
+    - id: math-lagrange-multipliers
+      number: '79.5'
+      title: Lagrange multipliers
+      sources: SW 14.8 · MN 7.11–7.13 · HH 3.7
+      status: planned
+  - number: 80
+    title: Multiple integrals
+    opening: integrate over regions in the plane and in space.
+    sources: SW 15 · CA 8.3
+    sections:
+    - id: math-double-integrals
+      number: '80.1'
+      title: Double integrals over rectangles
+      sources: SW 15.1
+      status: planned
+    - id: math-iterated-integrals
+      number: '80.2'
+      title: Iterated integrals
+      sources: SW 15.1
+      status: planned
+    - id: math-double-integrals-over-general-regions
+      number: '80.3'
+      title: Double integrals over general regions
+      sources: SW 15.2
+      status: planned
+    - id: math-polar-coordinates
+      number: '80.4'
+      title: Double integrals in polar coordinates
+      sources: SW 15.3 · CA 8.3
+      status: planned
+    - id: math-triple-integrals
+      number: '80.5'
+      title: Triple integrals
+      sources: SW 15.6
+      status: planned
+    - id: math-cylindrical-and-spherical-coordinates
+      number: '80.6'
+      title: Cylindrical coordinates
+      sources: SW 15.7
+      status: planned
+    - id: math-spherical-coordinates
+      number: '80.7'
+      title: Spherical coordinates
+      sources: SW 15.8
+      status: planned
+    - id: math-change-of-variables-and-the-jacobian-determinant
+      number: '80.8'
+      title: Change of variables and the Jacobian determinant
+      sources: SW 15.9
+      status: planned
+  - number: 81
+    title: Vector calculus
+    opening: integrate along curves and over surfaces, and relate the results through the fundamental theorems.
+    sources: SW 16 · GR 9.13
+    sections:
+    - id: math-vector-fields
+      number: '81.1'
+      title: Vector fields
+      sources: SW 16.1
+      status: planned
+    - id: math-line-integrals
+      number: '81.2'
+      title: Line integrals
+      sources: SW 16.2
+      status: planned
+    - id: math-line-integrals-of-vector-fields
+      number: '81.3'
+      title: Line integrals of vector fields
+      sources: SW 16.2
+      status: planned
+    - id: math-conservative-fields-and-potential-functions
+      number: '81.4'
+      title: Conservative fields and potential functions
+      sources: SW 16.3
+      status: planned
+    - id: math-greens-theorem
+      number: '81.5'
+      title: Green's theorem
+      sources: SW 16.4
+      status: planned
+    - id: math-divergence-and-curl
+      number: '81.6'
+      title: Curl
+      sources: SW 16.5 · GR 9.13
+      status: planned
+    - id: math-divergence
+      number: '81.7'
+      title: Divergence
+      sources: SW 16.5
+      status: planned
+    - id: math-parametric-surfaces
+      number: '81.8'
+      title: Parametric surfaces
+      sources: SW 16.6
+      status: planned
+    - id: math-surface-integrals
+      number: '81.9'
+      title: Surface integrals
+      sources: SW 16.7
+      status: planned
+    - id: math-flux-integrals
+      number: '81.10'
+      title: Flux integrals
+      sources: SW 16.7
+      status: planned
+    - id: math-stokes-theorem
+      number: '81.11'
+      title: Stokes' theorem
+      sources: SW 16.8
+      status: planned
+    - id: math-the-divergence-theorem
+      number: '81.12'
+      title: The divergence theorem
+      sources: SW 16.9
+      status: planned
+- number: XVI
+  title: Matrix calculus and optimisation
+  purpose: differentiate with respect to vectors and matrices, compute gradients of long compositions, and minimise functions with and without constraints.
+  chapters:
+  - number: 82
+    title: Matrix differential calculus
+    opening: compute derivatives with respect to vectors and matrices using differentials.
+    sources: MN 5–6, 8–10 · DE 5.3–5.5
+    sections:
+    - id: math-the-differential
+      number: '82.1'
+      title: The differential
+      sources: MN 5.3–5.5
+      status: planned
+    - id: math-rules-for-differentials
+      number: '82.2'
+      title: Rules for differentials
+      sources: MN 8.2
+      status: planned
+    - id: math-differentials-of-traces-and-quadratic-forms
+      number: '82.3'
+      title: Differentials of traces and quadratic forms
+      sources: MN 9.9–9.10, 10.3 · DE 5.5
+      status: planned
+    - id: math-differentials-of-the-determinant-and-the-inverse
+      number: '82.4'
+      title: The differential of the determinant
+      sources: MN 8.3, 9.11
+      status: planned
+    - id: math-the-differential-of-the-inverse
+      number: '82.5'
+      title: The differential of the inverse
+      sources: MN 8.4
+      status: planned
+    - id: math-identification-of-the-gradient
+      number: '82.6'
+      title: Identification of the gradient
+      sources: MN 5.8, 9.5–9.6
+      status: planned
+    - id: math-derivatives-with-respect-to-a-matrix
+      number: '82.7'
+      title: Derivatives with respect to a matrix
+      sources: MN 9.10–9.14 · DE 5.4
+      status: planned
+    - id: math-the-second-differential-and-the-hessian
+      number: '82.8'
+      title: The second differential and the Hessian
+      sources: MN 6.6, 6.8, 10.2
+      status: planned
+    - id: math-differentials-of-eigenvalues
+      number: '82.9'
+      title: Differentials of eigenvalues
+      sources: MN 8.7–8.9
+      status: planned
+  - number: 83
+    title: Reverse-mode differentiation
+    opening: compute the gradient of a long composition of maps efficiently.
+    sources: WR 11 · DE 5.6 · NW 8
+    sections:
+    - id: math-computational-graphs
+      number: '83.1'
+      title: Computational graphs
+      sources: WR 11 · DE 5.6 · NW 8.2
+      status: planned
+    - id: math-forward-mode-differentiation
+      number: '83.2'
+      title: Forward-mode differentiation
+      sources: NW 8.2 · WR 11
+      status: planned
+    - id: math-adjoints-in-the-chain-rule
+      number: '83.3'
+      title: Adjoints in the chain rule
+      sources: WR 11 · MN 9
+      status: planned
+    - id: math-automatic-differentiation
+      number: '83.4'
+      title: Reverse-mode differentiation
+      sources: WR 11 · DE 5.6 · NW 8.2
+      status: planned
+    - id: math-finite-difference-approximation-of-derivatives
+      number: '83.5'
+      title: Finite-difference approximation of derivatives
+      sources: NW 8.1
+      status: planned
+  - number: 84
+    title: Convexity
+    opening: recognise convex sets and functions, and the minima they guarantee.
+    sources: BV 2–3 · WR 2.3–2.5 · MN 4.8–4.9, 7.7–7.9
+    sections:
+    - id: math-convex-sets-and-convex-functions
+      number: '84.1'
+      title: Convex sets
+      sources: BV 2.1–2.3 · LA 8.3 · MN 4.8
+      status: planned
+    - id: math-convex-functions
+      number: '84.2'
+      title: Convex functions
+      sources: BV 3.1 · MN 4.9
+      status: planned
+    - id: math-conditions-for-convexity
+      number: '84.3'
+      title: First- and second-order conditions for convexity
+      sources: BV 3.1 · MN 7.7–7.8 · WR 2.4
+      status: planned
+    - id: math-strong-convexity-and-smoothness
+      number: '84.4'
+      title: Strong convexity and smoothness
+      sources: WR 2.5 · BV 9.1
+      status: planned
+    - id: math-minima-of-convex-functions
+      number: '84.5'
+      title: Minima of convex functions
+      sources: WR 2.3 · MN 7.9
+      status: planned
+  - number: 85
+    title: Optimisation algorithms
+    opening: minimise differentiable functions numerically, and bound how fast the methods converge.
+    sources: WR 3–5 · NW 3, 6 · BV 9 · DE 7.1
+    sections:
+    - id: math-gradient-descent
+      number: '85.1'
+      title: Gradient descent
+      sources: WR 3.2 · BV 9.3 · DE 7.1
+      status: planned
+    - id: math-step-sizes-and-line-search
+      number: '85.2'
+      title: Step sizes and line search
+      sources: WR 3.5 · NW 3.1, 3.5 · BV 9.2
+      status: planned
+    - id: math-step-size-and-convergence
+      number: '85.3'
+      title: Convergence of gradient descent
+      sources: WR 3.2 · BV 9.3
+      status: planned
+    - id: math-momentum-and-stochastic-gradient-descent
+      number: '85.4'
+      title: Momentum
+      sources: WR 4.1–4.3
+      status: planned
+    - id: math-stochastic-gradient-descent
+      number: '85.5'
+      title: Stochastic gradient descent
+      sources: WR 5 · DE 7.1
+      status: planned
+    - id: math-newtons-method-for-minimisation
+      number: '85.6'
+      title: Newton's method for minimisation
+      sources: NW 3.3–3.4 · BV 9.5
+      status: planned
+    - id: math-quasi-newton-methods
+      number: '85.7'
+      title: Quasi-Newton methods
+      sources: NW 6.1
+      status: planned
+  - number: 86
+    title: Constrained optimisation
+    opening: minimise functions subject to constraints, and certify a minimum through duality.
+    sources: BV 4–5 · NW 12, 16 · WR 7 · LA 9
+    sections:
+    - id: math-convex-optimisation-problems
+      number: '86.1'
+      title: Convex optimisation problems
+      sources: BV 4.1–4.2
+      status: planned
+    - id: math-linear-and-quadratic-programs
+      number: '86.2'
+      title: Linear and quadratic programs
+      sources: BV 4.3–4.4 · NW 16.1 · LA 9.2–9.3
+      status: planned
+    - id: math-lagrange-duality
+      number: '86.3'
+      title: Lagrange duality
+      sources: BV 5.1–5.2 · NW 12.9
+      status: planned
+    - id: math-the-karush-kuhn-tucker-conditions
+      number: '86.4'
+      title: The Karush–Kuhn–Tucker conditions
+      sources: BV 5.5 · NW 12.3
+      status: planned
+    - id: math-projected-gradient-descent
+      number: '86.5'
+      title: Projected gradient descent
+      sources: WR 7.2–7.3
+      status: planned
+- number: XVII
+  title: Duality and forms
+  purpose: study linear functionals, quotients and bilinear forms without coordinates.
+  chapters:
+  - number: 87
+    title: Products and quotients
+    opening: build new vector spaces from old ones by products and quotients.
+    sources: AX 3E · RO 3.1–3.4
+    sections:
+    - id: math-products-of-vector-spaces
+      number: '87.1'
+      title: Products of vector spaces
+      sources: AX 3E
+      status: planned
+    - id: math-quotient-spaces
+      number: '87.2'
+      title: Quotient spaces
+      sources: AX 3E · RO 3.1
+      status: planned
+    - id: math-the-first-isomorphism-theorem
+      number: '87.3'
+      title: The first isomorphism theorem
+      sources: RO 3.2 · AX 3E
+      status: planned
+  - number: 88
+    title: Dual spaces
+    opening: study linear functionals and the transpose without coordinates.
+    sources: AX 3F · RO 3.5–3.9
+    sections:
+    - id: math-the-dual-space
+      number: '88.1'
+      title: The dual space
+      sources: AX 3F · RO 3.5
+      status: planned
+    - id: math-dual-bases
+      number: '88.2'
+      title: Dual bases
+      sources: AX 3F · RO 3.6
+      status: planned
+    - id: math-the-dual-map
+      number: '88.3'
+      title: The dual map
+      sources: AX 3F · RO 3.9
+      status: planned
+    - id: math-annihilators
+      number: '88.4'
+      title: Annihilators
+      sources: AX 3F · RO 3.8
+      status: planned
+    - id: math-the-double-dual
+      number: '88.5'
+      title: The double dual
+      sources: RO 3.7 · AX 3F
+      status: planned
+  - number: 89
+    title: Bilinear and quadratic forms
+    opening: classify bilinear and quadratic forms on a vector space.
+    sources: AX 9A · RO 11 · HJ 4
+    sections:
+    - id: math-bilinear-forms
+      number: '89.1'
+      title: Bilinear forms
+      sources: AX 9A · RO 11.1
+      status: planned
+    - id: math-the-matrix-of-a-bilinear-form
+      number: '89.2'
+      title: The matrix of a bilinear form
+      sources: AX 9A · RO 11.2
+      status: planned
+    - id: math-symmetric-and-alternating-forms
+      number: '89.3'
+      title: Symmetric and alternating forms
+      sources: AX 9A · RO 11.1
+      status: planned
+    - id: math-quadratic-forms-bilinear-and-quadratic-forms
+      number: '89.4'
+      title: Quadratic forms and polarisation
+      sources: AX 9A · RO 11.3
+      status: planned
+    - id: math-sylvesters-law-of-inertia
+      number: '89.5'
+      title: Sylvester's law of inertia
+      sources: RO 11.14 · HJ 4
+      status: planned
+    - id: math-orthogonality-with-respect-to-a-form
+      number: '89.6'
+      title: Orthogonality with respect to a form
+      sources: RO 11.4, 11.6
+      status: planned
+- number: XVIII
+  title: Tensors
+  purpose: construct tensor products of vector spaces, describe tensors in coordinates and under change of basis, and measure and approximate tensors by rank and decompositions.
+  chapters:
+  - number: 90
+    title: Tensor products
+    opening: construct tensor products of vector spaces and linear maps, and describe tensors in coordinates.
+    sources: AX 9B, 9D · RO 14 · GR 6 · BK 3.1
+    sections:
+    - id: math-multilinear-maps
+      number: '90.1'
+      title: Multilinear maps
+      sources: AX 9B · RO 14.2, 14.10
+      status: planned
+    - id: math-the-tensor-product-of-vector-spaces
+      number: '90.2'
+      title: The tensor product of two vector spaces
+      sources: AX 9D · RO 14.3
+      status: planned
+    - id: math-the-universal-property-of-the-tensor-product
+      number: '90.3'
+      title: The universal property of the tensor product
+      sources: RO 14.1, 14.3, 14.7
+      status: planned
+    - id: math-tensor-products-of-several-spaces
+      number: '90.4'
+      title: Tensor products of several spaces
+      sources: AX 9D · RO 14.10–14.11
+      status: planned
+    - id: math-tensors-in-coordinates
+      number: '90.5'
+      title: Tensors in coordinates
+      sources: RO 14.5 · GR 6.3–6.4
+      status: planned
+    - id: math-inner-products-and-norms-of-tensors
+      number: '90.6'
+      title: Inner products and norms of tensors
+      sources: BK 3.1 · AX 9D
+      status: planned
+    - id: math-tensor-products-of-linear-maps
+      number: '90.7'
+      title: Tensor products of linear maps
+      sources: RO 14.8
+      status: planned
+  - number: 91
+    title: Tensors and change of basis
+    opening: describe how tensor components change with the basis, and raise and lower indices with a metric.
+    sources: GR 4–6 · RO 14.11 · KT
+    sections:
+    - id: math-tensors-of-type-p-q
+      number: '91.1'
+      title: Tensors of type (p, q)
+      sources: RO 14.11 · GR 6.3–6.4
+      status: planned
+    - id: math-the-tensor-transformation-law
+      number: '91.2'
+      title: The tensor transformation law
+      sources: GR 4.2–4.4, 6.2–6.4
+      status: planned
+    - id: math-krons-network-transformation
+      number: '91.3'
+      title: Kron's network transformation
+      sources: KT
+      status: planned
+    - id: math-contraction-of-tensors
+      number: '91.4'
+      title: Contraction of tensors
+      sources: GR 6.6 · RO 14.11
+      status: planned
+    - id: math-the-metric-tensor-and-index-juggling
+      number: '91.5'
+      title: The metric tensor
+      sources: GR 5.4–5.8
+      status: planned
+    - id: math-raising-and-lowering-indices
+      number: '91.6'
+      title: Raising and lowering indices
+      sources: GR 6.10–6.12
+      status: planned
+  - number: 92
+    title: Symmetric and alternating tensors
+    opening: study the tensors that are unchanged or change sign when their indices are permuted.
+    sources: RO 14.12–14.15 · AX 9B–9C · BK 17.3
+    sections:
+    - id: math-symmetric-tensors
+      number: '92.1'
+      title: Symmetric tensors
+      sources: RO 14.12, 14.14 · BK 17.3
+      status: planned
+    - id: math-alternating-tensors
+      number: '92.2'
+      title: Alternating tensors
+      sources: RO 14.12 · AX 9B
+      status: planned
+    - id: math-the-exterior-algebra
+      number: '92.3'
+      title: The exterior algebra
+      sources: RO 14.13–14.14
+      status: planned
+    - id: math-the-determinant-as-an-alternating-form
+      number: '92.4'
+      title: The determinant as an alternating form
+      sources: AX 9C · RO 14.15
+      status: planned
+  - number: 93
+    title: Tensor rank and decompositions
+    opening: measure the complexity of a tensor and approximate it by simpler ones.
+    sources: BK · MS 9 · GV 12.5
+    sections:
+    - id: math-tensor-rank
+      number: '93.1'
+      title: Tensor rank
+      sources: BK 10.1, 16.1 · MS 9.2
+      status: planned
+    - id: math-the-cp-decomposition
+      number: '93.2'
+      title: The CP decomposition
+      sources: BK 9.1–9.2 · GV 12.5
+      status: planned
+    - id: math-alternating-least-squares
+      number: '93.3'
+      title: Alternating least squares
+      sources: BK 11
+      status: planned
+    - id: math-uniqueness-of-the-cp-decomposition
+      number: '93.4'
+      title: Uniqueness of the CP decomposition
+      sources: BK 10.5, 16.7
+      status: planned
+    - id: math-the-tucker-decomposition
+      number: '93.5'
+      title: The Tucker decomposition
+      sources: BK 4.1, 5 · GV 12.5
+      status: planned
+    - id: math-the-higher-order-svd
+      number: '93.6'
+      title: The higher-order singular value decomposition
+      sources: BK 6.2–6.4, 7
+      status: planned
+    - id: math-the-tensor-train-decomposition
+      number: '93.7'
+      title: The tensor-train decomposition
+      sources: BK 8
+      status: planned
+    - id: math-low-rank-tensor-approximation
+      number: '93.8'
+      title: Low-rank tensor approximation
+      sources: BK 7, 9.4 · MS 9.2
+      status: planned
+    - id: math-border-rank
+      number: '93.9'
+      title: Border rank
+      sources: BK 16.5 · MS 9.2
+      status: planned
+    - id: math-the-tensor-of-matrix-multiplication
+      number: '93.10'
+      title: The tensor of matrix multiplication
+      sources: MS 9.3 · BK 16.6
+      status: planned

@@ -52,11 +52,19 @@ $$
 (\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w}).
 $$
 
-The **zero vector** $\mathbf{0}$ is the step from a point to itself, drawn as a dot. It is the **additive identity**, the vector that leaves every vector unchanged when added to it:
+One step goes nowhere at all, and adding it to any vector leaves that vector unchanged.
+
+::: {#def-zero-vector}
+## Zero vector
+
+The **zero vector** $\mathbf{0}$ is the step from a point to itself, drawn as a dot. It is the **additive identity**, the vector with
 
 $$
-\mathbf{v} + \mathbf{0} = \mathbf{v}.
+\mathbf{v} + \mathbf{0} = \mathbf{v}
 $$
+
+for every vector $\mathbf{v}$.
+:::
 
 ## Scaling and subtracting vectors
 
@@ -76,13 +84,21 @@ $$
 2\mathbf{v} = \mathbf{v} + \mathbf{v}, \qquad 1\mathbf{v} = \mathbf{v}, \qquad 0\mathbf{v} = \mathbf{0}.
 $$
 
-The **negative** $-\mathbf{v}$ is the vector whose arrow is the arrow of $\mathbf{v}$ reversed. It is the **additive inverse** of $\mathbf{v}$, the vector whose sum with $\mathbf{v}$ is the additive identity, because a step followed by its reverse brings you back to where you started:
+A step followed by its reverse brings you back to where you started, so reversing an arrow gives the vector that cancels it.
+
+::: {#def-additive-inverse}
+## Additive inverse and difference
+
+The **negative** $-\mathbf{v}$ of a vector $\mathbf{v}$ is the vector whose arrow is the arrow of $\mathbf{v}$ reversed. It is the **additive inverse** of $\mathbf{v}$, the vector whose sum with $\mathbf{v}$ is the additive identity:
 
 $$
 \mathbf{v} + (-\mathbf{v}) = \mathbf{0}.
 $$
 
-Subtraction is simply addition of the inverse, so that $\mathbf{u} - \mathbf{v}$ means $\mathbf{u} + (-\mathbf{v})$, and @exr-consequences-of-laws shows that $-\mathbf{v}$ is the same as $(-1)\mathbf{v}$. When $\mathbf{u}$ and $\mathbf{v}$ start from the same point, the difference $\mathbf{u} - \mathbf{v}$ is the arrow running from the tip of $\mathbf{v}$ to the tip of $\mathbf{u}$.
+The **difference** of $\mathbf{u}$ and $\mathbf{v}$ is $\mathbf{u} - \mathbf{v} = \mathbf{u} + (-\mathbf{v})$.
+:::
+
+@exr-consequences-of-laws shows that $-\mathbf{v}$ is the same as $(-1)\mathbf{v}$. When $\mathbf{u}$ and $\mathbf{v}$ start from the same point, the difference $\mathbf{u} - \mathbf{v}$ is the arrow running from the tip of $\mathbf{v}$ to the tip of $\mathbf{u}$.
 
 ![The difference runs from the tip of v to the tip of u.](/figures/out/vector-difference){#fig-vector-difference}
 
@@ -94,7 +110,15 @@ $$
 
 ## The eight laws
 
-A collection of vectors is **closed** under addition and scaling when adding two of its members, or scaling one by any scalar, always gives another member. The plane $\mathbb{R}^2$ and space $\mathbb{R}^3$ are both closed, since adding or scaling arrows in a plane never leaves it. Vector arithmetic rests on eight laws, which hold for all vectors $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ and all scalars $a$, $b$ and which @tbl-vector-laws lists.
+Adding or scaling arrows in a plane never leaves the plane, and this property has a name.
+
+::: {#def-closed}
+## Closed
+
+A set $S$ of vectors is **closed** under addition and scaling when $\mathbf{u} + \mathbf{v} \in S$ and $c\mathbf{v} \in S$ for all $\mathbf{u}, \mathbf{v} \in S$ and every scalar $c$.
+:::
+
+The plane $\mathbb{R}^2$ and space $\mathbb{R}^3$ are both closed. Vector arithmetic rests on eight laws, which hold for all vectors $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ and all scalars $a$, $b$ and which @tbl-vector-laws lists.
 
 | Law | Rule | In words |
 |:--|:-:|:--|
@@ -115,7 +139,11 @@ $$
 c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k = \sum_{i=1}^{k} c_i \mathbf{v}_i.
 $$
 
+::: {#def-linear-combination}
+## Linear combination
+
 A **linear combination** of $\mathbf{v}_1, \dots, \mathbf{v}_k$ is any vector of the form $\sum_{i=1}^{k} c_i \mathbf{v}_i$ with $c_1, \dots, c_k \in \mathbb{R}$, and the scalars $c_1, \dots, c_k$ are its **coefficients**.
+:::
 
 ## Basis vectors and components
 
