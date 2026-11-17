@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from atlas.check import check
-from atlas.text import links_to_anchors, shift_headings
+from atlas.text import links_to_anchors, links_to_refs, shift_headings, unnumber_headings
 
 
 def note(root: Path, nid: str, body: str = "", **front) -> None:
@@ -38,5 +38,11 @@ def test_volume_must_list_known_notes_once(tmp_path):
 
 
 def test_text_rewrites():
-    assert links_to_anchors("see [loss](loss.qmd) and [x](x.qmd#part)") == "see [loss](#loss) and [x](#x)"
+    assert links_to_anchors("see [loss](loss.qmd) and [x](x.qmd#part)") == "see [loss](#sec-loss) and [x](#sec-x)"
+    titles = {"loss": "Loss function"}
+    assert links_to_refs("[Loss function](loss.qmd), [the loss](loss.qmd), [x](x.qmd)", titles) == "@sec-loss, [the loss](#sec-loss), x"
     assert shift_headings("## A\n```\n## not a heading\n```\n", 1) == "### A\n```\n## not a heading\n```\n"
+
+
+def test_note_headings_are_unnumbered_in_tomes():
+    assert unnumber_headings("### Names\n```\n## code\n```\n### Kept {#x}\n") == "### Names {.unnumbered}\n```\n## code\n```\n### Kept {#x}\n"

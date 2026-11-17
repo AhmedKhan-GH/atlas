@@ -16,8 +16,25 @@ def figures_relative_to(body: str, prefix: str) -> str:
 
 
 def links_to_anchors(body: str) -> str:
-    """In a tome every note is a section, so [text](id.qmd) becomes [text](#id)."""
-    return NOTE_LINK.sub(lambda m: f"](#{m.group(1)})", body)
+    """In a tome every note is a section, so [text](id.qmd) becomes [text](#sec-id)."""
+    return NOTE_LINK.sub(lambda m: f"](#sec-{m.group(1)})", body)
+
+
+FULL_LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9][a-z0-9-]*)\.qmd(#[^)\s]*)?\)")
+
+
+def links_to_refs(body: str, titles: dict[str, str]) -> str:
+    """Links to other notes, for a tome. A link whose text is the target note's title becomes a numbered
+    cross-reference (`@sec-id`, printed "Section 1.4"); other links point at the section; a link to a note
+    that isn't in the volume keeps only its text."""
+    def one(m: re.Match) -> str:
+        text, target = m.group(1), m.group(2)
+        if target not in titles:
+            return text
+        if text.strip() == titles[target]:
+            return f"@sec-{target}"
+        return f"[{text}](#sec-{target})"
+    return FULL_LINK.sub(one, body)
 
 
 def shift_headings(body: str, by: int) -> str:
@@ -28,5 +45,18 @@ def shift_headings(body: str, by: int) -> str:
             in_code = not in_code
         elif not in_code and re.match(r"^#{1,6} ", line):
             line = "#" * by + line
+        out.append(line)
+    return "\n".join(out) + ("\n" if body.endswith("\n") else "")
+
+
+def unnumber_headings(body: str) -> str:
+    """Headings inside a note are signposts, not numbered divisions: in a tome numbers like 1.2.1 belong to
+    the numbered blocks of Section 1.2 (Definition 1.2.1, Example 1.2.1), as in Knuth."""
+    out, in_code = [], False
+    for line in body.splitlines():
+        if FENCE.match(line):
+            in_code = not in_code
+        elif not in_code and re.match(r"^#{1,6} ", line) and not line.rstrip().endswith("}"):
+            line = line.rstrip() + " {.unnumbered}"
         out.append(line)
     return "\n".join(out) + ("\n" if body.endswith("\n") else "")

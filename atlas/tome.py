@@ -11,26 +11,28 @@ import yaml
 
 from .build import base_config, copy_shared, fresh_dir, has_references, write_qmd
 from .notes import Note, Volume, load_notes, read_volume
-from .text import figures_relative_to, links_to_anchors, shift_headings
+from .text import figures_relative_to, links_to_refs, shift_headings, unnumber_headings
 
 
 def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "chapter"
 
 
-def note_section(note: Note, notes: dict[str, Note]) -> str:
-    """A note as a section of its chapter: its title is a level-2 heading anchored at its id."""
+def note_section(note: Note, notes: dict[str, Note], titles: dict[str, str]) -> str:
+    """A note as a section of its chapter: its title is a level-2 heading anchored at sec-<id>, so other
+    sections can cross-reference it by number."""
     lead = ""
-    builds_on = [l.to for l in note.links if l.rel == "depends-on" and l.to in notes]
+    builds_on = [l.to for l in note.links if l.rel == "depends-on" and l.to in titles]
     if builds_on:
-        refs = ", ".join(f"[{notes[t].title}](#{t})" for t in builds_on)
+        refs = ", ".join(f"@sec-{t}" for t in builds_on)
         lead = f"*Builds on {refs}.*\n\n"
-    body = shift_headings(links_to_anchors(figures_relative_to(note.body, "../")), 1)
-    return f"## {note.title} {{#{note.id}}}\n\n{lead}{body.strip()}\n"
+    body = unnumber_headings(shift_headings(links_to_refs(figures_relative_to(note.body, "../"), titles), 1))
+    return f"## {note.title} {{#sec-{note.id}}}\n\n{lead}{body.strip()}\n"
 
 
 def assemble(root: Path, volume: Volume) -> Path:
     notes = load_notes(root)
+    titles = {nid: notes[nid].title for c in volume.chapters for nid in c.notes}
     dest = fresh_dir(root / "_build" / "tome" / volume.name)
     copy_shared(root, dest)
     shutil.copytree(root / "latex", dest / "latex")
@@ -42,7 +44,7 @@ def assemble(root: Path, volume: Volume) -> Path:
         parts = [f"# {chapter.title}\n"]
         if chapter.opening:
             parts.append(chapter.opening + "\n")
-        parts += [note_section(notes[nid], notes) for nid in chapter.notes]
+        parts += [note_section(notes[nid], notes, titles) for nid in chapter.notes]
         (dest / name).parent.mkdir(parents=True, exist_ok=True)
         (dest / name).write_text("\n".join(parts), encoding="utf-8")
         chapters.append(name)
