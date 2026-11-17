@@ -266,12 +266,51 @@
   max-width: 100%;
 }
 
+/* Diagrams sit centred at a reading size, with the caption beneath. */
+.atlas-prose figure {
+  margin: var(--sb-space-5) auto;
+  text-align: center;
+}
+
+.atlas-prose figure img {
+  display: block;
+  max-width: min(100%, 440px);
+  max-height: 300px;
+  margin: 0 auto var(--sb-space-2);
+}
+
 /* Numbered blocks: Definition 1.2.1, Example 1.2.1, Exercise 1.2.1, and proofs. */
 
 .atlas-block {
   margin: var(--sb-space-5) 0;
-  padding-left: var(--sb-space-3);
-  border-left: var(--sb-rule-width) solid var(--sb-rule);
+  padding: var(--sb-space-3) var(--sb-space-4);
+  background: var(--sb-surface);
+  border-left: 3px solid var(--sb-rule);
+  border-radius: 4px;
+}
+
+/* Definitions are tinted bronze and examples turquoise, so the two read apart at a glance; exercises keep the plain
+   surface and remarks stay light. */
+.atlas-block.atlas-definition {
+  background: color-mix(in srgb, var(--sb-accent) 12%, var(--sb-surface));
+  border-left-color: var(--sb-accent);
+}
+
+.atlas-block.atlas-example {
+  background: color-mix(in srgb, #469ea8 12%, var(--sb-surface));
+  border-left-color: #469ea8;
+}
+
+.atlas-block.atlas-remark {
+  background: transparent;
+  border-left-width: var(--sb-rule-width);
+}
+
+/* The lead, "Definition 19.1.1 (Sum of two vectors).", is its own line above the block's text. */
+.atlas-block-head {
+  display: block;
+  margin-bottom: var(--sb-space-2);
+  font-weight: 600;
 }
 
 .atlas-block > * + * {
@@ -279,7 +318,8 @@
 }
 
 .atlas-block.atlas-proof {
-  padding-left: 0;
+  padding: 0;
+  background: transparent;
   border-left: 0;
 }
 

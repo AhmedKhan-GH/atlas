@@ -1,0 +1,398 @@
+---
+id: math-vector-arithmetic
+title: Vector arithmetic
+type: concept
+tags: [vectors, linear-algebra]
+links: []
+status: draft
+created: 2026-11-17
+---
+
+A **vector** is a quantity that has both a **magnitude** and a direction. A **scalar** is a single real number, an element of $\mathbb{R}$, which is enough to describe a quantity that has only a magnitude, such as a temperature of 20 degrees or a mass of 3 kilograms. A velocity, a force or a displacement also has a direction, and describing it takes a vector.
+
+Wind blowing at 20 kilometres per hour towards the north-east has a velocity with two parts, a speed and a direction. Speed alone does not determine velocity, because the same speed could carry wind in any direction. A vector holds speed and direction together in one arrow, whose length gives the speed and whose heading gives the direction.
+
+The simplest vector is a **displacement**, a straight step from one point to another. Its **tail** is the point where it starts, and its **tip** is the point where it ends. A displacement depends only on how far it goes and in which direction, not on where it begins.
+
+::: {#def-vector}
+## Vector
+
+A **vector** is a quantity that has both a magnitude and a direction. It is represented by an arrow, or directed line segment, whose length gives the magnitude and which points in the direction of the vector. Two vectors are **equal** when they have the same magnitude and the same direction, wherever their arrows are drawn.
+:::
+
+Stewart, Clegg and Watson give the same definition in their *Calculus* [@stewart2021calculus, p. 836]:
+
+> The term *vector* is used in mathematics and the sciences to indicate a quantity that has both magnitude and direction. … A vector is often represented by an arrow or a directed line segment. The length of the arrow represents the magnitude of the vector and the arrow points in the direction of the vector. … Notice that the vector $\mathbf{u}$ … has the same length and the same direction as $\mathbf{v}$ even though it is in a different position. We say that $\mathbf{u}$ and $\mathbf{v}$ are equivalent (or equal) and we write $\mathbf{u} = \mathbf{v}$.
+
+In print, vectors are set in boldface, as in $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{w}$, while scalars are set in italics, as in $a$, $b$ and $c$. By hand, a vector is written with an arrow over its letter, as $\vec{v}$.
+
+Nothing in the definition of a vector depends on the number of dimensions, but this chapter draws its arrows in the two settings where they can be seen: the **plane** $\mathbb{R}^2$, the set of all pairs $(x, y)$ of real numbers, and **space** $\mathbb{R}^3$, the set of all triples $(x, y, z)$, whose third axis, the $z$-axis, stands at right angles to the other two.
+
+## Adding vectors
+
+The **sum** of $\mathbf{u}$ and $\mathbf{v}$ is the single step that takes you to the same place as the step $\mathbf{u}$ followed by the step $\mathbf{v}$.
+
+![Tip-to-tail addition and the parallelogram.](/figures/out/vector-addition-parallelogram)
+
+::: {#def-vector-sum}
+## Sum of two vectors
+
+Place $\mathbf{v}$ so that its tail is at the tip of $\mathbf{u}$. The **sum** $\mathbf{u} + \mathbf{v}$ is the vector from the tail of $\mathbf{u}$ to the tip of $\mathbf{v}$.
+:::
+
+Had you taken $\mathbf{v}$ first and then $\mathbf{u}$, you would have travelled along the dashed sides of the parallelogram and arrived at the same corner, which shows that vector addition is commutative:
+
+$$
+\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}.
+$$
+
+Chaining three steps tip to tail lands you in the same place however you group them, so addition is also associative:
+
+$$
+(\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w}).
+$$
+
+The **zero vector** $\mathbf{0}$ is the step from a point to itself, drawn as a dot. It is the **additive identity**, the vector that leaves every vector unchanged when added to it:
+
+$$
+\mathbf{v} + \mathbf{0} = \mathbf{v}.
+$$
+
+## Scaling and subtracting vectors
+
+The second operation multiplies a vector by a scalar. Multiplying $\mathbf{v}$ by 2 gives the same step taken twice, multiplying it by $\frac{1}{2}$ gives half the step, and multiplying it by a negative number turns the step around as well as resizing it.
+
+![A vector scaled by 2, by one half and by −1.5.](/figures/out/vector-scaling)
+
+::: {#def-scalar-multiple}
+## Scalar multiple
+
+For a scalar $c > 0$, the **scalar multiple** $c\mathbf{v}$ points the same way as $\mathbf{v}$ and is $c$ times as long a step. For $c < 0$, it points the opposite way and is $|c|$ times as long. For $c = 0$, it is $\mathbf{0}$.
+:::
+
+Scaling by 2, 1 and 0 behaves just as you would expect. Doubling a step is the same as taking it twice, scaling by 1 leaves a step alone, and scaling by 0 shrinks it to nothing:
+
+$$
+2\mathbf{v} = \mathbf{v} + \mathbf{v}, \qquad 1\mathbf{v} = \mathbf{v}, \qquad 0\mathbf{v} = \mathbf{0}.
+$$
+
+The **negative** $-\mathbf{v}$ is the vector whose arrow is the arrow of $\mathbf{v}$ reversed. It is the **additive inverse** of $\mathbf{v}$, the vector whose sum with $\mathbf{v}$ is the additive identity, because a step followed by its reverse brings you back to where you started:
+
+$$
+\mathbf{v} + (-\mathbf{v}) = \mathbf{0}.
+$$
+
+Subtraction is simply addition of the inverse, so that $\mathbf{u} - \mathbf{v}$ means $\mathbf{u} + (-\mathbf{v})$, and @exr-consequences-of-laws shows that $-\mathbf{v}$ is the same as $(-1)\mathbf{v}$. When $\mathbf{u}$ and $\mathbf{v}$ start from the same point, the difference $\mathbf{u} - \mathbf{v}$ is the arrow running from the tip of $\mathbf{v}$ to the tip of $\mathbf{u}$.
+
+![The difference runs from the tip of v to the tip of u.](/figures/out/vector-difference)
+
+You can confirm its direction by adding $\mathbf{v}$ to it, which brings you to the tip of $\mathbf{u}$:
+
+$$
+\mathbf{v} + (\mathbf{u} - \mathbf{v}) = \mathbf{u}.
+$$
+
+## The eight laws
+
+A collection of vectors is **closed** under addition and scaling when adding two of its members, or scaling one by any scalar, always gives another member. The plane $\mathbb{R}^2$ and space $\mathbb{R}^3$ are both closed, since adding or scaling arrows in a plane never leaves it. Every calculation we have made so far rests on eight laws, which hold for all vectors $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ and all scalars $a$, $b$, and which the table collects in one place.
+
+| Law | Rule | In words |
+|:--|:-:|:--|
+| Commutative law of addition | $\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$ | Swapping the two vectors in a sum does not change the sum. |
+| Associative law of addition | $(\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})$ | Regrouping three vectors in a sum does not change the sum. |
+| Additive identity | $\mathbf{v} + \mathbf{0} = \mathbf{v}$ | $\mathbf{0}$ is the identity for addition: adding it to any vector gives that vector. |
+| Additive inverse | $\mathbf{v} + (-\mathbf{v}) = \mathbf{0}$ | Every vector $\mathbf{v}$ has an inverse $-\mathbf{v}$, and their sum is the additive identity $\mathbf{0}$. |
+| Distributive law over vector addition | $a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}$ | Scalar multiplication distributes over a sum of vectors. |
+| Distributive law over scalar addition | $(a + b)\mathbf{v} = a\mathbf{v} + b\mathbf{v}$ | A sum of scalars times a vector is the sum of the separate multiples. |
+| Associative law of scaling | $a(b\mathbf{v}) = (ab)\mathbf{v}$ | Scaling by $b$ and then by $a$ is scaling once by the product $ab$. |
+| Multiplicative identity | $1\mathbf{v} = \mathbf{v}$ | $1$ is the identity for scaling: it gives every vector back unchanged. |
+
+Since adding and scaling are the only operations available, the most general vector you can build from $\mathbf{v}_1, \dots, \mathbf{v}_k$ is obtained by scaling each of them and adding the results:
+
+$$
+c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k.
+$$
+
+A **linear combination** of $\mathbf{v}_1, \dots, \mathbf{v}_k$ is any vector of the form $c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k$ with $c_1, \dots, c_k \in \mathbb{R}$, and the scalars $c_1, \dots, c_k$ are its **coefficients**.
+
+## Basis vectors and components
+
+Arrows are good for seeing, but numbers are better for calculating, and numbers enter through a basis.
+
+::: {#def-basis}
+## Basis
+
+A **basis** of $\mathbb{R}^n$, for $n = 2$ or $n = 3$, is a list of $n$ vectors $\mathbf{b}_1, \dots, \mathbf{b}_n$ such that every vector in $\mathbb{R}^n$ is a linear combination of them in exactly one way.
+:::
+
+A basis turns every vector into a list of numbers, the coefficients of its unique combination.
+
+::: {#def-components}
+## Components
+
+Let $\mathbf{b}_1, \dots, \mathbf{b}_n$ be a basis of $\mathbb{R}^n$. The **components** of a vector $\mathbf{v}$ relative to this basis are the unique scalars $v_1, \dots, v_n$ with $\mathbf{v} = v_1\mathbf{b}_1 + \cdots + v_n\mathbf{b}_n$.
+:::
+
+Components are written inline as $(v_1, v_2, v_3)$ and stacked in a column in displays:
+
+$$
+\mathbf{v} = \begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix}.
+$$
+
+The most convenient basis is made of the steps of one unit along the positive axes.
+
+::: {#def-standard-basis}
+## Standard basis
+
+The **standard basis** of $\mathbb{R}^2$ is $\mathbf{e}_1 = (1, 0)$ and $\mathbf{e}_2 = (0, 1)$, the steps of one unit along the positive $x$- and $y$-axes. The standard basis of $\mathbb{R}^3$ is $\mathbf{e}_1 = (1, 0, 0)$, $\mathbf{e}_2 = (0, 1, 0)$ and $\mathbf{e}_3 = (0, 0, 1)$, the steps of one unit along the positive $x$-, $y$- and $z$-axes. These vectors are also written $\mathbf{i}$, $\mathbf{j}$ and $\mathbf{k}$.
+:::
+
+Every vector in the plane is a step along $\mathbf{e}_1$ followed by a step along $\mathbf{e}_2$, as the figure shows for $\mathbf{v} = 3\mathbf{e}_1 + 2\mathbf{e}_2$.
+
+![Three unit steps along the x-axis, then two along the y-axis.](/figures/out/vector-components-plane)
+
+The coefficients are unique, because the step along $\mathbf{e}_1$ must cover the whole change in $x$ and the step along $\mathbf{e}_2$ the whole change in $y$, so $\mathbf{e}_1, \mathbf{e}_2$ is indeed a basis. Relative to it, the components of the arrow from $(x_0, y_0)$ to $(x_1, y_1)$ are the changes in the coordinates, $v_1 = x_1 - x_0$ and $v_2 = y_1 - y_0$, and the same holds for $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ in $\mathbb{R}^3$. A space has many bases, and the standard basis is the one whose components are these changes in coordinates.
+
+The eight laws turn vector arithmetic into arithmetic on components. Regrouping with them shows that vectors are added by adding matching components and scaled by scaling every component:
+
+$$
+\begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix} + \begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix} = \begin{bmatrix} u_1 + v_1 \\ u_2 + v_2 \\ u_3 + v_3 \end{bmatrix}, \qquad c\begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix} = \begin{bmatrix} cv_1 \\ cv_2 \\ cv_3 \end{bmatrix}.
+$$
+
+The step $\mathbf{u}$ from $A = (2, -1, 4)$ to $B = (-1, 3, 2)$ shows the method at work. Its components are the changes in the coordinates,
+
+$$
+\mathbf{u} = \begin{bmatrix} -1 - 2 \\ 3 + 1 \\ 2 - 4 \end{bmatrix} = \begin{bmatrix} -3 \\ 4 \\ -2 \end{bmatrix},
+$$
+
+and with $\mathbf{v} = (3, 1, -2)$ the combination $2\mathbf{u} - 3\mathbf{v}$ follows entry by entry:
+
+$$
+2\mathbf{u} - 3\mathbf{v} = \begin{bmatrix} -6 \\ 8 \\ -4 \end{bmatrix} - \begin{bmatrix} 9 \\ 3 \\ -6 \end{bmatrix} = \begin{bmatrix} -15 \\ 5 \\ 2 \end{bmatrix}.
+$$
+
+Taking this step from $A$ adds its components to the coordinates of $A$ and lands at the point
+
+$$
+C = (2 - 15,\; -1 + 5,\; 4 + 2) = (-13, 4, 6).
+$$
+
+## Changing the basis
+
+Components describe a vector relative to a basis, so a different basis gives the same vector different components. On a grid of city blocks, let $\mathbf{u}$ be 1 block east and 4 north and let $\mathbf{v}$ be 3 east and 2 north. With $\mathbf{e}_1$ pointing one block east and $\mathbf{e}_2$ one block north, the components add as
+
+$$
+\begin{bmatrix} 1 \\ 4 \end{bmatrix} + \begin{bmatrix} 3 \\ 2 \end{bmatrix} = \begin{bmatrix} 4 \\ 6 \end{bmatrix},
+$$
+
+which is 4 blocks east and 6 north. The vectors $\mathbf{b}_1$, pointing one block north, and $\mathbf{b}_2$, pointing one block west, form another basis, related to the first by $\mathbf{e}_1 = -\mathbf{b}_2$ and $\mathbf{e}_2 = \mathbf{b}_1$. Substituting gives $\mathbf{u} = 4\mathbf{b}_1 - \mathbf{b}_2$ and $\mathbf{v} = 2\mathbf{b}_1 - 3\mathbf{b}_2$, and the components relative to $\mathbf{b}_1, \mathbf{b}_2$ add as
+
+$$
+\begin{bmatrix} 4 \\ -1 \end{bmatrix} + \begin{bmatrix} 2 \\ -3 \end{bmatrix} = \begin{bmatrix} 6 \\ -4 \end{bmatrix}.
+$$
+
+The two sums have different components but name the same vector, because converting back gives
+
+$$
+6\mathbf{b}_1 - 4\mathbf{b}_2 = 4\mathbf{e}_1 + 6\mathbf{e}_2.
+$$
+
+A vector therefore comes first, and its components are a description that depends on the basis. Chapter 36 develops bases and changes of basis in general.
+
+## Other kinds of vectors
+
+So far every vector has been an arrow, yet none of the eight laws mentions arrows at all. A **vector space** is a collection of objects with an addition and a scalar multiplication under which the collection is closed and all eight laws hold. Its members are its vectors, whatever the objects are. Chapter 49 studies vector spaces in full.
+
+The simplest new example is a list of numbers. Lists of four real numbers, the elements of $\mathbb{R}^4$, added and scaled entry by entry, satisfy every law for the same reason that columns of three do, so they are vectors even though there is no fourth dimension in which to draw them. Functions are a more surprising example.
+
+::: {#exm-functions-as-vectors}
+## Functions are vectors
+
+Take the functions $f \colon \mathbb{R} \to \mathbb{R}$ (Chapter 12), and add and scale them point by point:
+
+$$
+(f + g)(x) = f(x) + g(x), \qquad (cf)(x) = c\,f(x).
+$$
+
+For $f(x) = x^2$ and $g(x) = 3x$, the sum is the function $x^2 + 3x$, and $2f$ is the function $2x^2$. Every law holds because it holds for the numbers $f(x)$ and $g(x)$ at each point $x$. The commutative law for functions comes straight from the commutative law for numbers:
+
+$$
+(f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x).
+$$
+
+The additive identity is the zero function $z(x) = 0$, and the inverse of $f$ is the function $-f$ with $(-f)(x) = -f(x)$. So functions are vectors, even though no arrow can be drawn for them.
+:::
+
+::: {#exm-polynomials-as-vectors}
+## Polynomials are vectors
+
+The polynomials of degree at most 2 (Chapter 14) have the form $a_0 + a_1 x + a_2 x^2$. You add two of them by adding matching coefficients, and scale one by scaling every coefficient:
+
+$$
+(1 + 2x - x^2) + (3 - x + 4x^2) = 4 + x + 3x^2, \qquad 2(1 + 2x - x^2) = 2 + 4x - 2x^2.
+$$
+
+The result never has degree above 2, so the collection is closed, and the eight laws hold because they hold for the coefficients. The polynomials $1$, $x$ and $x^2$ form a basis, playing the roles of $\mathbf{e}_1$, $\mathbf{e}_2$ and $\mathbf{e}_3$, and the coefficients are the components:
+
+$$
+1 + 2x - x^2 \quad\text{has components}\quad \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}.
+$$
+:::
+
+::: {#exm-complex-numbers-as-vectors}
+## Complex numbers are vectors
+
+A complex number $a + bi \in \mathbb{C}$ (Chapter 17) adds to another by adding real parts and imaginary parts, and a real scalar $c$ scales both parts:
+
+$$
+(2 + 3i) + (1 - i) = 3 + 2i, \qquad 2(2 + 3i) = 4 + 6i.
+$$
+
+The eight laws hold because they hold for the parts, so $\mathbb{C}$ is a vector space with scalars in $\mathbb{R}$. The numbers $1$ and $i$ form a basis, and $a + bi$ has components $(a, b)$, which is why the complex plane of Section 17.3 is a copy of $\mathbb{R}^2$. Complex numbers can also be multiplied together, an operation that vectors in general do not have.
+:::
+
+::: {#exm-sinusoids-as-vectors}
+## Sinusoids are vectors
+
+Every sinusoid with angular frequency $\omega$ (Section 18.8) has the form
+
+$$
+a \cos \omega t + b \sin \omega t
+$$
+
+for $a, b \in \mathbb{R}$. Two such sinusoids add point by point, and their sum has the same form because matching terms combine:
+
+$$
+(3 \cos \omega t + 4 \sin \omega t) + (\cos \omega t - 2 \sin \omega t) = 4 \cos \omega t + 2 \sin \omega t.
+$$
+
+Scaling a sinusoid by $c$ multiplies both $a$ and $b$ by $c$. The sinusoids of one frequency are therefore closed under both operations, and the eight laws hold because they hold for the coefficients. The functions $\cos \omega t$ and $\sin \omega t$ form a basis, so each sinusoid has components $(a, b)$ and adding sinusoids reduces to adding components:
+
+$$
+\begin{bmatrix} 3 \\ 4 \end{bmatrix} + \begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 4 \\ 2 \end{bmatrix}.
+$$
+
+Alternating voltages and currents are sinusoids of one frequency, so electrical engineers analyse alternating-current circuits by adding and scaling these components. Chapter 21 joins this example to the previous one by writing each sinusoid with complex exponentials.
+:::
+
+Not every collection passes the test. The positive real numbers $\mathbb{R}^{+}$, with ordinary addition and multiplication, fail it twice over: multiplying 2 by the scalar $-1$ gives $-2$, which lies outside the collection, and no element of $\mathbb{R}^{+}$ can serve as an additive identity.
+
+Stranger collections pass the test too, because a vector is defined by how it adds and scales rather than by what it looks like.
+
+::: {#exm-magic-squares}
+## Magic squares are vectors
+
+A **magic square** is a square grid of nine real numbers whose three rows, three columns and two diagonals all have the same sum. Adding two magic squares entry by entry adds their line sums, so every row, column and diagonal of the result still has one common sum, and scaling a magic square by $c$ multiplies every line sum by $c$. Magic squares are therefore closed under both operations, and the eight laws hold entry by entry exactly as they do for lists of numbers. Adding twice the square of ones to a magic square with line sum 15 gives a magic square with line sum 21:
+
+$$
+\begin{array}{|c|c|c|}\hline 2 & 7 & 6 \\ \hline 9 & 5 & 1 \\ \hline 4 & 3 & 8 \\ \hline \end{array}
+\;+\; 2\,
+\begin{array}{|c|c|c|}\hline 1 & 1 & 1 \\ \hline 1 & 1 & 1 \\ \hline 1 & 1 & 1 \\ \hline \end{array}
+\;=\;
+\begin{array}{|c|c|c|}\hline 4 & 9 & 8 \\ \hline 11 & 7 & 3 \\ \hline 6 & 5 & 10 \\ \hline \end{array}
+$$
+:::
+
+::: {#exm-positive-numbers-as-vectors}
+## Growth factors are vectors
+
+A **growth factor** is the positive number $x \in \mathbb{R}^{+}$ by which a quantity is multiplied over one period. A population that grows by 10% in a year has growth factor 1.1, and one that shrinks by 20% has growth factor 0.8. Growth factors combine in two natural ways. One period of growth followed by another multiplies the factors, so we take the product as the sum and write $\oplus$ to keep it apart from ordinary addition. Repeating a period of growth $c$ times raises the factor to the power $c$, so we take the power as the scalar multiple and write $\odot$:
+
+$$
+x \oplus y = xy, \qquad c \odot x = x^c.
+$$
+
+A year of growth by 1.1 followed by a year of growth by 1.2 gives $1.1 \oplus 1.2 = 1.32$, and three years of growth by 1.1 give $3 \odot 1.1 = 1.1^3 = 1.331$.
+
+The set $\mathbb{R}^{+}$ is closed under both operations, because a product of positive numbers is positive and so is any real power of a positive number. The additive identity is the factor $1$, since $x \oplus 1 = x$ for every $x$. The additive inverse of $x$ is $1/x$, the factor whose product with $x$ is the identity, since $x \oplus \frac{1}{x} = 1$. The scaling laws become the laws of exponents from Section 1.5 and Chapter 13:
+
+$$
+c \odot (x \oplus y) = (xy)^c = x^c y^c = (c \odot x) \oplus (c \odot y), \qquad (a + b) \odot x = x^{a+b} = x^a x^b = (a \odot x) \oplus (b \odot x).
+$$
+
+All eight laws hold, so growth factors are vectors under $\oplus$ and $\odot$. The same set $\mathbb{R}^{+}$ failed the test under ordinary addition, so what makes a collection a vector space is its pair of operations, not the objects in it. The laws also decide which elements play the familiar roles: the additive identity here is $1$ rather than $0$, and the inverse of $x$ is $1/x$ rather than $-x$.
+
+The natural logarithm (Chapter 13) explains why growth factors behave like ordinary vectors, because it turns each new operation into its ordinary counterpart:
+
+$$
+\ln(x \oplus y) = \ln x + \ln y, \qquad \ln(c \odot x) = c \ln x.
+$$
+
+Taking logarithms turns growth factors in $\mathbb{R}^{+}$ into ordinary real numbers in $\mathbb{R}$, with $\oplus$ becoming addition, $\odot$ becoming multiplication by a scalar and the identity $1$ becoming $0$. Economists add the logarithms of returns, and engineers add decibels, which are logarithms of power ratios, because taking logarithms turns a quantity that combines by multiplying into one that combines by adding.
+:::
+
+## Exercises
+
+::: {#exr-component-arithmetic}
+## Arithmetic with components
+
+Let $\mathbf{u} = (3, -2, 5)$, $\mathbf{v} = (-1, 4, 2)$ and $\mathbf{w} = (2, 0, -3)$.
+
+(a) Find $\mathbf{u} + \mathbf{v}$.
+
+(b) Find $\mathbf{u} - 2\mathbf{v}$.
+
+(c) Find $3\mathbf{u} + 2\mathbf{v} - 4\mathbf{w}$.
+
+(d) Find the vector $\mathbf{x}$ with $2\mathbf{x} + \mathbf{u} = \mathbf{v} - 3\mathbf{w}$.
+:::
+
+::: {#exr-plane-displacements}
+## Steps between points
+
+Let $A = (-2, 3)$, $B = (4, 1)$ and $C = (1, -4)$. Let $\mathbf{u}$ be the step from $A$ to $B$, and $\mathbf{v}$ the step from $B$ to $C$.
+
+(a) Find $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{u} + \mathbf{v}$.
+
+(b) Check that $\mathbf{u} + \mathbf{v}$ is the step from $A$ to $C$.
+
+(c) Find the point $D$ for which the step from $A$ to $D$ is $\mathbf{v}$.
+:::
+
+::: {#exr-linear-combinations}
+## Linear combinations
+
+Let $\mathbf{u} = (2, 1)$ and $\mathbf{v} = (1, -3)$.
+
+(a) Find real numbers $a$ and $b$ with $a\mathbf{u} + b\mathbf{v} = (5, -8)$.
+
+(b) Show that every vector $(p, q)$, for real numbers $p$ and $q$, is $a\mathbf{u} + b\mathbf{v}$ for exactly one pair $a$, $b$.
+
+(c) Let $\mathbf{r} = (2, -4)$ and $\mathbf{s} = (-3, 6)$. Decide whether $a\mathbf{r} + b\mathbf{s} = (1, 1)$ has a solution.
+:::
+
+::: {#exr-triangle-medians}
+## The medians of a triangle
+
+Let $\mathbf{a}$, $\mathbf{b}$ and $\mathbf{c}$ be the steps from a point $O$ to the corners $A$, $B$ and $C$ of a triangle.
+
+(a) Let $M$ be the midpoint of $AB$, so the step from $A$ to $M$ is $\frac{1}{2}(\mathbf{b} - \mathbf{a})$. Show that the step from $O$ to $M$ is $\frac{1}{2}(\mathbf{a} + \mathbf{b})$.
+
+(b) Let $G$ be two thirds of the way from $C$ to $M$. Write the step from $O$ to $G$ as a linear combination of $\mathbf{a}$, $\mathbf{b}$ and $\mathbf{c}$.
+
+(c) Explain why the same point $G$ lies two thirds of the way along each median.
+:::
+
+::: {#exr-consequences-of-laws}
+## Consequences of the eight laws
+
+Use only the eight laws, naming one at each step. The statements hold for all vectors $\mathbf{v}$, $\mathbf{z}$ and every scalar $c$.
+
+(a) If $\mathbf{v} + \mathbf{z} = \mathbf{v}$, then $\mathbf{z} = \mathbf{0}$.
+
+(b) $0\mathbf{v} = \mathbf{0}$. Start from $0\mathbf{v} = (0 + 0)\mathbf{v}$.
+
+(c) $c\mathbf{0} = \mathbf{0}$. Start from $c\mathbf{0} = c(\mathbf{0} + \mathbf{0})$.
+
+(d) If $\mathbf{v} + \mathbf{z} = \mathbf{0}$, then $\mathbf{z} = -\mathbf{v}$. Deduce that $(-1)\mathbf{v} = -\mathbf{v}$.
+:::
+
+::: {#exr-functions-and-polynomials}
+## Functions and polynomials as vectors
+
+(a) Let $p(x) = 2 - x + 5x^2$ and $q(x) = -1 + 4x - 2x^2$. Find $p + q$ and $3p - 2q$, and write the components of each.
+
+(b) For functions $f$ and $g$ from the real numbers to the real numbers and every scalar $a$, show that $a(f + g) = af + ag$ by evaluating both sides at a point $x$.
+
+(c) Decide whether the polynomials of degree exactly 2 are closed under addition, and justify your answer.
+:::

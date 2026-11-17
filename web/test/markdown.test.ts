@@ -90,8 +90,8 @@ test("numbers a loose note from 1 and marks a reference it cannot resolve", () =
 });
 
 test("keeps citations and e-mail addresses out of the cross-references", () => {
-  const html = renderInline("As [@ruder2016overview] shows; write to someone@example.com.");
-  assert.ok(html.includes('<span class="atlas-cite">[ruder2016overview]</span>'));
+  const html = renderInline("As [@stewart2021calculus] shows; write to someone@example.com.");
+  assert.ok(/<span class="atlas-cite"[^>]*>\(Stewart, Clegg and Watson 2021\)<\/span>/.test(html), html);
   assert.ok(html.includes("someone@example.com"));
   assert.ok(!html.includes("atlas-ref"));
 });
@@ -124,4 +124,11 @@ test("the Python side accepts the fixture notes and book", { skip: !uv && "uv is
   const run = spawnSync("uv", ["run", "--project", REPOSITORY, "atlas", "check"], { cwd: FIXTURE, encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr + run.stdout);
   assert.match(run.stdout, /check: ok/);
+});
+
+test("cites from references.bib with a locator, and keeps an unknown key raw", () => {
+  const known = renderInline("Defined in [@stewart2021calculus, p. 836].");
+  assert.ok(known.includes("(Stewart, Clegg and Watson 2021, p. 836)"), known);
+  const unknown = renderInline("See [@nobody1999missing, p. 3].");
+  assert.ok(unknown.includes("[nobody1999missing, p. 3]"), unknown);
 });

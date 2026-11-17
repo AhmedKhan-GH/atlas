@@ -8,6 +8,7 @@
  * Section 1.2 the first definition is Definition 1.2.1 and the first example Example 1.2.1; each kind keeps its own
  * count. Headings inside a note are signposts and carry no number.
  */
+import { authorList, bibliography } from "./bibliography";
 import type {
   Blockquote,
   Heading,
@@ -278,7 +279,8 @@ export function noteHref(url: string): string {
   return match ? `/notes/${match[1]}${match[2] ?? ""}` : url;
 }
 
-const BRACKETED = String.raw`\[(-?@[\w.:/-]*\w(?:\s*;\s*-?@[\w.:/-]*\w)*)\]`;
+const LOCATOR = String.raw`(?:,\s*[^\];@]+)?`;
+const BRACKETED = String.raw`\[(-?@[\w.:/-]*\w${LOCATOR}(?:\s*;\s*-?@[\w.:/-]*\w${LOCATOR})*)\]`;
 const BARE = String.raw`(?<![\w@.\\])@([\w][\w.:/-]*\w|\w)`;
 const CITATION = new RegExp(`${BRACKETED}|${BARE}`, "g");
 
@@ -295,7 +297,10 @@ function references(
     const items = match[1]
       ? match[1].split(";").map((item) => item.trim())
       : [`@${match[2] ?? ""}`];
-    const keys = items.map((item) => ({ suppress: item.startsWith("-"), key: item.replace(/^-?@/, "") }));
+    const keys = items.map((item) => {
+      const [head, ...rest] = item.split(",");
+      return { suppress: item.startsWith("-"), key: head!.trim().replace(/^-?@/, ""), locator: rest.join(",").trim() };
+    });
     const crossReferences = keys.every(({ key }) => CROSS_REFERENCE_PREFIXES.has(key.split("-")[0]!.toLowerCase()) && key.includes("-"));
     if (at > last) out.push(text(value.slice(last, at)));
     if (crossReferences) {
@@ -314,9 +319,23 @@ function references(
         } else out.push(span("atlas-ref-missing", [text(`?@${key}`)]));
       });
     } else {
-      // Citations keep their keys until the site reads references.bib.
-      const label = keys.map(({ key }) => key).join("; ");
-      out.push(span("atlas-cite", [text(match[1] ? `[${label}]` : label)]));
+      // Citations read references.bib: "(Stewart, Clegg and Watson 2021, p. 836)" in brackets, "Ruder (2016)" bare.
+      // A key the bibliography lacks keeps its raw form, so a missing entry shows.
+      const bib = bibliography();
+      const known = keys.every(({ key }) => bib.has(key));
+      if (!known) {
+        const label = keys.map(({ key, locator }) => (locator ? `${key}, ${locator}` : key)).join("; ");
+        out.push(span("atlas-cite", [text(match[1] ? `[${label}]` : label)]));
+      } else {
+        const parts = keys.map(({ key, locator, suppress }) => {
+          const entry = bib.get(key)!;
+          const who = suppress ? "" : `${authorList(entry.authors)} `;
+          return `${who}${match[1] ? entry.year : `(${entry.year}${locator ? `, ${locator}` : ""})`}${match[1] && locator ? `, ${locator}` : ""}`;
+        });
+        const label = match[1] ? `(${parts.join("; ")})` : parts.join("; ");
+        const titles = keys.map(({ key }) => bib.get(key)!.title).join("; ");
+        out.push({ type: "text", value: "", data: { hName: "span", hProperties: { className: ["atlas-cite"], title: titles }, hChildren: [{ type: "text", value: label }] } } as unknown as PhrasingContent);
+      }
     }
     last = at + match[0].length;
     changed = true;

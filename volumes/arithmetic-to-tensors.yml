@@ -591,7 +591,7 @@ parts:
     - id: math-vector-arithmetic
       number: '19.1'
       title: Vector arithmetic
-      sources: PC 9.1
+      sources: PC 9.1 · SW 12.2
       status: planned
     - id: math-magnitude-and-direction
       number: '19.2'
