@@ -19,7 +19,7 @@ web/             the site: a Next.js app that reads volumes/ and notes/ directly
 _build/          everything generated (ignored by git)
 ```
 
-Every section is written to the house style in [STYLE.md](STYLE.md).
+Every section is written to the house style in [STYLE.md](STYLE.md), and [PROCESS.md](PROCESS.md) describes how sections are planned, drafted, checked and revised.
 
 ## A note
 
