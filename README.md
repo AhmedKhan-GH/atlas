@@ -19,6 +19,8 @@ web/             the site: a Next.js app that reads volumes/ and notes/ directly
 _build/          everything generated (ignored by git)
 ```
 
+Every section is written to the house style in [STYLE.md](STYLE.md).
+
 ## A note
 
 ```markdown

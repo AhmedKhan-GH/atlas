@@ -26,13 +26,13 @@ Stewart, Clegg and Watson give the same definition in their *Calculus* [@stewart
 
 In print, vectors are set in boldface, as in $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{w}$, while scalars are set in italics, as in $a$, $b$ and $c$. By hand, a vector is written with an arrow over its letter, as $\vec{v}$.
 
-Nothing in the definition of a vector depends on the number of dimensions, but this chapter draws its arrows in the two settings where they can be seen: the **plane** $\mathbb{R}^2$, the set of all pairs $(x, y)$ of real numbers, and **space** $\mathbb{R}^3$, the set of all triples $(x, y, z)$, whose third axis, the $z$-axis, stands at right angles to the other two.
+Nothing in the definition of a vector depends on the number of dimensions, and arrows can be drawn in two settings: the **plane** $\mathbb{R}^2 = \{(x, y) : x, y \in \mathbb{R}\}$ and **space** $\mathbb{R}^3 = \{(x, y, z) : x, y, z \in \mathbb{R}\}$, whose third axis, the $z$-axis, stands at right angles to the other two.
 
 ## Adding vectors
 
 The **sum** of $\mathbf{u}$ and $\mathbf{v}$ is the single step that takes you to the same place as the step $\mathbf{u}$ followed by the step $\mathbf{v}$.
 
-![Tip-to-tail addition and the parallelogram.](/figures/out/vector-addition-parallelogram)
+![Tip-to-tail addition and the parallelogram.](/figures/out/vector-addition-parallelogram){#fig-vector-addition}
 
 ::: {#def-vector-sum}
 ## Sum of two vectors
@@ -40,7 +40,7 @@ The **sum** of $\mathbf{u}$ and $\mathbf{v}$ is the single step that takes you t
 Place $\mathbf{v}$ so that its tail is at the tip of $\mathbf{u}$. The **sum** $\mathbf{u} + \mathbf{v}$ is the vector from the tail of $\mathbf{u}$ to the tip of $\mathbf{v}$.
 :::
 
-Had you taken $\mathbf{v}$ first and then $\mathbf{u}$, you would have travelled along the dashed sides of the parallelogram and arrived at the same corner, which shows that vector addition is commutative:
+Had you taken $\mathbf{v}$ first and then $\mathbf{u}$, you would have travelled along the dashed sides of the parallelogram in @fig-vector-addition and arrived at the same corner, which shows that vector addition is commutative:
 
 $$
 \mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}.
@@ -62,7 +62,7 @@ $$
 
 The second operation multiplies a vector by a scalar. Multiplying $\mathbf{v}$ by 2 gives the same step taken twice, multiplying it by $\frac{1}{2}$ gives half the step, and multiplying it by a negative number turns the step around as well as resizing it.
 
-![A vector scaled by 2, by one half and by −1.5.](/figures/out/vector-scaling)
+![A vector scaled by 2, by one half and by −1.5.](/figures/out/vector-scaling){#fig-vector-scaling}
 
 ::: {#def-scalar-multiple}
 ## Scalar multiple
@@ -84,7 +84,7 @@ $$
 
 Subtraction is simply addition of the inverse, so that $\mathbf{u} - \mathbf{v}$ means $\mathbf{u} + (-\mathbf{v})$, and @exr-consequences-of-laws shows that $-\mathbf{v}$ is the same as $(-1)\mathbf{v}$. When $\mathbf{u}$ and $\mathbf{v}$ start from the same point, the difference $\mathbf{u} - \mathbf{v}$ is the arrow running from the tip of $\mathbf{v}$ to the tip of $\mathbf{u}$.
 
-![The difference runs from the tip of v to the tip of u.](/figures/out/vector-difference)
+![The difference runs from the tip of v to the tip of u.](/figures/out/vector-difference){#fig-vector-difference}
 
 You can confirm its direction by adding $\mathbf{v}$ to it, which brings you to the tip of $\mathbf{u}$:
 
@@ -94,7 +94,7 @@ $$
 
 ## The eight laws
 
-A collection of vectors is **closed** under addition and scaling when adding two of its members, or scaling one by any scalar, always gives another member. The plane $\mathbb{R}^2$ and space $\mathbb{R}^3$ are both closed, since adding or scaling arrows in a plane never leaves it. Every calculation we have made so far rests on eight laws, which hold for all vectors $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ and all scalars $a$, $b$, and which the table collects in one place.
+A collection of vectors is **closed** under addition and scaling when adding two of its members, or scaling one by any scalar, always gives another member. The plane $\mathbb{R}^2$ and space $\mathbb{R}^3$ are both closed, since adding or scaling arrows in a plane never leaves it. Vector arithmetic rests on eight laws, which hold for all vectors $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ and all scalars $a$, $b$ and which @tbl-vector-laws lists.
 
 | Law | Rule | In words |
 |:--|:-:|:--|
@@ -107,13 +107,15 @@ A collection of vectors is **closed** under addition and scaling when adding two
 | Associative law of scaling | $a(b\mathbf{v}) = (ab)\mathbf{v}$ | Scaling by $b$ and then by $a$ is scaling once by the product $ab$. |
 | Multiplicative identity | $1\mathbf{v} = \mathbf{v}$ | $1$ is the identity for scaling: it gives every vector back unchanged. |
 
+: The eight laws of vector arithmetic. {#tbl-vector-laws}
+
 Since adding and scaling are the only operations available, the most general vector you can build from $\mathbf{v}_1, \dots, \mathbf{v}_k$ is obtained by scaling each of them and adding the results:
 
 $$
-c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k.
+c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k = \sum_{i=1}^{k} c_i \mathbf{v}_i.
 $$
 
-A **linear combination** of $\mathbf{v}_1, \dots, \mathbf{v}_k$ is any vector of the form $c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k$ with $c_1, \dots, c_k \in \mathbb{R}$, and the scalars $c_1, \dots, c_k$ are its **coefficients**.
+A **linear combination** of $\mathbf{v}_1, \dots, \mathbf{v}_k$ is any vector of the form $\sum_{i=1}^{k} c_i \mathbf{v}_i$ with $c_1, \dots, c_k \in \mathbb{R}$, and the scalars $c_1, \dots, c_k$ are its **coefficients**.
 
 ## Basis vectors and components
 
@@ -130,7 +132,7 @@ A basis turns every vector into a list of numbers, the coefficients of its uniqu
 ::: {#def-components}
 ## Components
 
-Let $\mathbf{b}_1, \dots, \mathbf{b}_n$ be a basis of $\mathbb{R}^n$. The **components** of a vector $\mathbf{v}$ relative to this basis are the unique scalars $v_1, \dots, v_n$ with $\mathbf{v} = v_1\mathbf{b}_1 + \cdots + v_n\mathbf{b}_n$.
+Let $\mathbf{b}_1, \dots, \mathbf{b}_n$ be a basis of $\mathbb{R}^n$. The **components** of a vector $\mathbf{v}$ relative to this basis are the unique scalars $v_1, \dots, v_n$ with $\mathbf{v} = v_1\mathbf{b}_1 + \cdots + v_n\mathbf{b}_n = \sum_{i=1}^{n} v_i \mathbf{b}_i$.
 :::
 
 Components are written inline as $(v_1, v_2, v_3)$ and stacked in a column in displays:
@@ -144,14 +146,14 @@ The most convenient basis is made of the steps of one unit along the positive ax
 ::: {#def-standard-basis}
 ## Standard basis
 
-The **standard basis** of $\mathbb{R}^2$ is $\mathbf{e}_1 = (1, 0)$ and $\mathbf{e}_2 = (0, 1)$, the steps of one unit along the positive $x$- and $y$-axes. The standard basis of $\mathbb{R}^3$ is $\mathbf{e}_1 = (1, 0, 0)$, $\mathbf{e}_2 = (0, 1, 0)$ and $\mathbf{e}_3 = (0, 0, 1)$, the steps of one unit along the positive $x$-, $y$- and $z$-axes. These vectors are also written $\mathbf{i}$, $\mathbf{j}$ and $\mathbf{k}$.
+The **standard basis** of $\mathbb{R}^2$ is $\mathbf{e}_1 = (1, 0)$ and $\mathbf{e}_2 = (0, 1)$, the steps of one unit along the positive $x$- and $y$-axes. The standard basis of $\mathbb{R}^3$ is $\mathbf{e}_1 = (1, 0, 0)$, $\mathbf{e}_2 = (0, 1, 0)$ and $\mathbf{e}_3 = (0, 0, 1)$, the steps of one unit along the positive $x$-, $y$- and $z$-axes. The standard basis vectors of $\mathbb{R}^3$ are also written $\mathbf{i}$, $\mathbf{j}$ and $\mathbf{k}$.
 :::
 
-Every vector in the plane is a step along $\mathbf{e}_1$ followed by a step along $\mathbf{e}_2$, as the figure shows for $\mathbf{v} = 3\mathbf{e}_1 + 2\mathbf{e}_2$.
+Every vector in the plane is a step along $\mathbf{e}_1$ followed by a step along $\mathbf{e}_2$, as @fig-vector-components shows for $\mathbf{v} = 3\mathbf{e}_1 + 2\mathbf{e}_2$.
 
-![Three unit steps along the x-axis, then two along the y-axis.](/figures/out/vector-components-plane)
+![Three unit steps along the x-axis, then two along the y-axis.](/figures/out/vector-components-plane){#fig-vector-components}
 
-The coefficients are unique, because the step along $\mathbf{e}_1$ must cover the whole change in $x$ and the step along $\mathbf{e}_2$ the whole change in $y$, so $\mathbf{e}_1, \mathbf{e}_2$ is indeed a basis. Relative to it, the components of the arrow from $(x_0, y_0)$ to $(x_1, y_1)$ are the changes in the coordinates, $v_1 = x_1 - x_0$ and $v_2 = y_1 - y_0$, and the same holds for $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ in $\mathbb{R}^3$. A space has many bases, and the standard basis is the one whose components are these changes in coordinates.
+The coefficients are unique, because the step along $\mathbf{e}_1$ must cover the whole change in $x$ and the step along $\mathbf{e}_2$ the whole change in $y$, so $\mathbf{e}_1, \mathbf{e}_2$ is indeed a basis. Relative to it, the components of the arrow from $(x_0, y_0)$ to $(x_1, y_1)$ are changes in coordinates, $v_1 = x_1 - x_0$ and $v_2 = y_1 - y_0$, and the same holds for $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ in $\mathbb{R}^3$. A space has many bases, and the standard basis is the one whose components are changes in coordinates.
 
 The eight laws turn vector arithmetic into arithmetic on components. Regrouping with them shows that vectors are added by adding matching components and scaled by scaling every component:
 
@@ -159,7 +161,7 @@ $$
 \begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix} + \begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix} = \begin{bmatrix} u_1 + v_1 \\ u_2 + v_2 \\ u_3 + v_3 \end{bmatrix}, \qquad c\begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix} = \begin{bmatrix} cv_1 \\ cv_2 \\ cv_3 \end{bmatrix}.
 $$
 
-The step $\mathbf{u}$ from $A = (2, -1, 4)$ to $B = (-1, 3, 2)$ shows the method at work. Its components are the changes in the coordinates,
+The step $\mathbf{u}$ from $A = (2, -1, 4)$ to $B = (-1, 3, 2)$ shows the method at work. Its components are changes in coordinates,
 
 $$
 \mathbf{u} = \begin{bmatrix} -1 - 2 \\ 3 + 1 \\ 2 - 4 \end{bmatrix} = \begin{bmatrix} -3 \\ 4 \\ -2 \end{bmatrix},
@@ -197,24 +199,24 @@ $$
 6\mathbf{b}_1 - 4\mathbf{b}_2 = 4\mathbf{e}_1 + 6\mathbf{e}_2.
 $$
 
-A vector therefore comes first, and its components are a description that depends on the basis. Chapter 36 develops bases and changes of basis in general.
+A vector therefore comes first, and its components are a description that depends on the basis.
 
 ## Other kinds of vectors
 
-So far every vector has been an arrow, yet none of the eight laws mentions arrows at all. A **vector space** is a collection of objects with an addition and a scalar multiplication under which the collection is closed and all eight laws hold. Its members are its vectors, whatever the objects are. Chapter 49 studies vector spaces in full.
+None of the eight laws mentions arrows, and objects of many other kinds can be added and scaled under the same eight laws.
 
-The simplest new example is a list of numbers. Lists of four real numbers, the elements of $\mathbb{R}^4$, added and scaled entry by entry, satisfy every law for the same reason that columns of three do, so they are vectors even though there is no fourth dimension in which to draw them. Functions are a more surprising example.
+The simplest new example is a list of numbers. The lists of four real numbers, $\mathbb{R}^4 = \{(a_1, a_2, a_3, a_4) : a_1, a_2, a_3, a_4 \in \mathbb{R}\}$, added and scaled entry by entry, satisfy every law for the same reason that columns of three do, so they are vectors even though there is no fourth dimension in which to draw them. Functions are a more surprising example.
 
 ::: {#exm-functions-as-vectors}
 ## Functions are vectors
 
-Take the functions $f \colon \mathbb{R} \to \mathbb{R}$ (Chapter 12), and add and scale them point by point:
+Take the set $\{f : f \colon \mathbb{R} \to \mathbb{R}\}$ of all functions from $\mathbb{R}$ to $\mathbb{R}$ (Chapter 12), and add and scale its elements point by point:
 
 $$
 (f + g)(x) = f(x) + g(x), \qquad (cf)(x) = c\,f(x).
 $$
 
-For $f(x) = x^2$ and $g(x) = 3x$, the sum is the function $x^2 + 3x$, and $2f$ is the function $2x^2$. Every law holds because it holds for the numbers $f(x)$ and $g(x)$ at each point $x$. The commutative law for functions comes straight from the commutative law for numbers:
+For $f(x) = x^2$ and $g(x) = 3x$, $f + g$ is $x^2 + 3x$ and $2f$ is $2x^2$. Every law holds because it holds for the numbers $f(x)$ and $g(x)$ at each point $x$. The commutative law for functions comes straight from the commutative law for numbers:
 
 $$
 (f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x).
@@ -226,63 +228,65 @@ The additive identity is the zero function $z(x) = 0$, and the inverse of $f$ is
 ::: {#exm-polynomials-as-vectors}
 ## Polynomials are vectors
 
-The polynomials of degree at most 2 (Chapter 14) have the form $a_0 + a_1 x + a_2 x^2$. You add two of them by adding matching coefficients, and scale one by scaling every coefficient:
+The **polynomials of degree at most $n$** (Chapter 14) form the set $\mathcal{P}_n = \left\{\sum_{i=0}^{n} a_i x^i : a_0, \dots, a_n \in \mathbb{R}\right\}$, whose elements are $a_0 + a_1 x + \cdots + a_n x^n$. You add two of them by adding matching coefficients and scale one by scaling every coefficient, as two polynomials in $\mathcal{P}_2$ show:
 
 $$
 (1 + 2x - x^2) + (3 - x + 4x^2) = 4 + x + 3x^2, \qquad 2(1 + 2x - x^2) = 2 + 4x - 2x^2.
 $$
 
-The result never has degree above 2, so the collection is closed, and the eight laws hold because they hold for the coefficients. The polynomials $1$, $x$ and $x^2$ form a basis, playing the roles of $\mathbf{e}_1$, $\mathbf{e}_2$ and $\mathbf{e}_3$, and the coefficients are the components:
+A sum or multiple of polynomials of degree at most $n$ never has degree above $n$, so $\mathcal{P}_n$ is closed, and the eight laws hold because they hold for the coefficients. The polynomials $1, x, \dots, x^n$ play the roles of $\mathbf{e}_1, \dots, \mathbf{e}_{n+1}$, and coefficients are components. In $\mathcal{P}_2$ the basis is $1, x, x^2$:
 
 $$
 1 + 2x - x^2 \quad\text{has components}\quad \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}.
 $$
+
+The set $\mathcal{P} = \bigcup_{n \ge 0} \mathcal{P}_n$ of all polynomials, of every degree, is a vector space for the same reasons, since a sum or multiple of polynomials is again a polynomial.
 :::
 
 ::: {#exm-complex-numbers-as-vectors}
 ## Complex numbers are vectors
 
-A complex number $a + bi \in \mathbb{C}$ (Chapter 17) adds to another by adding real parts and imaginary parts, and a real scalar $c$ scales both parts:
+The complex numbers $\mathbb{C} = \{a + bi : a, b \in \mathbb{R}\}$ (Chapter 17) add by adding real parts and imaginary parts, and a real scalar $c$ scales both parts:
 
 $$
 (2 + 3i) + (1 - i) = 3 + 2i, \qquad 2(2 + 3i) = 4 + 6i.
 $$
 
-The eight laws hold because they hold for the parts, so $\mathbb{C}$ is a vector space with scalars in $\mathbb{R}$. The numbers $1$ and $i$ form a basis, and $a + bi$ has components $(a, b)$, which is why the complex plane of Section 17.3 is a copy of $\mathbb{R}^2$. Complex numbers can also be multiplied together, an operation that vectors in general do not have.
+The eight laws hold because they hold for the parts, so $(\mathbb{C}, +, \cdot)$ is a vector space over $\mathbb{R}$. The numbers $1$ and $i$ form a basis, and $a + bi$ has components $(a, b)$, which is why the complex plane of Section 17.3 is a copy of $\mathbb{R}^2$. Complex numbers can also be multiplied together, an operation that vectors in general do not have.
 :::
 
 ::: {#exm-sinusoids-as-vectors}
 ## Sinusoids are vectors
 
-Every sinusoid with angular frequency $\omega$ (Section 18.8) has the form
+The sinusoids with angular frequency $\omega$ (Section 18.8) form the set
 
 $$
-a \cos \omega t + b \sin \omega t
+S_\omega = \{a \cos \omega t + b \sin \omega t : a, b \in \mathbb{R}\}.
 $$
 
-for $a, b \in \mathbb{R}$. Two such sinusoids add point by point, and their sum has the same form because matching terms combine:
+Two sinusoids in $S_\omega$ add point by point, and their sum has the same form because matching terms combine:
 
 $$
 (3 \cos \omega t + 4 \sin \omega t) + (\cos \omega t - 2 \sin \omega t) = 4 \cos \omega t + 2 \sin \omega t.
 $$
 
-Scaling a sinusoid by $c$ multiplies both $a$ and $b$ by $c$. The sinusoids of one frequency are therefore closed under both operations, and the eight laws hold because they hold for the coefficients. The functions $\cos \omega t$ and $\sin \omega t$ form a basis, so each sinusoid has components $(a, b)$ and adding sinusoids reduces to adding components:
+Scaling a sinusoid by $c$ multiplies both $a$ and $b$ by $c$. The set $S_\omega$ is therefore closed under both operations, and the eight laws hold because they hold for the coefficients. The functions $\cos \omega t$ and $\sin \omega t$ form a basis, so each sinusoid has components $(a, b)$ and adding sinusoids reduces to adding components:
 
 $$
 \begin{bmatrix} 3 \\ 4 \end{bmatrix} + \begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 4 \\ 2 \end{bmatrix}.
 $$
 
-Alternating voltages and currents are sinusoids of one frequency, so electrical engineers analyse alternating-current circuits by adding and scaling these components. Chapter 21 joins this example to the previous one by writing each sinusoid with complex exponentials.
+Alternating voltages and currents are sinusoids of one frequency, so electrical engineers analyse alternating-current circuits by adding and scaling these components.
 :::
 
-Not every collection passes the test. The positive real numbers $\mathbb{R}^{+}$, with ordinary addition and multiplication, fail it twice over: multiplying 2 by the scalar $-1$ gives $-2$, which lies outside the collection, and no element of $\mathbb{R}^{+}$ can serve as an additive identity.
+Not every collection passes the test. The positive real numbers $\mathbb{R}^{+} = \{x \in \mathbb{R} : x > 0\}$ with ordinary addition and multiplication, the triple $(\mathbb{R}^{+}, +, \cdot)$, fail it twice over: multiplying 2 by the scalar $-1$ gives $-2$, which lies outside the collection, and no element of $\mathbb{R}^{+}$ can serve as an additive identity.
 
 Stranger collections pass the test too, because a vector is defined by how it adds and scales rather than by what it looks like.
 
 ::: {#exm-magic-squares}
 ## Magic squares are vectors
 
-A **magic square** is a square grid of nine real numbers whose three rows, three columns and two diagonals all have the same sum. Adding two magic squares entry by entry adds their line sums, so every row, column and diagonal of the result still has one common sum, and scaling a magic square by $c$ multiplies every line sum by $c$. Magic squares are therefore closed under both operations, and the eight laws hold entry by entry exactly as they do for lists of numbers. Adding twice the square of ones to a magic square with line sum 15 gives a magic square with line sum 21:
+A **magic square** is a square grid $(m_{jk})$ of nine real numbers whose three rows, three columns and two diagonals all have the same sum, and the magic squares form the set $\mathcal{M} = \{(m_{jk}) : m_{jk} \in \mathbb{R}$, and all eight line sums of $(m_{jk})$ are equal$\}$. Adding two magic squares entry by entry adds their line sums, so every row, column and diagonal of the result still has one common sum, and scaling a magic square by $c$ multiplies every line sum by $c$. Magic squares are therefore closed under both operations, and the eight laws hold entry by entry exactly as they do for lists of numbers. Adding twice the square of ones to a magic square with line sum 15 gives a magic square with line sum 21:
 
 $$
 \begin{array}{|c|c|c|}\hline 2 & 7 & 6 \\ \hline 9 & 5 & 1 \\ \hline 4 & 3 & 8 \\ \hline \end{array}
@@ -296,7 +300,7 @@ $$
 ::: {#exm-positive-numbers-as-vectors}
 ## Growth factors are vectors
 
-A **growth factor** is the positive number $x \in \mathbb{R}^{+}$ by which a quantity is multiplied over one period. A population that grows by 10% in a year has growth factor 1.1, and one that shrinks by 20% has growth factor 0.8. Growth factors combine in two natural ways. One period of growth followed by another multiplies the factors, so we take the product as the sum and write $\oplus$ to keep it apart from ordinary addition. Repeating a period of growth $c$ times raises the factor to the power $c$, so we take the power as the scalar multiple and write $\odot$:
+A **growth factor** is an element $x \in \mathbb{R}^{+}$, the positive number by which a quantity is multiplied over one period. A population that grows by 10% in a year has growth factor 1.1, and one that shrinks by 20% has growth factor 0.8. Growth factors combine in two natural ways. One period of growth followed by another multiplies the factors, so we take the product as the sum and write $\oplus$ to keep it apart from ordinary addition. Repeating a period of growth $c$ times raises the factor to the power $c$, so we take the power as the scalar multiple and write $\odot$:
 
 $$
 x \oplus y = xy, \qquad c \odot x = x^c.
@@ -310,7 +314,7 @@ $$
 c \odot (x \oplus y) = (xy)^c = x^c y^c = (c \odot x) \oplus (c \odot y), \qquad (a + b) \odot x = x^{a+b} = x^a x^b = (a \odot x) \oplus (b \odot x).
 $$
 
-All eight laws hold, so growth factors are vectors under $\oplus$ and $\odot$. The same set $\mathbb{R}^{+}$ failed the test under ordinary addition, so what makes a collection a vector space is its pair of operations, not the objects in it. The laws also decide which elements play the familiar roles: the additive identity here is $1$ rather than $0$, and the inverse of $x$ is $1/x$ rather than $-x$.
+All eight laws hold, so $(\mathbb{R}^{+}, \oplus, \odot)$ is a vector space over $\mathbb{R}$. The same set $\mathbb{R}^{+}$ failed the test under ordinary addition, so what makes a collection a vector space is its pair of operations, not the objects in it. The laws also decide which elements play the familiar roles: the additive identity here is $1$ rather than $0$, and the inverse of $x$ is $1/x$ rather than $-x$.
 
 The natural logarithm (Chapter 13) explains why growth factors behave like ordinary vectors, because it turns each new operation into its ordinary counterpart:
 
@@ -320,6 +324,142 @@ $$
 
 Taking logarithms turns growth factors in $\mathbb{R}^{+}$ into ordinary real numbers in $\mathbb{R}$, with $\oplus$ becoming addition, $\odot$ becoming multiplication by a scalar and the identity $1$ becoming $0$. Economists add the logarithms of returns, and engineers add decibels, which are logarithms of power ratios, because taking logarithms turns a quantity that combines by multiplying into one that combines by adding.
 :::
+
+Every vector space is built from three ingredients: a set of objects, a rule for adding two of them, and a rule for scaling one by a number. The scalars need rules of their own, because the eight laws add scalars, as in $(a + b)\mathbf{v}$, and multiply them, as in $a(b\mathbf{v})$. A field is any set whose elements obey exactly the rules that scaling requires.
+
+::: {#def-field}
+## Field
+
+A **field** is a triple $(\mathbb{F}, +, \cdot)$ of a set $\mathbb{F}$, an addition $+ \colon \mathbb{F} \times \mathbb{F} \to \mathbb{F}$ and a multiplication $\cdot \colon \mathbb{F} \times \mathbb{F} \to \mathbb{F}$ such that the laws in @tbl-field-laws hold for all $a, b, c \in \mathbb{F}$. When the operations are understood, the field is named by its set alone, as $\mathbb{F}$.
+
+| Law | Addition | Multiplication |
+|:--|:--|:--|
+| Commutative | $a + b = b + a$ | $ab = ba$ |
+| Associative | $(a + b) + c = a + (b + c)$ | $(ab)c = a(bc)$ |
+| Identity | an element $0$ with $a + 0 = a$ | an element $1 \neq 0$ with $a \cdot 1 = a$ |
+| Inverse | every $a$ has a $-a$ with $a + (-a) = 0$ | every $a \neq 0$ has an $a^{-1}$ with $a a^{-1} = 1$ |
+| Distributive | $a(b + c) = ab + ac$ | |
+
+: The laws of a field. {#tbl-field-laws}
+:::
+
+Subtraction is addition of $-b$ and division is multiplication by $b^{-1}$, so a field is a set in which all four operations of arithmetic work, with division by $0$ as the one exception. The exception is forced by the other laws rather than chosen, because multiplying any element $a$ by $0$ gives $0$:
+
+$$
+\begin{aligned}
+a \cdot 0 &= a(0 + 0) && \text{additive identity} \\
+&= a \cdot 0 + a \cdot 0 && \text{distributive law.}
+\end{aligned}
+$$
+
+Adding the additive inverse $-(a \cdot 0)$ to both sides leaves $0 = a \cdot 0$. Since $1 \neq 0$, no element $b$ satisfies $0 \cdot b = 1$, so $0$ has no multiplicative inverse, and the inverse law of @tbl-field-laws asks for multiplicative inverses only of elements other than $0$. The real numbers $\mathbb{R}$ and the complex numbers $\mathbb{C}$ are fields, since every nonzero number in each has a reciprocal in the same set.
+
+::: {#exm-fields}
+## The field of bits in digital logic
+
+The smallest field is $\mathbb{F}_2 = \{0, 1\}$, whose elements are the truth values $0$ for false and $1$ for true. Its addition is exclusive or, $a + b = a \veebar b$, which is $1$ when exactly one of $a, b$ is $1$, and its multiplication is conjunction, $ab = a \wedge b$, which is $1$ when both are $1$:
+
+$$
+\begin{array}{c|cc} \veebar & 0 & 1 \\ \hline 0 & 0 & 1 \\ 1 & 1 & 0 \end{array}
+\qquad\qquad
+\begin{array}{c|cc} \wedge & 0 & 1 \\ \hline 0 & 0 & 0 \\ 1 & 0 & 1 \end{array}
+$$
+
+Each element is its own additive inverse, since $0 \veebar 0 = 0$ and $1 \veebar 1 = 0$. The only element other than $0$ is $1$, and $1 \wedge 1 = 1$ makes $1$ its own multiplicative inverse. The table for $\wedge$ shows $0$ without one: $0 \wedge 0 = 0$ and $0 \wedge 1 = 0$, so no $b \in \mathbb{F}_2$ gives $0 \wedge b = 1$, exactly as the law $a \cdot 0 = 0$ requires in every field. Every law in @tbl-field-laws therefore holds, and $(\mathbb{F}_2, \veebar, \wedge)$ is a field.
+:::
+
+::: {#exm-rational-functions}
+## Rational functions in circuit analysis
+
+The elements of a field need not be numbers. The quotients of polynomials with real coefficients form the set $\mathbb{R}(x) = \{p(x)/q(x) : p, q \in \mathcal{P},\ q \neq 0\}$, and $\mathbb{R}(x)$ is a field, because a sum, product or quotient of two of them is again a quotient of polynomials:
+
+$$
+\frac{1}{x} + \frac{x}{x + 1} = \frac{x^2 + x + 1}{x(x + 1)}, \qquad \left(\frac{x + 1}{x - 2}\right)^{-1} = \frac{x - 2}{x + 1}.
+$$
+
+The additive identity of $\mathbb{R}(x)$ is the zero polynomial, and its multiplicative identity is the constant polynomial $1$.
+
+Analog circuits are analysed in this field. Engineers describe a linear circuit by its **transfer function**, a rational function $H(s)$ of a variable $s$ that comes from the Laplace transform, so circuit blocks are elements of the field $\mathbb{R}(s)$. Connecting blocks performs the field operations: two blocks in parallel give the sum $H_1 + H_2$, two blocks in series give the product $H_1 H_2$, and a feedback loop needs division. A low-pass filter with $H(s) = 1/(s + 1)$, fed back on itself, becomes
+
+$$
+\frac{H}{1 + H} = \frac{1/(s + 1)}{(s + 2)/(s + 1)} = \frac{1}{s + 2},
+$$
+
+a filter with a higher cut-off, found by arithmetic in $\mathbb{R}(s)$ alone.
+:::
+
+The integers $\mathbb{Z}$ are not a field, because $2$ has no multiplicative inverse in $\mathbb{Z}$, and scalars drawn from $\mathbb{Z}$ give a different structure, a **module**, rather than a vector space. The word field here is unrelated to the scalar fields and vector fields of calculus and physics, which assign a number or a vector to each point of space.
+
+A vector space combines a set of vectors with a field of scalars.
+
+::: {#def-vector-space}
+## Vector space
+
+Let $(\mathbb{F}, +, \cdot)$ be a field. A **vector space** over $\mathbb{F}$ is a triple $(V, +, \cdot)$ of a set $V$ and two operations:
+
+- an **addition** $+ \colon V \times V \to V$, which assigns to every pair $\mathbf{u}, \mathbf{v} \in V$ an element $\mathbf{u} + \mathbf{v} \in V$;
+- a **scalar multiplication** $\cdot \colon \mathbb{F} \times V \to V$, which assigns to every $c \in \mathbb{F}$ and $\mathbf{v} \in V$ an element $c\mathbf{v} \in V$,
+
+such that the eight laws of @tbl-vector-laws hold for all $\mathbf{u}, \mathbf{v}, \mathbf{w} \in V$ and all $a, b \in \mathbb{F}$. **Vectors** are the elements of $V$, and **scalars** are the elements of $\mathbb{F}$. When the operations are understood, the vector space is named by its set alone, as $V$.
+:::
+
+The definition of a basis carries over to any vector space word for word: a list of vectors in $V$ is a basis of $V$ when every vector in $V$ is a linear combination of them in exactly one way. This is the sense in which $1, x, x^2$ is a basis of $\mathcal{P}_2$ and $\cos \omega t, \sin \omega t$ is a basis of the sinusoids of frequency $\omega$. The choice of field matters: $\mathbb{C}$ is a vector space over $\mathbb{R}$ with basis $1, i$, and also a vector space over $\mathbb{C}$ with the single basis vector $1$, since every complex number is a complex multiple of $1$.
+
+::: {#exm-data-words}
+## Data words over the field of bits
+
+A processor stores data as words of $n$ bits, and a word is a vector $(b_1, \dots, b_n)$ in $\mathbb{F}_2^{\,n} = \{(b_1, \dots, b_n) : b_1, \dots, b_n \in \mathbb{F}_2\}$, usually written as a string of digits. The bitwise exclusive-or instruction adds two words entry by entry, and multiplying a word by the scalar $0$ or $1$ clears it or keeps it, so $(\mathbb{F}_2^{\,n}, \veebar, \wedge)$ is a vector space over $\mathbb{F}_2$:
+
+$$
+10110010 \veebar 01100110 = 11010100.
+$$
+
+Every word is its own additive inverse, because $\mathbf{d} \veebar \mathbf{d} = \mathbf{0}$, and storage arrays rely on that law to survive the loss of a disk. Three data disks holding words $\mathbf{d}_1, \mathbf{d}_2, \mathbf{d}_3$ are joined by a parity disk holding their sum $\mathbf{p} = \mathbf{d}_1 \veebar \mathbf{d}_2 \veebar \mathbf{d}_3$. With $\mathbf{d}_1 = 1011$, $\mathbf{d}_2 = 0110$ and $\mathbf{d}_3 = 1100$, the parity word is
+
+$$
+\mathbf{p} = 1011 \veebar 0110 \veebar 1100 = 0001.
+$$
+
+When the second disk fails, adding $\mathbf{d}_1$ and $\mathbf{d}_3$ to $\mathbf{p}$ cancels them and recovers the lost word:
+
+$$
+\mathbf{p} \veebar \mathbf{d}_1 \veebar \mathbf{d}_3 = 0001 \veebar 1011 \veebar 1100 = 0110 = \mathbf{d}_2.
+$$
+:::
+
+::: {#exm-control-signals}
+## Control signals in the Laplace domain
+
+Control engineers describe the signals of a linear system by their Laplace transforms, and the signals they use most are rational functions of $s$: a unit step has Laplace transform $1/s$, and a ramp that rises at unit rate has $1/s^2$. A system with two inputs, such as the voltages of the two drive motors of a robot, is driven by a pair of such signals, so its input is a vector
+
+$$
+\mathbf{U} = \begin{bmatrix} U_1 \\ U_2 \end{bmatrix} \in \mathbb{R}(s)^2.
+$$
+
+Commands add channel by channel, and passing both channels through the same dynamics $H \in \mathbb{R}(s)$ multiplies each channel by $H$, which is scalar multiplication over the field $\mathbb{R}(s)$. A step on the left motor and a ramp on the right, each passed through motor dynamics $H(s) = 1/(s + 1)$, give
+
+$$
+H\,\mathbf{U} = \frac{1}{s + 1}\begin{bmatrix} 1/s \\ 1/s^2 \end{bmatrix} = \begin{bmatrix} 1/\big(s(s + 1)\big) \\ 1/\big(s^2(s + 1)\big) \end{bmatrix}.
+$$
+
+The eight laws hold because they hold in $\mathbb{R}(s)$, so $(\mathbb{R}(s)^2, +, \cdot)$ is a vector space over the field $(\mathbb{R}(s), +, \cdot)$, whose scalars are transfer functions. The distributive law $H(\mathbf{U} + \mathbf{V}) = H\mathbf{U} + H\mathbf{V}$ is the principle of superposition: the response to a sum of commands is the sum of the responses.
+:::
+
+Closure is part of the definition, because each operation must produce an element of $V$ and never an object outside it. The zero vector and the additive inverses are not extra ingredients either, since the additive identity law and the additive inverse law require them to exist inside $V$. A vector space is therefore decided by its operations as much as by its set: $\mathbb{R}^{+}$ is not a vector space under ordinary addition and multiplication, but it is one under $\oplus$ and $\odot$. @tbl-vector-spaces lists example vector spaces by their three ingredients and additive identities.
+
+| Vector space | Vectors | Sum | Scalar multiple | Additive identity |
+|:--|:--|:--|:--|:--|
+| $\mathbb{R}^n$ | $\sum a_i \mathbf{e}_i$ | $\sum (a_i + b_i)\,\mathbf{e}_i$ | $\sum c\,a_i \mathbf{e}_i$ | $\mathbf{0}$ |
+| $\{f : f \colon \mathbb{R} \to \mathbb{R}\}$ | $f$ | $f(x) + g(x)$ | $c\,f(x)$ | $0$ |
+| $\mathcal{P}_n$ | $\sum a_i x^i$ | $\sum (a_i + b_i)\,x^i$ | $\sum c\,a_i x^i$ | $0$ |
+| $\mathbb{C}$ | $a + bi$ | $(a + a') + (b + b')i$ | $ca + cbi$ | $0$ |
+| $S_\omega$ | $a \cos \omega t + b \sin \omega t$ | $(a + a') \cos \omega t + (b + b') \sin \omega t$ | $ca \cos \omega t + cb \sin \omega t$ | $0$ |
+| $\mathcal{M}$ | $(m_{jk})$ | $m_{jk} + n_{jk}$ | $c\,m_{jk}$ | $0$ |
+| $\mathbb{R}^{+}$ | $x$ | $x \oplus y = xy$ | $c \odot x = x^c$ | $1$ |
+| $\mathbb{F}_2^{\,n}$ over $\mathbb{F}_2$ | $(b_1, \dots, b_n)$ | $(b_i \veebar b_i')$ | $(c \wedge b_i)$ | $(0, \dots, 0)$ |
+| $\mathbb{R}(s)^2$ over $\mathbb{R}(s)$ | $(U_1, U_2)$ | $(U_1 + V_1, U_2 + V_2)$ | $(HU_1, HU_2)$ | $(0, 0)$ |
+
+: Example vector spaces. {#tbl-vector-spaces .nowrap}
 
 ## Exercises
 

@@ -1,0 +1,249 @@
+---
+id: math-magnitude-and-direction
+title: Magnitude and direction
+type: concept
+tags: [vectors, linear-algebra]
+links:
+  - to: math-vector-arithmetic
+    rel: depends-on
+status: draft
+created: 2026-11-17
+---
+
+The **magnitude** of a vector $\mathbf{v}$, written $\|\mathbf{v}\|$, is the length of any arrow that represents it. Every arrow representing $\mathbf{v}$ has the same length, so the magnitude depends on $\mathbf{v}$ alone. Components describe a vector numerically, while magnitude and direction describe it geometrically, and moving between the two descriptions turns arithmetic on components into answers about length, distance and heading.
+
+A tugboat pulling a barge with forces of 3 kilonewtons east and 4 kilonewtons north exerts one combined pull along its towline, and the towline must be rated for the magnitude of that pull rather than for either component. In the same way, radar tracks an aircraft through the east and north components of its velocity, while the cockpit reports airspeed and heading, which are the magnitude and direction of that velocity.
+
+Stewart, Clegg and Watson give the same definition in their *Calculus* [@stewart2021calculus, p. 839]:
+
+> The magnitude or length of the vector $\mathbf{v}$ is the length of any of its representations and is denoted by the symbol $|\mathbf{v}|$ or $\|\mathbf{v}\|$.
+
+Double bars keep the magnitude $\|\mathbf{v}\|$ of a vector apart from the absolute value $|c|$ of a scalar $c \in \mathbb{R}$, although single bars $|\mathbf{v}|$ are also common.
+
+## Magnitude from components
+
+A vector $\mathbf{v} = (v_1, v_2) \in \mathbb{R}^2$ drawn from the origin ends at $(v_1, v_2)$. Its horizontal step $v_1\mathbf{e}_1$ and vertical step $v_2\mathbf{e}_2$ meet at a right angle, so they are the legs of a right-angled triangle with sides $|v_1|$ and $|v_2|$ and hypotenuse $\mathbf{v}$. The Pythagorean theorem (Section 6.3) then gives the magnitude:
+
+$$
+\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2}.
+$$
+
+A vector $\mathbf{v} = (v_1, v_2, v_3) \in \mathbb{R}^3$ drawn from the origin $O$ ends at $P = (v_1, v_2, v_3)$, directly above or below the point $Q = (v_1, v_2, 0)$ of the $xy$-plane, and the Pythagorean theorem applies twice.
+
+![Two right-angled triangles giving the magnitude of a vector in space.](/figures/out/magnitude-space-pythagoras){#fig-magnitude-space}
+
+The floor diagonal $OQ$ has $|OQ|^2 = v_1^2 + v_2^2$, and the vertical segment $QP$ of length $|v_3|$ meets it at a right angle, so the triangle $OQP$ gives $\|\mathbf{v}\|^2 = |OQ|^2 + v_3^2$:
+
+$$
+\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2}.
+$$
+
+Squaring removes every minus sign, so $\mathbf{v} = (2, -3, 6)$ has magnitude $7$:
+
+$$
+\|\mathbf{v}\| = \sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{49} = 7.
+$$
+
+The displacement from $A = (x_0, y_0, z_0)$ to $B = (x_1, y_1, z_1)$ has components $(x_1 - x_0, y_1 - y_0, z_1 - z_0)$, so its magnitude is the straight-line distance between $A$ and $B$:
+
+$$
+\|\mathbf{v}\| = \sqrt{(x_1 - x_0)^2 + (y_1 - y_0)^2 + (z_1 - z_0)^2}.
+$$
+
+## Properties of magnitude
+
+A sum of squares is never negative, so $\|\mathbf{v}\| \ge 0$ for every vector $\mathbf{v}$. The sum is $0$ only when every square is $0$, so $\|\mathbf{v}\| = 0$ exactly when $\mathbf{v} = \mathbf{0}$.
+
+Scaling $\mathbf{v}$ by $c \in \mathbb{R}$ multiplies every component by $c$, so $c^2$ factors out of the sum of squares and leaves $\sqrt{c^2} = |c|$:
+
+$$
+\|c\mathbf{v}\| = \sqrt{c^2\,(v_1^2 + v_2^2 + v_3^2)} = |c|\,\|\mathbf{v}\|.
+$$
+
+The absolute value matters when $c < 0$, because a negative scalar reverses the arrow while multiplying its length by $|c|$. Taking $c = -1$ gives $\|-\mathbf{v}\| = \|\mathbf{v}\|$, so a vector and its additive inverse have equal magnitudes.
+
+Addition satisfies an inequality instead of an identity. With the tail of $\mathbf{v}$ at the tip of $\mathbf{u}$, the vectors $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{u} + \mathbf{v}$ form a triangle, and the direct side $\mathbf{u} + \mathbf{v}$ is never longer than the two-step path along $\mathbf{u}$ and then $\mathbf{v}$.
+
+![The direct step is never longer than the two steps taken in turn.](/figures/out/magnitude-triangle-inequality){#fig-triangle-inequality}
+
+The **triangle inequality** states this for all vectors $\mathbf{u}, \mathbf{v}$ in $\mathbb{R}^2$ or $\mathbb{R}^3$:
+
+$$
+\|\mathbf{u} + \mathbf{v}\| \le \|\mathbf{u}\| + \|\mathbf{v}\|.
+$$
+
+Equality holds exactly when one vector is a non-negative multiple of the other, since the two steps then lie along one ray.
+
+## Unit vectors
+
+Two nonzero vectors point the same way when one is a positive multiple of the other, so scaling a vector by a positive number changes its magnitude and keeps its direction. Scaling a nonzero vector $\mathbf{v}$ by $1/\|\mathbf{v}\|$ therefore keeps its direction and, by the scaling law, gives it magnitude $1$:
+
+$$
+\left\|\frac{\mathbf{v}}{\|\mathbf{v}\|}\right\| = \frac{1}{\|\mathbf{v}\|}\,\|\mathbf{v}\| = 1.
+$$
+
+![Vectors of different magnitudes scaled onto the circle of radius one.](/figures/out/direction-unit-vector){#fig-unit-vector}
+
+::: {#def-unit-vector}
+## Unit vector
+
+A **unit vector** is a vector $\mathbf{u}$ with $\|\mathbf{u}\| = 1$. **Normalising** a nonzero vector $\mathbf{v}$ produces the unit vector $\mathbf{u} = \mathbf{v}/\|\mathbf{v}\| = (1/\|\mathbf{v}\|)\mathbf{v}$, which has magnitude $1$ and points in the same direction as $\mathbf{v}$.
+:::
+
+Stewart, Clegg and Watson give the same definition [@stewart2021calculus, p. 842]:
+
+> A unit vector is a vector whose length is 1.
+
+The standard basis vectors are unit vectors, since each has one component $1$ and the others $0$. Writing $\mathbf{u} = \mathbf{v}/\|\mathbf{v}\|$, the associative law of scaling rebuilds $\mathbf{v}$ as its magnitude times its direction:
+
+$$
+\|\mathbf{v}\|\,\mathbf{u} = \left(\|\mathbf{v}\| \cdot \frac{1}{\|\mathbf{v}\|}\right)\mathbf{v} = 1\mathbf{v} = \mathbf{v}.
+$$
+
+This factorisation is unique: if $\mathbf{v} = r\mathbf{w}$ with $r > 0$ and $\|\mathbf{w}\| = 1$, then $\|\mathbf{v}\| = r$ and $\mathbf{w} = \mathbf{v}/\|\mathbf{v}\|$. The zero vector has no direction and cannot be normalised, because $\|\mathbf{0}\| = 0$ has no multiplicative inverse.
+
+Normalising $\mathbf{v} = (2, -3, 6)$, whose magnitude is $7$, divides every component by $7$:
+
+$$
+\mathbf{u} = \frac{1}{7}\begin{bmatrix} 2 \\ -3 \\ 6 \end{bmatrix} = \begin{bmatrix} 2/7 \\ -3/7 \\ 6/7 \end{bmatrix}.
+$$
+
+Scaling $\mathbf{u}$ by any $r > 0$ gives the vector of magnitude $r$ pointing along $\mathbf{v}$, so a force of 35 newtons along $\mathbf{v}$ is $35\mathbf{u} = (10, -15, 30)$ and a force of 35 newtons the opposite way is $-35\mathbf{u} = (-10, 15, -30)$.
+
+## Direction in the plane
+
+A unit vector $\mathbf{u} = (u_1, u_2) \in \mathbb{R}^2$ drawn from the origin ends on the unit circle $u_1^2 + u_2^2 = 1$ (Chapter 18). The ray at angle $\theta$, measured anticlockwise from the positive $x$-axis, meets that circle at $(\cos\theta, \sin\theta)$, so every direction in the plane is a single angle.
+
+![A vector in the plane resolved into components from its magnitude and angle.](/figures/out/direction-angle-plane){#fig-direction-angle}
+
+Scaling $(\cos\theta, \sin\theta)$ by $\|\mathbf{v}\|$ writes any nonzero $\mathbf{v} \in \mathbb{R}^2$ through its magnitude and angle:
+
+$$
+\mathbf{v} = \|\mathbf{v}\|\begin{bmatrix} \cos\theta \\ \sin\theta \end{bmatrix} = \begin{bmatrix} \|\mathbf{v}\|\cos\theta \\ \|\mathbf{v}\|\sin\theta \end{bmatrix}.
+$$
+
+::: {#def-direction-angle}
+## Direction angle
+
+The **direction angle** of a nonzero vector $\mathbf{v} = (v_1, v_2) \in \mathbb{R}^2$ is the unique angle $\theta \in [0, 2\pi)$, measured anticlockwise from the positive $x$-axis, for which $\mathbf{v} = \|\mathbf{v}\|(\cos\theta, \sin\theta)$.
+:::
+
+Adding a multiple of $2\pi$ to $\theta$ leaves the cosine and sine unchanged, which is why the angle is taken in $[0, 2\pi)$. Matching components recovers the cosine and sine of $\theta$ from $\mathbf{v}$:
+
+$$
+\cos\theta = \frac{v_1}{\|\mathbf{v}\|}, \qquad \sin\theta = \frac{v_2}{\|\mathbf{v}\|}.
+$$
+
+The tangent $v_2/v_1$ alone cannot fix the angle, because $\mathbf{v}$ and $-\mathbf{v}$ have the same tangent, so both signs are needed. The vector $(-2, 2\sqrt{3})$ has magnitude $4$, $\cos\theta = -\frac{1}{2}$ and $\sin\theta = \frac{\sqrt{3}}{2}$, which place it in the second quadrant at $\theta = \frac{2\pi}{3}$, while $(2, -2\sqrt{3})$ has the same tangent and lies in the fourth quadrant at $\theta = \frac{5\pi}{3}$.
+
+Velocities and forces add by components, while speed and load are magnitudes, so practical problems move between the two descriptions.
+
+::: {#exm-aircraft-ground-speed}
+## Speed and course of an aircraft
+
+Choose axes in $\mathbb{R}^2$ with $\mathbf{e}_1$ pointing east and $\mathbf{e}_2$ pointing north, and measure speeds in kilometres per hour. An aircraft heading due east at an airspeed of $170$ has velocity $\mathbf{v}_{\text{a}} = (170, 0)$ relative to the air, while wind blowing towards the north-west at speed $50\sqrt{2}$ has direction angle $\frac{3\pi}{4}$ and velocity components given by $\|\mathbf{v}_{\text{w}}\|(\cos\theta, \sin\theta)$:
+
+$$
+\mathbf{v}_{\text{w}} = 50\sqrt{2}\begin{bmatrix} \cos(3\pi/4) \\ \sin(3\pi/4) \end{bmatrix} = 50\sqrt{2}\begin{bmatrix} -\sqrt{2}/2 \\ \sqrt{2}/2 \end{bmatrix} = \begin{bmatrix} -50 \\ 50 \end{bmatrix}.
+$$
+
+Adding the two velocities gives the velocity over the ground $\mathbf{v} = \mathbf{v}_{\text{a}} + \mathbf{v}_{\text{w}} = (120, 50)$, whose magnitude is the aircraft's ground speed:
+
+$$
+\|\mathbf{v}\| = \sqrt{120^2 + 50^2} = \sqrt{14\,400 + 2\,500} = \sqrt{16\,900} = 130.
+$$
+
+Normalising $\mathbf{v}$ gives the unit vector $\mathbf{u} = (\frac{12}{13}, \frac{5}{13})$ in the first quadrant, so the aircraft moves over the ground at $130$ kilometres per hour along the direction angle $\theta \in [0, 2\pi)$ with $\cos\theta = \frac{12}{13}$ and $\sin\theta = \frac{5}{13}$, roughly $22.6^\circ$ north of east. Because the westward component of the wind opposes the eastward flight, $\|\mathbf{v}_{\text{a}} + \mathbf{v}_{\text{w}}\| = 130$ is strictly smaller than $\|\mathbf{v}_{\text{a}}\| + \|\mathbf{v}_{\text{w}}\| = 170 + 50\sqrt{2} \approx 240.7$.
+:::
+
+::: {#exm-force-on-bracket}
+## Total force on a bracket
+
+Two cables pull in $\mathbb{R}^2$ on a bracket bolted at the origin, with forces measured in newtons. Cable $1$ pulls with magnitude $40$ at direction angle $\frac{\pi}{6}$, and cable $2$ pulls with magnitude $20\sqrt{3}$ at direction angle $\frac{2\pi}{3}$, so resolving each pull into components turns magnitudes and angles into columns that can be added:
+
+$$
+\mathbf{F}_1 = 40\begin{bmatrix} \cos(\pi/6) \\ \sin(\pi/6) \end{bmatrix} = \begin{bmatrix} 20\sqrt{3} \\ 20 \end{bmatrix}, \qquad \mathbf{F}_2 = 20\sqrt{3}\begin{bmatrix} \cos(2\pi/3) \\ \sin(2\pi/3) \end{bmatrix} = \begin{bmatrix} -10\sqrt{3} \\ 30 \end{bmatrix}.
+$$
+
+Adding matching components gives the total force $\mathbf{F} = \mathbf{F}_1 + \mathbf{F}_2 = (10\sqrt{3}, 50)$, and the load borne by the bolts is the magnitude of $\mathbf{F}$:
+
+$$
+\|\mathbf{F}\| = \sqrt{(10\sqrt{3})^2 + 50^2} = \sqrt{300 + 2\,500} = \sqrt{2\,800} = 20\sqrt{7} \approx 52.9.
+$$
+
+Magnitudes and angles do not add directly, so resolving each force via $\|\mathbf{F}_k\|(\cos\theta_k, \sin\theta_k)$, summing components, and taking the magnitude give a combined load of $20\sqrt{7}$ newtons along the unit vector $\mathbf{F}/\|\mathbf{F}\| = (\frac{\sqrt{21}}{14}, \frac{5\sqrt{7}}{14})$.
+:::
+
+## Exercises
+
+::: {#exr-magnitudes-and-normalising}
+## Magnitudes and normalising
+
+Let $\mathbf{u} = (3, -4) \in \mathbb{R}^2$, and let $\mathbf{v} = (1, -2, 2)$ and $\mathbf{w} = (-6, 2, 3)$ in $\mathbb{R}^3$.
+
+(a) Find $\|\mathbf{u}\|$, $\|\mathbf{v}\|$ and $\|\mathbf{w}\|$.
+
+(b) Normalise $\mathbf{u}$, $\mathbf{v}$ and $\mathbf{w}$, and write $\mathbf{w}$ as its magnitude times a unit vector.
+
+(c) Find $\|\mathbf{v} + \mathbf{w}\|$ and verify that $\|\mathbf{v} + \mathbf{w}\| < \|\mathbf{v}\| + \|\mathbf{w}\|$.
+
+(d) Find the vector in $\mathbb{R}^3$ of magnitude $15$ that points in the direction opposite to $\mathbf{v}$.
+:::
+
+::: {#exr-plane-angles-and-components}
+## Direction angles and components in the plane
+
+(a) Find the components of $\mathbf{a} \in \mathbb{R}^2$ given $\|\mathbf{a}\| = 8$ and direction angle $\theta = \frac{5\pi}{6}$.
+
+(b) Find the magnitude and the direction angle $\theta \in [0, 2\pi)$ of $\mathbf{b} = (3\sqrt{3}, -3) \in \mathbb{R}^2$ and of $\mathbf{c} = (-4, -4) \in \mathbb{R}^2$.
+
+(c) Find all scalars $t \in \mathbb{R}$ for which $\mathbf{p} = (\frac{3}{5}, t) \in \mathbb{R}^2$ is a unit vector, and determine which value of $t$ places the direction angle of $\mathbf{p}$ in $(\pi, 2\pi)$.
+:::
+
+::: {#exr-triangle-in-space}
+## Side lengths of a triangle in space
+
+Let $A = (1, 0, -1)$, $B = (3, 1, 1)$ and $C = (-1, 2, 0)$ be three points in $\mathbb{R}^3$.
+
+(a) Find the displacements from $A$ to $B$, from $A$ to $C$, and from $B$ to $C$, together with the magnitude of each.
+
+(b) Use the magnitudes from part (a) and the Pythagorean theorem to show that triangle $ABC$ is both isosceles and right-angled at $A$.
+
+(c) Let $M$ be the midpoint of $BC$, so the displacement from $B$ to $M$ is $\frac{1}{2}$ of the displacement from $B$ to $C$. Find the coordinates of $M$ and the distance from $A$ to $M$.
+:::
+
+::: {#exr-balancing-forces}
+## Balancing forces on a ring
+
+Two ropes in $\mathbb{R}^2$ pull on a ring at the origin, with forces measured in newtons. Rope $1$ exerts a force $\mathbf{F}_1$ of magnitude $50$ at direction angle $\frac{\pi}{6}$, and rope $2$ exerts a force $\mathbf{F}_2$ of magnitude $50$ at direction angle $\frac{5\pi}{6}$.
+
+(a) Express $\mathbf{F}_1$ and $\mathbf{F}_2$ in components, and find $\mathbf{F}_1 + \mathbf{F}_2$.
+
+(b) A third rope exerts a force $\mathbf{F}_3 \in \mathbb{R}^2$ satisfying $\mathbf{F}_1 + \mathbf{F}_2 + \mathbf{F}_3 = \mathbf{0}$. Find $\|\mathbf{F}_3\|$ and the direction angle $\theta \in [0, 2\pi)$ of $\mathbf{F}_3$.
+
+(c) Suppose rope $2$ instead pulls with magnitude $50\sqrt{3}$ at direction angle $\frac{2\pi}{3}$ while $\mathbf{F}_1$ is unchanged. Find the magnitude of the vector $\mathbf{F}_3 \in \mathbb{R}^2$ satisfying $\mathbf{F}_1 + \mathbf{F}_2 + \mathbf{F}_3 = \mathbf{0}$.
+:::
+
+::: {#exr-algebraic-properties-of-magnitude}
+## Algebraic properties of magnitude
+
+Let $\mathbf{u}$ and $\mathbf{v}$ be vectors in $\mathbb{R}^3$, and let $c \in \mathbb{R}$ be a scalar.
+
+(a) Using $\mathbf{v} - \mathbf{u} = (-1)(\mathbf{u} - \mathbf{v})$ and the scaling law for magnitude, prove without expanding into components that $\|\mathbf{u} - \mathbf{v}\| = \|\mathbf{v} - \mathbf{u}\|$.
+
+(b) Assuming $\mathbf{v} \ne \mathbf{0}$, find all $c \in \mathbb{R}$ such that $\|c\mathbf{v}\| = 4$.
+
+(c) Give an example of nonzero vectors $\mathbf{u}, \mathbf{v} \in \mathbb{R}^2$ satisfying $\|\mathbf{u} + \mathbf{v}\| = \|\mathbf{u} - \mathbf{v}\|$, and interpret $\|\mathbf{u} + \mathbf{v}\| = \|\mathbf{u} - \mathbf{v}\|$ geometrically in terms of the diagonals of the parallelogram formed by $\mathbf{u}$ and $\mathbf{v}$.
+:::
+
+::: {#exr-triangle-inequality-consequences}
+## Bounds on magnitudes and sums of unit vectors
+
+Assume the triangle inequality $\|\mathbf{p} + \mathbf{q}\| \le \|\mathbf{p}\| + \|\mathbf{q}\|$ for all $\mathbf{p}, \mathbf{q} \in \mathbb{R}^3$.
+
+(a) Substitute $\mathbf{p} = \mathbf{u} - \mathbf{v}$ and $\mathbf{q} = \mathbf{v}$ to prove that $\|\mathbf{u}\| - \|\mathbf{v}\| \le \|\mathbf{u} - \mathbf{v}\|$ for all $\mathbf{u}, \mathbf{v} \in \mathbb{R}^3$.
+
+(b) Interchange $\mathbf{u}$ and $\mathbf{v}$ in part (a) to deduce that $\bigl|\|\mathbf{u}\| - \|\mathbf{v}\|\bigr| \le \|\mathbf{u} - \mathbf{v}\|$ for all $\mathbf{u}, \mathbf{v} \in \mathbb{R}^3$.
+
+(c) Let $\mathbf{u} = (1, 0) \in \mathbb{R}^2$ and $\mathbf{v} = (\cos\theta, \sin\theta) \in \mathbb{R}^2$ for $\theta \in [0, 2\pi)$. Show that $\|\mathbf{u} + \mathbf{v}\|^2 = 2 + 2\cos\theta$, and find all $\theta \in [0, 2\pi)$ for which $\mathbf{u} + \mathbf{v}$ is a unit vector.
+:::
