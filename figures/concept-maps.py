@@ -72,7 +72,24 @@ class Node:
         self.patch = None
 
 
-def measure(fig, node: Node, size: float, subsize: float) -> None:
+def smart_wrap(text: str, width: int = 22) -> str:
+    """Wrap text into at most two balanced lines when it exceeds width."""
+    if len(text) <= width or "\n" in text:
+        return text
+    words = text.split()
+    if len(words) <= 1:
+        return text
+    best, best_score = text, 10**9
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        score = abs(len(a) - len(b)) + max(0, max(len(a), len(b)) - width) * 5
+        if score < best_score:
+            best_score = score
+            best = a + "\n" + b
+    return best
+
+
+def measure(fig, node: Node, size: float, subsize: float, pad_x: float = 0.28, pad_y: float = 0.18) -> None:
     r = fig.canvas.get_renderer()
     t = fig.text(0, 0, node.label, fontsize=size, ha="center", va="center", linespacing=1.05)
     bb = t.get_window_extent(r)
@@ -83,7 +100,7 @@ def measure(fig, node: Node, size: float, subsize: float) -> None:
         w = max(w, s.get_window_extent(r).width / fig.dpi)
         h += subsize / 72 * 1.1
         s.remove()
-    node.w, node.h = w + 0.28, h + 0.20
+    node.w, node.h = w + pad_x, h + pad_y
 
 
 def measure_label(fig, text: str, labelsize: float) -> tuple[float, float]:
@@ -432,6 +449,7 @@ def layout_dag(
     edges: list[tuple[object, object, str]],
     labelsize: float,
     target_max_layers: int = 8,
+    max_row_nodes: int = 4,
     max_row_width: float = 11.0,
     gapx: float = 0.42,
     chan_h: float = 1.08,
@@ -448,9 +466,11 @@ def layout_dag(
 
     in_deg = {v: 0 for v in V}
     out_adj = {v: [] for v in V}
+    in_adj = {v: [] for v in V}
     for a, b in E:
         in_deg[b] += 1
         out_adj[a].append(b)
+        in_adj[b].append(a)
 
     def shift_and_tighten(base_L, v, sh, shifted_set):
         L2 = dict(base_L)
@@ -492,25 +512,66 @@ def layout_dag(
     if shifted:
         best_cr, best_cur, best_exp = optimise_layer_orders(V, E, best_L, trials=48)
 
+    def row_est_width(L_cand: dict, layer_idx: int) -> float:
+        reals = [v for v in V if L_cand[v] == layer_idx]
+        w = sum(nodes[v].w for v in reals) + gapx * max(0, len(reals) - 1)
+        for idx, (a, b) in enumerate(E):
+            if L_cand[a] == layer_idx and L_cand[b] == layer_idx:
+                w += max(0.65, label_dims[idx][0] + 0.46) - gapx
+        return w
+
     while max(best_L.values()) + 1 > target_max_layers:
         num_l = max(best_L.values()) + 1
         fold_cand = None
         for l in range(num_l - 1):
             merged_real = [v for v in V if best_L[v] in (l, l + 1)]
-            if len(merged_real) > 4:
-                continue
-            est_w = sum(nodes[v].w for v in merged_real) + gapx * max(0, len(merged_real) - 1)
-            for idx, (a, b) in enumerate(E):
-                if best_L[a] == l and best_L[b] == l + 1:
-                    est_w += max(0.65, label_dims[idx][0] + 0.46) - gapx
-            if est_w > max_row_width:
-                continue
-            L2 = {v: (val if val <= l else val - 1) for v, val in best_L.items()}
-            cr2, cur2, exp2 = optimise_layer_orders(V, E, L2, trials=32)
-            if cr2 <= best_cr:
-                key = (cr2, len(merged_real), est_w)
-                if fold_cand is None or key < fold_cand[0]:
-                    fold_cand = (key, L2, cr2, cur2, exp2)
+            if len(merged_real) <= max_row_nodes:
+                L2 = {v: (val if val <= l else val - 1) for v, val in best_L.items()}
+                est_w = row_est_width(L2, l)
+                if est_w <= max_row_width:
+                    cr2, cur2, exp2 = optimise_layer_orders(V, E, L2, trials=32)
+                    if cr2 <= best_cr:
+                        key = (cr2, len(merged_real), est_w)
+                        if fold_cand is None or key < fold_cand[0]:
+                            fold_cand = (key, L2, cr2, cur2, exp2)
+        if fold_cand is None:
+            # Try moving one flexible node to another feasible layer to enable a bounded merge
+            for v in V:
+                lo_l = max([best_L[p] for p in in_adj[v]], default=0)
+                hi_l = min([best_L[c] for c in out_adj[v]], default=num_l - 1)
+                for dest in range(lo_l, hi_l + 1):
+                    if dest == best_L[v]:
+                        continue
+                    L_mv = dict(best_L)
+                    L_mv[v] = dest
+                    used = sorted(set(L_mv.values()))
+                    remap = {old: idx for idx, old in enumerate(used)}
+                    L_mv = {k: remap[val] for k, val in L_mv.items()}
+                    nl_mv = max(L_mv.values()) + 1
+                    if any(sum(1 for u in V if L_mv[u] == li) > max_row_nodes for li in range(nl_mv)):
+                        continue
+                    if any(row_est_width(L_mv, li) > max_row_width for li in range(nl_mv)):
+                        continue
+                    if nl_mv < num_l:
+                        cr2, cur2, exp2 = optimise_layer_orders(V, E, L_mv, trials=24)
+                        if cr2 <= best_cr:
+                            key = (cr2, sum(1 for u in V if L_mv[u] == L_mv[v]), row_est_width(L_mv, L_mv[v]))
+                            if fold_cand is None or key < fold_cand[0]:
+                                fold_cand = (key, L_mv, cr2, cur2, exp2)
+                    else:
+                        for l in range(nl_mv - 1):
+                            merged_real = [u for u in V if L_mv[u] in (l, l + 1)]
+                            if len(merged_real) > max_row_nodes:
+                                continue
+                            L2 = {u: (val if val <= l else val - 1) for u, val in L_mv.items()}
+                            est_w = row_est_width(L2, l)
+                            if est_w > max_row_width:
+                                continue
+                            cr2, cur2, exp2 = optimise_layer_orders(V, E, L2, trials=24)
+                            if cr2 <= best_cr:
+                                key = (cr2, len(merged_real), est_w)
+                                if fold_cand is None or key < fold_cand[0]:
+                                    fold_cand = (key, L2, cr2, cur2, exp2)
         if fold_cand is None:
             break
         _, best_L, best_cr, best_cur, best_exp = fold_cand
@@ -910,19 +971,27 @@ def chapter_map(n: int, spec: dict, chapters: dict, sections: dict) -> dict[str,
 def part_map(parts: dict) -> dict[str, int]:
     book = yaml.safe_load(CONCEPTS.read_text())["book"]
     colours = group_colours()
-    SIZE, SUB, LAB = 14.5, 10.5, 11.2
+    SIZE, SUB, LAB = 25.5, 17.5, 19.2
     fig, ax = canvas(10, 10)
     nodes: dict[object, Node] = {}
     for k, p in parts.items():
         nums = [int(c["number"]) for c in p["chapters"]]
         nodes[k] = Node(
-            k, f"{k}  {textwrap.fill(p['title'], 20)}", f"chapters {nums[0]}–{nums[-1]}", "chapter", colours[k]
+            k, smart_wrap(f"{k}  {p['title']}", 21), f"chapters {nums[0]}–{nums[-1]}", "chapter", colours[k]
         )
-        measure(fig, nodes[k], SIZE, SUB)
+        measure(fig, nodes[k], SIZE, SUB, pad_x=0.26, pad_y=0.14)
     edges = [tuple(e) for e in book["part_edges"]]
 
     chains, chan_bounds, label_dims = layout_dag(
-        fig, nodes, edges, LAB, target_max_layers=7, max_row_width=13.2, gapx=0.44, chan_h=0.92
+        fig,
+        nodes,
+        edges,
+        LAB,
+        target_max_layers=9,
+        max_row_nodes=3,
+        max_row_width=15.5,
+        gapx=0.34,
+        chan_h=0.48,
     )
     polylines = build_edge_polylines(nodes, edges, chains, chan_bounds)
     labels = place_labels_globally(nodes, edges, polylines, label_dims)
@@ -937,22 +1006,22 @@ def part_map(parts: dict) -> dict[str, int]:
     x0 = min(nd.x - nd.w / 2 for nd in reals)
     y_top = max(nd.y + nd.h / 2 for nd in reals)
     x = x0
-    leg_y = y_top + 0.48
+    leg_y = y_top + 0.50
     for g in book["groups"]:
         ax.add_patch(
             FancyBboxPatch(
-                (x, leg_y - 0.13),
-                0.34,
-                0.26,
-                boxstyle="round,pad=0,rounding_size=0.05",
+                (x, leg_y - 0.16),
+                0.42,
+                0.32,
+                boxstyle="round,pad=0,rounding_size=0.06",
                 fc=tint(g["colour"], 0.38),
                 ec=g["colour"],
-                lw=1.2,
+                lw=1.3,
             )
         )
-        ax.text(x + 0.45, leg_y, g["name"], fontsize=12.5, va="center", color=INK)
-        x += 0.45 + 0.095 * len(g["name"]) + 0.55
-    finish(fig, ax, nodes, labels, "concepts-book", margin=0.25, extra=[(x0, leg_y - 0.2, x, leg_y + 0.25)])
+        ax.text(x + 0.56, leg_y, g["name"], fontsize=17.5, va="center", color=INK)
+        x += 0.56 + 0.135 * len(g["name"]) + 0.65
+    finish(fig, ax, nodes, labels, "concepts-book", margin=0.22, extra=[(x0, leg_y - 0.22, x, leg_y + 0.24)])
     return stats
 
 

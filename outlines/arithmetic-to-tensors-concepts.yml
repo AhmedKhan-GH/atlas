@@ -10,8 +10,8 @@
 #     - name: <text>            #   legend label
 #       colour: "#rrggbb"       #   Sternbild palette
 #       parts: [I, II, ...]     #   part numbers (the `number` of each part in the outline), as strings
-#   part_edges:                 # directed edges of the part map: [from part, to part, verb]
-#     - [I, II, "supplies numbers to"]
+#   part_edges:                 # directed edges of the part map: [from part, to part, object(s)]
+#     - [I, II, "numbers"]      #   each edge carries only the mathematical object(s) passed from source to target
 #                               #   positions are computed algorithmically from the DAG (no manual row grid)
 #
 # chapters:                     # one entry per chapter that has a map, keyed by chapter number (the outline's `number`)
@@ -48,32 +48,32 @@ book:
       colour: "#7d73a6"
       parts: [XVII, XVIII]
   part_edges:
-    - [I, II, "supplies numbers to"]
-    - [II, III, "gives claims to"]
-    - [III, IV, "gives proof to"]
-    - [IV, V, "supplies functions to"]
-    - [IV, VI, "supplies functions to"]
-    - [V, VI, "supplies angles to"]
-    - [V, VII, "supplies angles to"]
-    - [IV, VII, "supplies fields to"]
-    - [VII, VIII, "is measured by"]
-    - [VII, IX, "is mapped by"]
-    - [VIII, IX, "adds geometry to"]
-    - [IX, X, "is solved in"]
-    - [VIII, XI, "supplies angles to"]
-    - [X, XI, "supplies solving to"]
-    - [XI, XII, "supplies orthonormal bases to"]
-    - [X, XII, "supplies determinants to"]
-    - [XII, XIII, "is refined by"]
-    - [X, XIV, "is made accurate by"]
-    - [XII, XIV, "is made accurate by"]
-    - [VI, XV, "is extended by"]
-    - [XV, XVI, "supplies derivatives to"]
-    - [XI, XVI, "supplies least squares to"]
-    - [XIV, XVI, "supplies iteration to"]
-    - [XIII, XVII, "supplies operators to"]
-    - [XVII, XVIII, "supplies forms to"]
-    - [XII, XVIII, "supplies the SVD to"]
+    - [I, II, "numbers"]
+    - [II, III, "expressions, sets"]
+    - [III, IV, "proof"]
+    - [IV, V, "functions"]
+    - [IV, VI, "functions, series"]
+    - [V, VI, "trig functions"]
+    - [V, VII, "angles"]
+    - [IV, VII, "fields"]
+    - [VII, VIII, "vector spaces"]
+    - [VII, IX, "bases"]
+    - [VIII, IX, "inner products"]
+    - [IX, X, "matrices"]
+    - [VIII, XI, "inner products"]
+    - [X, XI, "subspaces"]
+    - [XI, XII, "orthonormal bases"]
+    - [X, XII, "determinants"]
+    - [XII, XIII, "eigenvalues"]
+    - [X, XIV, "LU, linear systems"]
+    - [XII, XIV, "eigenvalues, SVD"]
+    - [VI, XV, "derivatives, integrals"]
+    - [XV, XVI, "gradients, Jacobians"]
+    - [XI, XVI, "least squares"]
+    - [XIV, XVI, "conditioning, iteration"]
+    - [XIII, XVII, "operators"]
+    - [XVII, XVIII, "dual spaces, forms"]
+    - [XII, XVIII, "SVD"]
 
 chapters:
   1:
