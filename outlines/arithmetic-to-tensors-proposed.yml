@@ -6,7 +6,7 @@ preface: |
   
   After arithmetic, the book covers algebra and then the language of proof: sets, logic, and the proofs of the basic facts
   about divisibility. It goes on to functions, polynomials and the complex numbers, and describes the number systems by
-  their laws as fields. Trigonometry and the calculus of one variable follow. The book then defines vectors, vector spaces
+  their axioms as fields. Trigonometry and the calculus of one variable follow. The book then defines vectors, vector spaces
   over a field, norms and inner products, and studies linear maps and the matrices that represent them. You learn to solve
   systems of linear equations, to fit data by least squares, and to factorise a matrix by its eigenvalues, the
   Jordan form and the singular value decomposition. You also learn to carry out these computations accurately in
@@ -96,7 +96,7 @@ parts:
     sections:
     - id: math-whole-numbers-and-the-four-operations
       number: '1.1'
-      title: Integers and arithmetic
+      title: Natural numbers and arithmetic
       sources: PA 1.2–1.3, 1.7
       status: planned
     - id: math-the-commutative-associative-and-distributive-laws
@@ -126,7 +126,7 @@ parts:
       status: planned
     - id: math-multiplying-and-dividing-negative-numbers
       number: '1.7'
-      title: Signs in multiplication and division
+      title: Multiplication and division of integers
       sources: PA 1.4, 1.7
       status: planned
     - id: math-powers
@@ -191,7 +191,7 @@ parts:
       status: planned
     - id: math-simplest-form-of-a-fraction
       number: '3.2'
-      title: Reduced fractions
+      title: Fractions in lowest terms
       sources: PA 4.5 · NT 4.5
       status: planned
     - id: math-multiplying-fractions
@@ -475,7 +475,7 @@ parts:
       status: planned
     - id: math-factoring-out-a-common-factor
       number: '11.5'
-      title: Factoring out a common factor
+      title: Extracting a common factor
       sources: IA 1.4, 2.3, 4.3
       status: planned
     - id: math-summation-notation
@@ -1013,7 +1013,7 @@ parts:
       status: planned
     - id: math-telescoping-sums-and-sums-of-powers
       number: '25.6'
-      title: Telescoping series
+      title: Telescoping sums
       sources: IM 17.2 · IA 21.5
       status: planned
     - id: math-sums-of-powers
@@ -1575,7 +1575,7 @@ parts:
       status: planned
     - id: math-the-laws-of-vector-arithmetic
       number: '40.5'
-      title: Algebraic properties of vectors
+      title: Properties of vector operations
       sources: SW 12.2 · AX 1B
       status: planned
     - id: math-linear-combinations
@@ -1610,7 +1610,7 @@ parts:
       status: planned
   - number: 42
     title: Vector spaces
-    opening: define vector spaces over a field by their operations and laws, and recognise lists, functions and polynomials as vectors.
+    opening: define vector spaces over a field by their operations and axioms, and recognise lists, functions and polynomials as vectors.
     sources: AX 1A–1B · LA 4.1 · RO 1 · DE 2.4
     sections:
     - id: math-vector-spaces-over-a-field
@@ -2078,7 +2078,7 @@ parts:
       status: planned
   - number: 54
     title: Inner products of matrices
-    opening: measure and compare whole matrices, and move a matrix from one side of an inner product to the other.
+    opening: measure and compare matrices, and move a matrix from one side of an inner product to the other.
     sources: MN 1.10 · GV 2.3 · DE 4.1 · AX 8D
     sections:
     - id: math-the-frobenius-inner-product
@@ -2108,10 +2108,10 @@ parts:
       status: planned
 - number: X
   title: Linear systems and determinants
-  purpose: solve systems of linear equations exactly, factor matrices to solve them efficiently, compute determinants, and solve the systems that networks produce.
+  purpose: solve systems of linear equations exactly, factorise matrices to solve them efficiently, compute determinants, and solve the systems that networks produce.
   chapters:
   - number: 55
-    title: Gaussian elimination
+    title: Linear systems and Gaussian elimination
     opening: solve systems of linear equations by Gaussian elimination, and describe their solution sets.
     sources: LA 1.1–1.7, 1.10 · ME 2
     sections:
@@ -2177,7 +2177,7 @@ parts:
       status: planned
   - number: 57
     title: Matrix inverses and LU factorisation
-    opening: decide when a matrix can be inverted, compute its inverse, and factor it to solve systems efficiently.
+    opening: decide when a matrix can be inverted, compute its inverse, and factorise it to solve systems efficiently.
     sources: LA 2.2–2.3, 2.5 · GV 3 · TB 17, 20–21
     sections:
     - id: math-elementary-matrices
@@ -2291,7 +2291,7 @@ parts:
       sources: DB · ME 2 · LA 1.6
       status: planned
   - number: 60
-    title: Block matrices and sparse systems
+    title: Block matrices and structured systems
     opening: compute with block matrices and Schur complements, and solve large systems by Kron reduction and diakoptics.
     sources: LA 2.4 · GV 1.3, 2.1, 4.5–4.8, 11.1 · HJ 0 · KD · DB · GY
     sections:
@@ -2505,7 +2505,7 @@ parts:
       status: planned
   - number: 66
     title: Symmetric matrices
-    opening: diagonalise symmetric matrices with orthonormal bases, classify quadratic forms, and factor positive definite matrices.
+    opening: diagonalise symmetric matrices with orthonormal bases, classify quadratic forms, and factorise positive definite matrices.
     sources: LA 7.1–7.3 · AX 7A–7D · GV 4.2 · MN 1.18, 11 · DE 4.3
     sections:
     - id: math-self-adjoint-and-normal-operators
