@@ -10,7 +10,7 @@ created: 2026-11-18
 
 The **integers** are the numbers $\dots, -2, -1, 0, 1, 2, \dots$ that count in two opposite senses, such as items added to a stock and items removed from it, or degrees above and below freezing. They extend the natural numbers $\mathbb{N} = \{0, 1, 2, \dots\}$ to a set in which addition, subtraction and multiplication always have an answer. Addition and multiplication of integers are two functions on one set, together with two distinguished elements, $0$ and $1$, and every rule of integer arithmetic follows from the laws that these two functions and two elements obey.
 
-Natural numbers can be added and multiplied, but they cannot always be subtracted, because $3 - 5$ asks for a natural number $n$ with $5 + n = 3$ and no such $n$ exists. Subtraction needs a set in which every equation $b + x = a$ has a solution. Such a set can be built from $\mathbb{N}$ alone, by recording each difference as a pair of natural numbers, and this construction defines the integers as sets, with no appeal to a picture of the number line.
+Natural numbers can be added and multiplied, but they cannot always be subtracted, because $3 - 5$ asks for a natural number $n$ with $5 + n = 3$ and no such $n$ exists. Subtraction needs a set in which every equation $b + x = a$ has a solution. Such a set can be built from $\mathbb{N}$ alone, by recording each difference as a pair of natural numbers, and the quotient of $\mathbb{N} \times \mathbb{N}$ by equal differences defines the integers as sets, with no appeal to a picture of the number line.
 
 ## Differences of natural numbers
 
@@ -45,16 +45,14 @@ and cancelling $c + d$ leaves $a + f = b + e$, which says $(a, b) \sim (e, f)$. 
 
 Let the pairs $(7, 3)$, $(9, 5)$, $(4, 0)$ and $(1, 5)$ be the pulse counts of four counters. The first three record the same difference, since $7 + 5 = 12 = 3 + 9$ gives $(7, 3) \sim (9, 5)$ and $7 + 0 = 7 = 3 + 4$ gives $(7, 3) \sim (4, 0)$. The fourth counter differs from the first, since $1 + 3 = 4$ and $5 + 7 = 12$ are unequal, so $(1, 5) \not\sim (7, 3)$.
 
-Connecting the first and fourth counters to one display pools their pulses, and the pooled counts are $(7 + 1, 3 + 5) = (8, 8)$. Since $8 + 0 = 8 + 0$, the pair $(8, 8)$ is equivalent to $(0, 0)$, the pair of a counter that has received no pulses. Adding pairs coordinate by coordinate therefore adds differences.
+Connecting the first and fourth counters to one display pools their pulses, and the pooled counts are $(7 + 1, 3 + 5) = (8, 8)$. Since $8 + 0 = 8 + 0$, the pair $(8, 8)$ is equivalent to $(0, 0)$, the pair of a counter that has received no pulses.
 :::
 
 ## Integers
 
-A class $[(a, b)]$ stands for the difference $a - b$. Krantz motivates this construction in his *Real Analysis and Foundations* [@krantz2017real, p. 319]:
+A class $[(a, b)]$ stands for the difference $a - b$. Krantz builds the integers from classes of pairs in his *Real Analysis and Foundations*, with the class of $(a, b)$ standing for $b - a$ and the same relation, and motivates the construction [@krantz2017real, p. 319]:
 
 > It is much more satisfying, from the point of view of logic, to construct the integers (including the negative whole numbers and zero) from what we already have, that is, from the natural numbers.
-
-Krantz lets $[(a, b)]$ stand for $b - a$, with the coordinates exchanged, and obtains the same relation.
 
 ::: {#def-integers}
 ## Integers
@@ -103,7 +101,7 @@ $$
 
 Adding the two equations gives $(ac + bd) + (a'd + b'c) = (ad + bc) + (a'c + b'd)$, which says $P((a, b), (c, d)) \sim P((a', b'), (c, d))$. So multiplication is well defined.
 
-The condition has force, since the rule that looks simpler, $[(a, b)] \cdot [(c, d)] = [(ac, bd)]$, is not well defined. The pairs $(1, 0)$ and $(2, 1)$ lie in the same class, because $1 + 1 = 0 + 2$. The pair $(0, 1)$ multiplied with $(1, 0)$ gives $(0 \cdot 1, 1 \cdot 0) = (0, 0)$, while multiplied with $(2, 1)$ it gives $(0, 1)$, and $(0, 0) \not\sim (0, 1)$ because $0 + 1 \neq 0 + 0$.
+A rule that depends on the choice of representatives defines no function, and the rule $[(a, b)] \cdot [(c, d)] = [(ac, bd)]$ is of this kind. The pairs $(1, 0)$ and $(2, 1)$ lie in the same class, because $1 + 1 = 0 + 2$. Combined with $(0, 1)$, the first gives $(1 \cdot 0, 0 \cdot 1) = (0, 0)$ and the second gives $(2 \cdot 0, 1 \cdot 1) = (0, 1)$, and $(0, 0) \not\sim (0, 1)$ because $0 + 1 \neq 0 + 0$, so the rule assigns two different integers to one product.
 
 ::: {#exm-computing-with-classes}
 ## Computing with classes
@@ -141,7 +139,7 @@ lists each integer exactly once.
 
 ## Commutative rings
 
-Addition and multiplication of integers obey eight laws, and every set with two operations and two elements that obey the same laws has the same arithmetic.
+Addition and multiplication of integers obey eight laws, and every rule that follows from these laws holds in every structure that satisfies them.
 
 ::: {#def-commutative-ring}
 ## Commutative ring
@@ -180,7 +178,7 @@ $$
 
 So $(\mathbb{Z}, +, \cdot, 0, 1)$ is a commutative ring.
 
-Further laws of arithmetic follow from the laws in @tbl-ring-laws alone, and so hold in every commutative ring. The additive identity annihilates every element, because $0 \cdot a = (0 + 0) a = 0 \cdot a + 0 \cdot a$ and adding $-(0 \cdot a)$ to both sides leaves $0 = 0 \cdot a$. The inverse $-a$ is the only element with $a + (-a) = 0$, because $a + u = 0 = a + v$ gives $u = (v + a) + u = v + (a + u) = v$ after adding $v$ to both sides.
+Further laws of arithmetic follow from the laws in @tbl-ring-laws alone, and so hold in every commutative ring. The additive identity annihilates every element, because $0 \cdot a = (0 + 0) a = 0 \cdot a + 0 \cdot a$ and adding $-(0 \cdot a)$ to both sides leaves $0 = 0 \cdot a$. The inverse $-a$ is the only element with $a + (-a) = 0$, because $a + u = 0$ and $a + v = 0$ give $u = 0 + u = (v + a) + u = v + (a + u) = v + 0 = v$.
 
 ## Zero divisors
 
@@ -208,7 +206,7 @@ The absence of zero divisors gives the cancellation law of multiplication. If $x
 
 A **multiplicative inverse** of an element $a$ of a commutative ring is an element $b$ with $ab = 1$. The laws of @tbl-ring-laws demand an additive inverse for every element and impose no condition on multiplicative inverses, and the integer $2 = 1 + 1 = [(2, 0)]$ has none. Suppose $2x = 1$ for an integer $x$. If $x = n$ for some $n \in \mathbb{N}$, then $2n = 1$ in $\mathbb{N}$, which fails for $n = 0$, where $2n = 0$, and for $n \geq 1$, where $2n \geq 2$. If $x = -n$ for some $n \geq 1$, then $2x = [(0, 2n)]$, and $[(0, 2n)] = [(1, 0)]$ would require $0 + 0 = 2n + 1$, which is false because $2n + 1 \neq 0$.
 
-A commutative ring $(R, +, \cdot, 0, 1)$ with $1 \neq 0$ in which every nonzero element has a multiplicative inverse is a field, so the integers are not a field, since $2 \neq 0$ has no multiplicative inverse. Division is therefore not an operation $\mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$. The equation $bx = a$ with $b \neq 0$ has a solution in $\mathbb{Z}$ for some pairs $a, b$ and not for others, with $x = 3$ solving it for $b = 2$ and $a = 6$ and no integer solving it for $b = 2$ and $a = 1$.
+The integers contain the element $2 \neq 0$, which has no multiplicative inverse, so $\mathbb{Z}$ is not a field. Division is therefore not an operation $\mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$. The equation $bx = a$ with $b \neq 0$ has a solution in $\mathbb{Z}$ for some pairs $a, b$ and not for others, with $x = 3$ solving it for $b = 2$ and $a = 6$ and no integer solving it for $b = 2$ and $a = 1$.
 
 ## Order
 
@@ -217,10 +215,10 @@ The integers also carry an order, which compares two integers and is compatible 
 ::: {#def-integer-order}
 ## Order on the integers
 
-The **order** on $\mathbb{Z}$ is the relation $\le$ with $x \le y$ when $y = x + n$ for some $n \in \mathbb{N}$. The **nonnegative integers** are the integers $x$ with $0 \le x$, which are the integers $\iota(n)$ for $n \in \mathbb{N}$.
+The **order** on $\mathbb{Z}$ is the relation $\le$ with $x \le y$ when $y = x + \iota(n)$ for some $n \in \mathbb{N}$, and $x < y$ means $x \le y$ and $x \neq y$. The **nonnegative integers** are the integers $x$ with $0 \le x$, which are the integers $\iota(n)$ for $n \in \mathbb{N}$.
 :::
 
-The order obeys the laws in @tbl-order-laws for all $x, y, z \in \mathbb{Z}$. The set of nonnegative integers is closed under addition and multiplication, because $\iota(m) + \iota(n) = \iota(m + n)$ and $\iota(m) \cdot \iota(n) = \iota(mn)$. For every integer $x$, either $x$ or $-x$ is nonnegative, since $x = n$ or $x = -n$ for some $n \in \mathbb{N}$. Both are nonnegative only for $x = 0$, since $n = -m$ forces $n = m = 0$. Reflexivity follows from $x = x + 0$, and transitivity from closure under addition, since $y = x + m$ and $z = y + n$ give $z = x + (m + n)$. For antisymmetry, $y = x + m$ and $x = y + n$ give $x = x + (m + n)$, so $m + n = 0$ after adding $-x$, which forces $m = n = 0$ by injectivity of $\iota$ and the fact that a sum of natural numbers is $0$ only when both terms are $0$, and then $x = y$. For totality, either $y - x$ or $x - y$ is nonnegative, which gives $x \le y$ or $y \le x$. Translation holds since $y + z = (x + z) + n$ whenever $y = x + n$, and the product law holds by closure of the nonnegative integers under multiplication.
+A natural number in a sum with an integer stands for its image under $\iota$, so $x + m$ means $x + \iota(m)$ for $m \in \mathbb{N}$. The order obeys the laws in @tbl-order-laws for all $x, y, z \in \mathbb{Z}$. The set of nonnegative integers is closed under addition and multiplication, because $\iota(m) + \iota(n) = \iota(m + n)$ and $\iota(m) \cdot \iota(n) = \iota(mn)$. For every integer $x$, either $x$ or $-x$ is nonnegative, since $x = n$ or $x = -n$ for some $n \in \mathbb{N}$. Both are nonnegative only for $x = 0$, since $n = -m$ forces $n = m = 0$. Reflexivity follows from $x = x + 0$, and transitivity from closure under addition, since $y = x + m$ and $z = y + n$ give $z = x + (m + n)$. For antisymmetry, $y = x + m$ and $x = y + n$ give $x = x + (m + n)$, so $m + n = 0$ after adding $-x$, which forces $m = n = 0$ by injectivity of $\iota$ and the fact that a sum of natural numbers is $0$ only when both terms are $0$, and then $x = y$. For totality, either $y - x$ or $x - y$ is nonnegative, which gives $x \le y$ or $y \le x$. Translation holds since $y + z = (x + z) + n$ whenever $y = x + n$, and the product law holds by closure of the nonnegative integers under multiplication.
 
 | Law | Statement |
 |:--|:--|
@@ -242,11 +240,11 @@ A commutative ring with an order obeying the laws of @tbl-order-laws is an **ord
 
 Let $A = (8, 3)$, $B = (2, 7)$, $C = (5, 0)$, $D = (4, 9)$ and $E = (11, 6)$.
 
-(a) Decide for each pair of these pairs whether the two are equivalent.
+(a) Decide for each two of these five pairs whether they are equivalent.
 
 (b) Write each integer $[A]$, $[B]$, $[C]$, $[D]$ and $[E]$ as $n$ or $-n$ for a natural number $n$.
 
-(c) Find the natural number $k$ with $(k, 12) \sim (3, 15)$.
+(c) Find the number $k \in \mathbb{N}$ with $(k, 12) \sim (3, 15)$.
 :::
 
 ::: {#exr-class-arithmetic}
@@ -294,7 +292,7 @@ Let $2\mathbb{Z} = \{2k : k \in \mathbb{Z}\}$.
 
 (b) Show that no element $e \in 2\mathbb{Z}$ satisfies $e \cdot a = a$ for all $a \in 2\mathbb{Z}$.
 
-(c) Explain why $(2\mathbb{Z}, +, \cdot, 0, 1)$ is not a commutative ring.
+(c) Explain why no element $e \in 2\mathbb{Z}$ makes $(2\mathbb{Z}, +, \cdot, 0, e)$ a commutative ring.
 :::
 
 ::: {#exr-units}
@@ -318,7 +316,7 @@ Let $x, y, z \in \mathbb{Z}$.
 
 (c) Show that $x \le y$ and $z \le 0$ imply $yz \le xz$.
 
-(d) Show that $x^2 \ge 0$ for every integer $x$, and deduce that $1 > 0$.
+(d) Show that $0 \le x \cdot x$ for every integer $x$, and deduce that $0 < 1$.
 :::
 
 ::: {#exr-ill-defined}
