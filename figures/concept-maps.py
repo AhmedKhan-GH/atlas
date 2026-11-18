@@ -105,9 +105,9 @@ def measure(fig, node: Node, size: float, subsize: float, pad_x: float = 0.28, p
 
 def measure_label(fig, text: str, labelsize: float) -> tuple[float, float]:
     r = fig.canvas.get_renderer()
-    t = fig.text(0, 0, text, fontsize=labelsize, style="italic")
+    t = fig.text(0, 0, text, fontsize=labelsize, style="italic", ha="center", va="center", linespacing=0.95)
     bb = t.get_window_extent(r)
-    w, h = bb.width / fig.dpi + 0.12, bb.height / fig.dpi + 0.06
+    w, h = bb.width / fig.dpi + 0.14, bb.height / fig.dpi + 0.08
     t.remove()
     return w, h
 
@@ -397,11 +397,11 @@ def solve_x_coordinates(
             nu, nv = nodes[u], nodes[v]
             if (u, v) in h_map:
                 lw = h_labels[h_map[(u, v)]][0]
-                sep = nu.w / 2 + nv.w / 2 + max(0.65, lw + 0.46)
+                sep = nu.w / 2 + nv.w / 2 + max(0.75, lw + 0.56)
             elif nu.kind == "dummy" and nv.kind == "dummy":
-                sep = 0.34
+                sep = 0.78
             elif nu.kind == "dummy" or nv.kind == "dummy":
-                sep = nu.w / 2 + nv.w / 2 + 0.30
+                sep = nu.w / 2 + nv.w / 2 + 0.54
             else:
                 sep = nu.w / 2 + nv.w / 2 + gapx
             seps.append(seps[-1] + sep)
@@ -683,9 +683,24 @@ def boxes_overlap(a, b) -> bool:
     return not (a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3])
 
 
-def place_labels_globally(nodes: dict, edges: list, polylines: list, label_dims: dict) -> list[tuple[float, float, tuple]]:
-    """Place all edge labels via coordinate-descent refinement so zero labels collide with boxes or each other."""
-    real_rects = [rect_of(n, 0.04) for n in nodes.values() if n.kind != "dummy"]
+def seg_hits_box(p1, p2, r) -> bool:
+    if max(p1[0], p2[0]) < r[0] or min(p1[0], p2[0]) > r[2] or max(p1[1], p2[1]) < r[1] or min(p1[1], p2[1]) > r[3]:
+        return False
+    if (r[0] <= p1[0] <= r[2] and r[1] <= p1[1] <= r[3]) or (r[0] <= p2[0] <= r[2] and r[1] <= p2[1] <= r[3]):
+        return True
+    corners = [(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])]
+    return any(seg_proper_intersect(p1, p2, corners[c], corners[(c + 1) % 4]) for c in range(4))
+
+
+def poly_hits_box(pts: list[tuple[float, float]], r) -> bool:
+    return any(seg_hits_box(pts[s], pts[s + 1], r) for s in range(len(pts) - 1))
+
+
+def place_labels_globally(
+    nodes: dict, edges: list, polylines: list, label_dims: dict, extra_rects: list | None = None
+) -> list[tuple[float, float, tuple]]:
+    """Place all edge labels via coordinate-descent refinement with hard box, arrowhead, and other-edge clearance."""
+    real_rects = [rect_of(n, 0.14) for n in nodes.values() if n.kind != "dummy"] + list(extra_rects or [])
     cands_per_edge = []
     for idx, (a, b, _) in enumerate(edges):
         lw, lh = label_dims[idx]
@@ -699,47 +714,64 @@ def place_labels_globally(nodes: dict, edges: list, polylines: list, label_dims:
         for p, q in zip(pts, pts[1:]):
             dists.append(dists[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
         tot = dists[-1]
+        p_start, p_end = pts[0], pts[-1]
         cands = []
-        for f in np.linspace(0.16, 0.84, 25):
+        offsets = (
+            (0.0, 0.0),
+            (-0.16, 0.0),
+            (0.16, 0.0),
+            (-0.32, 0.0),
+            (0.32, 0.0),
+            (0.0, 0.14),
+            (0.0, -0.14),
+            (-0.48, 0.0),
+            (0.48, 0.0),
+        )
+        for f in np.linspace(0.12, 0.88, 39):
             target = f * tot
             k = min(range(len(pts)), key=lambda j: abs(dists[j] - target))
             px, py = pts[k]
-            for dx in (0.0, -0.08, 0.08, -0.16, 0.16):
-                x, y = px + dx, py
+            for dx, dy in offsets:
+                x, y = px + dx, py + dy
                 box = (x - lw / 2, y - lh / 2, x + lw / 2, y + lh / 2)
                 if any(boxes_overlap(box, r) for r in real_rects):
                     continue
-                other_hits = sum(
-                    any(box[0] <= op[0] <= box[2] and box[1] <= op[1] <= box[3] for op in polylines[j])
-                    for j in range(len(edges))
-                    if j != idx
+                # Clearance from exit port and entry arrowhead
+                end_pad = (box[0] - 0.16, box[1] - 0.16, box[2] + 0.16, box[3] + 0.16)
+                end_hit = (
+                    (end_pad[0] <= p_start[0] <= end_pad[2] and end_pad[1] <= p_start[1] <= end_pad[3])
+                    or (end_pad[0] <= p_end[0] <= end_pad[2] and end_pad[1] <= p_end[1] <= end_pad[3])
                 )
-                cands.append((other_hits * 4.0 + abs(f - 0.5) * 2.5 + abs(dx) * 8.0, x, y, box))
+                # Clearance from all OTHER edge polylines
+                edge_pad = (box[0] - 0.08, box[1] - 0.06, box[2] + 0.08, box[3] + 0.06)
+                other_hits = sum(poly_hits_box(polylines[j], edge_pad) for j in range(len(edges)) if j != idx)
+                cost = other_hits * 5000.0 + (2000.0 if end_hit else 0.0) + abs(f - 0.5) * 3.0 + (abs(dx) + abs(dy)) * 14.0
+                cands.append((cost, x, y, box))
         if not cands:
             mx, my = pts[len(pts) // 2]
-            cands.append((100.0, mx, my, (mx - lw / 2, my - lh / 2, mx + lw / 2, my + lh / 2)))
+            cands.append((100000.0, mx, my, (mx - lw / 2, my - lh / 2, mx + lw / 2, my + lh / 2)))
         cands_per_edge.append(cands)
 
-    order = sorted(range(len(edges)), key=lambda i: len(cands_per_edge[i]))
+    order = sorted(range(len(edges)), key=lambda i: min(c[0] for c in cands_per_edge[i]) + len(cands_per_edge[i]) * 0.01)
     chosen: list = [None] * len(edges)
     for idx in order:
         best = None
         for base_cost, x, y, box in cands_per_edge[idx]:
             ov = sum(boxes_overlap(box, chosen[j][2]) for j in range(len(edges)) if chosen[j] is not None)
-            cost = ov * 10000.0 + base_cost
+            cost = ov * 100000.0 + base_cost
             if best is None or cost < best[0]:
                 best = (cost, (x, y, box))
         chosen[idx] = best[1]
 
-    for _ in range(6):
+    for _ in range(8):
         changed = False
         for idx in order:
             best = None
             for base_cost, x, y, box in cands_per_edge[idx]:
                 ov = sum(boxes_overlap(box, chosen[j][2]) for j in range(len(edges)) if j != idx)
-                pad_box = (box[0] - 0.04, box[1] - 0.03, box[2] + 0.04, box[3] + 0.03)
+                pad_box = (box[0] - 0.06, box[1] - 0.05, box[2] + 0.06, box[3] + 0.05)
                 near = sum(boxes_overlap(pad_box, chosen[j][2]) for j in range(len(edges)) if j != idx)
-                cost = ov * 10000.0 + near * 12.0 + base_cost
+                cost = ov * 100000.0 + near * 40.0 + base_cost
                 if best is None or cost < best[0]:
                     best = (cost, (x, y, box))
             if best[1] != chosen[idx]:
@@ -762,7 +794,7 @@ def seg_proper_intersect(p1, p2, p3, p4) -> bool:
 
 
 def count_geometry(nodes: dict, edges: list, polylines: list, labels: list) -> dict[str, int]:
-    """Count exact geometric edge-edge crossings, edge-box intersections, and label overlaps."""
+    """Count exact geometric edge-edge crossings, edge-box intersections, and label collisions."""
     real = {k: n for k, n in nodes.items() if n.kind != "dummy"}
     edge_crossings = 0
     for i in range(len(edges)):
@@ -779,23 +811,23 @@ def count_geometry(nodes: dict, edges: list, polylines: list, labels: list) -> d
     for i, (a, b, _) in enumerate(edges):
         pi = polylines[i]
         for k, n in real.items():
-            if k == a or k == b:
-                continue
-            r = rect_of(n, 0.0)
-            for s in range(len(pi) - 1):
-                p1, p2 = pi[s], pi[s + 1]
-                if max(p1[0], p2[0]) < r[0] or min(p1[0], p2[0]) > r[2] or max(p1[1], p2[1]) < r[1] or min(p1[1], p2[1]) > r[3]:
-                    continue
-                if (r[0] <= p1[0] <= r[2] and r[1] <= p1[1] <= r[3]) or (r[0] <= p2[0] <= r[2] and r[1] <= p2[1] <= r[3]):
-                    edge_box += 1
-                    break
-                corners = [(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])]
-                if any(seg_proper_intersect(p1, p2, corners[c], corners[(c + 1) % 4]) for c in range(4)):
-                    edge_box += 1
-                    break
+            if k != a and k != b and poly_hits_box(pi, rect_of(n, 0.0)):
+                edge_box += 1
     label_box = sum(boxes_overlap(labels[i][2], rect_of(n, 0.0)) for i in range(len(edges)) for n in real.values())
     label_label = sum(boxes_overlap(labels[i][2], labels[j][2]) for i, j in combinations(range(len(edges)), 2))
-    return dict(edge_crossings=edge_crossings, edge_box=edge_box, label_box=label_box, label_label=label_label)
+    label_other_edge = sum(
+        poly_hits_box(polylines[j], labels[i][2])
+        for i in range(len(edges))
+        for j in range(len(edges))
+        if i != j
+    )
+    return dict(
+        edge_crossings=edge_crossings,
+        edge_box=edge_box,
+        label_box=label_box,
+        label_label=label_label,
+        label_other_edge=label_other_edge,
+    )
 
 
 def draw_node(ax, n: Node, size: float, subsize: float, z: int = 3) -> None:
@@ -857,8 +889,9 @@ def draw_graph_edges(ax, edges: list, polylines: list, labels: list, labelsize: 
             fontsize=labelsize,
             style="italic",
             color=GREY,
+            linespacing=0.95,
             zorder=5,
-            bbox=dict(boxstyle="round,pad=0.11", fc=PAPER, ec="none", alpha=0.95),
+            bbox=dict(boxstyle="round,pad=0.14", fc=PAPER, ec="none", alpha=0.98),
         )
 
 
@@ -971,7 +1004,7 @@ def chapter_map(n: int, spec: dict, chapters: dict, sections: dict) -> dict[str,
 def part_map(parts: dict) -> dict[str, int]:
     book = yaml.safe_load(CONCEPTS.read_text())["book"]
     colours = group_colours()
-    SIZE, SUB, LAB = 25.5, 17.5, 19.2
+    SIZE, SUB, LAB = 24.5, 17.0, 18.0
     fig, ax = canvas(10, 10)
     nodes: dict[object, Node] = {}
     for k, p in parts.items():
@@ -990,11 +1023,30 @@ def part_map(parts: dict) -> dict[str, int]:
         target_max_layers=9,
         max_row_nodes=3,
         max_row_width=15.5,
-        gapx=0.34,
-        chan_h=0.48,
+        gapx=0.46,
+        chan_h=0.84,
     )
     polylines = build_edge_polylines(nodes, edges, chains, chan_bounds)
-    labels = place_labels_globally(nodes, edges, polylines, label_dims)
+
+    reals = [nd for nd in nodes.values() if nd.kind != "dummy"]
+    x_right = max(nd.x + nd.w / 2 for nd in reals)
+    y_top = max(nd.y + nd.h / 2 for nd in reals)
+    # Tuck the 4-item legend as a compact vertical stack in the open upper-right corner
+    leg_fs = 17.0
+    leg_sw, leg_sh, leg_gap, leg_dy = 0.42, 0.30, 0.16, 0.46
+    r = fig.canvas.get_renderer()
+    max_lw = 0.0
+    for g in book["groups"]:
+        t = fig.text(0, 0, g["name"], fontsize=leg_fs)
+        max_lw = max(max_lw, t.get_window_extent(r).width / fig.dpi)
+        t.remove()
+    leg_w = leg_sw + leg_gap + max_lw + 0.36
+    leg_h = len(book["groups"]) * leg_dy + 0.14
+    leg_x0, leg_y1 = x_right - leg_w, y_top
+    leg_y0 = leg_y1 - leg_h
+    leg_rect = (leg_x0 - 0.12, leg_y0 - 0.12, x_right + 0.12, leg_y1 + 0.12)
+
+    labels = place_labels_globally(nodes, edges, polylines, label_dims, extra_rects=[leg_rect])
     stats = count_geometry(nodes, edges, polylines, labels)
 
     for nd in nodes.values():
@@ -1002,26 +1054,36 @@ def part_map(parts: dict) -> dict[str, int]:
             draw_node(ax, nd, SIZE, SUB)
     draw_graph_edges(ax, edges, polylines, labels, LAB, colours)
 
-    reals = [nd for nd in nodes.values() if nd.kind != "dummy"]
-    x0 = min(nd.x - nd.w / 2 for nd in reals)
-    y_top = max(nd.y + nd.h / 2 for nd in reals)
-    x = x0
-    leg_y = y_top + 0.50
+    ax.add_patch(
+        FancyBboxPatch(
+            (leg_x0, leg_y0),
+            leg_w,
+            leg_h,
+            boxstyle="round,pad=0,rounding_size=0.10",
+            fc=PAPER,
+            ec="#cdc3b1",
+            lw=1.0,
+            zorder=2,
+        )
+    )
+    ly = leg_y1 - 0.30
     for g in book["groups"]:
         ax.add_patch(
             FancyBboxPatch(
-                (x, leg_y - 0.16),
-                0.42,
-                0.32,
+                (leg_x0 + 0.18, ly - leg_sh / 2),
+                leg_sw,
+                leg_sh,
                 boxstyle="round,pad=0,rounding_size=0.06",
                 fc=tint(g["colour"], 0.38),
                 ec=g["colour"],
                 lw=1.3,
+                zorder=3,
             )
         )
-        ax.text(x + 0.56, leg_y, g["name"], fontsize=17.5, va="center", color=INK)
-        x += 0.56 + 0.135 * len(g["name"]) + 0.65
-    finish(fig, ax, nodes, labels, "concepts-book", margin=0.22, extra=[(x0, leg_y - 0.22, x, leg_y + 0.24)])
+        ax.text(leg_x0 + 0.18 + leg_sw + leg_gap, ly, g["name"], fontsize=leg_fs, va="center", color=INK, zorder=3)
+        ly -= leg_dy
+
+    finish(fig, ax, nodes, labels, "concepts-book", margin=0.22, extra=[leg_rect])
     return stats
 
 
@@ -1032,7 +1094,10 @@ def main(argv: list[str]) -> None:
     want = [int(a) for a in argv if a != "book"]
     if do_book:
         st = part_map(parts)
-        print(f"concept map: book ({st['edge_crossings']} crossings, {st['edge_box']} box hits)")
+        print(
+            f"concept map: book ({st['edge_crossings']} crossings, {st['edge_box']} box hits, "
+            f"{st['label_other_edge']} label-edge hits, {st['label_box']} label-box hits, {st['label_label']} label-label hits)"
+        )
     if not argv or want:
         for n, s in spec["chapters"].items():
             if not want or n in want:
