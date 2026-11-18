@@ -32,7 +32,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 from matplotlib import font_manager
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, Rectangle
 from matplotlib.path import Path as MPath
 
 from atlas.figures import save
@@ -836,14 +836,14 @@ def draw_node(ax, n: Node, size: float, subsize: float, z: int = 3) -> None:
         face, edge, txt, lw = PAPER, colour or INK, INK, 1.1
     else:
         face, edge, txt, lw = tint(colour, 0.38), colour, INK, 1.4
-    n.patch = FancyBboxPatch(
+    n.patch = Rectangle(
         (n.x - n.w / 2, n.y - n.h / 2),
         n.w,
         n.h,
-        boxstyle="round,pad=0,rounding_size=0.07",
         fc=face,
         ec=edge,
         lw=lw,
+        joinstyle="miter",
         zorder=z,
     )
     ax.add_patch(n.patch)
@@ -891,7 +891,7 @@ def draw_graph_edges(ax, edges: list, polylines: list, labels: list, labelsize: 
             color=GREY,
             linespacing=0.95,
             zorder=5,
-            bbox=dict(boxstyle="round,pad=0.14", fc=PAPER, ec="none", alpha=0.98),
+            bbox=dict(boxstyle="square,pad=0.14", fc=PAPER, ec="none", alpha=0.98),
         )
 
 
@@ -1055,28 +1055,28 @@ def part_map(parts: dict) -> dict[str, int]:
     draw_graph_edges(ax, edges, polylines, labels, LAB, colours)
 
     ax.add_patch(
-        FancyBboxPatch(
+        Rectangle(
             (leg_x0, leg_y0),
             leg_w,
             leg_h,
-            boxstyle="round,pad=0,rounding_size=0.10",
             fc=PAPER,
             ec="#cdc3b1",
             lw=1.0,
+            joinstyle="miter",
             zorder=2,
         )
     )
     ly = leg_y1 - 0.30
     for g in book["groups"]:
         ax.add_patch(
-            FancyBboxPatch(
+            Rectangle(
                 (leg_x0 + 0.18, ly - leg_sh / 2),
                 leg_sw,
                 leg_sh,
-                boxstyle="round,pad=0,rounding_size=0.06",
                 fc=tint(g["colour"], 0.38),
                 ec=g["colour"],
                 lw=1.3,
+                joinstyle="miter",
                 zorder=3,
             )
         )

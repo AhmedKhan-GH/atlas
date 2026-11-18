@@ -92,6 +92,7 @@ These are the rules every Atlas section follows. They come from the founder's co
 - **Block titles say plainly what the block contains,** and definitions are titled by the term they define. No abstract labels.
 - **Tables** summarise laws, rules and examples. A table carries a caption with an id, `: Example vector spaces. {#tbl-…}`, which numbers it per chapter. Laws go in a table of name, rule and meaning, and wide tables are marked `.nowrap` and fit the text width.
 - **Figures** are drawn for every idea that has a picture. They are generated from `figures/*.py` in the Atlas colours and carry an id, `![Plain caption.](/figures/out/name){#fig-…}`. Captions are plain text with no maths, and the text refers to figures and tables by reference (`@fig-…`, `@tbl-…`).
+- **Crisp geometry, never soft decoration.** The Sternbild house look rejects "vibe-coded" soft styling: figures, concept maps, boxes, legends and colour swatches use sharp 90° corners (`Rectangle`, mitred joins) and crisp rules—never rounded or pill corners, and never decorative taglines.
 - **Exercises** are separate `#exr-` blocks, graded from routine to thoughtful, with lettered parts on separate lines and the range of every variable stated.
 
 ## Citations and quotations
