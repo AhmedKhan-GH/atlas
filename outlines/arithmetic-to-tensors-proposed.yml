@@ -1,14 +1,14 @@
 title: Algebra from Arithmetic to Tensors
 author: Sternbild
 preface: |
-  This book teaches the mathematics behind engineering and machine learning. It starts with whole numbers and ends with
+  This book teaches the mathematics behind engineering and machine learning. It starts with integers and ends with
   tensors.
   
   After arithmetic, the book covers algebra and then the language of proof: sets, logic, and the proofs of the basic facts
   about divisibility. It goes on to functions, polynomials and the complex numbers, and describes the number systems by
   their laws as fields. Trigonometry and the calculus of one variable follow. The book then defines vectors, vector spaces
   over a field, norms and inner products, and studies linear maps and the matrices that represent them. You learn to solve
-  systems of linear equations, to fit data by least squares, and to break a matrix into simpler parts with eigenvalues, the
+  systems of linear equations, to fit data by least squares, and to factorise a matrix by its eigenvalues, the
   Jordan form and the singular value decomposition. You also learn to carry out these computations accurately in
   floating-point arithmetic. Calculus then extends to several variables, to vectors and matrices, and to the minimisation
   of functions. Near the end, the book studies dual spaces and bilinear forms, constructs tensor products, and measures
@@ -91,47 +91,47 @@ parts:
   chapters:
   - number: 1
     title: Integers
-    opening: compute with whole and negative numbers using the laws of arithmetic.
+    opening: compute with natural numbers and integers using the laws of arithmetic.
     sources: PA 1–2 · IA 1
     sections:
     - id: math-whole-numbers-and-the-four-operations
       number: '1.1'
-      title: Whole numbers and the four operations
+      title: Integers and arithmetic
       sources: PA 1.2–1.3, 1.7
       status: planned
     - id: math-the-commutative-associative-and-distributive-laws
       number: '1.2'
-      title: The commutative and associative laws
+      title: Commutativity and associativity
       sources: PA 1.2–1.3
       status: planned
     - id: math-the-distributive-law
       number: '1.3'
-      title: The distributive law
+      title: Distributivity
       sources: PA 1.3 · IA 1.4
       status: planned
     - id: math-zero-and-one
       number: '1.4'
-      title: Zero and one
+      title: Additive and multiplicative identities
       sources: PA 1.2–1.3
       status: planned
     - id: math-negative-numbers-and-the-number-line
       number: '1.5'
-      title: Negative numbers and the number line
+      title: Negative integers and the number line
       sources: PA 1.4
       status: planned
     - id: math-negation-and-subtraction
       number: '1.6'
-      title: Negation and subtraction
+      title: Additive inverses and subtraction
       sources: PA 1.4–1.5
       status: planned
     - id: math-multiplying-and-dividing-negative-numbers
       number: '1.7'
-      title: Multiplying and dividing negative numbers
+      title: Signs in multiplication and division
       sources: PA 1.4, 1.7
       status: planned
     - id: math-powers
       number: '1.8'
-      title: Powers
+      title: Exponentiation
       sources: PA 2.1–2.2
       status: planned
     - id: math-laws-of-exponents
@@ -145,13 +145,13 @@ parts:
       sources: IA 1.2–1.3
       status: planned
   - number: 2
-    title: Factors and primes
-    opening: break whole numbers into primes and find their common divisors and multiples.
+    title: Primes and divisors
+    opening: factorise natural numbers into primes and find their greatest common divisors and least common multiples.
     sources: PA 3 · NT 1–4
     sections:
     - id: math-factors-and-multiples
       number: '2.1'
-      title: Factors and multiples
+      title: Divisors and multiples
       sources: PA 3.1, 3.6 · NT 1.3–1.5
       status: planned
     - id: math-prime-numbers
@@ -191,7 +191,7 @@ parts:
       status: planned
     - id: math-simplest-form-of-a-fraction
       number: '3.2'
-      title: Simplest form of a fraction
+      title: Reduced fractions
       sources: PA 4.5 · NT 4.5
       status: planned
     - id: math-multiplying-fractions
@@ -226,12 +226,12 @@ parts:
     sections:
     - id: math-decimals-place-value-and-rounding
       number: '4.1'
-      title: Place value and decimals
+      title: Decimal notation
       sources: PA 6.1
       status: planned
     - id: math-arithmetic-with-decimals
       number: '4.2'
-      title: Arithmetic with decimals
+      title: Decimal arithmetic
       sources: PA 6.1
       status: planned
     - id: math-rounding-and-estimation
@@ -241,7 +241,7 @@ parts:
       status: planned
     - id: math-fractions-as-decimals
       number: '4.4'
-      title: Fractions as decimals
+      title: Decimal expansions of fractions
       sources: PA 6.3–6.4 · NT 11.2–11.4
       status: planned
     - id: math-percentages
@@ -385,8 +385,8 @@ parts:
       sources: GE 14.2–14.3, 15.1–15.3
       status: planned
   - number: 9
-    title: Describing data
-    opening: summarise a list of data by its centre and spread, and measure how two lists vary together.
+    title: Descriptive statistics
+    opening: summarise data by measures of centre and spread, and measure the association of two variables.
     sources: PA 13 · DE 6.4 · MN 12.5
     sections:
     - id: math-describing-data
@@ -406,7 +406,7 @@ parts:
       status: planned
   - number: 10
     title: Counting and probability
-    opening: count the ways an event can happen, and compute probabilities and expected values.
+    opening: count outcomes by combinatorial methods, and compute probabilities and expected values.
     sources: PA 14 · CP 1–4, 7–8, 11
     sections:
     - id: math-counting-by-cases
@@ -436,7 +436,7 @@ parts:
       status: planned
     - id: math-combining-probabilities
       number: '10.6'
-      title: Combining probabilities
+      title: Probability of compound events
       sources: CP 8.2–8.5
       status: planned
     - id: math-expected-value
@@ -449,8 +449,8 @@ parts:
   purpose: describe relationships with equations and inequalities, and solve them for unknown quantities.
   chapters:
   - number: 11
-    title: Variables and expressions
-    opening: write general statements about numbers with variables, and expand, factor and sum expressions.
+    title: Algebraic expressions
+    opening: write algebraic expressions in variables, and expand, factorise and sum them.
     sources: IA 1–2, 4, 11 · IM 10.5
     sections:
     - id: math-algebraic-expressions
@@ -500,7 +500,7 @@ parts:
       status: planned
     - id: math-rearranging-formulas
       number: '12.3'
-      title: Rearranging formulas
+      title: Literal equations
       sources: IA 4.5
       status: planned
     - id: math-modelling-with-linear-equations
@@ -510,7 +510,7 @@ parts:
       status: planned
   - number: 13
     title: Sets
-    opening: collect numbers and other objects into sets and describe them precisely.
+    opening: define sets and describe them in set-builder notation, and form unions, intersections and Cartesian products.
     sources: CH 1 · CA 1.1–1.2
     sections:
     - id: math-sets
@@ -525,7 +525,7 @@ parts:
       status: planned
     - id: math-subsets
       number: '13.3'
-      title: Subsets and equal sets
+      title: Subsets and equality of sets
       sources: CH 1.2
       status: planned
     - id: math-intervals
@@ -545,7 +545,7 @@ parts:
       status: planned
   - number: 14
     title: Inequalities and absolute value
-    opening: solve inequalities and absolute-value equations, and describe their solutions as sets.
+    opening: solve inequalities and absolute-value equations, and describe their solution sets.
     sources: IA 9, 15 · IM 12, 16
     sections:
     - id: math-algebraic-inequalities
@@ -565,12 +565,12 @@ parts:
       status: planned
     - id: math-equations-with-absolute-values
       number: '14.4'
-      title: Equations with absolute values
+      title: Absolute-value equations
       sources: IM 16.2 · IA 20.2
       status: planned
     - id: math-inequalities-with-absolute-values
       number: '14.5'
-      title: Inequalities with absolute values
+      title: Absolute-value inequalities
       sources: IM 16.2 · SW Appendix A
       status: planned
     - id: math-the-am-gm-and-cauchy-schwarz-inequalities
@@ -600,7 +600,7 @@ parts:
       status: planned
     - id: math-equations-of-a-line
       number: '15.4'
-      title: Equations of a line
+      title: Equations of lines
       sources: IA 8.4–8.5
       status: planned
     - id: math-parallel-and-perpendicular-lines
@@ -610,12 +610,12 @@ parts:
       status: planned
     - id: math-regions-defined-by-inequalities
       number: '15.6'
-      title: Regions defined by inequalities
+      title: Linear inequalities in two variables
       sources: IA 9.4
       status: planned
   - number: 16
     title: Systems of linear equations
-    opening: solve several linear equations in several unknowns at once.
+    opening: solve systems of linear equations in several unknowns.
     sources: IA 5 · IM 1
     sections:
     - id: math-systems-of-linear-equations
@@ -625,12 +625,12 @@ parts:
       status: planned
     - id: math-substitution
       number: '16.2'
-      title: Substitution
+      title: The substitution method
       sources: IA 5.2 · IM 1.2
       status: planned
     - id: math-elimination
       number: '16.3'
-      title: Elimination
+      title: The elimination method
       sources: IA 5.3 · IM 1.3
       status: planned
     - id: math-inconsistent-and-dependent-systems
@@ -645,17 +645,17 @@ parts:
       status: planned
   - number: 17
     title: Quadratic equations
-    opening: factor, solve and graph quadratic equations and inequalities.
+    opening: factorise, solve and graph quadratic equations and inequalities.
     sources: IA 10, 13–15 · IM 4–5
     sections:
     - id: math-factoring-polynomials
       number: '17.1'
-      title: Factoring quadratics
+      title: Factorisation of quadratic polynomials
       sources: IA 10.2–10.3 · IM 4.1
       status: planned
     - id: math-solving-quadratic-equations-by-factoring
       number: '17.2'
-      title: Solving quadratic equations by factoring
+      title: Solving quadratic equations by factorisation
       sources: IA 10.1–10.3
       status: planned
     - id: math-completing-the-square
@@ -684,17 +684,17 @@ parts:
       sources: IA 15.1 · IM 4.5
       status: planned
 - number: III
-  title: Proof
+  title: Logic and proof
   purpose: state mathematical claims precisely, prove them, and prove the basic facts about divisibility and congruence.
   chapters:
   - number: 18
     title: Logic
-    opening: write mathematical statements precisely and decide when two statements say the same thing.
+    opening: formulate propositions and quantified statements, and decide logical equivalence.
     sources: CH 2 · HH 0.2
     sections:
     - id: math-statements-connectives-and-quantifiers
       number: '18.1'
-      title: Statements
+      title: Propositions
       sources: CH 2.1
       status: planned
     - id: math-negation-conjunction-and-disjunction
@@ -719,12 +719,12 @@ parts:
       status: planned
     - id: math-negating-quantified-statements
       number: '18.6'
-      title: Negating quantified statements
+      title: Negation of quantified statements
       sources: CH 2.10, 8.2 · HH 0.2
       status: planned
   - number: 19
-    title: Proof
-    opening: prove statements directly, by contradiction and by induction.
+    title: Methods of proof
+    opening: prove statements directly, by contrapositive, by contradiction and by induction.
     sources: CH 3–6, 8
     sections:
     - id: math-direct-proof-and-proof-by-contrapositive
@@ -799,12 +799,12 @@ parts:
       status: planned
     - id: math-unique-prime-factorisation
       number: '20.5'
-      title: Unique prime factorisation
+      title: The fundamental theorem of arithmetic
       sources: CH 12.6 · NT 4.3–4.4
       status: planned
   - number: 21
     title: Congruences
-    opening: compute with remainders, and treat the integers modulo n as a number system of their own.
+    opening: compute with congruences, and construct the integers modulo n as a ring.
     sources: CH 4.2, 9 · NT 12, 14
     sections:
     - id: math-modular-arithmetic
@@ -819,7 +819,7 @@ parts:
       status: planned
     - id: math-inverses-modulo-n
       number: '21.3'
-      title: Inverses modulo n
+      title: Modular inverses
       sources: NT 14.2–14.3
       status: planned
     - id: math-equivalence-relations
@@ -843,7 +843,7 @@ parts:
   chapters:
   - number: 22
     title: Functions
-    opening: describe one quantity as depending on another, and combine and invert such dependencies.
+    opening: define functions and their graphs, and compose and invert them.
     sources: CH 10 · IA 16–17 · IM 2, 15–16 · PC 1
     sections:
     - id: math-functions-domain-and-range
@@ -858,7 +858,7 @@ parts:
       status: planned
     - id: math-piecewise-defined-functions
       number: '22.3'
-      title: Piecewise-defined functions
+      title: Piecewise functions
       sources: IM 16.1, 16.3–16.4
       status: planned
     - id: math-even-and-odd-functions
@@ -868,7 +868,7 @@ parts:
       status: planned
     - id: math-increasing-and-decreasing-functions
       number: '22.5'
-      title: Increasing and decreasing functions
+      title: Monotonic functions
       sources: IM 15.4
       status: planned
     - id: math-transformations-of-graphs
@@ -883,12 +883,12 @@ parts:
       status: planned
     - id: math-one-to-one-and-onto-functions
       number: '22.8'
-      title: One-to-one functions
+      title: Injective functions
       sources: CH 10.2
       status: planned
     - id: math-onto-functions
       number: '22.9'
-      title: Onto functions
+      title: Surjective functions
       sources: CH 10.2
       status: planned
     - id: math-inverse-functions
@@ -898,7 +898,7 @@ parts:
       status: planned
   - number: 23
     title: Exponential and logarithmic functions
-    opening: extend exponents to every real number, and model growth and decay.
+    opening: define exponential and logarithmic functions, and model exponential growth and decay.
     sources: IM 13–14 · IA 19 · SW 1.4–1.5
     sections:
     - id: math-rational-exponents-and-radicals
@@ -933,7 +933,7 @@ parts:
       status: planned
   - number: 24
     title: Polynomials and rational functions
-    opening: divide, factor and find the roots of polynomials, and analyse quotients of polynomials.
+    opening: divide and factorise polynomials, find their roots, and analyse rational functions.
     sources: IM 6–9, 15 · IA 18, 20.4
     sections:
     - id: math-polynomials
@@ -983,7 +983,7 @@ parts:
       status: planned
   - number: 25
     title: Sequences and series
-    opening: describe sequences by rules, sum them, and expand powers of a sum.
+    opening: define arithmetic and geometric sequences and series, and expand powers of a binomial.
     sources: IM 10–11, 17 · IA 21 · CP 12, 14 · CH 13
     sections:
     - id: math-sequences
@@ -1013,7 +1013,7 @@ parts:
       status: planned
     - id: math-telescoping-sums-and-sums-of-powers
       number: '25.6'
-      title: Telescoping sums
+      title: Telescoping series
       sources: IM 17.2 · IA 21.5
       status: planned
     - id: math-sums-of-powers
@@ -1033,7 +1033,7 @@ parts:
       status: planned
   - number: 26
     title: Complex numbers
-    opening: extend the numbers so that every polynomial has a root.
+    opening: construct the complex numbers, over which every polynomial has a root.
     sources: IA 12 · IM 3, 7–8 · PC 6
     sections:
     - id: math-the-imaginary-unit
@@ -1063,17 +1063,17 @@ parts:
       status: planned
     - id: math-nonreal-roots-of-real-polynomials
       number: '26.6'
-      title: Nonreal roots of real polynomials
+      title: Complex roots of real polynomials
       sources: IM 8.2 · PC 6.4
       status: planned
   - number: 27
-    title: Number systems and fields
-    opening: describe the number systems by their laws, and meet number systems whose elements are not numbers.
+    title: Fields
+    opening: define fields by their axioms, and construct fields whose elements are not numbers.
     sources: CH 16, 18 · AX 1A · RO 0 · NT 14
     sections:
     - id: math-the-number-systems
       number: '27.1'
-      title: The number systems
+      title: Number systems
       sources: IA 12.1 · CH 18.1
       status: planned
     - id: math-fields
@@ -1083,7 +1083,7 @@ parts:
       status: planned
     - id: math-consequences-of-the-field-laws
       number: '27.3'
-      title: Consequences of the field laws
+      title: Consequences of the field axioms
       sources: CH 16.2, 16.5
       status: planned
     - id: math-the-field-with-two-elements
@@ -1113,7 +1113,7 @@ parts:
       status: planned
     - id: math-the-completeness-of-the-real-numbers
       number: '27.9'
-      title: The completeness of the real numbers
+      title: Completeness of the real numbers
       sources: CH 18.2 · SW 11.1
       status: planned
 - number: V
@@ -1122,7 +1122,7 @@ parts:
   chapters:
   - number: 28
     title: Trigonometric functions
-    opening: measure angles by arc length, and define the sine, cosine and tangent of every angle.
+    opening: measure angles in radians, and define the trigonometric functions of every angle.
     sources: PC 2, 4.1 · GE 18.1
     sections:
     - id: math-radian-measure
@@ -1177,12 +1177,12 @@ parts:
       status: planned
     - id: math-sinusoidal-functions
       number: '29.5'
-      title: Sinusoidal functions
+      title: Sinusoids
       sources: PC 2.4 · ours
       status: planned
   - number: 30
-    title: Triangles
-    opening: find the sides, angles and area of a triangle that has no right angle.
+    title: Oblique triangles
+    opening: solve oblique triangles and compute their areas.
     sources: PC 4.2–4.4 · GE 18.2–18.3
     sections:
     - id: math-the-law-of-cosines
@@ -1202,7 +1202,7 @@ parts:
       status: planned
   - number: 31
     title: Curves in the plane
-    opening: describe circles, ellipses and hyperbolas by equations, and curves by parameters and by polar coordinates.
+    opening: describe circles, ellipses and hyperbolas by equations, and curves by parametric and polar equations.
     sources: IM 5.4–5.6 · PC 5 · SW 10 · CA 8
     sections:
     - id: math-equations-of-circles
@@ -1237,7 +1237,7 @@ parts:
       status: planned
   - number: 32
     title: Complex numbers in polar form
-    opening: treat complex multiplication as rotation and scaling, and find the roots of complex numbers.
+    opening: write complex numbers in polar form, and compute their products, powers and roots.
     sources: PC 7–8
     sections:
     - id: math-polar-form
@@ -1266,7 +1266,7 @@ parts:
   chapters:
   - number: 33
     title: Limits and continuity
-    opening: make precise what it means for a function to approach a value, including as the input grows without bound.
+    opening: define limits and continuity, including limits at infinity.
     sources: CA 2, 6 · SW 2 · CH 14
     sections:
     - id: math-average-and-instantaneous-rates-of-change
@@ -1281,7 +1281,7 @@ parts:
       status: planned
     - id: math-the-precise-definition-of-a-limit
       number: '33.3'
-      title: The precise definition of a limit
+      title: The epsilon–delta definition of a limit
       sources: SW 2.4 · CH 14.3
       status: planned
     - id: math-limit-laws
@@ -1311,7 +1311,7 @@ parts:
       status: planned
   - number: 34
     title: Differentiation
-    opening: compute the derivative of every elementary function.
+    opening: define the derivative and compute the derivatives of the elementary functions.
     sources: CA 3 · SW 2.7–3.6
     sections:
     - id: math-the-derivative
@@ -1366,12 +1366,12 @@ parts:
       status: planned
   - number: 35
     title: Applications of the derivative
-    opening: locate maxima and minima, approximate functions near a point, and evaluate indeterminate limits.
+    opening: find extreme values, approximate functions by linearisation, and evaluate indeterminate forms.
     sources: CA 3.5, 4, 6 · SW 3.10, 4
     sections:
     - id: math-extrema
       number: '35.1'
-      title: Maximum and minimum values
+      title: Extreme values
       sources: CA 4.2 · SW 4.1
       status: planned
     - id: math-the-mean-value-theorem
@@ -1446,7 +1446,7 @@ parts:
       status: planned
     - id: math-integration-by-partial-fractions
       number: '36.6'
-      title: Integration by partial fractions
+      title: Partial fractions
       sources: CA 5.3.6 · SW 7.4
       status: planned
     - id: math-improper-integrals
@@ -1456,7 +1456,7 @@ parts:
       status: planned
   - number: 37
     title: Applications of the integral
-    opening: compute areas, volumes, lengths and average values, and solve differential equations by separating variables.
+    opening: compute areas, volumes, arc lengths and average values, and solve separable differential equations.
     sources: CA 5.4, 9 · SW 6, 8.1, 9.3
     sections:
     - id: math-applications-of-the-integral
@@ -1485,8 +1485,8 @@ parts:
       sources: CA 9.1 · SW 9.3
       status: planned
   - number: 38
-    title: Infinite series
-    opening: decide when an infinite sum has a value.
+    title: Convergence of sequences and series
+    opening: decide the convergence of sequences and infinite series.
     sources: CA 7.1–7.4 · SW 11.1–11.6 · CH 14.1–14.2
     sections:
     - id: math-limits-of-sequences
@@ -1516,7 +1516,7 @@ parts:
       status: planned
   - number: 39
     title: Power series and Taylor series
-    opening: represent functions as power series and bound the error of polynomial approximations.
+    opening: represent functions by power series and Taylor series, and bound the error of Taylor polynomials.
     sources: CA 7.5–7.6 · SW 11.8–11.11 · PC 7.2
     sections:
     - id: math-power-series
@@ -1555,7 +1555,7 @@ parts:
     sections:
     - id: math-coordinates-in-space
       number: '40.1'
-      title: Coordinates in space
+      title: Cartesian coordinates in space
       sources: SW 12.1 · PC 5.3
       status: planned
     - id: math-vectors
@@ -1575,7 +1575,7 @@ parts:
       status: planned
     - id: math-the-laws-of-vector-arithmetic
       number: '40.5'
-      title: The laws of vector arithmetic
+      title: Algebraic properties of vectors
       sources: SW 12.2 · AX 1B
       status: planned
     - id: math-linear-combinations
@@ -1600,7 +1600,7 @@ parts:
       status: planned
     - id: math-vector-arithmetic
       number: '41.3'
-      title: Vector arithmetic in components
+      title: Vector operations in components
       sources: PC 9.1, 11.1 · SW 12.2
       status: planned
     - id: math-change-of-basis
@@ -1640,16 +1640,16 @@ parts:
       status: planned
     - id: math-positive-numbers-as-a-vector-space
       number: '42.6'
-      title: Positive numbers as a vector space
+      title: The positive reals as a vector space
       sources: ours
       status: planned
     - id: math-consequences-of-the-vector-space-laws
       number: '42.7'
-      title: Consequences of the vector space laws
+      title: Consequences of the vector space axioms
       sources: AX 1B
       status: planned
   - number: 43
-    title: Magnitude and direction
+    title: Norms and unit vectors
     opening: measure the magnitude of a vector, define norms, and describe a direction by a unit vector or an angle.
     sources: SW 12.2 · PC 9.1 · DE 3.1 · GV 2.2 · BV A.1
     sections:
@@ -1764,7 +1764,7 @@ parts:
       status: planned
     - id: math-the-dot-product-vectors-in-two-and-three-dimensions
       number: '46.2'
-      title: The dot product and angles in the plane and space
+      title: Angle between vectors in the plane and in space
       sources: SW 12.3 · PC 9.2
       status: planned
     - id: math-the-cauchy-schwarz-inequality
@@ -1779,11 +1779,11 @@ parts:
       status: planned
     - id: math-projection-onto-a-vector
       number: '46.5'
-      title: Projection onto a vector
+      title: Vector projection
       sources: SW 12.3 · PC 9.4
       status: planned
   - number: 47
-    title: Lines and planes
+    title: Cross product, lines and planes
     opening: describe lines and planes by vector equations, and compute areas, volumes and distances in space.
     sources: SW 12.4–12.5 · PC 12 · LA 8.4
     sections:
@@ -1854,7 +1854,7 @@ parts:
       status: planned
     - id: math-inner-products-of-functions
       number: '48.6'
-      title: Inner products of functions
+      title: Inner products on function spaces
       sources: DE 3.7 · LA 6.7–6.8
       status: planned
 - number: IX
@@ -1958,7 +1958,7 @@ parts:
       status: planned
     - id: math-change-of-basis-trace-and-determinant-of-operators
       number: '50.9'
-      title: Similar matrices
+      title: Similarity
       sources: AX 3D · LA 5.4 · RO 2
       status: planned
   - number: 51
@@ -1978,7 +1978,7 @@ parts:
       status: planned
     - id: math-sums-over-indices-and-their-order
       number: '51.3'
-      title: Sums over indices and their order
+      title: Multiple sums
       sources: IM 10.6 · GR 4.9
       status: planned
     - id: math-the-summation-convention
@@ -1988,7 +1988,7 @@ parts:
       status: planned
     - id: math-proofs-of-matrix-identities-by-index-calculation
       number: '51.5'
-      title: Proofs of matrix identities by index calculation
+      title: Index proofs of matrix identities
       sources: GR 7.2–7.3 · MN 1.3–1.4
       status: planned
   - number: 52
@@ -2013,7 +2013,7 @@ parts:
       status: planned
     - id: math-unfolding
       number: '52.4'
-      title: Unfolding
+      title: Matricisation
       sources: BK 1.4, 2.3 · GV 12.4
       status: planned
     - id: math-contraction-of-indices
@@ -2043,7 +2043,7 @@ parts:
       status: planned
     - id: math-sums-and-repeats-with-the-ones-vector
       number: '53.3'
-      title: Sums and repeats with the ones vector
+      title: The ones vector
       sources: LA 2.1 · ours
       status: planned
     - id: math-diagonal-matrices
@@ -2111,8 +2111,8 @@ parts:
   purpose: solve systems of linear equations exactly, factor matrices to solve them efficiently, compute determinants, and solve the systems that networks produce.
   chapters:
   - number: 55
-    title: Solving linear systems
-    opening: solve every system of linear equations by row reduction, and describe all its solutions.
+    title: Gaussian elimination
+    opening: solve systems of linear equations by Gaussian elimination, and describe their solution sets.
     sources: LA 1.1–1.7, 1.10 · ME 2
     sections:
     - id: math-augmented-matrices
@@ -2142,7 +2142,7 @@ parts:
       status: planned
     - id: math-the-structure-of-solution-sets
       number: '55.6'
-      title: The structure of solution sets
+      title: Solution sets of linear systems
       sources: LA 1.5
       status: planned
     - id: math-pivots-spanning-and-independence
@@ -2176,7 +2176,7 @@ parts:
       sources: LA 2.9 · AX 3C
       status: planned
   - number: 57
-    title: Inverses and LU
+    title: Matrix inverses and LU factorisation
     opening: decide when a matrix can be inverted, compute its inverse, and factor it to solve systems efficiently.
     sources: LA 2.2–2.3, 2.5 · GV 3 · TB 17, 20–21
     sections:
@@ -2212,7 +2212,7 @@ parts:
       status: planned
   - number: 58
     title: Determinants
-    opening: measure how a linear map scales volume, and decide invertibility, with the determinant.
+    opening: define the determinant, and use it to decide invertibility and to compute volumes.
     sources: LA 3 · AX 9B–9C · PC 10.4–10.5, 11.3, 12.4 · GR 9
     sections:
     - id: math-determinants-of-22-and-33-matrices
@@ -2261,7 +2261,7 @@ parts:
       sources: AX 9C
       status: planned
   - number: 59
-    title: Matrices of graphs
+    title: Matrices associated with graphs
     opening: represent networks by matrices, and solve for the currents and potentials in a network.
     sources: SP · LA 1.6 · ME 2 · DB
     sections:
@@ -2291,8 +2291,8 @@ parts:
       sources: DB · ME 2 · LA 1.6
       status: planned
   - number: 60
-    title: Partitioned systems and tearing
-    opening: compute with matrices split into blocks, and solve large systems by tearing them into parts.
+    title: Block matrices and sparse systems
+    opening: compute with block matrices and Schur complements, and solve large systems by Kron reduction and diakoptics.
     sources: LA 2.4 · GV 1.3, 2.1, 4.5–4.8, 11.1 · HJ 0 · KD · DB · GY
     sections:
     - id: math-block-matrices
@@ -2336,7 +2336,7 @@ parts:
   chapters:
   - number: 61
     title: Orthogonality
-    opening: build orthonormal bases, and use them to factor matrices and to split spaces into perpendicular parts.
+    opening: construct orthonormal bases, and use them to factorise matrices and to decompose spaces into orthogonal complements.
     sources: AX 6B–6C, 7D · LA 6.1–6.4 · TB 2, 7–8
     sections:
     - id: math-orthogonal-sets-and-bases
@@ -2401,7 +2401,7 @@ parts:
       status: planned
   - number: 63
     title: Least squares
-    opening: find the best approximate solution of an inconsistent system, and fit models to data.
+    opening: solve inconsistent systems in the least-squares sense, and fit models to data.
     sources: LA 6.5–6.6 · GV 5.3, 6.1 · TB 11 · DE 9 · BV 6
     sections:
     - id: math-least-squares-problems
@@ -2431,11 +2431,11 @@ parts:
       status: planned
 - number: XII
   title: Eigenvalues and decompositions
-  purpose: find the directions and scales that a matrix acts along, and use them to factor, analyse, compress and approximate.
+  purpose: compute eigenvalues and eigenvectors, and use them to factorise, analyse, compress and approximate matrices.
   chapters:
   - number: 64
     title: Eigenvalues and eigenvectors
-    opening: find the directions an operator only scales, and triangularise every complex matrix.
+    opening: compute eigenvalues and eigenvectors of operators, and triangularise every complex matrix.
     sources: LA 5.1–5.2, 5.5 · AX 5A, 5C–5D, 6B · RO 8
     sections:
     - id: math-eigenvectors-and-eigenvalues
@@ -2525,7 +2525,7 @@ parts:
       status: planned
     - id: math-principal-axes
       number: '66.4'
-      title: Principal axes
+      title: The principal axes theorem
       sources: LA 7.2 · SW 12.6
       status: planned
     - id: math-positive-definite-matrices
@@ -2585,7 +2585,7 @@ parts:
       status: planned
   - number: 68
     title: The singular value decomposition
-    opening: factor every matrix into rotations and scalings, and find its best low-rank approximations.
+    opening: factorise every matrix by the singular value decomposition, and find its best low-rank approximations.
     sources: AX 6C, 7E–7F · LA 7.4–7.5 · DE 4.5–4.6, 10 · GV 2.3–2.4, 5.5 · TB 3–5 · MN 2
     sections:
     - id: math-singular-values
@@ -2630,7 +2630,7 @@ parts:
       status: planned
   - number: 69
     title: Markov chains and graph spectra
-    opening: follow random processes with stochastic matrices, and read the structure of a graph from its eigenvalues.
+    opening: analyse Markov chains by stochastic matrices, and derive properties of a graph from the spectrum of its Laplacian.
     sources: LA 5.9, 10 · ME 7 · HJ 8 · SP
     sections:
     - id: math-markov-chains
@@ -3165,8 +3165,8 @@ parts:
       sources: MN 8.7–8.9
       status: planned
   - number: 83
-    title: Reverse-mode differentiation
-    opening: compute the gradient of a long composition of maps efficiently.
+    title: Automatic differentiation
+    opening: compute the gradient of a composition of maps by forward-mode and reverse-mode automatic differentiation.
     sources: WR 11 · DE 5.6 · NW 8
     sections:
     - id: math-computational-graphs
@@ -3196,7 +3196,7 @@ parts:
       status: planned
   - number: 84
     title: Convexity
-    opening: recognise convex sets and functions, and the minima they guarantee.
+    opening: define convex sets and convex functions, and characterise their minima.
     sources: BV 2–3 · WR 2.3–2.5 · MN 4.8–4.9, 7.7–7.9
     sections:
     - id: math-convex-sets-and-convex-functions
@@ -3276,7 +3276,7 @@ parts:
       status: planned
     - id: math-linear-and-quadratic-programs
       number: '86.2'
-      title: Linear and quadratic programs
+      title: Linear and quadratic programming
       sources: BV 4.3–4.4 · NW 16.1 · LA 9.2–9.3
       status: planned
     - id: math-lagrange-duality
@@ -3296,11 +3296,11 @@ parts:
       status: planned
 - number: XVII
   title: Duality and forms
-  purpose: study linear functionals, quotients and bilinear forms without coordinates.
+  purpose: study linear functionals, quotient spaces and bilinear forms without coordinates.
   chapters:
   - number: 87
-    title: Products and quotients
-    opening: build new vector spaces from old ones by products and quotients.
+    title: Product and quotient spaces
+    opening: construct product spaces and quotient spaces of vector spaces.
     sources: AX 3E · RO 3.1–3.4
     sections:
     - id: math-products-of-vector-spaces
@@ -3489,7 +3489,7 @@ parts:
       status: planned
   - number: 93
     title: Tensor rank and decompositions
-    opening: measure the complexity of a tensor and approximate it by simpler ones.
+    opening: define the rank of a tensor and approximate tensors by low-rank decompositions.
     sources: BK · MS 9 · GV 12.5
     sections:
     - id: math-tensor-rank
@@ -3539,6 +3539,6 @@ parts:
       status: planned
     - id: math-the-tensor-of-matrix-multiplication
       number: '93.10'
-      title: The tensor of matrix multiplication
+      title: The matrix multiplication tensor
       sources: MS 9.3 · BK 16.6
       status: planned
