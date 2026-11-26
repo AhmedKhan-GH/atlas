@@ -2,15 +2,12 @@
 import math
 
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
 from atlas.figures import save
 
 TEAL, BRONZE, RED, GREY, FAINT = "#469ea8", "#b8874f", "#c0675c", "#77736c", "#d6d0c7"
 MONO = "DejaVu Sans Mono"
-font_manager.fontManager.addfont("web/vendor/sternbild/1.0.0/fonts/IBMPlexSansCondensed-Regular.ttf")
-PLEX = font_manager.FontProperties(fname="web/vendor/sternbild/1.0.0/fonts/IBMPlexSansCondensed-Regular.ttf").get_name()
 plt.rcParams.update({
     "font.size": 12,
     "mathtext.fontset": "cm",
@@ -47,25 +44,6 @@ def box(ax, x, y, width, height, colour=FAINT, fill=False, alpha=0.12):
 def arrow(ax, start, end, colour=GREY, width=1.2):
     ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=13, linewidth=width,
                                  color=colour, shrinkA=3, shrinkB=3))
-
-
-# The complete map from text to a next-token distribution, with the transformer as a black box.
-fig, ax = canvas(10.8, 2.2, (0, 12), (0, 3))
-label(ax, 1.4, 2.35, "Text", GREY, size=14, family=PLEX)
-label(ax, 1.4, 1.45, "The cat sat", GREY, size=17, family=MONO)
-arrow(ax, (2.75, 1.45), (4.15, 1.45), TEAL, width=1.8)
-label(ax, 3.45, 2.05, "Embed", TEAL, size=15, family=PLEX)
-box(ax, 4.35, 0.4, 2.6, 2.05, "#24231f", fill=True, alpha=1.0)
-label(ax, 5.65, 1.45, "Transformer", "#e8e0d0", size=17, family=PLEX)
-arrow(ax, (7.15, 1.45), (8.45, 1.45), BRONZE, width=1.8)
-label(ax, 7.8, 2.05, "Unembed vector", BRONZE, size=15, family=PLEX)
-label(ax, 10.15, 2.35, "Next-token distribution", BRONZE, size=13, family=PLEX)
-for row, (token, width) in enumerate(((".", 1.55), ("cat", 0.58), ("dog", 0.84), ("sat", 0.66), ("The", 1.08))):
-    y = 1.85 - row * 0.34
-    label(ax, 8.8, y, token, GREY, size=11, align="left", family=MONO)
-    ax.add_patch(Rectangle((9.45, y - 0.1), width, 0.2, facecolor=BRONZE if row == 0 else TEAL,
-                           edgecolor="none", alpha=0.9))
-save(fig, "text-embedding-transformer-unembedding")
 
 
 # Tokenization preserves the order of the pieces and replaces each piece with its vocabulary index.
