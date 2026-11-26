@@ -1,0 +1,230 @@
+---
+id: ai-tokens-embeddings-and-the-unembedding
+title: Tokens, embeddings and the unembedding
+type: concept
+tags: [transformers, representations, tokenization]
+links: []
+status: draft
+created: 2026-11-26
+---
+
+A language model computes with vectors rather than characters, so text must be translated before the model can use it. That translation begins with **tokens**, the pieces of text from which every input and output sequence is built. A token may be a whole word, a punctuation mark, a space together with the word that follows it, or a fragment of a word.
+
+The model's **vocabulary** is its fixed list of tokens, and each token has an integer **token ID**. A **tokenizer** converts text into token IDs, an **embedding** converts each ID into a vector, and an **unembedding** converts a vector produced by the model into scores over the vocabulary. Together, the tokenizer and the two matrices connect text to the numerical computation that produces a next-token distribution.
+
+## Text into token IDs
+
+A small vocabulary makes the translation explicit. Our toy model has the five tokens
+
+$$
+\mathcal{V} = (\text{“.”},\ \text{“\ cat”},\ \text{“\ dog”},\ \text{“\ sat”},\ \text{“The”}),
+$$
+
+whose IDs are $0, 1, 2, 3, 4$ in that order. The visible space in `␣cat` belongs to the token, just as an ordinary leading space belongs to the text. It matters because the text `The cat` differs from `Thecat`, and a tokenizer is free to give those strings different tokens.
+
+With this vocabulary, tokenizing `The cat sat` gives three IDs:
+
+$$
+T(\text{The cat sat}) = (4, 1, 3).
+$$
+
+![Text becomes tokens, and tokens become integer IDs.](/figures/out/text-to-token-ids){#fig-text-token-ids}
+
+The IDs are labels, not measurements. Nothing linguistic follows from the fact that `The` has ID 4 while `␣cat` has ID 1, and subtracting one ID from another has no meaning. A real vocabulary uses the same principle with tens or hundreds of thousands of entries, which lets the model represent common words, rare word fragments, punctuation and other characters without assigning them numerical properties they do not have.
+
+The tokenizer also fixes the boundaries that the model sees. Capital letters and leading spaces can distinguish tokens, while an unfamiliar word may require several familiar fragments. Tokenization therefore determines the units on which every later computation acts.
+
+## Token IDs into vectors
+
+Arithmetic on token IDs would be meaningless, but arithmetic on vectors is the model's basic operation. An **embedding vector** is a learned vector associated with one token, and the **embedding matrix** stores all of those vectors. If the vectors have $d$ components and the vocabulary has $N_V$ tokens, the embedding matrix has shape $N_V \times d$: one row for each token.
+
+Our toy model uses $d = 2$ and stores its embedding vectors in
+
+$$
+E =
+\begin{bmatrix}
+0.2 & -0.4 \\
+1.0 & 0.4 \\
+0.9 & 0.6 \\
+-0.5 & 0.8 \\
+-0.8 & -0.2
+\end{bmatrix}.
+$$
+
+The rows appear in vocabulary order, so token ID 1 selects $(1.0, 0.4)$. Embedding is a lookup rather than a calculation on the ID itself:
+
+$$
+\operatorname{embed}(1) = E[1,:] = (1.0, 0.4),
+$$
+
+where $E[i,:]$ means row $i$ of $E$.
+
+Applying the same lookup to each ID in $(4,1,3)$ produces one vector for each position:
+
+$$
+X =
+\begin{bmatrix}
+-0.8 & -0.2 \\
+1.0 & 0.4 \\
+-0.5 & 0.8
+\end{bmatrix}
+\begin{matrix}
+\ \leftarrow \text{The} \\
+\ \leftarrow \text{\ cat} \\
+\ \leftarrow \text{\ sat}
+\end{matrix}.
+$$
+
+![Embedding selects one learned row for each token in the sequence.](/figures/out/embedding-lookup){#fig-embedding-lookup}
+
+The matrix $X$ has shape $3 \times 2$, because the sequence has three positions and each position has a two-component vector. The rows remain separate: the model has not averaged the tokens or discarded their order.
+
+Every occurrence of `␣cat` starts with the vector $(1.0, 0.4)$, wherever it appears. Its surrounding words have not influenced that vector yet. The embedding supplies a learned starting point for each token, not a complete representation of the token in context. Nor do the two components come with names such as “animal” or “plural”; their meaning lies in the computations that use them.
+
+## Vectors into next-token scores
+
+At position $t$, the model eventually produces a **hidden state** $\mathbf{h}_t \in \mathbb{R}^d$, a vector that represents the sequence up to that position. The **unembedding matrix** $U \in \mathbb{R}^{N_V \times d}$ turns that vector into one score for each vocabulary token. Row $i$ of $U$ is the output vector for token $i$, and its **dot product** with $\mathbf{h}_t$ multiplies matching components and adds the results:
+
+$$
+z_{t,i} = U[i,:]\,\mathbf{h}_t = \sum_{k=1}^{d} U[i,k]\,h_{t,k}.
+$$
+
+Collecting the scores gives the **logit vector**
+
+$$
+\mathbf{z}_t = U\mathbf{h}_t.
+$$
+
+A **logit** is an unnormalized score for a token. Logits can be positive or negative, and they need not sum to one. Phuong and Hutter describe the purpose of the resulting map in *Formal Algorithms for Transformers*:
+
+> The unembedding learns to convert a vector representation of a token and its context into a distribution over the vocabulary elements [@phuong2022formal, p. 7].
+
+::: {#exm-unembedding-scores}
+## Scores for one hidden state
+
+Suppose the hidden state after `The cat sat` is $\mathbf{h}_3 = (0.6, -0.8)$, and the toy model has
+
+$$
+U =
+\begin{bmatrix}
+1.0 & -0.5 \\
+0.2 & 0.8 \\
+0.4 & 0.5 \\
+-0.3 & 0.2 \\
+0.1 & -0.2
+\end{bmatrix}.
+$$
+
+The first row gives the logit for the period:
+
+$$
+z_{3,0} = (1.0)(0.6) + (-0.5)(-0.8) = 0.6 + 0.4 = 1.0.
+$$
+
+Repeating that dot product for every row gives
+
+$$
+\mathbf{z}_3 = U\mathbf{h}_3 =
+\begin{bmatrix}
+1.00 \\
+-0.52 \\
+-0.16 \\
+-0.34 \\
+0.22
+\end{bmatrix}
+\begin{matrix}
+\ \leftarrow \text{.} \\
+\ \leftarrow \text{\ cat} \\
+\ \leftarrow \text{\ dog} \\
+\ \leftarrow \text{\ sat} \\
+\ \leftarrow \text{The}
+\end{matrix}.
+$$
+:::
+
+![Each output row takes a dot product with the hidden state.](/figures/out/unembedding-scores){#fig-unembedding-scores}
+
+The period has the largest logit, so the toy model favors `The cat sat.` over any other one-token continuation. The hidden state is not itself a token embedding, and the unembedding does not search for its nearest row. Every output row contributes a separate score.
+
+## Logits into probabilities
+
+The **softmax** function converts logits into positive values that sum to one:
+
+$$
+p_{t,i} = \operatorname{softmax}(\mathbf{z}_t)_i
+= \frac{\exp(z_{t,i})}{\sum_{j=0}^{N_V-1}\exp(z_{t,j})}.
+$$
+
+Exponentiation preserves the order of the scores, and the denominator normalizes their exponentials. Applying softmax to our five logits gives
+
+$$
+\mathbf{p}_3 \approx
+\begin{bmatrix}
+0.444 \\
+0.097 \\
+0.139 \\
+0.116 \\
+0.204
+\end{bmatrix}
+\begin{matrix}
+\ \leftarrow \text{.} \\
+\ \leftarrow \text{\ cat} \\
+\ \leftarrow \text{\ dog} \\
+\ \leftarrow \text{\ sat} \\
+\ \leftarrow \text{The}
+\end{matrix}.
+$$
+
+![Softmax preserves the order of logits and normalizes them into probabilities.](/figures/out/logits-to-probabilities){#fig-logits-probabilities}
+
+The model assigns about $44.4\%$ probability to the period and $20.4\%$ to `The`. Computing that distribution does not select a continuation; it states how the model apportions probability among all possible next tokens.
+
+Only differences between logits affect those probabilities. Adding the same constant $c$ to every logit multiplies every numerator and the denominator by $\exp(c)$, which cancels:
+
+$$
+\operatorname{softmax}(\mathbf{z}_t + c\mathbf{1}) = \operatorname{softmax}(\mathbf{z}_t),
+$$
+
+where $\mathbf{1}$ has one in every component. A logit therefore has no meaningful zero point of its own. The comparison between two logits is what matters.
+
+## Sharing the two matrices
+
+The embedding and unembedding have the same shape in our convention, but they answer different questions. Row $i$ of $E$ supplies the input vector for token $i$, while row $i$ of $U$ determines how strongly a hidden state favors token $i$ as output. A model can learn the two matrices independently.
+
+Some models instead use **weight tying**, which sets $U = E$ and shares one set of parameters between input and output. The original Transformer used shared input and output weights in this way [@vaswani2017attention, p. 5]. Weight tying reduces the number of parameters, but it does not turn a hidden state into a token ID. The shared matrix still performs two distinct operations at the two ends of the model.
+
+::: {#exr-tokenization-and-embedding}
+## Tokenization and embedding
+
+Use the toy tokenizer and the embedding matrix $E$.
+
+(a) Tokenize `The dog sat`.
+
+(b) Write the sequence matrix $X$ for `The dog sat`, with one row per token.
+
+(c) Explain why replacing token ID 2 by token ID 1 cannot be interpreted as subtracting 1 from `␣dog`.
+:::
+
+::: {#exr-unembedding-a-new-state}
+## Unembedding a new state
+
+Let $\mathbf{h} = (0.2, 0.4)$ and use the toy unembedding matrix $U$.
+
+(a) Compute all five logits.
+
+(b) Which token has the largest logit?
+
+(c) Add 3 to every logit. Explain without calculating the exponentials why softmax gives the same probabilities.
+:::
+
+::: {#exr-independent-embeddings}
+## Independent input and output vectors
+
+A model ties its embedding and unembedding matrices. A particular token has embedding vector $(1,-2)$, and a hidden state is $(3,1)$.
+
+(a) What logit does the token receive?
+
+(b) Does that logit equal the probability assigned to the token? Explain your answer.
+
+(c) Give a reason why learning separate embedding and unembedding matrices could help a model represent different input and output behavior.
+:::

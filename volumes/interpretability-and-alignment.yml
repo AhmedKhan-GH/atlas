@@ -823,14 +823,14 @@ parts:
   chapters:
   - number: 1
     title: The transformer language model
-    opening: write the forward pass of a decoder-only transformer and read it as a sequence of additions to a residual stream.
+    opening: A transformer language model maps token sequences to next-token distributions through a forward pass built from additions to a residual stream.
     sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
     sections:
     - id: ai-tokens-embeddings-and-the-unembedding
       number: '1.1'
       title: Tokens, embeddings and the unembedding
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
-      status: planned
+      status: draft
     - id: ai-attention-heads-and-causal-masking
       number: '1.2'
       title: Attention heads and causal masking
