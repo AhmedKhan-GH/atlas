@@ -26,6 +26,8 @@ A language model computes with vectors rather than characters, so text must be t
 
 The model's **vocabulary** is its fixed list of tokens, and each token has an integer **token ID**. A **tokenizer** converts text into token IDs. The **embedding matrix** stores a learned vector for every token ID, and the **unembedding matrix** turns a vector produced by the model into one score for each vocabulary token. Together, the tokenizer and these two matrices connect text to the numerical computation that assigns a score to every possible next token.
 
+![Text is embedded into vectors, transformed into a new vector, and unembedded into a distribution over output tokens.](/figures/out/text-embedding-transformer-unembedding){#fig-text-embedding-pipeline}
+
 ## Text into token IDs
 
 A small vocabulary makes the translation explicit. Our toy model has the five tokens
