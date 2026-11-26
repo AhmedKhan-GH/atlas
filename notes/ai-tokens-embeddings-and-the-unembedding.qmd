@@ -242,3 +242,44 @@ A model ties its embedding and unembedding matrices. A particular token has embe
 
 (c) Give a reason why learning separate embedding and unembedding matrices could help a model represent different input and output behavior.
 :::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Vector** | An ordered tuple $(v_1,\ldots,v_d)$ of real numbers. The integer $d$ is the number of components. |
+| **Component** | One entry $v_k$ of a vector $(v_1,\ldots,v_d)$, identified by its position $k$ in the tuple. |
+| **Matrix** | A rectangular array of real numbers with shape $m \times n$, containing $m$ rows and $n$ columns. The entry $M[i,k]$ is component $k$ of row $M[i,:]$. |
+| **Token** | An element of a model's vocabulary and a basic unit of its input or output text. |
+| **Vocabulary** | A finite ordered list $\mathcal V = (\tau_0,\ldots,\tau_{N_V-1})$ of tokens $\tau_i$. Its size $N_V$ is the number of tokens. |
+| **Token ID** | The integer index $i \in \{0,\ldots,N_V-1\}$ that identifies token $\tau_i$ in the vocabulary. |
+| **Tokenizer** | A function $T$ that maps a text string to a sequence of token IDs. |
+| **Tokenization** | The application of a tokenizer to text, producing its token IDs and their sequence boundaries. |
+| **Embedding matrix** | A matrix $E \in \mathbb R^{N_V \times d}$ whose row $E[i,:]$ contains the embedding vector of token ID $i$. |
+| **Unembedding matrix** | A matrix $U \in \mathbb R^{N_V \times d}$ whose row $U[i,:]$ produces the logit for token $i$ through a dot product with a hidden state. |
+| **Bit** | A binary digit with value $0$ or $1$. |
+| **Byte** | An ordered group of eight bits. |
+| **Byte-level byte-pair encoding** | A tokenization algorithm that starts from bytes and repeatedly merges frequent adjacent pairs into vocabulary tokens, while retaining a representation for every byte sequence. |
+| **Embedding vector** | A learned vector $\mathbf e_i \in \mathbb R^d$ associated with token ID $i$. |
+| **Embedding** | The lookup map $i \mapsto E[i,:]$ from a token ID to its embedding vector. |
+| **Real coordinate space** | The set $\mathbb R^d = \{(v_1,\ldots,v_d) : v_1,\ldots,v_d \in \mathbb R\}$ of all vectors with $d$ real components. |
+| **Sequence matrix** | A matrix $X \in \mathbb R^{n \times d}$ whose row $X[t,:]$ is the embedding vector at sequence position $t$. |
+| **Position** | An integer index $t \in \{1,\ldots,n\}$ that identifies a token's place in a sequence of length $n$. |
+| **Hidden state** | A vector $\mathbf h_t \in \mathbb R^d$ produced by the model at position $t$ to represent the sequence through that position. |
+| **Unembedding** | The linear map $\mathbf h_t \mapsto U\mathbf h_t$ from a hidden state to a logit vector. |
+| **Dot product** | The sum $\mathbf a \cdot \mathbf b = \sum_{k=1}^{d} a_k b_k$ for vectors $\mathbf a,\mathbf b \in \mathbb R^d$. |
+| **Logit** | The unnormalized score $z_{t,i} = U[i,:]\,\mathbf h_t$ assigned to token $i$ at position $t$. |
+| **Matrix–vector product** | The vector $U\mathbf h_t$ whose component $i$ is the dot product $U[i,:]\,\mathbf h_t$. |
+| **Logit vector** | The vector $\mathbf z_t = U\mathbf h_t = (z_{t,0},\ldots,z_{t,N_V-1})$ of all vocabulary logits at position $t$. |
+| **Linear transformation** | A map $F$ satisfying $F(\mathbf u+\mathbf v)=F(\mathbf u)+F(\mathbf v)$ and $F(c\mathbf v)=cF(\mathbf v)$ for all applicable vectors $\mathbf u,\mathbf v$ and every real number $c$. |
+| **Probability** | A number $p_i \in [0,1]$ assigned to an outcome such as token $i$. |
+| **Probability distribution** | A tuple $(p_0,\ldots,p_{N_V-1})$ with $p_i \ge 0$ for every token $i$ and $\sum_{i=0}^{N_V-1}p_i=1$. |
+| **Exponential function** | The function $\exp(x)=e^x$, where $e \approx 2.71828$ is the base of the natural exponential. |
+| **Softmax** | The map $p_i = \exp(z_i)/\sum_j\exp(z_j)$ from a logit vector $\mathbf z$ to a probability distribution $\mathbf p$. |
+| **Normalization** | The division of non-negative values by their sum, producing values whose sum is one. |
+| **Decoding rule** | A deterministic function or randomized procedure that selects a next token from a probability distribution. |
+| **Training** | The process of adjusting a model's parameters from examples. |
+| **Parameter** | A numerical value that determines part of a model's computation and is adjusted during training. |
+| **Weight tying** | The constraint $U=E$, which shares the same parameters between embedding and unembedding. |
+
+: Vocabulary and notation for tokens, embedding and unembedding. {#tbl-tokens-embedding-vocabulary}
