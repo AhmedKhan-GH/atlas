@@ -304,20 +304,6 @@
   padding-bottom: var(--sb-space-2);
 }
 
-.atlas-prose figure.atlas-table[id$="vocabulary"] td:first-child {
-  position: relative;
-  padding-right: var(--sb-space-8);
-}
-
-.atlas-prose figure.atlas-table[id$="vocabulary"] td:first-child::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: var(--sb-space-8);
-  border-bottom: var(--sb-rule-width) dotted var(--sb-rule);
-}
-
 .atlas-prose hr {
   height: 0;
   border: 0;

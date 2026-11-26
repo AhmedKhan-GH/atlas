@@ -59,7 +59,7 @@ def style_vocabulary(body: str) -> str:
     table = "\n".join([
         r"\begingroup",
         r"\renewcommand{\arraystretch}{1.2}",
-        r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}@{\hbox to 0.08\textwidth{\dotfill}}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}",
+        r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.65\textwidth}@{}}",
         f"\\caption{{{caption_text}}}\\label{{{label.group(1).lstrip('#')}}}\\\\",
         r"\toprule",
         r"\textbf{Term} & \textbf{Formal definition} \\",
