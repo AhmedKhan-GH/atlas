@@ -55,6 +55,7 @@ class Section:
     title: str
     number: str = ""
     sources: str = ""
+    summary: str = ""
     sv_only: bool = False
     compass: list[str] = field(default_factory=list)
     status: str = "planned"
@@ -219,7 +220,7 @@ def _read_chapter(raw: dict) -> Chapter:
 
 def _read_section(raw: dict) -> Section:
     return Section(id=str(raw.get("id", "")), title=str(raw.get("title", "")), number=str(raw.get("number", "")),
-                   sources=str(raw.get("sources") or ""), sv_only=bool(raw.get("sv_only")),
+                   sources=str(raw.get("sources") or ""), summary=str(raw.get("summary") or ""), sv_only=bool(raw.get("sv_only")),
                    compass=[str(t) for t in raw.get("compass") or []], status=str(raw.get("status", "planned")))
 
 

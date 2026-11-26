@@ -37,6 +37,41 @@ def keep_contents_together(body: str) -> str:
     )
 
 
+def style_vocabulary(body: str) -> str:
+    """Give a chapter vocabulary table spaced rows and dotted leaders in the tome."""
+    marker = "| Term | Formal definition |"
+    if marker not in body:
+        return body
+    start = body.index(marker)
+    caption_start = body.index("\n: ", start)
+    table_end = body.rfind("\n\n", start, caption_start)
+    caption_end = body.index("\n", caption_start + 1)
+    caption = body[caption_start + 3:caption_end]
+    label = re.search(r"\{(#[^}]+)\}", caption)
+    if not label:
+        return body
+    caption_text = caption[:caption.index(" {#")].strip()
+    rows = []
+    for line in body[start:table_end].splitlines()[2:]:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 2:
+            rows.append(" & ".join(re.sub(r"\*\*([^*]+)\*\*", r"\\textbf{\1}", cell) for cell in cells) + r" \\")
+    table = "\n".join([
+        r"\begingroup",
+        r"\renewcommand{\arraystretch}{1.2}",
+        r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}@{\hbox to 0.08\textwidth{\dotfill}}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}",
+        f"\\caption{{{caption_text}}}\\label{{{label.group(1).lstrip('#')}}}\\\\",
+        r"\toprule",
+        r"\textbf{Term} & \textbf{Formal definition} \\",
+        r"\midrule",
+        *rows,
+        r"\bottomrule",
+        r"\end{longtable}",
+        r"\endgroup",
+    ])
+    return body[:start] + table + body[caption_end:]
+
+
 def figures_relative_to(body: str, prefix: str) -> str:
     """Notes refer to figures as /figures/out/name; a generated file one folder down needs ../figures/."""
     return FIGURE.sub(f"]({prefix}figures/", body)

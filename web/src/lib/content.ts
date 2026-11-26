@@ -45,6 +45,7 @@ export type Section = {
   title: string;
   number: string;
   sources: string;
+  summary: string;
   svOnly: boolean;
   compass: string[];
   status: string;
@@ -206,6 +207,7 @@ function readSection(raw: Raw): Section {
     title: text(raw.title),
     number: text(raw.number),
     sources: textOr(raw.sources),
+    summary: textOr(raw.summary),
     svOnly: Boolean(raw.sv_only),
     compass: list(raw.compass).map((tag) => text(tag)),
     status: text(raw.status, "planned"),

@@ -84,7 +84,7 @@ parts:
           - {id: hdl-a-first-design, number: "1.2", title: A first design, sources: CV 1, status: planned}
 ```
 
-A planned section needs no note. Once its note exists, the section links to it on the Books pages of the site. Tomes print only the sections that have notes.
+A planned section needs no note. Once its note exists, the section links to it on the Books pages of the site. Tomes print only the sections that have notes. A section can also declare `summary`, which supplies its overview on the site and in the tome. The tome places a linked chapter overview with these summaries before the first section.
 
 ## Book Front Matter
 

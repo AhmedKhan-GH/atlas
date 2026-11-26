@@ -162,6 +162,7 @@ function Lesson({ lesson, known }: { lesson: LessonView; known: Set<string> }) {
         ) : (
           <span className="atlas-lesson-title">{lesson.title}</span>
         )}
+        {lesson.summary && <span className="atlas-lesson-summary">{lesson.summary}</span>}
         {lesson.sources && (
           <span className="atlas-lesson-sources">
             <SourceCodes text={lesson.sources} known={known} />

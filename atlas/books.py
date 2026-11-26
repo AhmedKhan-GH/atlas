@@ -202,7 +202,8 @@ def tome_volume(volume: Volume) -> Volume | None:
     for chapter in volume.all_chapters:
         written = [s.id for s in chapter.sections if not s.planned]
         if written or chapter.notes:
-            chapters.append(Chapter(title=chapter.title, notes=chapter.notes + written, opening=chapter.opening))
+            chapters.append(Chapter(title=chapter.title, notes=chapter.notes + written, opening=chapter.opening,
+                                    number=chapter.number, sources=chapter.sources, sections=chapter.sections))
     if not chapters:
         return None
     return Volume(name=volume.name, title=volume.title, path=volume.path, chapters=chapters,

@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from atlas.check import check
-from atlas.text import keep_contents_together, label_display_equations, links_to_anchors, links_to_refs, shift_headings, unnumber_headings
+from atlas.text import keep_contents_together, label_display_equations, links_to_anchors, links_to_refs, shift_headings, style_vocabulary, unnumber_headings
 
 
 def note(root: Path, nid: str, body: str = "", **front) -> None:
@@ -63,3 +63,12 @@ def test_opening_contents_stays_on_one_print_page():
     assert converted.startswith("\\Needspace{12\\baselineskip}\n\n::: {.atlas-section-contents}")
     assert "1. [One](#one)" in converted
     assert "Needspace" not in source
+
+
+def test_vocabulary_rows_have_spacing_and_dotted_leaders():
+    source = "| Term | Formal definition |\n|:--|:--|\n| **Vector** | An ordered tuple. |\n\n: Chapter vocabulary. {#tbl-vocabulary}\n"
+    converted = style_vocabulary(source)
+    assert "\\renewcommand{\\arraystretch}{1.2}" in converted
+    assert "@{\\dotfill}" in converted
+    assert "\\textbf{Vector} & An ordered tuple. \\\\" in converted
+    assert "\\caption{Chapter vocabulary.}\\label{tbl-vocabulary}" in converted

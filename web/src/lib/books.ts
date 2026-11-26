@@ -29,6 +29,7 @@ export type LessonView = {
   /** "V" and "SV", or "SV" alone; empty when the book does not show languages. */
   languages: string[];
   sources: string;
+  summary: string;
   tags: string[];
   planned: boolean;
 };
@@ -77,6 +78,7 @@ function lessonView(section: Section, chapter: Chapter, volume: Volume, notes: R
     href: written ? `/notes/${section.id}` : null,
     languages: volume.languages ? languageBadges(section, chapter) : [],
     sources: section.sources,
+    summary: section.summary,
     tags: section.compass,
     planned: isPlanned(section) && !written,
   };

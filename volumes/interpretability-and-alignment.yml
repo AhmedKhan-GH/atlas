@@ -831,92 +831,107 @@ parts:
   chapters:
   - number: 1
     title: The transformer language model
-    opening: A transformer language model produces text one piece at a time by computing with numbers derived from the text that came before.
+    opening: A decoder-only transformer language model produces text one token at a time. This chapter follows that computation from token IDs through attention, feed-forward layers, and the residual stream, then connects the resulting distribution to training and decoding.
     sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
     sections:
     - id: ai-tokens-embeddings-and-the-unembedding
       number: '1.1'
       title: Tokens, embedding and unembedding
+      summary: Translate text into token vectors and convert a final hidden state into a probability distribution over the next token.
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
       status: draft
     - id: ai-attention-heads-and-causal-masking
       number: '1.2'
       title: Attention heads and causal masking
+      summary: Project embedded positions into queries, keys, and values, then use causal attention to combine information from allowed positions.
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
       status: draft
     - id: ai-mlp-blocks-and-layer-normalisation
       number: '1.3'
       title: MLP blocks and layer normalisation
+      summary: Apply feed-forward networks independently at each position and standardize hidden vectors with layer normalisation.
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
       status: draft
     - id: ai-the-residual-stream-view-of-a-transformer
       number: '1.4'
       title: The residual stream view of a transformer
+      summary: Track how attention and MLP updates add into a shared residual stream from embedding to unembedding.
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
       status: draft
     - id: ai-training-objective-sampling-and-chat-templates
       number: '1.5'
       title: Training objective, sampling and chat templates
+      summary: Measure next-token loss, decode distributions into text, and represent chat roles with structured token templates.
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
       status: draft
   - number: 2
     title: Tools for reading model internals
-    opening: cache, read and overwrite activations in open models with the current standard libraries.
+    opening: This chapter turns the transformer's internal computations into observable experiments. It covers activation hooks, TransformerLens, nnsight, sparse dictionaries, and the records needed to reproduce an inspection.
     sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
     sections:
     - id: ai-hooks-and-activation-caching-in-pytorch
       number: '2.1'
       title: Hooks and activation caching in PyTorch
+      summary: Register forward hooks in a small network, capture exact activations, and remove hooks without changing model outputs.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
       status: planned
     - id: ai-transformerlens-and-the-transformerbridge
       number: '2.2'
       title: TransformerLens and the TransformerBridge
+      summary: Use HookPoint names and activation caches to inspect residual states and block outputs through current TransformerLens interfaces.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
       status: planned
     - id: ai-nnsight-tracing-and-remote-execution
       number: '2.3'
       title: nnsight tracing and remote execution
+      summary: Trace intermediate values with nnsight and compare local execution with documented remote execution through NDIF.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
       status: planned
     - id: ai-pretrained-dictionaries-in-saelens-and-neuronpedia
       number: '2.4'
       title: Pretrained dictionaries in SAELens and Neuronpedia
+      summary: Inspect sparse feature activations and reconstructions with SAELens and examine documented dictionary evidence with Neuronpedia.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
       status: planned
     - id: ai-reproducible-experiments-with-pinned-versions-seeds-and-numerical-tolerances
       number: '2.5'
       title: Reproducible experiments with pinned versions, seeds and numerical tolerances
+      summary: Record environments, control random seeds, compare floating-point results with explicit tolerances, and preserve raw experiment outputs.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
       status: planned
   - number: 3
     title: Research methodology
-    opening: turn a question about a model into a small, falsifiable experiment with baselines and controls, and record and report it.
+    opening: This chapter turns an interpretability question into a falsifiable experiment. It covers research questions, hypotheses, baselines, controls, seed variation, negative results, and reproducible reporting.
     sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
     sections:
     - id: ai-research-questions-north-stars-and-proxy-tasks
       number: '3.1'
       title: Research questions, north stars and proxy tasks
+      summary: State the behavior that matters, choose a measurable proxy task, and make the proxy's limitations explicit before collecting evidence.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
       status: planned
     - id: ai-exploration-and-hypothesis-testing
       number: '3.2'
       title: Exploration and hypothesis testing
+      summary: Turn observations into falsifiable predictions and distinguish exploratory analysis from confirmatory tests.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
       status: planned
     - id: ai-simple-baselines-and-method-minimalism
       number: '3.3'
       title: Simple baselines and method minimalism
+      summary: Compare proposed methods with simple alternatives and remove components that do not contribute evidence.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
       status: planned
     - id: ai-controls-seeds-and-negative-results
       number: '3.4'
       title: Controls, seeds and negative results
+      summary: Use control conditions and seed variation to separate real effects from confounds and report inconclusive results accurately.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
       status: planned
     - id: ai-research-logs-write-ups-and-replication
       number: '3.5'
       title: Research logs, write-ups and replication
+      summary: Preserve decisions and raw evidence, write reports that match them, and package experiments for independent replication.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
       status: planned
 - number: II

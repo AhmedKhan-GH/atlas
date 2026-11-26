@@ -18,7 +18,7 @@ These are the rules every Atlas section follows. They come from the founder's co
 - **No scene-setting filler.** Every sentence states something.
   - Rejected: "Picture the wind blowing across a weather station."
   - Accepted: "Wind blowing at 20 kilometres per hour towards the north-east has a velocity with two parts, a speed and a direction."
-- **No roadmaps.** Never preview what the section will do. Introduce each concept where it is needed and elaborate on it there.
+- **Overviews are substantive, not roadmaps.** A chapter opens with linked section titles and summaries. A section opens with a concise summary followed by linked Contents. Do not narrate a sequence of writing steps such as “first we prove” or “next we show”. Introduce each concept where it is needed and elaborate on it there.
 
 ## Sentences and paragraphs
 

@@ -2,8 +2,8 @@ from pathlib import Path
 
 import yaml
 
-from atlas.notes import read_volume
-from atlas.tome import assemble
+from atlas.notes import load_notes, read_volume
+from atlas.tome import assemble, chapter_overview
 
 
 def test_tome_uses_the_volumes_landing_page_cover(tmp_path):
@@ -83,3 +83,14 @@ def test_publisher_page_uses_only_template_macros():
         assert f"\\{name}" in frontmatter
     assert "Published by The Sternbild Organization" in frontmatter
     assert "Interpretability" not in frontmatter
+
+
+def test_chapter_overview_links_sections_and_uses_rich_summaries():
+    root = Path(__file__).resolve().parent.parent
+    volume = read_volume(root / "volumes" / "interpretability-and-alignment.yml")
+    overview = chapter_overview(volume.all_chapters[0], load_notes(root))
+    assert overview.count("](#sec-ai-") == 5
+    assert "Translate text into token vectors" in overview
+    assert "Builds on" not in overview
+    for chapter in volume.all_chapters[:3]:
+        assert all(section.summary for section in chapter.sections)

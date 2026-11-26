@@ -1,7 +1,7 @@
 % The Sternbild tome style, added to every volume's preamble.
 % EB Garamond sets all book, part and chapter titles. Sternbild Display is reserved for the
 % institutional and project lockups in frontmatter.tex. Paths are relative to the assembled book.
-\usepackage{xcolor,eso-pic,needspace}
+\usepackage{xcolor,eso-pic,needspace,longtable,booktabs,array}
 \definecolor{atlasrule}{HTML}{8A8378}
 \definecolor{atlasmuted}{HTML}{5A544C}
 \newfontfamily\sternbilddisplay{SternbildDisplay-Regular.otf}[Path=latex/fonts/, LetterSpace=6]
@@ -12,6 +12,8 @@
 \setkomafont{partprefix}{\rmfamily\mdseries\large}
 \setkomafont{title}{\rmfamily\bfseries\huge}
 \setkomafont{subtitle}{\rmfamily\itshape\Large}
+% Floats fit the text block; explicit dimensions on front-matter assets are unaffected.
+\AtBeginEnvironment{figure}{\setkeys{Gin}{width=\textwidth,height=0.75\textheight,keepaspectratio}}
 % Exercises: lettered parts on separate lines, with a little room between them.
 \usepackage{enumitem}
 \setlist[enumerate]{itemsep=0.35em, topsep=0.5em}
