@@ -47,36 +47,23 @@ def arrow(ax, start, end, colour=GREY, width=1.2):
 
 
 # The complete map from text to a next-token distribution, with the transformer as a black box.
-fig, ax = canvas(11.0, 2.7, (0, 14.5), (0, 3.4))
-panels = ((0.35, 1.9), (3.0, 1.8), (5.65, 2.2), (8.75, 1.8), (11.4, 2.75))
-for x, width in panels:
-    box(ax, x, 0.35, width, 2.65, FAINT, fill=False)
-arrow(ax, (2.35, 1.68), (2.85, 1.68), GREY, width=1.4)
-arrow(ax, (4.9, 1.68), (5.5, 1.68), GREY, width=1.4)
-arrow(ax, (7.95, 1.68), (8.6, 1.68), GREY, width=1.4)
-arrow(ax, (10.65, 1.68), (11.25, 1.68), GREY, width=1.4)
-label(ax, 8.28, 2.3, "new vector", GREY, size=10)
-label(ax, 1.3, 2.55, "Text", GREY, size=12, weight="bold")
-label(ax, 1.3, 1.55, "The cat sat", GREY, size=13, family=MONO)
-label(ax, 3.9, 2.55, "Embed", TEAL, size=12, weight="bold")
-for row in range(3):
-    y = 1.95 - row * 0.48
-    for column in range(2):
-        box(ax, 3.45 + column * 0.52, y - 0.14, 0.34, 0.28, TEAL, fill=True, alpha=0.12 + row * 0.08)
-label(ax, 3.9, 0.7, "token vectors", GREY, size=10)
-box(ax, 5.65, 0.35, 2.2, 2.65, "#24231f", fill=True, alpha=1.0)
-label(ax, 6.75, 2.15, "TRANSFORMER", "#e8e0d0", size=12, weight="bold")
-label(ax, 6.75, 1.45, "black box", "#c1baaa", size=11)
-label(ax, 9.65, 2.55, "Unembed", BRONZE, size=12, weight="bold")
-for row in range(3):
-    for column in range(2):
-        box(ax, 9.25 + column * 0.52, 1.95 - row * 0.48, 0.34, 0.28, BRONZE, fill=True, alpha=0.10 + row * 0.08)
-label(ax, 9.65, 0.7, "vocabulary scores", GREY, size=10)
-label(ax, 12.78, 2.55, "Next-token distribution", BRONZE, size=11, weight="bold")
-for row, (token, width) in enumerate(((".", 1.15), ("cat", 0.45), ("dog", 0.62), ("sat", 0.50), ("The", 0.82))):
-    y = 2.02 - row * 0.36
-    label(ax, 11.58, y, token, GREY, size=9, align="left", family=MONO)
-    ax.add_patch(Rectangle((12.15, y - 0.09), width, 0.18, facecolor=BRONZE if row == 0 else TEAL,
+fig, ax = canvas(10.8, 2.2, (0, 12), (0, 3))
+label(ax, 1.4, 2.35, "TEXT", GREY, size=11, weight="bold")
+label(ax, 1.4, 1.45, "The cat sat", GREY, size=17, family=MONO)
+arrow(ax, (2.75, 1.45), (4.15, 1.45), TEAL, width=1.8)
+label(ax, 3.45, 2.05, "Embed", TEAL, size=13, weight="bold")
+label(ax, 3.45, 0.85, "token vectors", GREY, size=10)
+box(ax, 4.35, 0.4, 2.6, 2.05, "#24231f", fill=True, alpha=1.0)
+label(ax, 5.65, 1.7, "TRANSFORMER", "#e8e0d0", size=14, weight="bold")
+label(ax, 5.65, 1.1, "black box", "#c1baaa", size=12)
+arrow(ax, (7.15, 1.45), (8.45, 1.45), BRONZE, width=1.8)
+label(ax, 7.8, 2.05, "Unembed", BRONZE, size=13, weight="bold")
+label(ax, 7.8, 0.85, "new vector", GREY, size=10)
+label(ax, 10.15, 2.35, "NEXT-TOKEN DISTRIBUTION", BRONZE, size=10, weight="bold")
+for row, (token, width) in enumerate(((".", 1.55), ("cat", 0.58), ("dog", 0.84), ("sat", 0.66), ("The", 1.08))):
+    y = 1.85 - row * 0.34
+    label(ax, 8.8, y, token, GREY, size=11, align="left", family=MONO)
+    ax.add_patch(Rectangle((9.45, y - 0.1), width, 0.2, facecolor=BRONZE if row == 0 else TEAL,
                            edgecolor="none", alpha=0.9))
 save(fig, "text-embedding-transformer-unembedding")
 
