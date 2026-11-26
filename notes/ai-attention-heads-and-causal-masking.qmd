@@ -13,10 +13,10 @@ created: 2026-11-26
 ::: {.atlas-section-contents}
 **Contents**
 
-1. [Queries, keys and values](#queries-keys-and-values)
-2. [Scores and causal masking](#scores-and-causal-masking)
-3. [Attention weights](#attention-weights)
-4. [Outputs of one head](#outputs-of-one-head)
+1. [Inputs, queries, keys and values](#inputs-queries-keys-and-values)
+2. [Query-key alignment and scores](#query-key-alignment-and-scores)
+3. [Causal masking and attention weights](#causal-masking-and-attention-weights)
+4. [One query through the head](#one-query-through-the-head)
 5. [Multi-head attention](#multi-head-attention)
 6. [Exercises](#exercises)
 7. [Vocabulary](#vocabulary)
@@ -26,9 +26,19 @@ An **attention head** maps a sequence of input vectors to a sequence of output v
 
 The rows of the [sequence matrix $X$](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix) are independent embedding lookups. Attention lets the final position combine its own vector with the vectors for `The` and `␣cat`, while the same computation at the first position can use only the vector for `The`. The weights that determine each combination come from learned projections of the input vectors rather than from token IDs.
 
-## Queries, keys and values
+## Inputs, queries, keys and values
 
-For positive integers $a$ and $b$, the notation $\mathbb R^{a \times b}$ denotes the set of matrices with $a$ rows, $b$ columns and real entries. Let $n$ be the number of sequence positions, let $d$ be the number of components in each input vector, and let $i,j \in \{1,\ldots,n\}$ identify output and source positions, respectively. The input $X \in \mathbb R^{n \times d}$ has row $\mathbf x_i = X[i,:]$ at position $i$ (Section 1.1).
+For positive integers $a$ and $b$, the notation $\mathbb R^{a \times b}$ denotes the set of matrices with $a$ rows, $b$ columns and real entries. Let $n$ be the number of sequence positions, let $d$ be the number of components in each input vector, and let $i,j \in \{1,\ldots,n\}$ identify output and source positions, respectively. The input $X \in \mathbb R^{n \times d}$ has row $\mathbf x_i = X[i,:]$ at position $i$ (Section 1.1). Its first shape index counts positions, and its second shape index counts components within each position.
+
+The three embedded positions from the [sequence matrix](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix) therefore have the exact shape:
+
+$$
+X \in \mathbb R^{3\times2}, \qquad (n,d)=(3,2).
+$$ {#eq-attention-input-shape}
+
+![Three token rows and two component columns form the input matrix.](/figures/out/attention-input-shapes){#fig-attention-input-shapes}
+
+Each row in @fig-attention-input-shapes remains a distinct input vector. The shape $3\times2$ describes the arrangement of those vectors, while the numerical entries come from the embedding lookup rather than from the positions themselves.
 
 A head uses three learned matrices to produce different views of its input. The **query** $\mathbf q_i$ determines which keys position $i$ compares with its own vector, the **key** $\mathbf k_j$ supplies the comparison vector for position $j$, and the **value** $\mathbf v_j$ supplies the vector that position $j$ contributes to an output. Positive integers $d_k$ and $d_v$ give the numbers of components in queries and keys, and in values, respectively. With $W_Q \in \mathbb R^{d \times d_k}$, $W_K \in \mathbb R^{d \times d_k}$ and $W_V \in \mathbb R^{d \times d_v}$, the three vectors at each position are:
 
@@ -54,9 +64,13 @@ W_Q = W_K = W_V = I_2 =
 \end{bmatrix}.
 $$ {#eq-identity-projections}
 
-These projections give $Q = K = V = X$, which keeps the arithmetic focused on attention rather than on the choice of learned matrices. Real models learn $W_Q$, $W_K$ and $W_V$, while identity matrices are only the inputs to this worked calculation.
+These projections give $Q = K = V = X$, which keeps the arithmetic focused on attention rather than on the choice of learned matrices. Real models learn $W_Q$, $W_K$ and $W_V$, while identity matrices are only the inputs to this worked calculation. @fig-attention-qkv-projections shows the three projections separately even though their toy numerical results coincide.
 
-## Scores and causal masking
+![Separate learned projections produce the query, key, and value matrices.](/figures/out/attention-qkv-projections){#fig-attention-qkv-projections}
+
+The three matrices have different computational roles. $Q$ and $K$ participate only in score calculations, whereas $V$ enters after normalization and supplies the vectors in every head output. Their shared $3\times2$ shape in the toy calculation is a consequence of $d_k=d_v=2$, not a general requirement that values have the same number of components as queries and keys.
+
+## Query-key alignment and scores
 
 The superscript $\top$ transposes a row vector into a column vector, or exchanges the rows and columns of a matrix. The established dot product (Section 1.1) gives the entry $r_{ij} = \mathbf q_i\mathbf k_j^\top$ of the matrix $R = QK^\top$. The entry compares the query at position $i$ with the key at position $j$.
 
@@ -92,6 +106,12 @@ A = \frac{R}{\sqrt 2} \approx
 \end{bmatrix}.
 $$ {#eq-raw-and-scaled-score-matrices}
 
+For query 2, the three query–key dot products in @fig-attention-score-alignment produce the second row of $R$. Each dot product compares matching components before their sum is scaled. A larger dot product gives a larger scaled score, which will receive a larger softmax weight when the other scores in its allowed row stay fixed.
+
+![Query two forms one dot product with each key vector.](/figures/out/attention-score-alignment){#fig-attention-score-alignment}
+
+## Causal masking and attention weights
+
 The **causal mask** is the matrix $M$ whose entry $M[i,j]$ is $0$ when $j \leq i$ and $-\infty$ when $j > i$. Adding zero leaves an allowed score unchanged, while adding $-\infty$ excludes a future score because $\exp(-\infty) = 0$. For three positions, the mask $M$ and masked score matrix $B=A+M$ are:
 
 $$
@@ -116,8 +136,6 @@ The masked matrix $B$ retains the lower triangle and diagonal of $A$. Position 1
 
 Masking does not delete tokens, reorder the sequence or change any row of $X$ in the [sequence matrix](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix). The future vectors remain available for their own positions, but $B[i,j]$ prevents position $j$ from contributing to position $i$ whenever $j > i$. Decoder language models use this restriction to preserve next-token prediction, and GPT-2 uses masked self-attention in its decoder-only architecture [@radford2019language].
 
-## Attention weights
-
 An **attention weight** $\alpha_{ij}$ is the normalized coefficient that position $i$ assigns to value $j$. For the summation index $\ell\in\{1,\ldots,n\}$, applying the [established softmax function](ai-tokens-embeddings-and-the-unembedding.qmd#eq-softmax) separately to each row of $B$ gives:
 
 $$
@@ -128,19 +146,7 @@ $$ {#eq-attention-weight-row}
 
 Every masked entry has weight zero because $\exp(-\infty)=0$, and the weights in each row sum to one because at least the diagonal entry is allowed.
 
-For position 2, only the first two entries enter the denominator. The exact exponentials and the resulting weights are:
-
-$$
-\alpha_{21}
-= \frac{e^{-0.88/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
-\approx 0.191158843,
-\qquad
-\alpha_{22}
-= \frac{e^{1.16/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
-\approx 0.808841157.
-$$ {#eq-second-attention-row}
-
-The third weight in that row is $\alpha_{23}=0$. Repeating the row-wise normalization for positions 1 and 3 gives the complete attention-weight matrix $P$:
+Row-wise normalization gives the complete attention-weight matrix $P$:
 
 $$
 P \approx
@@ -153,7 +159,31 @@ $$ {#eq-attention-weight-matrix}
 
 The first row is concentrated on position 1 because it has no other allowed source. The other rows distribute weight according to their allowed scores, not according to distance between positions.
 
-## Outputs of one head
+## One query through the head
+
+Query 2 makes the complete computational path visible. The score matrices in @eq-raw-and-scaled-score-matrices and the mask in @eq-causal-mask-and-scores give its raw, scaled and masked rows:
+
+$$
+\begin{aligned}
+R[2,:] &= (-0.88,1.16,-0.18), \\
+A[2,:] &\approx (-0.622254,0.820244,-0.127279), \\
+B[2,:] &\approx (-0.622254,0.820244,-\infty).
+\end{aligned}
+$$ {#eq-second-query-scores}
+
+Only the first two entries enter the softmax denominator, and the future entry receives zero weight. The exact exponentials and resulting weights are:
+
+$$
+\begin{aligned}
+\alpha_{21}
+&= \frac{e^{-0.88/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
+\approx 0.191158843, \\
+\alpha_{22}
+&= \frac{e^{1.16/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
+\approx 0.808841157, \\
+\alpha_{23}&=0.
+\end{aligned}
+$$ {#eq-second-attention-row}
 
 The **head output** $\mathbf o_i$ at position $i$ is the weighted sum of the value vectors, using the weights in row $i$ of $P$. The output matrix $O$ has row $O[i,:]=\mathbf o_i$, so one row and the complete matrix satisfy:
 
@@ -162,6 +192,23 @@ $$
 \qquad
 O = PV \in \mathbb R^{n \times d_v}.
 $$ {#eq-head-output-row}
+
+For query 2, $V=X$ under @eq-identity-projections and $\alpha_{23}=0$, so the weighted value sum is:
+
+$$
+\begin{aligned}
+\mathbf o_2
+&\approx 0.191158843(-0.8,-0.2)
+ + 0.808841157(1.0,0.4) + 0(-0.5,0.8) \\
+&\approx (-0.152927074,-0.038231769)
+ + (0.808841157,0.323536463) \\
+&\approx (0.655914083,\ 0.285304694).
+\end{aligned}
+$$ {#eq-second-head-output}
+
+@fig-attention-query-path collects @eq-second-query-scores, @eq-second-attention-row and @eq-second-head-output into one precise computational path. Every arrow represents the named arithmetic operation between two numerical results.
+
+![Query two passes through scores, masking, normalization, and value composition.](/figures/out/attention-query-path){#fig-attention-query-path}
 
 Since $V=X$ under @eq-identity-projections, the final output expands into three vector contributions:
 
@@ -191,7 +238,48 @@ $$ {#eq-head-output-matrix}
 
 ![Three weighted value vectors combine into the final position output.](/figures/out/attention-output-composition){#fig-attention-output-composition}
 
-The weight $0.476013409$ is a scalar, whereas the value $\mathbf v_3=(-0.5,0.8)$ and output $\mathbf o_3$ are vectors. Attention weights determine the mixture, and values determine the vectors in that mixture. Elhage et al. maintain the same separation between attention weights and value-weighted outputs in their mathematical account of attention heads [@elhage2021mathematical].
+The weight $0.476013409$ is a scalar, whereas the value $\mathbf v_3=(-0.5,0.8)$ and output $\mathbf o_3$ are vectors. Attention weights determine the mixture, and values determine the vectors in that mixture. Elhage et al. maintain the same separation between attention weights and value-weighted outputs in their mathematical account of attention heads [@elhage2021mathematical]. The weights are intermediate computational coefficients, not explanations of a model's output or evidence for a named concept in a head.
+
+Training adjusts the learned projection matrices from examples (Section 1.1). When a larger weight on one value improves the model's output on training examples, a parameter update can increase the corresponding query–key dot product relative to competing scores. Softmax then increases that value's weight. Changes to $W_Q$ or $W_K$ can thus strengthen an association between two positions, while $W_V$ determines which vector moves when that association receives weight.
+
+A constructed parameter change illustrates this mechanism without making a claim about what training discovered. Primes denote matrices and vectors after the change. Keep $W_K'=W_K$ and $W_V'=W_V$, but replace the query projection by $W_Q'$:
+
+$$
+\begin{aligned}
+W_Q' &=
+\begin{bmatrix}
+-1 & 0 \\
+0 & 1
+\end{bmatrix}, \\
+W_K' &= W_K=I_2, \qquad W_V'=W_V=I_2, \\
+\mathbf q_2' &= \mathbf x_2W_Q'=(-1.0,0.4).
+\end{aligned}
+$$ {#eq-constructed-qk-change}
+
+The changed query reverses the order of the two allowed scores. Its raw and scaled scores are:
+
+$$
+(r'_{21},r'_{22})=(0.72,-0.84),
+\qquad
+(a'_{21},a'_{22})\approx(0.509117,-0.593970).
+$$ {#eq-constructed-qk-scores}
+
+The future score remains masked, so normalizing the two allowed entries gives:
+
+$$
+\begin{aligned}
+\alpha'_{21}
+&= \frac{e^{0.72/\sqrt2}}{e^{0.72/\sqrt2}+e^{-0.84/\sqrt2}}
+\approx 0.750837991, \\
+\alpha'_{22}
+&= \frac{e^{-0.84/\sqrt2}}{e^{0.72/\sqrt2}+e^{-0.84/\sqrt2}}
+\approx 0.249162009.
+\end{aligned}
+$$ {#eq-constructed-qk-weights}
+
+The association with position 1 strengthens from $0.191158843$ to $0.750837991$. The values remain $\mathbf v_j=\mathbf x_j$, so the projection change alters how much of each existing value moves rather than altering the values themselves. @fig-attention-qk-association compares the two calculations. This constructed example demonstrates only the parameter-to-weight mechanism, not evidence that a real head learned a linguistic association.
+
+![A constructed query projection change increases the first allowed weight.](/figures/out/attention-qk-association){#fig-attention-qk-association}
 
 ## Multi-head attention
 
@@ -236,9 +324,21 @@ Use the identity projections in @eq-identity-projections, the masked scores in @
 
 (a) Recompute $\alpha_{31}$, $\alpha_{32}$ and $\alpha_{33}$ from $B[3,1]=0.24/\sqrt2$, $B[3,2]=-0.18/\sqrt2$ and $B[3,3]=0.89/\sqrt2$, and compare them with row 3 of @eq-attention-weight-matrix.
 
-(b) Use row 2 of @eq-attention-weight-matrix and $V=X$ to compute $\mathbf o_2$. Compare the result with row 2 of @eq-head-output-matrix.
+(b) Use the masked row in @eq-second-query-scores and the exponentials in @eq-second-attention-row to verify every stage of query 2. Then compute $\mathbf o_2$ with @eq-head-output-row and compare it with @eq-second-head-output and row 2 of @eq-head-output-matrix.
 
 (c) Use the mask in @eq-causal-mask-and-scores to explain why changing $\mathbf x_3$ cannot change $\mathbf o_2$, provided every projection and every other input row stays fixed.
+:::
+
+::: {#exr-constructed-qk-change}
+## A constructed query-projection change
+
+Use the constructed matrices in @eq-constructed-qk-change, the changed scores in @eq-constructed-qk-scores and the changed weights in @eq-constructed-qk-weights. These matrices illustrate a mechanism and are not the result of a training run.
+
+(a) Compute $\mathbf q_2'=\mathbf x_2W_Q'$ and then recompute $r'_{21}$ and $r'_{22}$ using $\mathbf k_1=(-0.8,-0.2)$ and $\mathbf k_2=(1.0,0.4)$.
+
+(b) Normalize the changed scores $a'_{21}=0.72/\sqrt2$ and $a'_{22}=-0.84/\sqrt2$ to verify $\alpha'_{21}$ and $\alpha'_{22}$.
+
+(c) Explain why $W_V'=W_V$ keeps the value vectors fixed even though the output mixture changes. Why do the two weight distributions provide no evidence for a linguistic concept in this constructed example?
 :::
 
 ::: {#exr-mask-preserves-embeddings}
