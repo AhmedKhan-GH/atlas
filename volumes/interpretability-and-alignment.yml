@@ -823,7 +823,7 @@ parts:
   chapters:
   - number: 1
     title: The transformer language model
-    opening: A transformer language model maps token sequences to next-token distributions through a forward pass built from additions to a residual stream.
+    opening: A transformer language model produces text one piece at a time by computing with numbers derived from the text that came before.
     sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
     sections:
     - id: ai-tokens-embeddings-and-the-unembedding
