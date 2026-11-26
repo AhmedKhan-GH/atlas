@@ -10,7 +10,7 @@ created: 2026-11-26
 
 A language model computes with vectors rather than characters, so text must be translated before the model can use it. That translation begins with **tokens**, the pieces of text from which every input and output sequence is built. A token may be a whole word, a punctuation mark, a space together with the word that follows it, or a fragment of a word.
 
-The model's **vocabulary** is its fixed list of tokens, and each token has an integer **token ID**. A **tokenizer** converts text into token IDs, an **embedding** converts each ID into a vector, and an **unembedding** converts a vector produced by the model into scores over the vocabulary. Together, the tokenizer and the two matrices connect text to the numerical computation that produces a next-token distribution.
+The model's **vocabulary** is its fixed list of tokens, and each token has an integer **token ID**. A **tokenizer** converts text into token IDs. The **embedding matrix** stores a learned vector for every token ID, and the **unembedding matrix** applies a linear transformation that turns a vector produced by the model into one score for each vocabulary token. Together, the tokenizer and these two matrices connect text to the numerical computation that produces a next-token distribution.
 
 ## Text into token IDs
 
@@ -36,7 +36,7 @@ The tokenizer also fixes the boundaries that the model sees. Capital letters and
 
 ## Token IDs into vectors
 
-Arithmetic on token IDs would be meaningless, but arithmetic on vectors is the model's basic operation. An **embedding vector** is a learned vector associated with one token, and the **embedding matrix** stores all of those vectors. If the vectors have $d$ components and the vocabulary has $N_V$ tokens, the embedding matrix has shape $N_V \times d$: one row for each token.
+Arithmetic on token IDs would be meaningless, but arithmetic on vectors is the model's basic operation. An **embedding vector** is a learned vector associated with one token, and the embedding matrix stores all of those vectors. If the vectors have $d$ components and the vocabulary has $N_V$ tokens, the embedding matrix has shape $N_V \times d$: one row for each token.
 
 Our toy model uses $d = 2$ and stores its embedding vectors in
 
@@ -83,7 +83,7 @@ Every occurrence of `␣cat` starts with the vector $(1.0, 0.4)$, wherever it ap
 
 ## Vectors into next-token scores
 
-At position $t$, the model eventually produces a **hidden state** $\mathbf{h}_t \in \mathbb{R}^d$, a vector that represents the sequence up to that position. The **unembedding matrix** $U \in \mathbb{R}^{N_V \times d}$ turns that vector into one score for each vocabulary token. Row $i$ of $U$ is the output vector for token $i$, and its **dot product** with $\mathbf{h}_t$ multiplies matching components and adds the results:
+At position $t$, the model eventually produces a **hidden state** $\mathbf{h}_t \in \mathbb{R}^d$, a vector that represents the sequence up to that position. The unembedding matrix $U \in \mathbb{R}^{N_V \times d}$ turns that vector into one score for each vocabulary token. Row $i$ of $U$ is the output vector for token $i$, and its **dot product** with $\mathbf{h}_t$ multiplies matching components and adds the results:
 
 $$
 z_{t,i} = U[i,:]\,\mathbf{h}_t = \sum_{k=1}^{d} U[i,k]\,h_{t,k}.
