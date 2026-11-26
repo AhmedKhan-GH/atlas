@@ -14,6 +14,9 @@
 \setkomafont{partprefix}{\rmfamily\mdseries\large}
 \setkomafont{title}{\rmfamily\bfseries\huge}
 \setkomafont{subtitle}{\rmfamily\itshape\Large}
+% Contents entries show chapter, section and subsection as a clear hierarchy.
+\RedeclareSectionCommand[tocindent=0pt,tocnumwidth=2.5em]{section}
+\RedeclareSectionCommand[tocindent=2.5em,tocnumwidth=3em]{subsection}
 % Floats fit the text block; explicit dimensions on front-matter assets are unaffected.
 \AtBeginEnvironment{figure}{\setkeys{Gin}{width=\textwidth,height=0.75\textheight,keepaspectratio}}
 % Exercises: lettered parts on separate lines, with a little room between them.
