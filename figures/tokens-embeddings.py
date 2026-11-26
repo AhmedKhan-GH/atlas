@@ -2,12 +2,15 @@
 import math
 
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
 from atlas.figures import save
 
 TEAL, BRONZE, RED, GREY, FAINT = "#469ea8", "#b8874f", "#c0675c", "#77736c", "#d6d0c7"
 MONO = "DejaVu Sans Mono"
+font_manager.fontManager.addfont("web/vendor/sternbild/1.0.0/fonts/IBMPlexSansCondensed-Regular.ttf")
+PLEX = font_manager.FontProperties(fname="web/vendor/sternbild/1.0.0/fonts/IBMPlexSansCondensed-Regular.ttf").get_name()
 plt.rcParams.update({
     "font.size": 12,
     "mathtext.fontset": "cm",
@@ -48,18 +51,15 @@ def arrow(ax, start, end, colour=GREY, width=1.2):
 
 # The complete map from text to a next-token distribution, with the transformer as a black box.
 fig, ax = canvas(10.8, 2.2, (0, 12), (0, 3))
-label(ax, 1.4, 2.35, "TEXT", GREY, size=11, weight="bold")
+label(ax, 1.4, 2.35, "Text", GREY, size=14, family=PLEX)
 label(ax, 1.4, 1.45, "The cat sat", GREY, size=17, family=MONO)
 arrow(ax, (2.75, 1.45), (4.15, 1.45), TEAL, width=1.8)
-label(ax, 3.45, 2.05, "Embed", TEAL, size=13, weight="bold")
-label(ax, 3.45, 0.85, "token vectors", GREY, size=10)
+label(ax, 3.45, 2.05, "Embed", TEAL, size=15, family=PLEX)
 box(ax, 4.35, 0.4, 2.6, 2.05, "#24231f", fill=True, alpha=1.0)
-label(ax, 5.65, 1.7, "TRANSFORMER", "#e8e0d0", size=14, weight="bold")
-label(ax, 5.65, 1.1, "black box", "#c1baaa", size=12)
+label(ax, 5.65, 1.45, "Transformer", "#e8e0d0", size=17, family=PLEX)
 arrow(ax, (7.15, 1.45), (8.45, 1.45), BRONZE, width=1.8)
-label(ax, 7.8, 2.05, "Unembed", BRONZE, size=13, weight="bold")
-label(ax, 7.8, 0.85, "new vector", GREY, size=10)
-label(ax, 10.15, 2.35, "NEXT-TOKEN DISTRIBUTION", BRONZE, size=10, weight="bold")
+label(ax, 7.8, 2.05, "Unembed vector", BRONZE, size=15, family=PLEX)
+label(ax, 10.15, 2.35, "Next-token distribution", BRONZE, size=13, family=PLEX)
 for row, (token, width) in enumerate(((".", 1.55), ("cat", 0.58), ("dog", 0.84), ("sat", 0.66), ("The", 1.08))):
     y = 1.85 - row * 0.34
     label(ax, 8.8, y, token, GREY, size=11, align="left", family=MONO)
