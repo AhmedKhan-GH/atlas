@@ -14,12 +14,13 @@ created: 2026-11-26
 **Contents**
 
 1. [Inputs, queries, keys and values](#inputs-queries-keys-and-values)
-2. [Query-key alignment and scores](#query-key-alignment-and-scores)
-3. [Causal masking and attention weights](#causal-masking-and-attention-weights)
-4. [One query through the head](#one-query-through-the-head)
-5. [Multi-head attention](#multi-head-attention)
-6. [Exercises](#exercises)
-7. [Vocabulary](#vocabulary)
+2. [How token pairs interact](#how-token-pairs-interact)
+3. [Query-key alignment and scores](#query-key-alignment-and-scores)
+4. [Causal masking and attention weights](#causal-masking-and-attention-weights)
+5. [One query through the head](#one-query-through-the-head)
+6. [Multi-head attention](#multi-head-attention)
+7. [Exercises](#exercises)
+8. [Vocabulary](#vocabulary)
 :::
 
 An **attention head** maps a sequence of input vectors to a sequence of output vectors, with each output formed from position-dependent weighted sums. **Causal masking** restricts each output to inputs at its own position and earlier positions, so a language model can compute every position without giving earlier positions access to later tokens.
@@ -69,6 +70,24 @@ These projections give $Q = K = V = X$, which keeps the arithmetic focused on at
 ![Separate learned projections produce the query, key, and value matrices.](/figures/out/attention-qkv-projections){#fig-attention-qkv-projections}
 
 The three matrices have different computational roles. $Q$ and $K$ participate only in score calculations, whereas $V$ enters after normalization and supplies the vectors in every head output. Their shared $3\times2$ shape in the toy calculation is a consequence of $d_k=d_v=2$, not a general requirement that values have the same number of components as queries and keys.
+
+## How token pairs interact
+
+The learned matrices do not store one weight for each pair of tokens. Every input row passes through the same projections independently, so a token's query, key and value depend only on its own input vector and the learned matrices. Pairwise interaction appears when a query and a key meet in a dot product:
+
+$$
+\mathbf q_i\mathbf k_j^\top
+= (\mathbf x_iW_Q)(\mathbf x_jW_K)^\top
+= \mathbf x_iW_QW_K^\top\mathbf x_j^\top.
+$$ {#eq-query-key-bilinear}
+
+The product $W_QW_K^\top$ determines the directions in which input vectors are compared. The dot product is their **query–key alignment**. A positive value means that the projected query and key point in compatible directions, a value near zero means little alignment, and a negative value means that they point in opposing directions. Larger alignment gives a larger score after scaling, but the score is not a probability and does not establish a semantic relationship. Dot products also depend on vector magnitudes, so this alignment is not cosine similarity.
+
+An **attention weight** is computed later by masking and normalizing scores within one query row. It is relative to the other allowed keys for that query, so a large score does not guarantee a large weight when another score is larger. $W_V$ plays no part in this comparison: it determines the content that a value contributes after the weights have been assigned.
+
+![Two input rows meet through the learned query and key projections.](/figures/out/attention-token-pair-interaction){#fig-attention-token-pair}
+
+For query 2, the first key gives a negative alignment, while the second gives a larger positive alignment. The comparison concerns projected vectors at two positions, not a learned weight stored between those positions. The value projection does not enter either comparison.
 
 ## Query-key alignment and scores
 
@@ -136,7 +155,7 @@ The masked matrix $B$ retains the lower triangle and diagonal of $A$. Position 1
 
 Masking does not delete tokens, reorder the sequence or change any row of $X$ in the [sequence matrix](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix). The future vectors remain available for their own positions, but $B[i,j]$ prevents position $j$ from contributing to position $i$ whenever $j > i$. Decoder language models use this restriction to preserve next-token prediction, and GPT-2 uses masked self-attention in its decoder-only architecture [@radford2019language].
 
-An **attention weight** $\alpha_{ij}$ is the normalized coefficient that position $i$ assigns to value $j$. For the summation index $\ell\in\{1,\ldots,n\}$, applying the [established softmax function](ai-tokens-embeddings-and-the-unembedding.qmd#eq-softmax) separately to each row of $B$ gives:
+The weight $\alpha_{ij}$ is the normalized coefficient that position $i$ assigns to value $j$. For the summation index $\ell\in\{1,\ldots,n\}$, applying the [established softmax function](ai-tokens-embeddings-and-the-unembedding.qmd#eq-softmax) separately to each row of $B$ gives:
 
 $$
 \alpha_{ij}
@@ -317,6 +336,18 @@ The projection mixes components within each row after all heads have computed th
 
 ## Exercises
 
+::: {#exr-token-pair-interaction}
+## Token-pair interaction and score meaning
+
+Use the bilinear relation in @eq-query-key-bilinear, the query $\mathbf q_2=(1.0,0.4)$ and the keys $\mathbf k_1=(-0.8,-0.2)$ and $\mathbf k_2=(1.0,0.4)$.
+
+(a) Compute the query–key alignments for $(i,j)=(2,1)$ and $(i,j)=(2,2)$. Explain which projected pair is more aligned and why that comparison is not cosine similarity.
+
+(b) Explain why the resulting scores are not probabilities. What additional steps produce attention weights, and why does the largest score not necessarily receive the largest weight in every situation?
+
+(c) Explain why $W_V$ does not affect the alignment and why no learned matrix $W_{ij}$ with one weight for each token pair is needed.
+:::
+
 ::: {#exr-masked-row-and-output}
 ## A masked row and its output
 
@@ -377,6 +408,7 @@ Use @eq-multihead-shapes, @eq-multihead-concatenation and @eq-multihead-projecti
 | **Identity matrix** | The matrix $I_2$ with diagonal entries $1$ and all other entries $0$, for which $\mathbf xI_2=\mathbf x$. |
 | **Scaled dot-product attention** | Attention whose scores are $a_{ij}=\mathbf q_i\mathbf k_j^\top/\sqrt{d_k}$ before masking and normalization. |
 | **Attention score** | The scalar $a_{ij}=R[i,j]/\sqrt{d_k}$ assigned to query position $i$ and key position $j$. |
+| **Query–key alignment** | The dot product $\mathbf q_i\mathbf k_j^\top=\mathbf x_iW_QW_K^\top\mathbf x_j^\top$ that compares projected input vectors at positions $i$ and $j$ before scaling. |
 | **Causal mask** | The matrix $M$ with $M[i,j]=0$ for $j\leq i$ and $M[i,j]=-\infty$ for $j>i$. |
 | **Attention weight** | The normalized scalar $\alpha_{ij}$ assigned to value $\mathbf v_j$ in output $\mathbf o_i$. |
 | **Head output** | The vector $\mathbf o_i=\sum_{j=1}^{n}\alpha_{ij}\mathbf v_j$, collected as row $O[i,:]$. |

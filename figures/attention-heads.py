@@ -107,6 +107,28 @@ for x in (4.88, 9.13):
 save(fig, "attention-qkv-projections")
 
 
+fig, ax = canvas(11.6, 4.8, (0, 12), (0, 5.4))
+label(ax, 1.0, 4.65, "Input row $i$", size=15, weight="bold")
+label(ax, 4.0, 4.65, "Query projection", colour=TEAL, size=15, weight="bold")
+label(ax, 8.0, 4.65, "Key projection", colour=BRONZE, size=15, weight="bold")
+label(ax, 11.0, 4.65, "Input row $j$", size=15, weight="bold")
+label(ax, 1.0, 3.85, "$\\mathbf{x}_i$", size=17)
+label(ax, 4.0, 3.85, "$W_Q$", colour=TEAL, size=18)
+label(ax, 8.0, 3.85, "$W_K$", colour=BRONZE, size=18)
+label(ax, 11.0, 3.85, "$\\mathbf{x}_j$", size=17)
+arrow(ax, (1.65, 3.85), (3.25, 3.85), TEAL, width=1.5)
+arrow(ax, (4.65, 3.85), (5.55, 3.05), TEAL, width=1.5)
+arrow(ax, (10.35, 3.85), (8.75, 3.85), BRONZE, width=1.5)
+arrow(ax, (7.35, 3.85), (6.45, 3.05), BRONZE, width=1.5)
+label(ax, 6.0, 2.80, "$W_QW_K^{\\top}$", size=21, weight="bold")
+label(ax, 6.0, 2.05, "$\\mathbf{q}_i\\mathbf{k}_j^{\\top}=\\mathbf{x}_iW_QW_K^{\\top}\\mathbf{x}_j^{\\top}$", size=17)
+box(ax, 0.65, 0.45, 4.75, 0.95, GREY, fill=True, alpha=0.09)
+box(ax, 6.60, 0.45, 4.75, 0.95, TEAL, fill=True, alpha=0.12)
+label(ax, 3.02, 1.02, "Opposed: $\\mathbf{q}_2\\mathbf{k}_1^{\\top}=-0.88$", size=17)
+label(ax, 8.98, 1.02, "Aligned: $\\mathbf{q}_2\\mathbf{k}_2^{\\top}=1.16$", colour=TEAL, size=17)
+save(fig, "attention-token-pair-interaction")
+
+
 fig, ax = canvas(12.6, 5.4, (0, 13.2), (0, 6.0))
 label(ax, 2.15, 5.50, "Key", size=16, weight="bold")
 label(ax, 6.15, 5.50, "Dot product with $\\mathbf{q}_2=(1.0,0.4)$", size=14, weight="bold")
@@ -164,10 +186,10 @@ titles = (
 lines = (
     ("$\\mathbf{q}_2=(1.0,0.4)$", "$\\mathbf{k}_1=(-0.8,-0.2),\\ \\mathbf{k}_2=(1.0,0.4),\\ \\mathbf{k}_3=(-0.5,0.8)$"),
     ("$R[2,:]=(-0.88,1.16,-0.18)$",),
-    ("$A[2,:]\\approx(-0.622254,0.820244,-0.127279)$",),
-    ("$B[2,:]\\approx(-0.622254,0.820244,-\\infty)$",),
-    ("$P[2,:]\\approx(0.191158843,0.808841157,0)$",),
-    ("$\\mathbf{o}_2=P[2,:]V$", "$\\mathbf{o}_2\\approx(0.655914083,0.285304694)$"),
+    ("$A[2,:]\\approx(-0.622,0.820,-0.127)$",),
+    ("$B[2,:]\\approx(-0.622,0.820,-\\infty)$",),
+    ("$P[2,:]\\approx(0.191,0.809,0)$",),
+    ("$\\mathbf{o}_2=P[2,:]V$", "$\\mathbf{o}_2\\approx(0.656,0.285)$"),
 )
 for i, (cy, title, content) in enumerate(zip(centers, titles, lines)):
     colour = BRONZE if i == 5 else TEAL
@@ -218,10 +240,10 @@ label(ax, 2.925, 4.78, "$\\mathbf{q}_2=(1.0,0.4)$", colour=TEAL, size=16)
 label(ax, 8.875, 4.78, "$\\mathbf{q}_2'=(-1.0,0.4)$", colour=BRONZE, size=16)
 label(ax, 2.925, 3.88, "$(r_{21},r_{22})=(-0.88,1.16)$", colour=TEAL, size=16)
 label(ax, 8.875, 3.88, "$(r'_{21},r'_{22})=(0.72,-0.84)$", colour=BRONZE, size=16)
-label(ax, 2.925, 2.98, "$(a_{21},a_{22})\\approx(-0.622254,0.820244)$", colour=TEAL, size=15)
-label(ax, 8.875, 2.98, "$(a'_{21},a'_{22})\\approx(0.509117,-0.593970)$", colour=BRONZE, size=15)
-label(ax, 2.925, 1.98, "$(\\alpha_{21},\\alpha_{22})\\approx(0.191159,0.808841)$", colour=TEAL, size=15, weight="bold")
-label(ax, 8.875, 1.98, "$(\\alpha'_{21},\\alpha'_{22})\\approx(0.750838,0.249162)$", colour=BRONZE, size=15, weight="bold")
+label(ax, 2.925, 2.98, "$(a_{21},a_{22})\\approx(-0.622,0.820)$", colour=TEAL, size=15)
+label(ax, 8.875, 2.98, "$(a'_{21},a'_{22})\\approx(0.509,-0.594)$", colour=BRONZE, size=15)
+label(ax, 2.925, 1.98, "$(\\alpha_{21},\\alpha_{22})\\approx(0.191,0.809)$", colour=TEAL, size=15, weight="bold")
+label(ax, 8.875, 1.98, "$(\\alpha'_{21},\\alpha'_{22})\\approx(0.751,0.249)$", colour=BRONZE, size=15, weight="bold")
 arrow(ax, (5.66, 4.02), (6.14, 4.02), GREY, width=1.4)
 label(ax, 5.90, 0.55, "$W_V'=W_V=I_2$, so every value vector stays fixed", size=17)
 save(fig, "attention-qk-association")
