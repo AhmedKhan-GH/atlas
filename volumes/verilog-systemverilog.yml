@@ -1,5 +1,13 @@
 title: RTL Design from Gates to Systems
 author: Sternbild
+frontmatter:
+  series: Hardware
+  short_title: RTL Design
+  subtitle: from Gates to Systems
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
 languages: true
 preface: |
   This book teaches you to describe digital hardware in Verilog and SystemVerilog. It starts with the simplest circuit

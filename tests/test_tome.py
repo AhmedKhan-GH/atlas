@@ -17,7 +17,9 @@ def test_tome_uses_the_volumes_landing_page_cover(tmp_path):
     (tmp_path / "latex" / "covers" / "book.pdf").write_bytes(b"current cover")
     (tmp_path / "volumes").mkdir()
     (tmp_path / "volumes" / "book.yml").write_text(
-        "title: Book\nchapters:\n  - title: One\n    notes: [first]\n", encoding="utf-8"
+        "title: Book\nfrontmatter:\n  series: Tests\n  short_title: Book\n  subtitle: from Examples to Tests\n"
+        "  edition: First Edition\n  status: Draft\n  display_date: November 2026\n  notice: Draft notice.\n"
+        "chapters:\n  - title: One\n    notes: [first]\n", encoding="utf-8"
     )
     (tmp_path / "notes").mkdir()
     (tmp_path / "notes" / "first.qmd").write_text(
@@ -28,7 +30,12 @@ def test_tome_uses_the_volumes_landing_page_cover(tmp_path):
     config = yaml.safe_load((dest / "_quarto.yml").read_text(encoding="utf-8"))
 
     assert (dest / "latex" / "cover.pdf").read_bytes() == b"current cover"
-    assert config["format"]["pdf"]["include-in-header"] == ["latex/preamble.tex", "latex/frontmatter.tex"]
+    assert config["format"]["pdf"]["include-in-header"] == [
+        "latex/preamble.tex", "latex/metadata.tex", "latex/frontmatter.tex"
+    ]
+    metadata = (dest / "latex" / "metadata.tex").read_text(encoding="utf-8")
+    assert "\\newcommand{\\AtlasShortTitle}{Book}" in metadata
+    assert "\\newcommand{\\AtlasNotice}{Draft notice.}" in metadata
 
 
 def test_every_web_cover_has_a_vector_print_cover():
@@ -58,3 +65,21 @@ def test_sternbild_display_is_reserved_for_lockups():
     assert len(uses) == 2
     assert any("THE STERNBILD ORGANIZATION" in line for line in uses)
     assert any("PROJECT ATLAS" in line for line in uses)
+
+
+def test_every_covered_volume_has_complete_frontmatter():
+    root = Path(__file__).resolve().parent.parent
+    for cover in (root / "web" / "public" / "covers").glob("*.png"):
+        volume = read_volume(root / "volumes" / f"{cover.stem}.yml")
+        assert volume.frontmatter is not None
+        assert volume.frontmatter.short_title
+        assert volume.frontmatter.subtitle.startswith("from ")
+
+
+def test_publisher_page_uses_only_template_macros():
+    root = Path(__file__).resolve().parent.parent
+    frontmatter = (root / "latex" / "frontmatter.tex").read_text(encoding="utf-8")
+    for name in ("AtlasSeries", "AtlasShortTitle", "AtlasSubtitle", "AtlasEdition", "AtlasStatus", "AtlasDisplayDate", "AtlasNotice", "AtlasFullTitle"):
+        assert f"\\{name}" in frontmatter
+    assert "Published by The Sternbild Organization" in frontmatter
+    assert "Interpretability" not in frontmatter

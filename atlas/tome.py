@@ -18,6 +18,31 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "chapter"
 
 
+def latex_text(text: str) -> str:
+    replacements = {
+        "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
+        "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    }
+    return "".join(replacements.get(character, character) for character in text)
+
+
+def write_frontmatter_metadata(volume: Volume, dest: Path) -> None:
+    if volume.frontmatter is None:
+        raise SystemExit(f"Volume {volume.name}: frontmatter metadata is required when a cover is present")
+    values = {
+        "AtlasSeries": volume.frontmatter.series,
+        "AtlasShortTitle": volume.frontmatter.short_title,
+        "AtlasSubtitle": volume.frontmatter.subtitle,
+        "AtlasEdition": volume.frontmatter.edition,
+        "AtlasStatus": volume.frontmatter.status,
+        "AtlasDisplayDate": volume.frontmatter.display_date,
+        "AtlasNotice": volume.frontmatter.notice,
+        "AtlasFullTitle": volume.title,
+    }
+    macros = "\n".join(f"\\newcommand{{\\{name}}}{{{latex_text(value)}}}" for name, value in values.items())
+    (dest / "latex" / "metadata.tex").write_text(macros + "\n", encoding="utf-8")
+
+
 def note_section(note: Note, notes: dict[str, Note], titles: dict[str, str]) -> str:
     """A note as a section of its chapter: its title is a level-2 heading anchored at sec-<id>, so other
     sections can cross-reference it by number."""
@@ -39,6 +64,7 @@ def assemble(root: Path, volume: Volume) -> Path:
     cover = root / "latex" / "covers" / f"{volume.name}.pdf"
     if cover.exists():
         shutil.copyfile(cover, dest / "latex" / "cover.pdf")
+        write_frontmatter_metadata(volume, dest)
 
     write_qmd(dest / "index.qmd", {}, "# Preface {.unnumbered}\n\n" + (volume.preface or f"This volume collects {sum(len(c.notes) for c in volume.chapters)} notes from Atlas."))
     chapters = ["index.qmd"]
@@ -60,7 +86,7 @@ def assemble(root: Path, volume: Volume) -> Path:
         pdf = config["format"]["pdf"]
         headers = pdf.get("include-in-header", [])
         headers = [headers] if isinstance(headers, str) else headers
-        pdf["include-in-header"] = [*headers, "latex/frontmatter.tex"]
+        pdf["include-in-header"] = [*headers, "latex/metadata.tex", "latex/frontmatter.tex"]
     config["project"] = {"type": "book", "output-dir": "_book"}
     config["book"] = {
         "title": volume.title,

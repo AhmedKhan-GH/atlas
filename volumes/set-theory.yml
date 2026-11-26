@@ -1,5 +1,13 @@
 title: Set Theory from Proofs to Incompleteness
 author: Sternbild
+frontmatter:
+  series: Mathematics
+  short_title: Set Theory
+  subtitle: from Proofs to Incompleteness
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
 preface: |
   This book teaches set theory and category theory. It also teaches the theory of computation and mathematical logic. It
   starts with how to read and write a proof and ends with Gödel's incompleteness theorems.

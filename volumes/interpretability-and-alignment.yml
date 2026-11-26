@@ -1,5 +1,13 @@
 title: Interpretability from Circuits to Safety
 author: Sternbild
+frontmatter:
+  series: Machine learning
+  short_title: Interpretability
+  subtitle: from Circuits to Safety
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
 preface: |
   This book teaches you to study what happens inside language models and to make them safe. It starts with how a
   transformer language model works and ends with how to argue that a model is safe to deploy. The exercises use small

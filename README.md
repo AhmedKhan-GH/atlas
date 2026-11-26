@@ -86,6 +86,26 @@ parts:
 
 A planned section needs no note. Once its note exists, the section links to it on the Books pages of the site. Tomes print only the sections that have notes.
 
+## Book Front Matter
+
+Every covered tome uses the same opening sequence: the landing-page vector cover, the Sternbild–Atlas lockup, the publisher page, the contents, the preface, and the chapters. The shared template in `latex/frontmatter.tex` defines all three opening pages. The builder in `atlas/tome.py` supplies their values through generated LaTeX macros, so a new book needs no template edit.
+
+A volume declares its publisher-page fields under `frontmatter`:
+
+```yaml
+title: Interpretability from Circuits to Safety
+frontmatter:
+  series: Machine learning
+  short_title: Interpretability
+  subtitle: from Circuits to Safety
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
+```
+
+All seven fields are required when `latex/covers/<volume>.pdf` exists. The `notice` field holds the publication or license statement. The volume's top-level `title` supplies the full title on the publisher page. A volume without a landing-page cover keeps a plain title page instead.
+
 ## Commands
 
 ```sh

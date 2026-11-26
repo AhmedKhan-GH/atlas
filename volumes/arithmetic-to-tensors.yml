@@ -1,5 +1,13 @@
 title: Algebra from Arithmetic to Tensors
 author: Sternbild
+frontmatter:
+  series: Mathematics
+  short_title: Algebra
+  subtitle: from Arithmetic to Tensors
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
 preface: |
   This book teaches the mathematics behind engineering and machine learning. It starts with whole numbers and ends with
   tensors.

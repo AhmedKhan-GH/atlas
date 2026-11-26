@@ -1,5 +1,13 @@
 title: Probability from Sampling to Inference
 author: Sternbild
+frontmatter:
+  series: Mathematics
+  short_title: Probability
+  subtitle: from Sampling to Inference
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
 preface: |
   This book teaches probability and statistics. It starts with the rules of probability and ends with methods for
   telling causes apart from correlations.

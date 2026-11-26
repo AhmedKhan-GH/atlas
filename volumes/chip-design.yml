@@ -1,5 +1,13 @@
 title: VLSI Design from Transistors to Tapeout
 author: Sternbild
+frontmatter:
+  series: Hardware
+  short_title: VLSI Design
+  subtitle: from Transistors to Tapeout
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
 preface: |
   This book teaches you to design a chip and get it made. It starts with how a transistor works and ends with testing
   the finished chip. The book uses the IHP SG13G2 process and the open-source tools KLayout, xschem, ngspice and
