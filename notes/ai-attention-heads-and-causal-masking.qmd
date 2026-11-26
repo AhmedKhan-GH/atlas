@@ -1,0 +1,287 @@
+---
+id: ai-attention-heads-and-causal-masking
+title: Attention heads and causal masking
+type: concept
+tags: [transformers, attention, causal-masking]
+links:
+  - to: ai-tokens-embeddings-and-the-unembedding
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Queries, keys and values](#queries-keys-and-values)
+2. [Scores and causal masking](#scores-and-causal-masking)
+3. [Attention weights](#attention-weights)
+4. [Outputs of one head](#outputs-of-one-head)
+5. [Multi-head attention](#multi-head-attention)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+An **attention head** maps a sequence of input vectors to a sequence of output vectors, with each output formed from position-dependent weighted sums. **Causal masking** restricts each output to inputs at its own position and earlier positions, so a language model can compute every position without giving earlier positions access to later tokens.
+
+The rows of the [sequence matrix $X$](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix) are independent embedding lookups. Attention lets the final position combine its own vector with the vectors for `The` and `␣cat`, while the same computation at the first position can use only the vector for `The`. The weights that determine each combination come from learned projections of the input vectors rather than from token IDs.
+
+## Queries, keys and values
+
+For positive integers $a$ and $b$, the notation $\mathbb R^{a \times b}$ denotes the set of matrices with $a$ rows, $b$ columns and real entries. Let $n$ be the number of sequence positions, let $d$ be the number of components in each input vector, and let $i,j \in \{1,\ldots,n\}$ identify output and source positions, respectively. The input $X \in \mathbb R^{n \times d}$ has row $\mathbf x_i = X[i,:]$ at position $i$ (Section 1.1).
+
+A head uses three learned matrices to produce different views of its input. The **query** $\mathbf q_i$ determines which keys position $i$ compares with its own vector, the **key** $\mathbf k_j$ supplies the comparison vector for position $j$, and the **value** $\mathbf v_j$ supplies the vector that position $j$ contributes to an output. Positive integers $d_k$ and $d_v$ give the numbers of components in queries and keys, and in values, respectively. With $W_Q \in \mathbb R^{d \times d_k}$, $W_K \in \mathbb R^{d \times d_k}$ and $W_V \in \mathbb R^{d \times d_v}$, the three vectors at each position are:
+
+$$
+\mathbf q_i = \mathbf x_i W_Q, \qquad
+\mathbf k_i = \mathbf x_i W_K, \qquad
+\mathbf v_i = \mathbf x_i W_V.
+$$ {#eq-qkv-projections}
+
+The matrices $Q \in \mathbb R^{n \times d_k}$, $K \in \mathbb R^{n \times d_k}$ and $V \in \mathbb R^{n \times d_v}$ collect the queries, keys and values as rows. Their definitions apply @eq-qkv-projections to every input row:
+
+$$
+Q = XW_Q, \qquad K = XW_K, \qquad V = XW_V.
+$$ {#eq-qkv-matrices}
+
+The **identity matrix** $I_2$ has ones on its diagonal and zeros elsewhere, so $\mathbf x I_2 = \mathbf x$ for every two-component row vector $\mathbf x$. For the three positions in the [sequence matrix](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix), set $d = d_k = d_v = 2$ and choose:
+
+$$
+W_Q = W_K = W_V = I_2 =
+\begin{bmatrix}
+1 & 0 \\
+0 & 1
+\end{bmatrix}.
+$$ {#eq-identity-projections}
+
+These projections give $Q = K = V = X$, which keeps the arithmetic focused on attention rather than on the choice of learned matrices. Real models learn $W_Q$, $W_K$ and $W_V$, while identity matrices are only the inputs to this worked calculation.
+
+## Scores and causal masking
+
+The superscript $\top$ transposes a row vector into a column vector, or exchanges the rows and columns of a matrix. The established dot product (Section 1.1) gives the entry $r_{ij} = \mathbf q_i\mathbf k_j^\top$ of the matrix $R = QK^\top$. The entry compares the query at position $i$ with the key at position $j$.
+
+**Scaled dot-product attention** divides each dot product by $\sqrt{d_k}$ before normalization [@vaswani2017attention, p. 4]. An **attention score** $a_{ij}$ is one scaled entry, and the score matrix $A \in \mathbb R^{n \times n}$ satisfies:
+
+$$
+a_{ij} = \frac{\mathbf q_i\mathbf k_j^\top}{\sqrt{d_k}},
+\qquad
+A = \frac{QK^\top}{\sqrt{d_k}} = \frac{R}{\sqrt{d_k}}.
+$$ {#eq-attention-scores}
+
+Phuong and Hutter give the same score computation and apply the mask before softmax in their formal attention algorithm [@phuong2022formal, p. 6]. The identity projections make $R = XX^\top$. The calculation of $r_{23}$ illustrates the nine dot products:
+
+$$
+r_{23} = (1.0)(-0.5) + (0.4)(0.8) = -0.50 + 0.32 = -0.18,
+$$ {#eq-example-raw-score}
+
+so the unscaled and scaled score matrices are:
+
+$$
+R =
+\begin{bmatrix}
+0.68 & -0.88 & 0.24 \\
+-0.88 & 1.16 & -0.18 \\
+0.24 & -0.18 & 0.89
+\end{bmatrix},
+\qquad
+A = \frac{R}{\sqrt 2} \approx
+\begin{bmatrix}
+0.480833 & -0.622254 & 0.169706 \\
+-0.622254 & 0.820244 & -0.127279 \\
+0.169706 & -0.127279 & 0.629325
+\end{bmatrix}.
+$$ {#eq-raw-and-scaled-score-matrices}
+
+The **causal mask** is the matrix $M$ whose entry $M[i,j]$ is $0$ when $j \leq i$ and $-\infty$ when $j > i$. Adding zero leaves an allowed score unchanged, while adding $-\infty$ excludes a future score because $\exp(-\infty) = 0$. For three positions, the mask $M$ and masked score matrix $B=A+M$ are:
+
+$$
+M =
+\begin{bmatrix}
+0 & -\infty & -\infty \\
+0 & 0 & -\infty \\
+0 & 0 & 0
+\end{bmatrix},
+\qquad
+B = A + M \approx
+\begin{bmatrix}
+0.480833 & -\infty & -\infty \\
+-0.622254 & 0.820244 & -\infty \\
+0.169706 & -0.127279 & 0.629325
+\end{bmatrix}.
+$$ {#eq-causal-mask-and-scores}
+
+The masked matrix $B$ retains the lower triangle and diagonal of $A$. Position 1 can read only position 1, position 2 can read positions 1 and 2, and position 3 can read all three positions. @fig-attention-causal-mask displays the same lower-triangular structure with the unscaled dot products.
+
+![A causal mask retains scores on and below the diagonal.](/figures/out/attention-causal-mask){#fig-attention-causal-mask}
+
+Masking does not delete tokens, reorder the sequence or change any row of $X$ in the [sequence matrix](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix). The future vectors remain available for their own positions, but $B[i,j]$ prevents position $j$ from contributing to position $i$ whenever $j > i$. Decoder language models use this restriction to preserve next-token prediction, and GPT-2 uses masked self-attention in its decoder-only architecture [@radford2019language].
+
+## Attention weights
+
+An **attention weight** $\alpha_{ij}$ is the normalized coefficient that position $i$ assigns to value $j$. For the summation index $\ell\in\{1,\ldots,n\}$, applying the [established softmax function](ai-tokens-embeddings-and-the-unembedding.qmd#eq-softmax) separately to each row of $B$ gives:
+
+$$
+\alpha_{ij}
+= \frac{\exp(B[i,j])}{\sum_{\ell=1}^{n}\exp(B[i,\ell])},
+\qquad i,j \in \{1,\ldots,n\}.
+$$ {#eq-attention-weight-row}
+
+Every masked entry has weight zero because $\exp(-\infty)=0$, and the weights in each row sum to one because at least the diagonal entry is allowed.
+
+For position 2, only the first two entries enter the denominator. The exact exponentials and the resulting weights are:
+
+$$
+\alpha_{21}
+= \frac{e^{-0.88/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
+\approx 0.191158843,
+\qquad
+\alpha_{22}
+= \frac{e^{1.16/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
+\approx 0.808841157.
+$$ {#eq-second-attention-row}
+
+The third weight in that row is $\alpha_{23}=0$. Repeating the row-wise normalization for positions 1 and 3 gives the complete attention-weight matrix $P$:
+
+$$
+P \approx
+\begin{bmatrix}
+1.000000000 & 0.000000000 & 0.000000000 \\
+0.191158843 & 0.808841157 & 0.000000000 \\
+0.300613870 & 0.223372721 & 0.476013409
+\end{bmatrix}.
+$$ {#eq-attention-weight-matrix}
+
+The first row is concentrated on position 1 because it has no other allowed source. The other rows distribute weight according to their allowed scores, not according to distance between positions.
+
+## Outputs of one head
+
+The **head output** $\mathbf o_i$ at position $i$ is the weighted sum of the value vectors, using the weights in row $i$ of $P$. The output matrix $O$ has row $O[i,:]=\mathbf o_i$, so one row and the complete matrix satisfy:
+
+$$
+\mathbf o_i = \sum_{j=1}^{n} \alpha_{ij}\mathbf v_j,
+\qquad
+O = PV \in \mathbb R^{n \times d_v}.
+$$ {#eq-head-output-row}
+
+Since $V=X$ under @eq-identity-projections, the final output expands into three vector contributions:
+
+$$
+\begin{aligned}
+\mathbf o_3
+&\approx 0.300613870(-0.8,-0.2)
+ + 0.223372721(1.0,0.4)
+ + 0.476013409(-0.5,0.8) \\
+&\approx (-0.240491096,-0.060122774)
+ + (0.223372721,0.089349088)
+ + (-0.238006705,0.380810728) \\
+&\approx (-0.255125080,\ 0.410037042).
+\end{aligned}
+$$ {#eq-third-head-output}
+
+@fig-attention-output-composition keeps those three value contributions separate until their sum. The same calculation for every row gives:
+
+$$
+O = PV \approx
+\begin{bmatrix}
+-0.800000000 & -0.200000000 \\
+0.655914083 & 0.285304694 \\
+-0.255125080 & 0.410037042
+\end{bmatrix}.
+$$ {#eq-head-output-matrix}
+
+![Three weighted value vectors combine into the final position output.](/figures/out/attention-output-composition){#fig-attention-output-composition}
+
+The weight $0.476013409$ is a scalar, whereas the value $\mathbf v_3=(-0.5,0.8)$ and output $\mathbf o_3$ are vectors. Attention weights determine the mixture, and values determine the vectors in that mixture. Elhage et al. maintain the same separation between attention weights and value-weighted outputs in their mathematical account of attention heads [@elhage2021mathematical].
+
+## Multi-head attention
+
+**Multi-head attention** computes several attention heads in parallel with separate learned projection matrices. For $r \in \{1,\ldots,H\}$, where the positive integer $H$ is the number of heads, head $r$ has matrices $W_Q^{(r)},W_K^{(r)} \in \mathbb R^{d \times d_k}$ and $W_V^{(r)} \in \mathbb R^{d \times d_v}$. Its projected and output matrices have shapes:
+
+$$
+Q^{(r)},K^{(r)} \in \mathbb R^{n \times d_k},
+\qquad V^{(r)},O^{(r)} \in \mathbb R^{n \times d_v}.
+$$ {#eq-multihead-shapes}
+
+A second head could use $W_Q^{(2)}=2I_2$ while the first head retains $W_Q^{(1)}=I_2$. That choice doubles only the second head's queries. Separate projections permit different scores and outputs, but the matrix shapes alone assign no linguistic or computational role to either head.
+
+**Concatenation** places the head outputs side by side along their columns. The vertical bars in the concatenated matrix $C$ denote that arrangement:
+
+$$
+C = \left[\,O^{(1)} \,\middle|\, O^{(2)} \,\middle|\, \cdots \,\middle|\, O^{(H)}\,\right]
+\in \mathbb R^{n \times Hd_v}.
+$$ {#eq-multihead-concatenation}
+
+The learned **output projection** $W_O \in \mathbb R^{Hd_v \times d}$ maps the concatenated matrix back to $d$ columns:
+
+$$
+Y = CW_O \in \mathbb R^{n \times d}.
+$$ {#eq-multihead-projection}
+
+Vaswani et al. define multi-head attention through this concatenation and final projection [@vaswani2017attention, p. 4]. With $n=3$, $d=2$, $H=2$ and $d_k=d_v=2$, each head has $3\times2$ query, key, value and output matrices, while the combined matrices have shapes:
+
+$$
+C \in \mathbb R^{3\times4},
+\qquad W_O \in \mathbb R^{4\times2},
+\qquad Y \in \mathbb R^{3\times2}.
+$$ {#eq-multihead-shape-example}
+
+The projection mixes components within each row after all heads have computed their outputs. It does not add another sequence position or change the causal mask used by the heads.
+
+## Exercises
+
+::: {#exr-masked-row-and-output}
+## A masked row and its output
+
+Use the identity projections in @eq-identity-projections, the masked scores in @eq-causal-mask-and-scores, the weight rule in @eq-attention-weight-row and the output rule in @eq-head-output-row.
+
+(a) Recompute $\alpha_{31}$, $\alpha_{32}$ and $\alpha_{33}$ from $B[3,1]=0.24/\sqrt2$, $B[3,2]=-0.18/\sqrt2$ and $B[3,3]=0.89/\sqrt2$, and compare them with row 3 of @eq-attention-weight-matrix.
+
+(b) Use row 2 of @eq-attention-weight-matrix and $V=X$ to compute $\mathbf o_2$. Compare the result with row 2 of @eq-head-output-matrix.
+
+(c) Use the mask in @eq-causal-mask-and-scores to explain why changing $\mathbf x_3$ cannot change $\mathbf o_2$, provided every projection and every other input row stays fixed.
+:::
+
+::: {#exr-mask-preserves-embeddings}
+## Masking preserves input embeddings
+
+Use the [sequence matrix $X$](ai-tokens-embeddings-and-the-unembedding.qmd#eq-sequence-matrix) and the mask $M$ in @eq-causal-mask-and-scores.
+
+(a) List the source positions $j$ allowed at each output position $i\in\{1,2,3\}$.
+
+(b) Explain why replacing future scores by $-\infty$ changes neither the token IDs nor the rows of $X$.
+
+(c) Which entries of the unscaled matrix $R$ in @eq-raw-and-scaled-score-matrices can contribute to $\mathbf o_1$ under @eq-head-output-row?
+:::
+
+::: {#exr-multihead-output-shapes}
+## Multi-head output shapes
+
+Use @eq-multihead-shapes, @eq-multihead-concatenation and @eq-multihead-projection with $n=5$, $d=6$, $H=3$, $d_k=4$ and $d_v=2$, for every head $r\in\{1,2,3\}$.
+
+(a) State the shapes of $Q^{(r)}$, $K^{(r)}$, $V^{(r)}$ and $O^{(r)}$.
+
+(b) State the shapes of $C$, $W_O$ and $Y$.
+
+(c) If $W_Q^{(2)}$ changes while every other projection matrix stays fixed, which head's queries change? Explain why the shape of $C$ remains unchanged.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Attention head** | A map from $X\in\mathbb R^{n\times d}$ to $O\in\mathbb R^{n\times d_v}$ through queries, keys, values, attention scores and attention weights. |
+| **Causal masking** | The restriction that output position $i$ can use source positions $j\leq i$ only. |
+| **Query** | The vector $\mathbf q_i=\mathbf x_iW_Q$ compared with keys to determine row $i$ of attention scores. |
+| **Key** | The vector $\mathbf k_j=\mathbf x_jW_K$ compared with query $\mathbf q_i$ to determine attention score $a_{ij}$. |
+| **Value** | The vector $\mathbf v_j=\mathbf x_jW_V$ weighted by $\alpha_{ij}$ in the output at position $i$. |
+| **Identity matrix** | The matrix $I_2$ with diagonal entries $1$ and all other entries $0$, for which $\mathbf xI_2=\mathbf x$. |
+| **Scaled dot-product attention** | Attention whose scores are $a_{ij}=\mathbf q_i\mathbf k_j^\top/\sqrt{d_k}$ before masking and normalization. |
+| **Attention score** | The scalar $a_{ij}=R[i,j]/\sqrt{d_k}$ assigned to query position $i$ and key position $j$. |
+| **Causal mask** | The matrix $M$ with $M[i,j]=0$ for $j\leq i$ and $M[i,j]=-\infty$ for $j>i$. |
+| **Attention weight** | The normalized scalar $\alpha_{ij}$ assigned to value $\mathbf v_j$ in output $\mathbf o_i$. |
+| **Head output** | The vector $\mathbf o_i=\sum_{j=1}^{n}\alpha_{ij}\mathbf v_j$, collected as row $O[i,:]$. |
+| **Multi-head attention** | The computation of $O^{(1)},\ldots,O^{(H)}$ with separate projections, followed by concatenation and the map $Y=CW_O$. |
+| **Concatenation** | The column-wise arrangement $C=[O^{(1)}|\cdots|O^{(H)}]\in\mathbb R^{n\times Hd_v}$. |
+| **Output projection** | The learned matrix $W_O\in\mathbb R^{Hd_v\times d}$ that maps $C$ to $Y=CW_O$. |
+
+: Vocabulary and notation for attention heads and causal masking. {#tbl-attention-vocabulary}

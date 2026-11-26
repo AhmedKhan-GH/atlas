@@ -843,22 +843,22 @@ parts:
       number: '1.2'
       title: Attention heads and causal masking
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
-      status: planned
+      status: draft
     - id: ai-mlp-blocks-and-layer-normalisation
       number: '1.3'
       title: MLP blocks and layer normalisation
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
-      status: planned
+      status: draft
     - id: ai-the-residual-stream-view-of-a-transformer
       number: '1.4'
       title: The residual stream view of a transformer
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
-      status: planned
+      status: draft
     - id: ai-training-objective-sampling-and-chat-templates
       number: '1.5'
       title: Training objective, sampling and chat templates
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
-      status: planned
+      status: draft
   - number: 2
     title: Tools for reading model internals
     opening: cache, read and overwrite activations in open models with the current standard libraries.
