@@ -28,6 +28,15 @@ def label_display_equations(body: str, note_id: str) -> str:
     return "\n".join(out) + ("\n" if body.endswith("\n") else "")
 
 
+def keep_contents_together(body: str) -> str:
+    """Keep an opening contents heading and its links on one print page."""
+    return body.replace(
+        "::: {.atlas-section-contents}",
+        "\\Needspace{12\\baselineskip}\n\n::: {.atlas-section-contents}",
+        1,
+    )
+
+
 def figures_relative_to(body: str, prefix: str) -> str:
     """Notes refer to figures as /figures/out/name; a generated file one folder down needs ../figures/."""
     return FIGURE.sub(f"]({prefix}figures/", body)

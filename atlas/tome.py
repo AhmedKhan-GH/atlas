@@ -11,7 +11,7 @@ import yaml
 
 from .build import base_config, copy_shared, fresh_dir, has_references, write_qmd
 from .notes import Note, Volume, load_notes, read_volume
-from .text import figures_relative_to, label_display_equations, links_to_refs, shift_headings, unnumber_headings
+from .text import figures_relative_to, keep_contents_together, label_display_equations, links_to_refs, shift_headings, unnumber_headings
 
 
 def slug(text: str) -> str:
@@ -51,7 +51,7 @@ def note_section(note: Note, notes: dict[str, Note], titles: dict[str, str]) -> 
     if builds_on:
         refs = ", ".join(f"@sec-{t}" for t in builds_on)
         lead = f"*Builds on {refs}.*\n\n"
-    labelled = label_display_equations(note.body, note.id)
+    labelled = keep_contents_together(label_display_equations(note.body, note.id))
     body = unnumber_headings(shift_headings(links_to_refs(figures_relative_to(labelled, "../"), titles), 1))
     return f"## {note.title} {{#sec-{note.id}}}\n\n{lead}{body.strip()}\n"
 

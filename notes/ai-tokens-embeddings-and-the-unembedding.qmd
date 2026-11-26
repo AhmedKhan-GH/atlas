@@ -14,6 +14,18 @@ A language model computes with vectors rather than characters, so text must be t
 
 The model's **vocabulary** is its fixed list of tokens, and each token has an integer **token ID**. A **tokenizer** converts text into token IDs. The **embedding matrix** stores a learned vector for every token ID, and the **unembedding matrix** turns a vector produced by the model into one score for each vocabulary token. Together, the tokenizer and these two matrices connect text to the numerical computation that assigns a score to every possible next token.
 
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Text into token IDs](#text-into-token-ids)
+2. [Token IDs into vectors](#token-ids-into-vectors)
+3. [Vectors into next-token scores](#vectors-into-next-token-scores)
+4. [Logits into probabilities](#logits-into-probabilities)
+5. [Sharing the two matrices](#sharing-the-two-matrices)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
 ## Text into token IDs
 
 A small vocabulary makes the translation explicit. Our toy model has the five tokens
@@ -206,6 +218,8 @@ A logit therefore has no meaningful zero point of its own. The comparison betwee
 The embedding and unembedding have the same shape in our convention, but they answer different questions. Row $i$ of $E$ supplies the input vector for token $i$, while row $i$ of $U$ determines how strongly a hidden state favors token $i$ as output. A model can learn the two matrices independently.
 
 **Training** adjusts a model's **parameters**, the numbers that determine its computations, from examples. Some models use **weight tying**, which sets $U = E$ and shares one set of parameters between input and output. The original Transformer used shared input and output weights in this way [@vaswani2017attention, p. 5]. Weight tying reduces the number of parameters, but it does not turn a hidden state into a token ID. The shared matrix still performs two distinct operations at the two ends of the model.
+
+## Exercises
 
 ::: {#exr-tokenization-and-embedding}
 ## Tokenization and embedding

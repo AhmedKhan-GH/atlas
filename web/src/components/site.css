@@ -161,6 +161,49 @@
 
 /* Running text: prefaces, openings and notes. */
 
+.atlas-section-contents {
+  margin: var(--sb-space-6) 0;
+  padding: var(--sb-space-3) 0;
+  border-top: var(--sb-rule-width) solid var(--sb-rule);
+  border-bottom: var(--sb-rule-width) solid var(--sb-rule-faint);
+}
+
+.atlas-section-contents > p {
+  margin: 0 0 var(--sb-space-2);
+  color: var(--sb-text-muted);
+  font-size: var(--sb-font-size-label-s);
+  letter-spacing: var(--sb-tracking-ui-label);
+  text-transform: uppercase;
+}
+
+.atlas-section-contents ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sb-space-1) var(--sb-space-6);
+  margin: 0;
+  padding-left: var(--sb-space-6);
+}
+
+.atlas-section-contents li {
+  margin: 0;
+}
+
+.atlas-section-contents a {
+  color: var(--sb-text-muted);
+  text-decoration: none;
+}
+
+.atlas-section-contents a:hover {
+  color: var(--sb-accent-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .atlas-section-contents ol {
+    grid-template-columns: 1fr;
+  }
+}
+
 .atlas-prose {
   overflow-wrap: break-word;
 }
