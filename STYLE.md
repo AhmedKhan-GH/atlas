@@ -70,6 +70,9 @@ These are the rules every Atlas section follows. They come from the founder's co
 - **No reminders of where the reader met something.**
   - Rejected: "which you met as the Cartesian plane in Section 9.1".
   - A bare parenthetical back-reference to a prerequisite, such as "(Chapter 12)", is fine where it helps.
+- **Identify reused objects explicitly in questions.** When an exercise or worked question uses an earlier figure, table, equation, example, definition or section, name the object and include its cross-reference at the point of use.
+  - Rejected: "Use the toy unembedding matrix $U$."
+  - Accepted: "Use the unembedding matrix $U$ in @fig-unembedding-scores."
 - **No meta remarks** that explain why the book does something. A remark must add mathematics.
   - Rejected: a remark titled "Why name the laws".
 

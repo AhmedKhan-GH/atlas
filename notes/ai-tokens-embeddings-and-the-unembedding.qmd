@@ -210,7 +210,7 @@ The embedding and unembedding have the same shape in our convention, but they an
 ::: {#exr-tokenization-and-embedding}
 ## Tokenization and embedding
 
-Use the toy tokenizer and the embedding matrix $E$.
+Use the toy tokenizer in @fig-text-token-ids and the embedding matrix $E$ in @fig-embedding-lookup.
 
 (a) Tokenize `The dog sat`.
 
@@ -222,7 +222,7 @@ Use the toy tokenizer and the embedding matrix $E$.
 ::: {#exr-unembedding-a-new-state}
 ## Unembedding a new state
 
-Let $\mathbf{h} = (0.2, 0.4)$ and use the toy unembedding matrix $U$.
+Let $\mathbf{h} = (0.2, 0.4)$ and use the unembedding matrix $U$ in @fig-unembedding-scores.
 
 (a) Compute all five logits.
 
