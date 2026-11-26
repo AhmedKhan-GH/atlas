@@ -8,12 +8,6 @@ status: draft
 created: 2026-11-26
 ---
 
-A **vector** is an ordered list of numbers, and those numbers are its **components**. Two vectors with the same number of components are added component by component, and multiplying a vector by a number multiplies every component. A **matrix** is a rectangular array of numbers.
-
-A language model computes with vectors rather than characters, so text must be translated before the model can use it. That translation begins with **tokens**, the pieces of text from which every input and output sequence is built. A token may be a whole word, a punctuation mark, a space together with the word that follows it, or a fragment of a word.
-
-The model's **vocabulary** is its fixed list of tokens, and each token has an integer **token ID**. A **tokenizer** converts text into token IDs. The **embedding matrix** stores a learned vector for every token ID, and the **unembedding matrix** turns a vector produced by the model into one score for each vocabulary token. Together, the tokenizer and these two matrices connect text to the numerical computation that assigns a score to every possible next token.
-
 ::: {.atlas-section-contents}
 **Contents**
 
@@ -25,6 +19,12 @@ The model's **vocabulary** is its fixed list of tokens, and each token has an in
 6. [Exercises](#exercises)
 7. [Vocabulary](#vocabulary)
 :::
+
+A **vector** is an ordered list of numbers, and those numbers are its **components**. Two vectors with the same number of components are added component by component, and multiplying a vector by a number multiplies every component. A **matrix** is a rectangular array of numbers.
+
+A language model computes with vectors rather than characters, so text must be translated before the model can use it. That translation begins with **tokens**, the pieces of text from which every input and output sequence is built. A token may be a whole word, a punctuation mark, a space together with the word that follows it, or a fragment of a word.
+
+The model's **vocabulary** is its fixed list of tokens, and each token has an integer **token ID**. A **tokenizer** converts text into token IDs. The **embedding matrix** stores a learned vector for every token ID, and the **unembedding matrix** turns a vector produced by the model into one score for each vocabulary token. Together, the tokenizer and these two matrices connect text to the numerical computation that assigns a score to every possible next token.
 
 ## Text into token IDs
 
