@@ -36,6 +36,9 @@ def assemble(root: Path, volume: Volume) -> Path:
     dest = fresh_dir(root / "_build" / "tome" / volume.name)
     copy_shared(root, dest)
     shutil.copytree(root / "latex", dest / "latex")
+    cover = root / "latex" / "covers" / f"{volume.name}.pdf"
+    if cover.exists():
+        shutil.copyfile(cover, dest / "latex" / "cover.pdf")
 
     write_qmd(dest / "index.qmd", {}, "# Preface {.unnumbered}\n\n" + (volume.preface or f"This volume collects {sum(len(c.notes) for c in volume.chapters)} notes from Atlas."))
     chapters = ["index.qmd"]
@@ -53,6 +56,11 @@ def assemble(root: Path, volume: Volume) -> Path:
         chapters.append("references.qmd")
 
     config = base_config(root, "tome")
+    if cover.exists():
+        pdf = config["format"]["pdf"]
+        headers = pdf.get("include-in-header", [])
+        headers = [headers] if isinstance(headers, str) else headers
+        pdf["include-in-header"] = [*headers, "latex/frontmatter.tex"]
     config["project"] = {"type": "book", "output-dir": "_book"}
     config["book"] = {
         "title": volume.title,

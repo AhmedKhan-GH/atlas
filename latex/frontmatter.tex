@@ -1,0 +1,14 @@
+% Replace Quarto's default title page with the volume's landing-page cover and the Atlas lockup page.
+\renewcommand{\maketitle}{%
+  \thispagestyle{empty}%
+  \AddToShipoutPictureBG*{\put(0,0){\includegraphics[width=\paperwidth,trim=0 4.35bp 0 4.35bp,clip]{latex/cover.pdf}}}%
+  \null\clearpage
+  \thispagestyle{empty}%
+  \AddToShipoutPictureFG*{\put(0,0){\parbox[b][\paperheight][c]{\paperwidth}{\centering
+    \includegraphics[width=68mm,trim=110bp 155bp 110bp 155bp,clip]{latex/sternbild-seal-lit.pdf}\\[0mm]
+    {\sternbilddisplay\fontsize{20}{24}\selectfont THE STERNBILD ORGANIZATION}\\[24mm]
+    \includegraphics[width=48mm]{latex/atlas-icon-minerals.pdf}\\[5.5mm]
+    {\sternbilddisplay\fontsize{20}{24}\selectfont PROJECT ATLAS}\vspace*{9mm}%
+  }}}%
+  \null\clearpage
+}
