@@ -1,17 +1,14 @@
 % The Sternbild tome style, added to every volume's preamble.
-% EB Garamond for the text (set in quarto/tome.yml). Sternbild Display, a capitals-only face, for chapter titles.
-% Paths are relative to the assembled book's folder.
+% EB Garamond sets all book, part and chapter titles. Sternbild Display is reserved for the
+% institutional and project lockups in frontmatter.tex. Paths are relative to the assembled book.
 \usepackage{eso-pic}
 \newfontfamily\sternbilddisplay{SternbildDisplay-Regular.otf}[Path=latex/fonts/, LetterSpace=6]
 \setkomafont{disposition}{\rmfamily}
-\setkomafont{chapter}{\sternbilddisplay\huge\MakeUppercase}
-\setkomafont{chapterprefix}{\sternbilddisplay\large\MakeUppercase}
-\setkomafont{part}{\sternbilddisplay\huge\MakeUppercase}
-\setkomafont{title}{\sternbilddisplay}
-% The title is uppercased as text, not through its font setting, so KOMA keeps its line spacing.
-\makeatletter
-\AtBeginDocument{\let\atlas@title\@title\renewcommand*{\@title}{\MakeUppercase{\atlas@title}}}
-\makeatother
+\setkomafont{chapter}{\rmfamily\bfseries\LARGE}
+\setkomafont{chapterprefix}{\rmfamily\mdseries\large}
+\setkomafont{part}{\rmfamily\bfseries\huge}
+\setkomafont{partprefix}{\rmfamily\mdseries\large}
+\setkomafont{title}{\rmfamily\bfseries\huge}
 \setkomafont{subtitle}{\rmfamily\itshape\Large}
 % Exercises: lettered parts on separate lines, with a little room between them.
 \usepackage{enumitem}

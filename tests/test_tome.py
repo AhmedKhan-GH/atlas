@@ -46,3 +46,15 @@ def test_frontmatter_uses_the_current_atlas_lockup():
     assert "latex/sternbild-seal-lit.pdf" in frontmatter
     assert "latex/atlas-icon-minerals.pdf" in frontmatter
     assert "atlas-mark" not in frontmatter + preamble
+
+
+def test_sternbild_display_is_reserved_for_lockups():
+    root = Path(__file__).resolve().parent.parent
+    uses = []
+    for path in (root / "latex").glob("*.tex"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if "\\sternbilddisplay" in line and "\\newfontfamily" not in line:
+                uses.append(line)
+    assert len(uses) == 2
+    assert any("THE STERNBILD ORGANIZATION" in line for line in uses)
+    assert any("PROJECT ATLAS" in line for line in uses)
