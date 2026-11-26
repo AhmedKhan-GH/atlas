@@ -1,6 +1,6 @@
 ---
 id: ai-tokens-embeddings-and-the-unembedding
-title: Tokens, embeddings and the unembedding
+title: Tokens, embedding and unembedding
 type: concept
 tags: [transformers, representations, tokenization]
 links: []
@@ -32,7 +32,7 @@ $$
 
 The IDs are labels, not measurements. Nothing linguistic follows from the fact that `The` has ID 4 while `␣cat` has ID 1, and subtracting one ID from another has no meaning. A real vocabulary uses the same principle with tens or hundreds of thousands of entries, which lets the model represent common words, rare word fragments, punctuation and other characters without assigning them numerical properties they do not have.
 
-The tokenizer also fixes the boundaries that the model sees. Capital letters and leading spaces can distinguish tokens, while an unfamiliar word may require several familiar fragments. Tokenization therefore determines the units on which every later computation acts.
+The tokenizer also fixes the boundaries that the model sees. Capital letters and leading spaces can distinguish tokens, while an unfamiliar word may require several familiar fragments. Tokenization therefore determines the units on which every later computation acts. GPT-2 uses byte-level byte-pair encoding, which starts from bytes and merges frequent byte sequences into vocabulary tokens, so every input byte sequence has a representation [@radford2019language].
 
 ## Token IDs into vectors
 
@@ -95,7 +95,7 @@ $$
 \mathbf{z}_t = U\mathbf{h}_t.
 $$
 
-A **logit** is an unnormalized score for a token. Logits can be positive or negative, and they need not sum to one. Phuong and Hutter describe the purpose of the resulting map in *Formal Algorithms for Transformers*:
+A **logit** is an unnormalized score for a token. Logits can be positive or negative, and they need not sum to one. Elhage et al. write the same output map as $W_U$ in their residual-stream framework, where it converts the final residual vector into vocabulary logits [@elhage2021mathematical]. Phuong and Hutter describe the purpose of the resulting map in *Formal Algorithms for Transformers*:
 
 > The unembedding learns to convert a vector representation of a token and its context into a distribution over the vocabulary elements [@phuong2022formal, p. 7].
 
@@ -177,7 +177,7 @@ $$
 
 ![Softmax preserves the order of logits and normalizes them into probabilities.](/figures/out/logits-to-probabilities){#fig-logits-probabilities}
 
-The model assigns about $44.4\%$ probability to the period and $20.4\%$ to `The`. Computing that distribution does not select a continuation; it states how the model apportions probability among all possible next tokens.
+The model assigns about $44.4\%$ probability to the period and $20.4\%$ to `The`. Computing that distribution does not select a continuation; it states how the model apportions probability among all possible next tokens. A decoding rule makes that choice, and Holtzman et al. show how different decoding rules can produce very different text from the same trained distribution [@holtzman2019curious].
 
 Only differences between logits affect those probabilities. Adding the same constant $c$ to every logit multiplies every numerator and the denominator by $\exp(c)$, which cancels:
 

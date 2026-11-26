@@ -1,4 +1,4 @@
-"""Figures for Tokens, embeddings and the unembedding, with one consistent five-token toy model."""
+"""Figures for Tokens, embedding and unembedding, with one consistent five-token toy model."""
 import math
 
 import matplotlib.pyplot as plt
