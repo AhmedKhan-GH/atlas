@@ -1,0 +1,145 @@
+---
+id: ai-exploration-and-hypothesis-testing
+title: Exploration and hypothesis testing
+type: concept
+tags: [research-methodology, experiments, falsifiability]
+links:
+  - to: ai-research-questions-north-stars-and-proxy-tasks
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Observations and exploration](#observations-and-exploration)
+2. [A claim that evidence can test](#a-claim-that-evidence-can-test)
+3. [Two uses of data](#two-uses-of-data)
+4. [Two constructed outcomes](#two-constructed-outcomes)
+5. [Exercises](#exercises)
+6. [Vocabulary](#vocabulary)
+:::
+
+An **observation** is a recorded result of running a model or inspecting its internal state under stated conditions. **Exploration** is the use of observations to find patterns, anomalies and candidate explanations when analysis choices may change in response to what you see. Exploration can reveal an unexpected pattern, but the same pattern cannot both supply a claim and provide independent evidence for it. A separate test must state what evidence would count against the claim before the test outcomes are inspected.
+
+## Observations and exploration
+
+An observation retains the conditions needed to interpret it. A model output without its input, component activation without its location, or metric without its computation leaves too many possible explanations. A useful record therefore connects the observed value to the model, input, component and measurement procedure that produced it.
+
+Exploration may compare inputs, inspect several components, change metrics and follow unexpected results. These choices are responsive to the data, which makes exploration suitable for discovering candidate explanations rather than measuring independent support for one explanation. Nanda describes exploration as building intuition and finding questions before a concrete claim is tested, and recommends rapid information gain during that phase [@nanda2025become]. Perez likewise recommends small preliminary experiments that reduce uncertainty before costly execution [@perez2024tips].
+
+A pattern found after trying many comparisons needs special care because repeated search increases the opportunity to find an appealing coincidence. The observation can still motivate a precise claim, but its evidential role is to explain where the claim came from. Independent support requires a comparison whose design does not change in response to the outcomes that will supply that support.
+
+## A claim that evidence can test
+
+A **component** is the model part singled out by a research claim, such as one MLP block at a named layer. An **intervention** is a deliberate change to that component during a model run. A **comparison condition** is a run with the same inputs and measurement procedure but without that change, so the two runs differ in the respect named by the claim. An **effect** is the measured difference between the intervention and comparison conditions.
+
+A **hypothesis** is a proposed claim that names a component, an intervention, an expected effect and a comparison condition. The expected effect includes its direction and the behavior or metric to which it applies. The sentence frame "Changing component $C$ by intervention $I$ will change metric $M$ in direction $D$, relative to comparison condition $B$" forces the claim to identify each object. Vague claims about a component being important omit the change and measurement that could test them.
+
+A **prediction** is a statement of the measurable outcome expected under a hypothesis, written before that outcome is inspected. A prediction fixes the inputs, metric, expected direction and decision threshold that will be used to evaluate the hypothesis. A **disconfirming outcome** is a result specified in advance that would count against the hypothesis. A hypothesis is **falsifiable** when such an outcome is possible under the stated test. A prediction without a disconfirming outcome can accommodate every result and thus cannot separate a successful test from a failed one.
+
+The decision rule must match the scope of the hypothesis. A predicted decrease on one prompt set does not imply the same decrease on every prompt set, and a result from one component does not establish the role of every component. The prediction should also distinguish an exact threshold chosen for a particular test from a general law. A threshold can make a constructed decision unambiguous without acquiring a statistical interpretation that the design does not supply.
+
+## Two uses of data
+
+**Confirmation** is the evaluation of a previously specified prediction on outcomes that were not used to formulate its hypothesis, with analysis choices and a decision rule fixed before inspecting those outcomes. Exploratory analysis is exploration conducted through comparisons, visualizations or measurements. Exploratory analysis asks what patterns and explanations the data suggest, whereas confirmation asks whether a stated prediction survives a specified test. The difference lies in when the researcher chooses the hypothesis, metric and decision rule, not in whether the work uses a plot or a numerical metric.
+
+Exploration may use the same tools as confirmation, and a project may move between the two activities several times. Once an outcome prompts a new metric, threshold or component, the revised idea is a product of exploration. A later confirmation needs outcomes that were not used to make those choices. Reusing the original outcomes as though the revised idea had preceded them would hide the search that produced the idea and overstate the evidence.
+
+A dated record preserves the distinction between choices made before and after seeing results. Schulman recommends keeping a notebook of daily ideas and experimental results and reviewing it regularly [@schulman2020opinionated]. For a confirmatory test, the record should contain the hypothesis, prediction, comparison condition and disconfirming outcome before the test outcomes are added. Nanda also recommends brainstorming ways a hypothesis could be false and converting alternative explanations into concrete experiments [@nanda2025become].
+
+A confirmatory result can support or oppose a hypothesis without making it certain. A result opposite to the prediction counts against the hypothesis as stated, although an implementation fault or an inadequate intervention can also explain the mismatch. Such problems justify diagnosing the procedure and conducting another test, not silently rewriting the original prediction.
+
+## Two constructed outcomes
+
+A **mechanism** is an account of how model components produce a behavior. **Compatible evidence** is a result that agrees with a proposed mechanism but can also agree with other mechanisms. Even a precise confirmatory result can be compatible evidence, because a second component with a similar role could produce the same measured effect. Agreement between one prediction and one outcome thus supports the hypothesis within the tested conditions without establishing a unique mechanism.
+
+::: {#exm-copying-two-outcomes}
+## A constructed copying intervention
+
+A researcher explores a constructed language model on bracketed five-token sequences and notices a pattern after replacing outputs from several MLP blocks with zero vectors. Every number and outcome in this example is invented to demonstrate a research design. No model was run.
+
+Before collecting confirmatory outcomes, the researcher records the following design:
+
+| Design object | Choice fixed before the confirmatory outcomes |
+|:--|:--|
+| **Component** | The MLP block at layer 2. |
+| **Intervention** | Replace the block output with a zero vector. |
+| **Effect** | Reduce exact-copy accuracy on bracketed five-token sequences. |
+| **Comparison condition** | Evaluate the unchanged model on the same 20 fresh sequences. |
+| **Hypothesis** | The layer-2 MLP output contributes to exact copying on bracketed five-token sequences. |
+| **Prediction** | The intervention will produce at least 6 fewer exact copies than the comparison condition on the 20 fresh sequences. |
+| **Disconfirming outcome** | The intervention decreases exact-copy accuracy by fewer than 6 copies, including no decrease or an increase. |
+
+: The constructed design fixes every test choice before either outcome is considered. {#tbl-copying-design}
+
+The 20 fresh sequences were not used during exploration. The threshold of 6 is a decision rule invented for this example, not a significance criterion or a generally sufficient effect size. @tbl-copying-outcomes gives two possible outcomes under that fixed rule.
+
+| Possible outcome | Comparison condition | Intervention condition | Measured effect | Justified conclusion |
+|:--|:--|:--|:--|:--|
+| **A** | 18 exact copies | 7 exact copies | A decrease of 11 exact copies | The outcome matches the prediction and supports a contribution from the layer-2 MLP output under the tested conditions. It does not establish that this block is necessary on other inputs or that it supplies a unique mechanism. |
+| **B** | 18 exact copies | 17 exact copies | A decrease of 1 exact copy | The disconfirming outcome counts against the predicted contribution under the tested conditions. It does not show that the block never contributes to copying or to any other behavior. |
+
+: Two constructed outcomes and the conclusions permitted by the fixed design. {#tbl-copying-outcomes}
+
+Outcome A supplies confirmation of the prediction because the observed decrease of $18-7=11$ exceeds the fixed threshold of $6$. The evidence is compatible with the proposed contribution, but another component could also support copying and the intervention could affect several computations. Outcome B fails the prediction because $18-17=1<6$, so the researcher should retain the negative result and investigate the hypothesis or procedure rather than replace the threshold after seeing the outcome.
+:::
+
+## Exercises
+
+::: {#exr-hypothesis-parts}
+## Components of a testable claim
+
+Use the constructed hypothesis and design choices in @tbl-copying-design.
+
+(a) Identify the component, intervention, expected effect and comparison condition.
+
+(b) Explain why the comparison condition must use the same 20 fresh sequences as the intervention condition.
+
+(c) State the disconfirming outcome in terms of exact-copy counts when the comparison condition yields $c$ exact copies, where $c$ is an integer and $0\leq c\leq20$.
+:::
+
+::: {#exr-outcome-classification}
+## Classification of new constructed outcomes
+
+Use the prediction and disconfirming outcome in @tbl-copying-design and the justified conclusions in @tbl-copying-outcomes. Each outcome below is newly constructed and independent of outcomes A and B.
+
+(a) The comparison condition yields 19 exact copies and the intervention yields 12. Compute the effect and state whether the outcome matches the prediction.
+
+(b) The comparison condition yields 16 exact copies and the intervention yields 11. Compute the effect and state whether the outcome is disconfirming.
+
+(c) Explain why neither outcome can establish a unique mechanism for exact copying.
+:::
+
+::: {#exr-exploratory-rewrite}
+## Exploration after seeing an outcome
+
+A researcher uses the constructed design in @tbl-copying-design, observes outcome B in @tbl-copying-outcomes and then changes the threshold from 6 to 1 so that outcome B would match the revised prediction.
+
+(a) Explain why the revised prediction does not receive independent confirmation from outcome B.
+
+(b) Describe a confirmatory test for the revised prediction that preserves the original component, intervention, metric and comparison condition.
+
+(c) State what the researcher should retain in the record about the original threshold and outcome B.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Observation** | A recorded result of running a model or inspecting its internal state under stated conditions. |
+| **Exploration** | The use of observations to find patterns, anomalies and candidate explanations when analysis choices may change in response to what you see. |
+| **Component** | The model part singled out by a research claim. |
+| **Intervention** | A deliberate change to a component during a model run. |
+| **Comparison condition** | A run with the same inputs and measurement procedure as an intervention run but without the intervention. |
+| **Effect** | The measured difference between intervention and comparison conditions. |
+| **Hypothesis** | A proposed claim that names a component, intervention, expected effect and comparison condition. |
+| **Prediction** | A statement of the measurable outcome expected under a hypothesis, written before that outcome is inspected. |
+| **Disconfirming outcome** | A result specified in advance that would count against a hypothesis. |
+| **Falsifiable** | Having a possible outcome that would count against the hypothesis under a stated test. |
+| **Confirmation** | Evaluation of a previously specified prediction on outcomes not used to formulate its hypothesis, with analysis choices and a decision rule fixed before inspecting those outcomes. |
+| **Mechanism** | An account of how model components produce a behavior. |
+| **Compatible evidence** | A result that agrees with a proposed mechanism but can also agree with other mechanisms. |
+
+: Vocabulary for exploration and hypothesis testing. {#tbl-exploration-hypothesis-vocabulary}

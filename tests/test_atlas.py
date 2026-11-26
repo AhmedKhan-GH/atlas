@@ -69,6 +69,6 @@ def test_vocabulary_rows_have_spacing_and_dotted_leaders():
     source = "| Term | Formal definition |\n|:--|:--|\n| **Vector** | An ordered tuple. |\n\n: Chapter vocabulary. {#tbl-vocabulary}\n"
     converted = style_vocabulary(source)
     assert "\\renewcommand{\\arraystretch}{1.2}" in converted
-    assert "@{\\dotfill}" in converted
+    assert "\\hbox to 0.08\\textwidth{\\dotfill}" in converted
     assert "\\textbf{Vector} & An ordered tuple. \\\\" in converted
     assert "\\caption{Chapter vocabulary.}\\label{tbl-vocabulary}" in converted

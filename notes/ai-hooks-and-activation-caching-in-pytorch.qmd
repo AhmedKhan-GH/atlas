@@ -1,0 +1,260 @@
+---
+id: ai-hooks-and-activation-caching-in-pytorch
+title: Hooks and activation caching in PyTorch
+type: concept
+tags: [pytorch, interpretability, activations, hooks]
+links:
+  - rel: depends-on
+    to: ai-training-objective-sampling-and-chat-templates
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [A small network and its activations](#a-small-network-and-its-activations)
+2. [Forward hook registration](#forward-hook-registration)
+3. [Detached CPU activation caching](#detached-cpu-activation-caching)
+4. [Hook order and output equivalence](#hook-order-and-output-equivalence)
+5. [Hook removal](#hook-removal)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+A **callback** is a function supplied to another computation so that it runs at a specified event. In PyTorch, a **module** is an object that combines parameters with a computation, and a **forward hook** is a callback that runs after a module computes its output. Forward hooks expose intermediate numerical values without requiring a separate implementation of the model. Selected values can be retained while output comparisons confirm that observation leaves the computation unchanged.
+
+## A small network and its activations
+
+A **tensor** is a multidimensional array of numerical values, and its **shape** is the tuple of sizes along its dimensions. A tensor of shape $(1,2)$ has one row and two columns. A module's **forward pass** is the computation performed when the module is called with an input. An **activation** is a tensor produced by a module during a forward pass.
+
+A **linear layer** applies a learned matrix to the final dimension of its input. For an input matrix $X$, weight matrix $W$ and bias vector $\mathbf b$, its output is $XW^T+\mathbf b$, where $W^T$ is the transpose of $W$. The tiny network omits biases and uses two linear layers with a nonlinear function between them. The **rectified linear unit (ReLU)** acts independently on every entry $a$:
+
+$$
+\operatorname{ReLU}(a)=\max(a,0).
+$$ {#eq-relu-definition}
+
+```python
+import torch
+from torch import nn
+
+
+class TinyNetwork(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.hidden = nn.Linear(2, 2, bias=False)
+        self.relu = nn.ReLU()
+        self.output = nn.Linear(2, 1, bias=False)
+        self.hidden.weight = nn.Parameter(
+            torch.tensor([[1.0, 2.0], [-1.0, 1.0]], dtype=torch.float32)
+        )
+        self.output.weight = nn.Parameter(
+            torch.tensor([[1.0, -1.0]], dtype=torch.float32)
+        )
+
+    def forward(self, x):
+        return self.output(self.relu(self.hidden(x)))
+
+
+model = TinyNetwork()
+x = torch.tensor([[3.0, 1.0]], dtype=torch.float32)
+```
+
+The input and weights are the exact matrices
+
+$$
+X=\begin{bmatrix}3&1\end{bmatrix},\qquad
+W_1=\begin{bmatrix}1&2\\-1&1\end{bmatrix},\qquad
+W_2=\begin{bmatrix}1&-1\end{bmatrix}.
+$$ {#eq-hook-network-weights}
+
+Calling `model(x)` evaluates `hidden`, then `relu`, then `output`. The first linear layer produces
+
+$$
+XW_1^T
+=\begin{bmatrix}3&1\end{bmatrix}
+ \begin{bmatrix}1&-1\\2&1\end{bmatrix}
+=\begin{bmatrix}5&-2\end{bmatrix}.
+$$ {#eq-hook-hidden-value}
+
+ReLU changes only the negative entry, and the second linear layer then produces the model output:
+
+$$
+\operatorname{ReLU}\!\left(XW_1^T\right)
+=\begin{bmatrix}5&0\end{bmatrix},
+\qquad
+\begin{bmatrix}5&0\end{bmatrix}W_2^T
+=\begin{bmatrix}5\end{bmatrix}.
+$$ {#eq-hook-relu-and-output-values}
+
+The tensor shapes track the same computation. The hidden layer maps shape $(1,2)$ to $(1,2)$, ReLU preserves that shape, and the output layer maps it to $(1,1)$.
+
+## Forward hook registration
+
+The [PyTorch `Module` documentation](https://docs.pytorch.org/docs/2.15/generated/torch.nn.Module.html) specifies the default forward-hook signature as `hook(module, args, output)`. The first argument is the module on which the hook is registered, `args` is the tuple of positional inputs to that module, and `output` is the value its forward pass has just computed. For `model.relu`, `args[0]` is the tensor in @eq-hook-hidden-value and `output` is the ReLU result in @eq-hook-relu-and-output-values.
+
+The expression `model.relu.register_forward_hook(cache_relu_output)` attaches the callback to the ReLU module. Every later call to `model(x)` runs that callback after ReLU computes its output. Calling `model.forward(x)` directly bypasses hook execution, which is why ordinary module calls use `model(x)`.
+
+A callback that returns `None` observes the output without replacing it. PyTorch also permits a forward hook to return a modified output, which subsequent modules receive. The caching callback uses the read-only behavior so that caching does not become an intervention on the network.
+
+## Detached CPU activation caching
+
+When tensors require derivatives, PyTorch records operations in a **computation graph** so that it can calculate gradients during training. Read-only inspection does not need that graph, and retaining it can keep intermediate storage alive unnecessarily. A `torch.no_grad()` block disables graph recording for operations inside the block.
+
+An **activation cache** is a mapping from chosen names to activations captured during forward passes. A **detached tensor** has no computation-graph history. The expression `output.detach().cpu().clone()` detaches the output, places it in CPU memory and gives the cache independent tensor storage. The clone ensures that later in-place changes to the original output cannot change the cached values.
+
+::: {#exm-caching-a-relu-output}
+## Caching one ReLU output
+
+The code runs under PyTorch 2.15.0, and its assertions check the ReLU input, cached value, tensor shape, storage device and exact model output.
+
+```python
+with torch.no_grad():
+    without_cache = model(x)
+
+expected_output = torch.tensor([[5.0]], dtype=torch.float32)
+assert tuple(without_cache.shape) == (1, 1)
+assert torch.equal(without_cache, expected_output)
+
+cache: dict[str, torch.Tensor] = {}
+calls: list[nn.Module] = []
+
+
+def cache_relu_output(module, args, output):
+    assert module is model.relu
+    assert len(args) == 1
+    assert tuple(args[0].shape) == (1, 2)
+    assert torch.equal(args[0], torch.tensor([[5.0, -2.0]]))
+    cache["relu.output"] = output.detach().cpu().clone()
+    calls.append(module)
+
+
+handle = model.relu.register_forward_hook(cache_relu_output)
+with torch.no_grad():
+    with_cache = model(x)
+
+assert torch.equal(with_cache, without_cache)
+assert calls == [model.relu]
+assert set(cache) == {"relu.output"}
+assert tuple(cache["relu.output"].shape) == (1, 2)
+assert torch.equal(cache["relu.output"], torch.tensor([[5.0, 0.0]]))
+assert cache["relu.output"].device.type == "cpu"
+assert not cache["relu.output"].requires_grad
+
+print("cache:", {key: (tuple(value.shape), value.tolist()) for key, value in cache.items()})
+print("model output:", tuple(with_cache.shape), with_cache.tolist())
+print("outputs equal:", torch.equal(with_cache, without_cache))
+```
+
+```text
+cache: {'relu.output': ((1, 2), [[5.0, 0.0]])}
+model output: (1, 1) [[5.0]]
+outputs equal: True
+```
+:::
+
+@tbl-hook-tensors collects the exact values established by the matrix arithmetic and verified by the assertions in @exm-caching-a-relu-output. The cached activation is a CPU copy of the ReLU output, not a copy of the final model output.
+
+| Object | Shape | Values |
+|:--|:--:|:--:|
+| Model input `x` | $(1,2)$ | `[[3.0, 1.0]]` |
+| ReLU input `args[0]` | $(1,2)$ | `[[5.0, -2.0]]` |
+| Cached ReLU output | $(1,2)$ | `[[5.0, 0.0]]` |
+| Model output | $(1,1)$ | `[[5.0]]` |
+
+: Exact tensors from one forward pass. {#tbl-hook-tensors}
+
+## Hook order and output equivalence
+
+A forward hook runs only when its own module finishes a forward pass. Hooks attached to `hidden`, `relu` and `output` therefore run in that order for `TinyNetwork`. By default, multiple forward hooks on the same module run in their registration order. A hook observes only calls made after its registration, so `without_cache` in @exm-caching-a-relu-output supplies a baseline from a separate call.
+
+Exact equality is appropriate for the two calls in @exm-caching-a-relu-output because the model, input and operations are unchanged and every number is exactly representable in the floating-point format. The assertion `torch.equal(with_cache, without_cache)` confirms that the read-only callback did not alter this output. It does not make exact equality a general requirement for unrelated devices or numerical algorithms, where rounding can differ.
+
+## Hook removal
+
+Registration returns a **hook handle**, an object whose `remove()` method unregisters the hook. Removing a hook prevents later callbacks but does not erase tensors already stored in the cache.
+
+::: {#exm-hook-removal}
+## Removing the ReLU hook
+
+The handle and cache are those created in @exm-caching-a-relu-output.
+
+```python
+cached_before_removal = cache["relu.output"].clone()
+handle.remove()
+with torch.no_grad():
+    after_removal = model(x)
+
+assert torch.equal(after_removal, without_cache)
+assert calls == [model.relu]
+assert set(cache) == {"relu.output"}
+assert torch.equal(cache["relu.output"], cached_before_removal)
+print("cache keys after removal:", sorted(cache))
+print("hook calls after removal:", len(calls))
+```
+
+```text
+cache keys after removal: ['relu.output']
+hook calls after removal: 1
+```
+:::
+
+The final model call in @exm-hook-removal produces the same output without adding or replacing a cache entry. Removal thus ends observation while preserving the evidence already collected.
+
+## Exercises
+
+::: {#exr-hook-arithmetic}
+## Activations for a new input
+
+Use the weights in @eq-hook-network-weights and the ReLU definition in @eq-relu-definition with the new input $X=\begin{bmatrix}2&2\end{bmatrix}$.
+
+(a) Compute the hidden activation $XW_1^T$ and its shape.
+
+(b) Compute the ReLU activation and the final output $ \operatorname{ReLU}(XW_1^T)W_2^T $.
+
+(c) Explain which entries differ from the ReLU input and output in @tbl-hook-tensors.
+:::
+
+::: {#exr-cache-contract}
+## Cache contents and graph history
+
+Use the callback and assertions in @exm-caching-a-relu-output.
+
+(a) Identify `module`, `args[0]` and `output` for the registered callback, giving the exact tensor values from @tbl-hook-tensors.
+
+(b) Explain why `detach()` and `clone()` serve different purposes in the cached value.
+
+(c) What does the equality with `without_cache` establish, and why would returning a different tensor from the callback require a new output calculation?
+:::
+
+::: {#exr-hook-lifecycle}
+## Hook calls and removal
+
+Use the registration in @exm-caching-a-relu-output and the removal in @exm-hook-removal.
+
+(a) Suppose three calls to `model(x)` occur before `handle.remove()` and one occurs after it. How many times does `cache_relu_output` run?
+
+(b) Why does the cache retain `relu.output` after removal, and what value does it contain if the same key is overwritten during each pre-removal call?
+
+(c) A second ordinary forward hook is registered on `model.relu` after `cache_relu_output`. Which hook runs first, and at what point in the network computation do both run?
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Callback** | A function supplied to another computation so that it runs at a specified event. |
+| **Module** | A PyTorch object that combines parameters with a computation defined by its forward method. |
+| **Forward hook** | A callback invoked after a module's forward pass computes an output. |
+| **Tensor** | A multidimensional array of numerical values. |
+| **Shape** | The tuple containing a tensor's size along each dimension. |
+| **Forward pass** | The computation performed when a module is called with an input. |
+| **Activation** | A tensor produced by a module during a forward pass. |
+| **Linear layer** | A module that computes $XW^T+\mathbf b$ on the final input dimension. |
+| **Rectified linear unit (ReLU)** | The entrywise function $a\mapsto\max(a,0)$. |
+| **Computation graph** | The record of tensor operations that PyTorch uses to calculate gradients. |
+| **Activation cache** | A mapping from chosen names to activations captured during forward passes. |
+| **Detached tensor** | A tensor that shares values with its source but has no computation-graph history. |
+| **Hook handle** | The registration object whose `remove()` method unregisters its hook. |
+
+: Vocabulary and notation for PyTorch hooks and activation caching. {#tbl-hooks-caching-vocabulary}
