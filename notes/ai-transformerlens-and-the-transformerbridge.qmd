@@ -164,7 +164,13 @@ bridge = TransformerBridge.boot_transformers(
 )
 ```
 
-The bridge preserves raw Hugging Face weights by default. Calling `bridge.enable_compatibility_mode()` after construction reproduces the older interface's default weight processing, including LayerNorm folding and weight centering. That optional processing changes numerical conventions, not the canonical hook names or their alias targets [@TransformerLens2026b].
+The bridge preserves raw Hugging Face weights by default. To reproduce the older interface's default weight processing, including LayerNorm folding and weight centering, call:
+
+```python
+bridge.enable_compatibility_mode()
+```
+
+That optional processing changes numerical conventions, not the canonical hook names or their alias targets [@TransformerLens2026b].
 
 ## Exercises
 
