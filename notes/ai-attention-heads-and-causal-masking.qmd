@@ -259,7 +259,25 @@ $$ {#eq-head-output-matrix}
 
 The weight $0.476$ is a scalar, whereas the value $\mathbf v_3=(-0.5,0.8)$ and output $\mathbf o_3$ are vectors. Attention weights determine the mixture, and values determine the vectors in that mixture. Elhage et al. maintain the same separation between attention weights and value-weighted outputs in their mathematical account of attention heads [@elhage2021mathematical]. The weights are intermediate computational coefficients, not explanations of a model's output or evidence for a named concept in a head.
 
-Training adjusts the learned projection matrices from examples (Section 1.1). When a larger weight on one value improves the model's output on training examples, a parameter update can increase the corresponding query–key dot product relative to competing scores. Softmax then increases that value's weight. Changes to $W_Q$ or $W_K$ can thus strengthen an association between two positions, while $W_V$ determines which vector moves when that association receives weight.
+A strong association starts with useful computation, not with a named concept. Suppose that using more of value $\mathbf v_j$ at position $i$ makes the correct next token more likely. Training can then adjust $W_Q$ and $W_K$ so that the query and key become more aligned, while $W_V$ determines which information that value contains. The learned association is the resulting change in the computation, not a label that the head must discover.
+
+The causal chain from training to attention is:
+
+$$
+\begin{gathered}
+\text{useful value movement}
+\;\Longrightarrow\;
+\text{larger }\mathbf q_i\mathbf k_j^\top
+\;\Longrightarrow\;
+\text{larger scaled score }a_{ij} \\
+\;\Longrightarrow\;
+\text{larger normalized weight }\alpha_{ij}
+\;\Longrightarrow\;
+\text{more of value }\mathbf v_j\text{ in the output}.
+\end{gathered}
+$$ {#eq-training-association-chain}
+
+Training can produce a larger dot product by rotating the query or key into better alignment or by increasing their magnitudes. The scaled score then tends to receive a larger softmax weight when the other allowed scores remain similar. Every step depends on the others: a large score alone does not guarantee a large weight when competing scores are also large, and a large weight is useful only if it improves the training objective. The projections $W_Q$, $W_K$, $W_V$ and $W_O$ are all learned, and nothing in this chain guarantees an interpretable linguistic association.
 
 A constructed parameter change illustrates this mechanism without making a claim about what training discovered. Primes denote matrices and vectors after the change. Keep $W_K'=W_K$ and $W_V'=W_V$, but replace the query projection by $W_Q'$:
 
@@ -370,6 +388,8 @@ Use the constructed matrices in @eq-constructed-qk-change, the changed scores in
 (b) Normalize the changed scores $a'_{21}=0.72/\sqrt2$ and $a'_{22}=-0.84/\sqrt2$ to verify $\alpha'_{21}$ and $\alpha'_{22}$.
 
 (c) Explain why $W_V'=W_V$ keeps the value vectors fixed even though the output mixture changes. Why do the two weight distributions provide no evidence for a linguistic concept in this constructed example?
+
+(d) Using @eq-training-association-chain, explain how a useful increase in value movement can lead to a larger score and then a larger attention weight. Why must the objective improve for this process to count as a useful learned association?
 :::
 
 ::: {#exr-mask-preserves-embeddings}
