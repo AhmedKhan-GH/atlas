@@ -103,7 +103,7 @@ s_d
 =\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(d_i-\bar d)^2}
 =\sqrt{\frac{17.20}{4}}
 =\sqrt{4.30}
-\approx 2.073644\text{ percentage points}.
+\approx 2.074\text{ percentage points}.
 $$ {#eq-seed-standard-deviation}
 
 The following Python calculation uses only the standard library. Its assertions check every paired difference, the mean, the range and the sample standard deviation:

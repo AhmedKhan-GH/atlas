@@ -123,7 +123,7 @@ for j, (calculation, raw, scaled) in enumerate(calculations):
     label(ax, 2.15, y, f"$\\mathbf{{k}}_{j + 1}=({X[j][0]:.1f},{X[j][1]:.1f})$", colour=colour, size=16)
     label(ax, 6.15, y, f"${calculation}$", colour=colour, size=15, family=MONO)
     label(ax, 9.70, y, f"$r_{{2{j + 1}}}={raw:.2f}$", colour=colour, size=15)
-    label(ax, 12.00, y, f"$a_{{2{j + 1}}}\\approx{scaled:.6f}$", colour=colour, size=15)
+    label(ax, 12.00, y, f"$a_{{2{j + 1}}}\\approx{scaled:.3f}$", colour=colour, size=15)
     if j < 2:
         ax.plot([0.65, 12.70], [y - 0.73, y - 0.73], color=FAINT, linewidth=0.8)
 save(fig, "attention-score-alignment")
@@ -192,16 +192,16 @@ for i, y in enumerate((4.45, 2.95, 1.45)):
     weight = WEIGHTS[2][i]
     value = X[i]
     contribution = (weight * value[0], weight * value[1])
-    label(ax, 1.25, y, f"$\\alpha_{{3{i + 1}}}\\approx{weight:.6f}$", size=15)
+    label(ax, 1.25, y, f"$\\alpha_{{3{i + 1}}}\\approx{weight:.3f}$", size=15)
     label(ax, 2.55, y, "$\\times$", size=17)
     label(ax, 4.05, y, f"$\\mathbf{{v}}_{i + 1}=({value[0]:.1f},{value[1]:.1f})$", size=15)
     label(ax, 5.60, y, "$\\approx$", size=17)
-    label(ax, 7.15, y, f"$({contribution[0]:.6f},{contribution[1]:.6f})$", size=15, family=MONO)
+    label(ax, 7.15, y, f"$({contribution[0]:.3f},{contribution[1]:.3f})$", size=15, family=MONO)
     arrow(ax, (8.72, y), (9.72, 3.18 if i == 0 else 2.95 if i == 1 else 2.72), BRONZE, width=1.4)
 box(ax, 9.77, 2.35, 2.58, 1.25, BRONZE, fill=True, alpha=0.10, linewidth=1.5)
 output = tuple(sum(WEIGHTS[2][j] * X[j][k] for j in range(3)) for k in range(2))
 label(ax, 11.06, 3.25, "$\\mathbf{o}_3$", colour=BRONZE, size=18, weight="bold")
-label(ax, 11.06, 2.75, f"$({output[0]:.6f},{output[1]:.6f})$", colour=BRONZE, size=14, family=MONO)
+label(ax, 11.06, 2.75, f"$({output[0]:.3f},{output[1]:.3f})$", colour=BRONZE, size=14, family=MONO)
 save(fig, "attention-output-composition")
 
 

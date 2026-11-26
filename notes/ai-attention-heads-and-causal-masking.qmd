@@ -100,9 +100,9 @@ R =
 \qquad
 A = \frac{R}{\sqrt 2} \approx
 \begin{bmatrix}
-0.480833 & -0.622254 & 0.169706 \\
--0.622254 & 0.820244 & -0.127279 \\
-0.169706 & -0.127279 & 0.629325
+0.481 & -0.622 & 0.170 \\
+-0.622 & 0.820 & -0.127 \\
+0.170 & -0.127 & 0.629
 \end{bmatrix}.
 $$ {#eq-raw-and-scaled-score-matrices}
 
@@ -124,9 +124,9 @@ M =
 \qquad
 B = A + M \approx
 \begin{bmatrix}
-0.480833 & -\infty & -\infty \\
--0.622254 & 0.820244 & -\infty \\
-0.169706 & -0.127279 & 0.629325
+0.481 & -\infty & -\infty \\
+-0.622 & 0.820 & -\infty \\
+0.170 & -0.127 & 0.629
 \end{bmatrix}.
 $$ {#eq-causal-mask-and-scores}
 
@@ -151,9 +151,9 @@ Row-wise normalization gives the complete attention-weight matrix $P$:
 $$
 P \approx
 \begin{bmatrix}
-1.000000000 & 0.000000000 & 0.000000000 \\
-0.191158843 & 0.808841157 & 0.000000000 \\
-0.300613870 & 0.223372721 & 0.476013409
+1.000 & 0.000 & 0.000 \\
+0.191 & 0.809 & 0.000 \\
+0.301 & 0.223 & 0.476
 \end{bmatrix}.
 $$ {#eq-attention-weight-matrix}
 
@@ -166,8 +166,8 @@ Query 2 makes the complete computational path visible. The score matrices in @eq
 $$
 \begin{aligned}
 R[2,:] &= (-0.88,1.16,-0.18), \\
-A[2,:] &\approx (-0.622254,0.820244,-0.127279), \\
-B[2,:] &\approx (-0.622254,0.820244,-\infty).
+A[2,:] &\approx (-0.622,0.820,-0.127), \\
+B[2,:] &\approx (-0.622,0.820,-\infty).
 \end{aligned}
 $$ {#eq-second-query-scores}
 
@@ -177,10 +177,10 @@ $$
 \begin{aligned}
 \alpha_{21}
 &= \frac{e^{-0.88/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
-\approx 0.191158843, \\
+\approx 0.191, \\
 \alpha_{22}
 &= \frac{e^{1.16/\sqrt 2}}{e^{-0.88/\sqrt 2}+e^{1.16/\sqrt 2}}
-\approx 0.808841157, \\
+\approx 0.809, \\
 \alpha_{23}&=0.
 \end{aligned}
 $$ {#eq-second-attention-row}
@@ -198,11 +198,11 @@ For query 2, $V=X$ under @eq-identity-projections and $\alpha_{23}=0$, so the we
 $$
 \begin{aligned}
 \mathbf o_2
-&\approx 0.191158843(-0.8,-0.2)
- + 0.808841157(1.0,0.4) + 0(-0.5,0.8) \\
-&\approx (-0.152927074,-0.038231769)
- + (0.808841157,0.323536463) \\
-&\approx (0.655914083,\ 0.285304694).
+&\approx 0.191(-0.8,-0.2)
+ + 0.809(1.0,0.4) + 0(-0.5,0.8) \\
+&\approx (-0.153,-0.038)
+ + (0.809,0.324) \\
+&\approx (0.656,\ 0.285).
 \end{aligned}
 $$ {#eq-second-head-output}
 
@@ -215,13 +215,13 @@ Since $V=X$ under @eq-identity-projections, the final output expands into three 
 $$
 \begin{aligned}
 \mathbf o_3
-&\approx 0.300613870(-0.8,-0.2)
- + 0.223372721(1.0,0.4)
- + 0.476013409(-0.5,0.8) \\
-&\approx (-0.240491096,-0.060122774) \\
-&\quad + (0.223372721,0.089349088) \\
-&\quad + (-0.238006705,0.380810728) \\
-&\approx (-0.255125080,\ 0.410037042).
+&\approx 0.301(-0.8,-0.2)
+ + 0.223(1.0,0.4)
+ + 0.476(-0.5,0.8) \\
+&\approx (-0.240,-0.060) \\
+&\quad + (0.223,0.089) \\
+&\quad + (-0.238,0.381) \\
+&\approx (-0.255,\ 0.410).
 \end{aligned}
 $$ {#eq-third-head-output}
 
@@ -230,15 +230,15 @@ $$ {#eq-third-head-output}
 $$
 O = PV \approx
 \begin{bmatrix}
--0.800000000 & -0.200000000 \\
-0.655914083 & 0.285304694 \\
--0.255125080 & 0.410037042
+-0.800 & -0.200 \\
+0.656 & 0.285 \\
+-0.255 & 0.410
 \end{bmatrix}.
 $$ {#eq-head-output-matrix}
 
 ![Three weighted value vectors combine into the final position output.](/figures/out/attention-output-composition){#fig-attention-output-composition}
 
-The weight $0.476013409$ is a scalar, whereas the value $\mathbf v_3=(-0.5,0.8)$ and output $\mathbf o_3$ are vectors. Attention weights determine the mixture, and values determine the vectors in that mixture. Elhage et al. maintain the same separation between attention weights and value-weighted outputs in their mathematical account of attention heads [@elhage2021mathematical]. The weights are intermediate computational coefficients, not explanations of a model's output or evidence for a named concept in a head.
+The weight $0.476$ is a scalar, whereas the value $\mathbf v_3=(-0.5,0.8)$ and output $\mathbf o_3$ are vectors. Attention weights determine the mixture, and values determine the vectors in that mixture. Elhage et al. maintain the same separation between attention weights and value-weighted outputs in their mathematical account of attention heads [@elhage2021mathematical]. The weights are intermediate computational coefficients, not explanations of a model's output or evidence for a named concept in a head.
 
 Training adjusts the learned projection matrices from examples (Section 1.1). When a larger weight on one value improves the model's output on training examples, a parameter update can increase the corresponding query–key dot product relative to competing scores. Softmax then increases that value's weight. Changes to $W_Q$ or $W_K$ can thus strengthen an association between two positions, while $W_V$ determines which vector moves when that association receives weight.
 
@@ -261,7 +261,7 @@ The changed query reverses the order of the two allowed scores. Its raw and scal
 $$
 (r'_{21},r'_{22})=(0.72,-0.84),
 \qquad
-(a'_{21},a'_{22})\approx(0.509117,-0.593970).
+(a'_{21},a'_{22})\approx(0.509,-0.594).
 $$ {#eq-constructed-qk-scores}
 
 The future score remains masked, so normalizing the two allowed entries gives:
@@ -270,14 +270,14 @@ $$
 \begin{aligned}
 \alpha'_{21}
 &= \frac{e^{0.72/\sqrt2}}{e^{0.72/\sqrt2}+e^{-0.84/\sqrt2}}
-\approx 0.750837991, \\
+\approx 0.751, \\
 \alpha'_{22}
 &= \frac{e^{-0.84/\sqrt2}}{e^{0.72/\sqrt2}+e^{-0.84/\sqrt2}}
-\approx 0.249162009.
+\approx 0.249.
 \end{aligned}
 $$ {#eq-constructed-qk-weights}
 
-The association with position 1 strengthens from $0.191158843$ to $0.750837991$. The values remain $\mathbf v_j=\mathbf x_j$, so the projection change alters how much of each existing value moves rather than altering the values themselves. @fig-attention-qk-association compares the two calculations. This constructed example demonstrates only the parameter-to-weight mechanism, not evidence that a real head learned a linguistic association.
+The association with position 1 strengthens from $0.191$ to $0.751$. The values remain $\mathbf v_j=\mathbf x_j$, so the projection change alters how much of each existing value moves rather than altering the values themselves. @fig-attention-qk-association compares the two calculations. This constructed example demonstrates only the parameter-to-weight mechanism, not evidence that a real head learned a linguistic association.
 
 ![A constructed query projection change increases the first allowed weight.](/figures/out/attention-qk-association){#fig-attention-qk-association}
 

@@ -93,7 +93,7 @@ for index, (ax, values, title) in enumerate(zip(
     ax.grid(axis="x", color=FAINT, linewidth=0.6, alpha=0.55)
     ax.set_axisbelow(True)
     for row, value in enumerate(values):
-        ax.text(value + 0.014, row, f"{100 * value:.2f}%", color=colours[row], fontsize=11,
+        ax.text(value + 0.014, row, f"{100 * value:.1f}%", color=colours[row], fontsize=11,
                 va="center", ha="left", family=MONO)
 axes[0].set_yticks(y, TOKENS, family=MONO, fontsize=13, color=GREY)
 save(fig, "temperature-comparison")

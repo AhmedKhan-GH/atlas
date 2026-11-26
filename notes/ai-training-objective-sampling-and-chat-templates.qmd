@@ -83,8 +83,8 @@ If the observed target is the period, @eq-negative-log-likelihood gives $\ell_t=
 
 $$
 \begin{aligned}
-\text{target “.”:}\quad &-\ln(1/2)=\ln 2 \approx 0.693147,\\
-\text{target “The”:}\quad &-\ln(1/16)=\ln 16 \approx 2.772589.
+\text{target “.”:}\quad &-\ln(1/2)=\ln 2 \approx 0.693,\\
+\text{target “The”:}\quad &-\ln(1/16)=\ln 16 \approx 2.773.
 \end{aligned}
 $$ {#eq-target-loss-examples}
 
@@ -120,7 +120,7 @@ $$
 \mathcal L
 = \ln 2+\ln 4+\ln(4/3)
 = \ln(32/3)
-\approx 2.367124.
+\approx 2.367.
 $$ {#eq-toy-sequence-loss}
 
 Because logarithms convert products into sums, the sequence loss is also the negative logarithm of the product of the target probabilities. This next-token objective is the basic language-modeling objective used for GPT-2 [@radford2019language].
@@ -165,7 +165,7 @@ $$
 \end{bmatrix}.
 $$ {#eq-half-temperature-probabilities}
 
-The period's probability rises from $1/2$ to $32/43\approx0.744186$, while the probability of `The` falls from $1/16$ to $1/86\approx0.011628$. @fig-temperature-comparison shows the complete change without altering the token order.
+The period's probability rises from $1/2$ to $32/43\approx0.744$, while the probability of `The` falls from $1/16$ to $1/86\approx0.012$. @fig-temperature-comparison shows the complete change without altering the token order.
 
 ![Temperature one half concentrates probability on tokens with larger logits.](/figures/out/temperature-comparison){#fig-temperature-comparison}
 
