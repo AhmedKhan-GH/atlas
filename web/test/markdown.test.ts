@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { pandocSlug, parseAttributes } from "../src/lib/attributes.ts";
 import { readAtlas } from "../src/lib/content.ts";
 import { prepare, renderInline, renderNoteBody } from "../src/lib/markdown.ts";
-import { renderNote } from "../src/lib/notes.ts";
+import { countLabels, renderNote } from "../src/lib/notes.ts";
 import { FIXTURE, REPOSITORY } from "./helpers.ts";
 
 /** The text of the HTML, without tags and without KaTeX's MathML copy. */
@@ -139,4 +139,16 @@ test("numbers a captioned table by chapter and lets the text refer to it", () =>
   assert.ok(text.includes("See Table 19.1."), text);
   assert.ok(text.includes("Table 19.1. The laws"), text);
   assert.ok(/<figure[^>]*id="tbl-laws"[^>]*class="[^"]*atlas-table[^"]*nowrap/.test(html) || /<figure[^>]*class="[^"]*atlas-table[^"]*nowrap[^"]*"[^>]*id="tbl-laws"/.test(html), html);
+});
+
+
+test("numbers every display equation and counts unlabeled displays in earlier sections", () => {
+  const source = "$$\nx\n$$\n\n$$\ny\n$$ {#eq-y}\n\nSee @eq-y.";
+  const { html } = renderNoteBody(source, { chapter: "1" });
+  const text = textOf(html);
+  assert.ok(text.includes("(1.1)"));
+  assert.ok(text.includes("(1.2)"));
+  assert.ok(html.includes('id="eq-display-1-1"'));
+  assert.ok(html.includes('<a href="#eq-y" class="atlas-ref">Equation 1.2</a>'));
+  assert.deepEqual(countLabels(source), { eq: 2, fig: 0, tbl: 0 });
 });

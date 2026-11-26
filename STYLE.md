@@ -72,7 +72,7 @@ These are the rules every Atlas section follows. They come from the founder's co
   - A bare parenthetical back-reference to a prerequisite, such as "(Chapter 12)", is fine where it helps.
 - **Identify reused objects explicitly in questions.** When an exercise or worked question uses an earlier figure, table, equation, example, definition or section, name the object and include its cross-reference at the point of use.
   - Rejected: "Use the toy unembedding matrix $U$."
-  - Accepted: "Use the unembedding matrix $U$ in @fig-unembedding-scores."
+  - Accepted: "Use the unembedding matrix $U$ in @eq-unembedding-matrix."
 - **No meta remarks** that explain why the book does something. A remark must add mathematics.
   - Rejected: a remark titled "Why name the laws".
 
@@ -91,6 +91,7 @@ These are the rules every Atlas section follows. They come from the founder's co
 - **Lead with prose, then the picture, then the centred formula, then the box.** A page is never a list of definition boxes. Use few definition boxes, only for terms that need precision.
 - **Breaks are purposeful:** definitions, figures, tables and displayed equations. Paragraphs carry everything else.
 - **Every displayed equation is centred,** sits on its own lines with a blank line before and after, and ends with punctuation. A sentence leads into its display with a colon.
+- **Displayed equations are numbered universally.** The web and tome renderers number every display, including unlabeled ones. Give an explicit `#eq-…` ID to any equation that later text or a question references, and cite that ID instead of a figure that merely shows the same object.
 - **Examples are boxed** (`#exm-`), worked step by step. Material that develops the main idea, such as bases or a change of basis, belongs in the text with its own heading, not in an example box.
 - **Block titles say plainly what the block contains,** and definitions are titled by the term they define. No abstract labels.
 - **Tables** summarise laws, rules and examples. A table carries a caption with an id, `: Example vector spaces. {#tbl-…}`, which numbers it per chapter. Laws go in a table of name, rule and meaning, and wide tables are marked `.nowrap` and fit the text width.

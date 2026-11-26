@@ -460,25 +460,24 @@ function atlas(context: NoteContext, result: { headings: HeadingEntry[]; referen
           classes(node, ...attributes.classes);
         }
       }
+      if (node.type === "math") {
+        const number = next("eq");
+        const id = node.data?.atlasDiv?.id || `eq-display-${number.replace(/\./g, "-")}`;
+        result.references.set(id, { label: `Equation ${number}`, number, href: `#${id}` });
+        node.data = {
+          ...node.data,
+          hName: "div",
+          hProperties: { id, className: ["atlas-equation"] },
+          hChildren: [
+            { type: "element", tagName: "div", properties: { className: ["math", "math-display"] }, children: [{ type: "text", value: node.value }] },
+            { type: "element", tagName: "span", properties: { className: ["atlas-equation-number"] }, children: [{ type: "text", value: `(${number})` }] },
+          ],
+        };
+        continue;
+      }
       const attributes = node.data?.atlasDiv;
       if (!attributes) continue;
       const prefix = attributes.id.split("-")[0] ?? "";
-      if (node.type === "math") {
-        if (prefix === "eq") {
-          const number = next("eq");
-          result.references.set(attributes.id, { label: `Equation ${number}`, number, href: `#${attributes.id}` });
-          node.data = {
-            ...node.data,
-            hName: "div",
-            hProperties: { id: attributes.id, className: ["atlas-equation"] },
-            hChildren: [
-              { type: "element", tagName: "div", properties: { className: ["math", "math-display"] }, children: [{ type: "text", value: node.value }] },
-              { type: "element", tagName: "span", properties: { className: ["atlas-equation-number"] }, children: [{ type: "text", value: `(${number})` }] },
-            ],
-          };
-        }
-        continue;
-      }
       if (node.type !== "blockquote") continue;
       const div = node;
       if (div.data?.hName === "figure") {

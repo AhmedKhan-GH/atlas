@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from atlas.check import check
-from atlas.text import links_to_anchors, links_to_refs, shift_headings, unnumber_headings
+from atlas.text import label_display_equations, links_to_anchors, links_to_refs, shift_headings, unnumber_headings
 
 
 def note(root: Path, nid: str, body: str = "", **front) -> None:
@@ -46,3 +46,12 @@ def test_text_rewrites():
 
 def test_note_headings_are_unnumbered_in_tomes():
     assert unnumber_headings("### Names\n```\n## code\n```\n### Kept {#x}\n") == "### Names {.unnumbered}\n```\n## code\n```\n### Kept {#x}\n"
+
+
+def test_every_display_equation_gets_an_id():
+    source = "$$\nx\n$$\n\n$$\ny\n$$ {#eq-y}\n\n```\n$$\nz\n$$\n```\n"
+    labelled = label_display_equations(source, "demo")
+    assert "$$ {#eq-display-demo-1}" in labelled
+    assert "$$ {#eq-y}" in labelled
+    assert labelled.count("eq-display-demo-") == 1
+    assert labelled.endswith("$$\n```\n")

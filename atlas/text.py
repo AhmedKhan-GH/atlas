@@ -10,6 +10,24 @@ FIGURE = re.compile(r"\]\(/figures/")
 FENCE = re.compile(r"^(```|~~~)")
 
 
+def label_display_equations(body: str, note_id: str) -> str:
+    """Give every display equation a stable id, preserving explicit labels and code blocks."""
+    out, in_code, in_math, count = [], False, False, 0
+    for line in body.splitlines():
+        if FENCE.match(line):
+            in_code = not in_code
+        elif not in_code and re.match(r"^\s*\$\$", line):
+            if not in_math:
+                in_math = True
+            else:
+                count += 1
+                if not re.search(r"\{#eq-[^}]+\}", line):
+                    line = line.rstrip() + f" {{#eq-display-{note_id}-{count}}}"
+                in_math = False
+        out.append(line)
+    return "\n".join(out) + ("\n" if body.endswith("\n") else "")
+
+
 def figures_relative_to(body: str, prefix: str) -> str:
     """Notes refer to figures as /figures/out/name; a generated file one folder down needs ../figures/."""
     return FIGURE.sub(f"]({prefix}figures/", body)
