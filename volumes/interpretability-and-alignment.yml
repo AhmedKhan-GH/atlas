@@ -525,9 +525,13 @@ sources:
 - code: Nanda2023b
   reference: "Nanda, Lee, Wattenberg. 2023. *Emergent Linear Representations in World Models of Self-Supervised Sequence Models*. https://arxiv.org/abs/2309.00941"
 - code: Nanda2025a
-  reference: "Nanda. September 2025, updated December 2025. *How To Become A Mechanistic Interpretability Researcher*. LessWrong. https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm"
+  reference: "Nanda. September 2025, updated September 2, 2025. *How To Become A Mechanistic Interpretability Researcher*. LessWrong. https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm"
 - code: Nanda2025b
   reference: "Nanda, Engels, Conmy et al. December 2025. *A Pragmatic Vision for Interpretability*. LessWrong. https://www.lesswrong.com/posts/StENzDcD3kpfGJssR"
+- code: NNsight2026Walkthrough
+  reference: "NNsight Team. 2026. *Walkthrough*. nnsight 0.8 documentation, last executed 27 July 2026. https://nnsight.net/tutorials/tutorials/get_started/walkthrough/"
+- code: NNsight2026Remote
+  reference: "NNsight Team. 2026. *Remote Execution on NDIF*. https://nnsight.net/features/15_remote_execution/"
 - code: Narisetty2026
   reference: "Narisetty et al. June 2026. *Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents*. https://arxiv.org/abs/2606.26479"
 - code: Nasr2025
@@ -874,31 +878,31 @@ parts:
       title: Hooks and activation caching in PyTorch
       summary: Register forward hooks in a small network, capture exact activations, and remove hooks without changing model outputs.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
-      status: planned
+      status: draft
     - id: ai-transformerlens-and-the-transformerbridge
       number: '2.2'
       title: TransformerLens and the TransformerBridge
       summary: Use HookPoint names and activation caches to inspect residual states and block outputs through current TransformerLens interfaces.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
-      status: planned
+      status: draft
     - id: ai-nnsight-tracing-and-remote-execution
       number: '2.3'
       title: nnsight tracing and remote execution
       summary: Trace intermediate values with nnsight and compare local execution with documented remote execution through NDIF.
-      sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
-      status: planned
+      sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · NNsight2026Walkthrough · NNsight2026Remote · SAELens · Neuronpedia
+      status: draft
     - id: ai-pretrained-dictionaries-in-saelens-and-neuronpedia
       number: '2.4'
       title: Pretrained dictionaries in SAELens and Neuronpedia
       summary: Inspect sparse feature activations and reconstructions with SAELens and examine documented dictionary evidence with Neuronpedia.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
-      status: planned
+      status: draft
     - id: ai-reproducible-experiments-with-pinned-versions-seeds-and-numerical-tolerances
       number: '2.5'
       title: Reproducible experiments with pinned versions, seeds and numerical tolerances
       summary: Record environments, control random seeds, compare floating-point results with explicit tolerances, and preserve raw experiment outputs.
       sources: TransformerLens2026a · TransformerLens2026b · FiottoKaufman2024 · SAELens · Neuronpedia
-      status: planned
+      status: draft
   - number: 3
     title: Research methodology
     opening: This chapter turns an interpretability question into a falsifiable experiment. It covers research questions, hypotheses, baselines, controls, seed variation, negative results, and reproducible reporting.
@@ -909,31 +913,31 @@ parts:
       title: Research questions, north stars and proxy tasks
       summary: State the behavior that matters, choose a measurable proxy task, and make the proxy's limitations explicit before collecting evidence.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
-      status: planned
+      status: draft
     - id: ai-exploration-and-hypothesis-testing
       number: '3.2'
       title: Exploration and hypothesis testing
       summary: Turn observations into falsifiable predictions and distinguish exploratory analysis from confirmatory tests.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
-      status: planned
+      status: draft
     - id: ai-simple-baselines-and-method-minimalism
       number: '3.3'
       title: Simple baselines and method minimalism
       summary: Compare proposed methods with simple alternatives and remove components that do not contribute evidence.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
-      status: planned
+      status: draft
     - id: ai-controls-seeds-and-negative-results
       number: '3.4'
       title: Controls, seeds and negative results
       summary: Use control conditions and seed variation to separate real effects from confounds and report inconclusive results accurately.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
-      status: planned
+      status: draft
     - id: ai-research-logs-write-ups-and-replication
       number: '3.5'
       title: Research logs, write-ups and replication
       summary: Preserve decisions and raw evidence, write reports that match them, and package experiments for independent replication.
       sources: Nanda2025a · Nanda2025b · Perez2024 · Schulman2020
-      status: planned
+      status: draft
 - number: II
   title: Attribution and probing
   purpose: explain outputs by attributing them to inputs, to test what activations encode with probes, and check whether either kind of explanation is faithful.

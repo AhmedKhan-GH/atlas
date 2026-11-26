@@ -1,0 +1,221 @@
+---
+id: ai-transformerlens-and-the-transformerbridge
+title: TransformerLens and the TransformerBridge
+type: concept
+tags: [transformers, interpretability, activation-caching, transformerlens]
+links:
+  - to: ai-hooks-and-activation-caching-in-pytorch
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Hook Points and Activation Caches](#hook-points-and-activation-caches)
+2. [TransformerBridge and a Local Model](#transformerbridge-and-a-local-model)
+3. [Cache Keys, Shapes and Name Filters](#cache-keys-shapes-and-name-filters)
+4. [Residual States and Block Outputs](#residual-states-and-block-outputs)
+5. [The Current Model Interface](#the-current-model-interface)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+**TransformerLens** is a Python library for inspecting and changing intermediate activations in neural networks. Its **TransformerBridge** presents a consistent interface to a model through named components, so an activation cache can record the residual states and block outputs defined in Chapter 1. The cache gives each tensor a precise location in the forward pass without requiring a separate PyTorch hook registration for every tensor.
+
+## Hook Points and Activation Caches
+
+A **HookPoint** is a PyTorch module that acts as the identity function by default. Wrapping an intermediate activation in a HookPoint gives that activation a place where TransformerLens can read or replace it. A **hook name** is the string that identifies a HookPoint, such as `blocks.0.hook_out`. TransformerLens retains HookPoint as a supported primitive in version 4.x [@TransformerLens2026b; @TransformerLens2026c].
+
+An **activation cache** is a dictionary-style collection that maps hook names to tensors recorded during a forward pass. TransformerLens supplies the `ActivationCache` wrapper for this collection. The `run_with_cache` method returns the model output and an `ActivationCache`, and dictionary-style access such as `cache[name]` retrieves the tensor stored under `name` [@TransformerLens2026d].
+
+Caching observes a forward pass through HookPoints. The resulting entries are records of activations at named locations, rather than new model components or explanations of what those activations mean.
+
+## TransformerBridge and a Local Model
+
+A **TransformerBridge** wraps a model behind the TransformerLens interface. An **architecture adapter** maps the model's modules to generalized components such as embeddings, attention, MLPs, normalization and blocks. The adapter registers uniform HookPoints over those components. TransformerLens 3.0 introduced this arrangement to preserve the native Hugging Face implementation instead of reimplementing each supported architecture [@TransformerLens2026a].
+
+The `boot_native` constructor builds a small TransformerLens-native model from a `TransformerBridgeConfig`. This path needs no model download and no tokenizer. Its randomly initialized parameters are suitable for inspecting names and shapes, but they have no learned language behavior.
+
+Let $d=4$ be the residual width, $d_{\mathrm{head}}=2$ be the width of each attention head, $h=2$ be the number of heads, and $d_{\mathrm{mlp}}=8$ be the MLP width. The configuration has one block, four context positions and eight vocabulary entries. The input has batch size $B=1$ and sequence length $n=3$, so its token IDs form a tensor of shape $(1,3)$. The seed fixes the random initialization, while `eval()` selects evaluation mode and `torch.no_grad()` disables gradient recording (Section 2.1).
+
+::: {#exm-local-bridge-configuration}
+### A Download-Free Bridge Configuration
+
+```python
+import torch
+
+from transformer_lens.config import TransformerBridgeConfig
+from transformer_lens.hook_points import HookPoint
+from transformer_lens.model_bridge import TransformerBridge
+
+cfg = TransformerBridgeConfig(
+    d_model=4,
+    d_head=2,
+    n_heads=2,
+    n_layers=1,
+    n_ctx=4,
+    d_vocab=8,
+    d_mlp=8,
+    act_fn="relu",
+    normalization_type="LN",
+    device="cpu",
+    seed=0,
+)
+bridge = TransformerBridge.boot_native(cfg).eval()
+tokens = torch.tensor([[1, 2, 3]], dtype=torch.long)
+
+assert isinstance(bridge.blocks[0].hook_in, HookPoint)
+assert tuple(tokens.shape) == (1, 3)
+```
+
+:::
+
+The assertion identifies the block input as a HookPoint object. It does not run the model or assign a value to that input.
+
+## Cache Keys, Shapes and Name Filters
+
+A **canonical hook name** is the preferred name for a bridge HookPoint. An **alias** is an older name that resolves to the same HookPoint and therefore to the same tensor. New bridge code uses canonical names, while the alias layer supports older TransformerLens code [@TransformerLens2026a; @TransformerLens2026d].
+
+The `names_filter` argument to `run_with_cache` accepts a hook name, a list of hook names or a predicate. The cache run uses `bridge` and `tokens` from @exm-local-bridge-configuration and supplies a list of five canonical names. Every selected tensor has shape $(B,n,d)=(1,3,4)$, and the returned logits have shape $(B,n,d_{\mathrm{vocab}})=(1,3,8)$. The assertions state the documented key and shape contract rather than numerical activation values.
+
+::: {#exm-filtered-bridge-cache}
+### Filtered Cache Keys and Shapes
+
+```python
+selected_names = [
+    "blocks.0.hook_in",
+    "blocks.0.attn.hook_out",
+    "blocks.0.ln2.hook_in",
+    "blocks.0.mlp.hook_out",
+    "blocks.0.hook_out",
+]
+
+with torch.no_grad():
+    logits, cache = bridge.run_with_cache(
+        tokens,
+        return_type="logits",
+        names_filter=selected_names,
+    )
+
+for name in selected_names:
+    print(name, tuple(cache[name].shape))
+
+assert set(cache.keys()) == set(selected_names)
+assert tuple(logits.shape) == (1, 3, 8)
+for name in selected_names:
+    assert tuple(cache[name].shape) == (1, 3, 4)
+```
+
+:::
+
+The `print` loop reports exact cache keys and their shapes when the code runs. This draft does not show a fabricated result from that loop. TransformerLens and PyTorch are unavailable in the installed Atlas environment, so neither @exm-local-bridge-configuration nor @exm-filtered-bridge-cache was executed. Their imports, constructor, cache names, filter argument and shapes were checked against the official TransformerLens 4.4.1 model-structure documentation and native-model tests [@TransformerLens2026d; @TransformerLens2026f]. TransformerLens 4.4.1 is the latest release at the verification date. Its release notes restrict the supported `transformers` versions because version 5.24.0 breaks caching and other features [@TransformerLens2026e].
+
+A name filter reduces stored tensors without removing computations from the forward pass. Each selected tensor contains $1\cdot3\cdot4=12$ scalars. At four bytes per `float32` scalar, one tensor has 48 bytes of scalar payload and all five have 240 bytes. Python objects, tensor metadata and allocator overhead are additional. The default `names_filter=None` accepts every firing HookPoint, so filtering matters when many layers, positions and internal tensors would otherwise remain in memory.
+
+## Residual States and Block Outputs
+
+For one block at zero-based sequence position $p\in\{0,\ldots,n-1\}$, let $\mathbf r_p^{(0)}\in\mathbb R^d$ be the input residual state. Let $\mathbf a_p\in\mathbb R^d$ and $\mathbf m_p\in\mathbb R^d$ be the attention and MLP branch outputs. The intermediate state $\mathbf r_p^{\mathrm{mid}}$ follows the residual update after attention:
+
+$$
+\mathbf r_p^{\mathrm{mid}}
+= \mathbf r_p^{(0)} + \mathbf a_p.
+$$ {#eq-bridge-attention-residual-update}
+
+The block output state $\mathbf r_p^{(1)}$ then follows the MLP residual connection from the [Chapter 1 residual-stream rule](ai-the-residual-stream-view-of-a-transformer.qmd#eq-general-residual-stream):
+
+$$
+\mathbf r_p^{(1)}
+= \mathbf r_p^{\mathrm{mid}} + \mathbf m_p
+= \mathbf r_p^{(0)} + \mathbf a_p + \mathbf m_p.
+$$ {#eq-bridge-mlp-residual-update}
+
+Each cached tensor has batch, position and component axes. For batch index $b\in\{0,\ldots,B-1\}$, the slice `cache[name][b, p, :]` selects one $d$-component vector. @fig-transformerlens-bridge gives the exact correspondence for the sequential pre-normalization block in @exm-local-bridge-configuration.
+
+![Schematic correspondence between Chapter 1 residual states and block outputs and canonical TransformerBridge cache keys.](/figures/out/transformerlens-bridge){#fig-transformerlens-bridge}
+
+The two branch outputs differ from the residual states that contain them. In particular, `blocks.0.attn.hook_out` stores $\mathbf a_p$, whereas `blocks.0.ln2.hook_in` stores the sum $\mathbf r_p^{\mathrm{mid}}$ in @eq-bridge-attention-residual-update. The MLP hook `blocks.0.mlp.hook_out` stores $\mathbf m_p$, while `blocks.0.hook_out` stores $\mathbf r_p^{(1)}$ from @eq-bridge-mlp-residual-update. The official model-structure contract assigns these names and shapes, and it also documents architecture-dependent aliases for blocks with post-sublayer normalization [@TransformerLens2026d].
+
+## The Current Model Interface
+
+**HookedTransformer** is the former TransformerLens model class that loaded pretrained weights through `HookedTransformer.from_pretrained`. TransformerLens 3.0 introduced TransformerBridge as the recommended replacement and retained the older interface through a compatibility layer. TransformerLens 4.0 removed HookedTransformer and the other legacy `Hooked*` model classes, making TransformerBridge the only model interface [@TransformerLens2026a; @TransformerLens2026b].
+
+The residual and branch names in @exm-filtered-bridge-cache have the following legacy aliases:
+
+| Canonical name | Legacy alias |
+|:--|:--|
+| `blocks.0.hook_in` | `blocks.0.hook_resid_pre` |
+| `blocks.0.attn.hook_out` | `blocks.0.hook_attn_out` |
+| `blocks.0.ln2.hook_in` | `blocks.0.hook_resid_mid` |
+| `blocks.0.mlp.hook_out` | `blocks.0.hook_mlp_out` |
+| `blocks.0.hook_out` | `blocks.0.hook_resid_post` |
+
+: Canonical and legacy names for one sequential block. {#tbl-bridge-hook-aliases}
+
+For a pretrained Hugging Face model, `TransformerBridge.boot_transformers` replaces `HookedTransformer.from_pretrained`. The following migration path can download model weights and was not executed:
+
+```python
+from transformer_lens.model_bridge import TransformerBridge
+
+bridge = TransformerBridge.boot_transformers(
+    "openai-community/gpt2",
+    device="cpu",
+)
+```
+
+The bridge preserves raw Hugging Face weights by default. Calling `bridge.enable_compatibility_mode()` after construction reproduces the older interface's default weight processing, including LayerNorm folding and weight centering. That optional processing changes numerical conventions, not the canonical hook names or their alias targets [@TransformerLens2026b].
+
+## Exercises
+
+::: {#exr-bridge-cache-contract}
+## Cache Keys and Shapes
+
+Use `cfg` and `tokens` in @exm-local-bridge-configuration, and use `selected_names`, `cache` and `logits` in @exm-filtered-bridge-cache.
+
+(a) State the values of $B$, $n$, $d$, $h$, $d_{\mathrm{head}}$, $d_{\mathrm{mlp}}$ and $d_{\mathrm{vocab}}$.
+
+(b) List the five exact cache keys in `selected_names`, and state the shape asserted for every corresponding tensor. State the asserted shape of `logits`.
+
+(c) Recompute the 48-byte scalar payload for one selected tensor and the 240-byte payload for all five. Explain why `names_filter=selected_names` does not remove the attention or MLP computations.
+:::
+
+::: {#exr-bridge-residual-mapping}
+## Residual States and Branch Outputs
+
+Use @eq-bridge-attention-residual-update, @eq-bridge-mlp-residual-update and @fig-transformerlens-bridge. Let $b=0$ and $p=2$.
+
+(a) Which exact cache key selects $\mathbf a_2$, and which selects $\mathbf r_2^{\mathrm{mid}}$, when each tensor is indexed by `[b, p, :]`?
+
+(b) Write `cache["blocks.0.hook_out"][0, 2, :]` as a sum of vectors selected from three other exact cache entries in `selected_names`.
+
+(c) Explain why `cache["blocks.0.attn.hook_out"][0, 2, :]` and `cache["blocks.0.ln2.hook_in"][0, 2, :]` need not be equal.
+:::
+
+::: {#exr-bridge-interface-migration}
+## The Bridge Interface
+
+Use @tbl-bridge-hook-aliases and the release boundaries in [The Current Model Interface](#the-current-model-interface).
+
+(a) Give the legacy alias for each canonical name in `selected_names` in @exm-filtered-bridge-cache.
+
+(b) Explain why `from transformer_lens import HookedTransformer` is invalid in TransformerLens 4.x, and name the bridge constructors used for a local toy model and a pretrained Hugging Face model.
+
+(c) Explain why `enable_compatibility_mode()` is not required to make the aliases in @tbl-bridge-hook-aliases resolve.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **TransformerLens** | A Python library for inspecting and changing intermediate neural-network activations. |
+| **HookPoint** | A PyTorch module that acts as the identity by default and exposes an intermediate activation to TransformerLens hooks. |
+| **Hook name** | A string that identifies a HookPoint. |
+| **Activation cache** | A dictionary-style collection that maps hook names to tensors recorded during a forward pass. |
+| **TransformerBridge** | A consistent TransformerLens interface around a model and its named components. |
+| **Architecture adapter** | A mapping from a model's modules to generalized bridge components and uniform HookPoints. |
+| **Canonical hook name** | The preferred name for a bridge HookPoint. |
+| **Alias** | An older hook name that resolves to the same HookPoint as a canonical name. |
+| **HookedTransformer** | The former TransformerLens model class removed in version 4.0. |
+
+: Vocabulary for TransformerLens and TransformerBridge. {#tbl-transformerlens-vocabulary}

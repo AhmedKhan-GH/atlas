@@ -1,0 +1,220 @@
+---
+id: ai-controls-seeds-and-negative-results
+title: Controls, seeds and negative results
+type: concept
+tags: [interpretability, research-methodology, controls, random-seeds, negative-results]
+links:
+  - to: ai-simple-baselines-and-method-minimalism
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+Experimental comparisons separate the effect of a deliberate model change from effects of the surrounding procedure. Repeated runs reveal whether a result survives changes in random choices, while accurate reporting preserves outcomes that do not support a preferred hypothesis. Controls, seed variation and explicit uncertainty thus turn an observed difference into a bounded research claim.
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Control Conditions and Baselines](#control-conditions-and-baselines)
+2. [Intervention and Input Controls](#intervention-and-input-controls)
+3. [Seeds and Paired Runs](#seeds-and-paired-runs)
+4. [Constructed Seed Results](#constructed-seed-results)
+5. [Negative and Inconclusive Results](#negative-and-inconclusive-results)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+## Control Conditions and Baselines
+
+An **intervention** is a deliberate change to a model input, internal state or computation for an experiment. The **treatment condition** applies the intervention under study. A **control condition** reproduces the treatment procedure except for the factor whose effect the experiment tests, so the comparison can separate that factor from the rest of the procedure. A **confound** is another difference between conditions that could explain the observed outcome. A control reduces a named confound, but it does not establish that every alternative explanation is false.
+
+Suppose a researcher adds a fixed vector $\mathbf v$ to a residual-stream activation and measures task accuracy. The treatment adds $\mathbf v$, while a suitable control repeats the activation access and metric computation without adding that direction. If only the treatment also changes the prompt, input variation remains a confound because the prompt change could account for an accuracy difference.
+
+The [baseline definition](ai-simple-baselines-and-method-minimalism.qmd#baselines-and-method-minimalism) concerns whether a proposed method adds anything beyond a simpler alternative. A control asks whether an observed change can be attributed to the intended factor, while a baseline asks whether the proposed method earns its added complexity. The same object can serve both purposes. A random steering direction is a control when it tests whether the direction of $\mathbf v$ matters, and it is a baseline when it tests whether a proposed steering method outperforms random steering. The comparison determines the role, and one result can answer both questions only when the report states both claims precisely.
+
+## Intervention and Input Controls
+
+A **sham intervention** repeats the experimental procedure without its active component. Adding a zero vector through the same hook used for $\mathbf v$ leaves the activation unchanged while preserving the instrumentation. Writing the original activation back through that hook provides another sham when the implementation permits it. A treatment–sham difference therefore need not include the effect of merely inserting and running the hook.
+
+A **randomized-direction control** replaces $\mathbf v$ with a direction drawn from a stated distribution while matching relevant properties such as vector norm, layer and token position. If many matched directions produce the same change, the evidence does not single out the direction of $\mathbf v$. If $\mathbf v$ produces a larger change than the tested directions, the comparison supports specificity only against that stated set of directions, not against every possible direction or every alternative mechanism.
+
+An **unchanged-input control** keeps the input token IDs fixed across treatment and control conditions, so different input text cannot explain an output difference. A **corrupted-input control** deliberately disrupts a property that the claimed mechanism should require. Swapping two tokens preserves sequence length and the multiset of tokens while changing token order. The corruption must match the claim: an effect that survives a token swap may still depend on token identity, and an effect that disappears may reflect general damage to the task rather than the proposed mechanism.
+
+| Control | Constructed comparison for the direction $\mathbf v$ | Question addressed | Limit of the comparison |
+|:--|:--|:--|:--|
+| Sham intervention | Add a zero vector through the treatment hook. | Does instrumentation alone change the metric? | It does not test directional specificity. |
+| Randomized direction | Add a matched-norm direction $\mathbf u$ at the same layer and position. | Does the chosen direction differ from other tested directions? | A finite direction set cannot exclude every alternative direction. |
+| Unchanged input | Use the same token IDs in treatment and control. | Can different input text explain the difference? | It does not identify the internal mechanism. |
+| Corrupted input | Swap two input tokens before applying the same intervention. | Does the effect depend on token order? | The swap can damage the task as well as the proposed mechanism. |
+
+: Control comparisons for a constructed steering intervention. {#tbl-control-conditions}
+
+A failed control is information about the experiment. If the sham condition changes task accuracy without the active direction, the treatment–sham comparison has not isolated $\mathbf v$ cleanly. The researcher should preserve that outcome and diagnose the procedure rather than hide the control failure or convert it directly into evidence about a mechanism. Nanda's guidance to use real baselines and avoid cherry-picking applies equally to controls: the comparison must be capable of exposing a weakness in the preferred explanation ([Nanda2025a](https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm)).
+
+## Seeds and Paired Runs
+
+A **pseudorandom generator** is a deterministic algorithm that produces a sequence of numbers from an initial state. A **random seed** is the value that initializes that state. Repeating a run with the same seed can reproduce its random choices in a fixed software and hardware environment, but the seed alone does not guarantee reproduction across different environments. A **run** is one execution of an experiment with a stated configuration and seed.
+
+A seed can determine parameter initialization, data order, dropout masks, sampled outputs or randomized directions. The report must state which choices each seed controls. One seed supplies one observation of the configured process, not a robust conclusion about all random choices. Variation across data-order seeds says nothing by itself about variation across model initializations or evaluation datasets.
+
+A **paired comparison** applies treatment and control with the same seed and with shared random choices wherever the design permits. Pairing prevents common random choices from appearing as intervention effects in the paired difference. **Independent runs** have separate random mechanisms, so the outcome of one run does not alter the distribution of another. Different integer seed labels alone do not establish independence. Runs that reuse a sampled data split or generated examples share that source of variation, and an analysis must not count each reuse as new independent evidence about data variation.
+
+**Uncertainty** is incomplete knowledge about a quantity or conclusion. Variation across seeds quantifies one observed source of uncertainty, but it omits finite evaluation data, metric error, implementation choices and untested model configurations. A complete report therefore preserves individual runs alongside a summary and states the population to which the seeds belong. Nanda's recommendation to acknowledge limitations and Perez's emphasis on learning from every experiment both require this distinction between an observed run set and a broader claim ([Nanda2025a](https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm) and [Perez2024](https://www.alignmentforum.org/posts/dZFpEdKyb9Bf4xYn7)).
+
+## Constructed Seed Results
+
+::: {#exm-constructed-seed-results}
+## Constructed Seed Results
+
+No model produced the values in this example. A constructed experiment compares the direction intervention $\mathbf v$ with the zero-vector sham on a fixed evaluation set. The [accuracy rule](ai-simple-baselines-and-method-minimalism.qmd#eq-method-accuracy) gives a proportion of correct predictions, and multiplication by 100 expresses that proportion as a percentage. Five seed pairs use the same seed within each treatment–sham pair. Let $a_i$ and $b_i$ denote treatment and sham accuracy percentages for pair $i\in\{1,\ldots,5\}$. Their paired difference in percentage points is:
+
+$$
+d_i=a_i-b_i.
+$$ {#eq-paired-accuracy-difference}
+
+| Seed | Treatment accuracy $a_i$ | Sham accuracy $b_i$ | Difference $d_i$ in percentage points |
+|--:|--:|--:|--:|
+| 11 | 64% | 60% | 4 |
+| 23 | 55% | 56% | −1 |
+| 37 | 58% | 56% | 2 |
+| 41 | 61% | 61% | 0 |
+| 59 | 63% | 60% | 3 |
+
+: Explicitly constructed paired results for five seeds. {#tbl-constructed-seed-results}
+
+The **mean** of $n$ values $d_1,\ldots,d_n$ is their sum divided by $n$. For @tbl-constructed-seed-results, $n=5$ and the mean paired difference is:
+
+$$
+\bar d
+= \frac{1}{n}\sum_{i=1}^{n}d_i
+= \frac{4+(-1)+2+0+3}{5}
+= \frac{8}{5}
+= 1.6\text{ percentage points}.
+$$ {#eq-seed-mean}
+
+The **range** is the maximum value minus the minimum value. For $n>1$, the **sample standard deviation** uses divisor $n-1$ for the mean squared deviation before the square root. The two spread summaries for the constructed differences are:
+
+$$
+r=\max_i d_i-\min_i d_i=4-(-1)=5\text{ percentage points},
+$$ {#eq-seed-range}
+
+$$
+s_d
+=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(d_i-\bar d)^2}
+=\sqrt{\frac{17.20}{4}}
+=\sqrt{4.30}
+\approx 2.073644\text{ percentage points}.
+$$ {#eq-seed-standard-deviation}
+
+The following Python calculation uses only the standard library. Its assertions check every paired difference, the mean, the range and the sample standard deviation:
+
+```python
+from math import isclose, sqrt
+from statistics import mean, stdev
+
+runs = [
+    (11, 64, 60),
+    (23, 55, 56),
+    (37, 58, 56),
+    (41, 61, 61),
+    (59, 63, 60),
+]
+differences = [treatment - sham for _, treatment, sham in runs]
+observed_mean = mean(differences)
+observed_range = max(differences) - min(differences)
+observed_sd = stdev(differences)
+
+assert differences == [4, -1, 2, 0, 3]
+assert isclose(observed_mean, 1.6)
+assert observed_range == 5
+assert isclose(observed_sd, sqrt(4.30))
+
+print(f"mean = {observed_mean:.6f} percentage points")
+print(f"range = {observed_range} percentage points")
+print(f"sample standard deviation = {observed_sd:.6f} percentage points")
+```
+
+The constructed mean is positive, but seed 23 gives a negative difference and seed 41 gives no difference. The individual values in @tbl-constructed-seed-results therefore prevent the mean from concealing inconsistent directions across seeds. The five pairs support a statement about their constructed mean and spread only. They supply no real model effect, no statistical interval and no probability that another seed will improve accuracy. The same-seed design controls shared random choices within each pair, but five constructed pairs cannot establish independent sampling from a broader population.
+:::
+
+## Negative and Inconclusive Results
+
+A **negative result** does not support the tested prediction under the stated conditions. An **inconclusive result** does not separate the prediction from relevant alternatives with sufficient precision or control. The two descriptions are not interchangeable. A precise result can conflict with a predicted effect, while a highly variable result can leave both a small positive effect and a small negative effect compatible with the observations.
+
+**Evidence of absence** requires observations precise enough to exclude a stated effect size under stated conditions. A failed search for an effect is not automatically evidence of absence because the intervention could be too weak, the layer could be wrong, the metric could be insensitive or the implementation could contain an error. Schulman notes that one wrong detail can hide an idea with potential, while Perez treats an experiment that did not work as useful when it increases knowledge ([Schulman2020](http://joschu.net/blog/opinionated-guide-ml-research.html) and [Perez2024](https://www.alignmentforum.org/posts/dZFpEdKyb9Bf4xYn7)). One failed experiment can refute a universal positive claim that every run improves, but it cannot prove the universal negative claim that no model, prompt, layer, intervention strength or seed can improve.
+
+| Observed situation | Justified report | Unjustified extension |
+|:--|:--|:--|
+| The constructed values in @tbl-constructed-seed-results have mean $1.6$ and range from $-1$ to $4$ percentage points. | The constructed five-pair mean is positive and individual differences vary. | The direction always helps, or a real model has mean improvement $1.6$. |
+| A valid experiment detects no improvement for one stated configuration. | The experiment did not detect improvement under that configuration. | The direction has no effect in any configuration. |
+| The sham condition changes the metric unexpectedly. | The control failed, so the treatment comparison needs diagnosis. | The proposed mechanism is absent. |
+| Outcomes remain compatible with positive and negative effects of the stated size. | The result is inconclusive for that effect size. | The effect is exactly zero. |
+
+: Interpretation limits for negative, failed and inconclusive outcomes. {#tbl-result-interpretation}
+
+Every planned run belongs in the research record, including failed controls, crashed executions and valid outcomes that contradict the preferred hypothesis. The record should identify the seed, configuration, code revision, raw outcome, control status and any exclusion reason. A crashed execution is not a zero effect and does not belong in the seed mean. A valid negative outcome remains in the analysis, and replacing its seed until a preferred value appears would change the reported run set. Schulman's notebook practice and Nanda's defense of well-analyzed negative and inconclusive results both preserve evidence that a success-only report would discard ([Schulman2020](http://joschu.net/blog/opinionated-guide-ml-research.html) and [Nanda2025a](https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm)).
+
+## Exercises
+
+::: {#exr-control-purpose}
+## Control Purpose
+
+Use the comparisons in @tbl-control-conditions and the baseline distinction in [Control Conditions and Baselines](#control-conditions-and-baselines).
+
+(a) Which control tests the effect of the hook without the active direction, and which control tests directional specificity? Name the confound addressed by each.
+
+(b) Explain why the unchanged-input control and corrupted-input control answer different questions about the constructed intervention $\mathbf v$ in @tbl-control-conditions.
+
+(c) Give one comparison in which the randomized direction $\mathbf u$ in @tbl-control-conditions serves as a baseline method rather than a control condition. State the question that the baseline comparison answers.
+:::
+
+::: {#exr-seed-arithmetic}
+## Seed Arithmetic
+
+Use the paired accuracies in @tbl-constructed-seed-results, the paired difference in @eq-paired-accuracy-difference, the mean in @eq-seed-mean and the spread formulas in @eq-seed-range and @eq-seed-standard-deviation.
+
+(a) Recompute all five values of $d_i$ and verify $\bar d$, $r$ and $s_d$ with the Python assertions in @exm-constructed-seed-results.
+
+(b) Which seed rows in @tbl-constructed-seed-results contradict the claim that the intervention improved accuracy on every constructed seed? Explain why the positive mean in @eq-seed-mean does not remove those counterexamples.
+
+(c) Explain why deleting seed 23 or seed 41 from @tbl-constructed-seed-results because its outcome is unwelcome would misrepresent the planned run set. Distinguish that deletion from excluding a crashed execution under the recording rule in [Negative and Inconclusive Results](#negative-and-inconclusive-results).
+:::
+
+::: {#exr-result-scope}
+## Result Scope
+
+Use the interpretation rules in @tbl-result-interpretation and the constructed values in @tbl-constructed-seed-results.
+
+(a) Write one justified conclusion that includes the constructed status, the number of seed pairs, the mean and the range. Use @eq-seed-mean and @eq-seed-range as the numerical sources.
+
+(b) Explain why the constructed results do not establish evidence of absence for a one-percentage-point effect, even though one paired difference in @tbl-constructed-seed-results equals zero.
+
+(c) A real sham control changes the metric unexpectedly. Under @tbl-result-interpretation, state what you would record and what you would check before interpreting the treatment–sham difference. Explain why one failed control cannot prove that the direction never has an effect.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Intervention** | A deliberate change to a model input, internal state or computation for an experiment. |
+| **Treatment condition** | The experimental condition that applies the intervention under study. |
+| **Control condition** | A condition that reproduces the treatment procedure except for the factor whose effect the experiment tests. |
+| **Confound** | Another difference between conditions that could explain the observed outcome. |
+| **Sham intervention** | A repetition of the experimental procedure without its active component. |
+| **Randomized-direction control** | A control that replaces the chosen direction with one drawn from a stated distribution while matching relevant properties. |
+| **Unchanged-input control** | A control that keeps input token IDs fixed across treatment and control conditions. |
+| **Corrupted-input control** | A control that disrupts a property required by the claimed mechanism. |
+| **Pseudorandom generator** | A deterministic algorithm that produces a sequence of numbers from an initial state. |
+| **Random seed** | The value that initializes the state of a pseudorandom generator. |
+| **Run** | One execution of an experiment with a stated configuration and seed. |
+| **Paired comparison** | A treatment–control comparison that uses the same seed and shared random choices where possible. |
+| **Independent runs** | Runs with separate random mechanisms, so one outcome does not alter the distribution of another. |
+| **Uncertainty** | Incomplete knowledge about a quantity or conclusion. |
+| **Mean** | The sum of $n$ values divided by $n$. |
+| **Range** | The maximum value minus the minimum value. |
+| **Sample standard deviation** | The square root of the sum of squared deviations from the mean divided by $n-1$, for $n>1$. |
+| **Negative result** | A result that does not support the tested prediction under the stated conditions. |
+| **Inconclusive result** | A result that does not separate the prediction from relevant alternatives with sufficient precision or control. |
+| **Evidence of absence** | Observations precise enough to exclude a stated effect size under stated conditions. |
+
+: Vocabulary for controls, seeds and negative results. {#tbl-controls-seeds-vocabulary}

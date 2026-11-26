@@ -71,7 +71,7 @@ $$ {#eq-hook-network-weights}
 Calling `model(x)` evaluates `hidden`, then `relu`, then `output`. The first linear layer produces
 
 $$
-XW_1^T
+XW_1^{T}
 =\begin{bmatrix}3&1\end{bmatrix}
  \begin{bmatrix}1&-1\\2&1\end{bmatrix}
 =\begin{bmatrix}5&-2\end{bmatrix}.
@@ -80,10 +80,10 @@ $$ {#eq-hook-hidden-value}
 ReLU changes only the negative entry, and the second linear layer then produces the model output:
 
 $$
-\operatorname{ReLU}\!\left(XW_1^T\right)
+\operatorname{ReLU}\!\left(XW_1^{T}\right)
 =\begin{bmatrix}5&0\end{bmatrix},
 \qquad
-\begin{bmatrix}5&0\end{bmatrix}W_2^T
+\begin{bmatrix}5&0\end{bmatrix}W_2^{T}
 =\begin{bmatrix}5\end{bmatrix}.
 $$ {#eq-hook-relu-and-output-values}
 
@@ -208,9 +208,9 @@ The final model call in @exm-hook-removal produces the same output without addin
 
 Use the weights in @eq-hook-network-weights and the ReLU definition in @eq-relu-definition with the new input $X=\begin{bmatrix}2&2\end{bmatrix}$.
 
-(a) Compute the hidden activation $XW_1^T$ and its shape.
+(a) Compute the hidden activation $XW_1^{T}$ and its shape.
 
-(b) Compute the ReLU activation and the final output $ \operatorname{ReLU}(XW_1^T)W_2^T $.
+(b) Compute the ReLU activation and the final output $\operatorname{ReLU}\!\left(XW_1^{T}\right)W_2^{T}$.
 
 (c) Explain which entries differ from the ReLU input and output in @tbl-hook-tensors.
 :::

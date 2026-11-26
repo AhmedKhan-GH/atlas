@@ -1,0 +1,333 @@
+---
+id: ai-reproducible-experiments-with-pinned-versions-seeds-and-numerical-tolerances
+title: Reproducible experiments with pinned versions, seeds and numerical tolerances
+type: concept
+tags: [interpretability, reproducibility, pytorch, numerical-methods]
+links:
+  - rel: depends-on
+    to: ai-pretrained-dictionaries-in-saelens-and-neuronpedia
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Environment and revision manifests](#environment-and-revision-manifests)
+2. [Seeds and random number generators](#seeds-and-random-number-generators)
+3. [Deterministic algorithms and platform limits](#deterministic-algorithms-and-platform-limits)
+4. [Absolute and relative tolerances](#absolute-and-relative-tolerances)
+5. [Immutable raw outputs and scripted checks](#immutable-raw-outputs-and-scripted-checks)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+A **reproducible experiment** has enough recorded information for another run to recover its inputs and procedure, then satisfy a stated comparison rule. The rule can require exact equality or a numerical tolerance, but its scope must name the software and hardware where it applies. Reproducibility therefore concerns an explicit claim with evidence, not an assumption that one seed makes every run identical.
+
+A model inspection depends on code, model weights, package releases, execution hardware and random choices. A useful record preserves those dependencies before computing summaries or plots, because an analysis cannot recover information that its input run failed to record.
+
+## Environment and revision manifests
+
+A **pinned version** is an exact release identifier for a package, such as `numpy==2.5.4`, rather than a range that permits later releases. A **source revision** is an immutable identifier for the code, normally a full Git commit hash. A **weights revision** identifies the exact model parameters in the same way. A branch name such as `main` can identify different code or weights over time, so it does not replace either revision.
+
+An **experiment manifest** is a structured record that connects one run to its environment, inputs and acceptance rules. JSON is a suitable format because its named fields can be read by people and programs.
+
+A **data type**, abbreviated as `dtype`, specifies the representation of each scalar in an array or tensor. The `float32` and `float64` types have different precision, so recording only the model name leaves a numerical choice unspecified. A **device** is the processing hardware on which a tensor computation runs. A central processing unit (CPU) and a graphics processing unit (GPU) can use different algorithms even when their `dtype` values match.
+
+@tbl-experiment-manifest gives the fields needed to interpret a model-inspection output.
+
+| Field | Required content |
+|:--|:--|
+| Python | Implementation and exact version |
+| Packages | Exact versions of PyTorch, NumPy and every inspection library used |
+| Environment | Dependency lock file or exported environment specification |
+| Operating system | System and release |
+| Hardware | Processor architecture and accelerator model, when present |
+| Device | Concrete runtime identifier, such as `cpu`, `cuda:0` or `mps` |
+| Data type | The `dtype` of inputs, parameters and saved outputs |
+| Model | Full model identifier and processing options |
+| Weights | Immutable weights revision |
+| Source | Full source revision and whether the worktree contains edits |
+| Random choices | Initialization and state information for every library used |
+| Algorithms | Backend and operation-mode settings |
+| Comparison | Numerical acceptance bounds and the quantities they govern |
+| Invocation | Command, configuration file and input identifiers |
+
+: Environment, revision and acceptance fields in an experiment manifest. {#tbl-experiment-manifest}
+
+The source revision also needs a clean-worktree check or an archive of the edited files, because a commit hash does not contain uncommitted changes. Model processing choices belong beside the weights revision. The TransformerLens 3.0 release notes state that TransformerBridge preserves raw Hugging Face weights by default, while its compatibility mode supports older weight-processing behavior [@TransformerLens2026a]. The same model identifier can therefore lead to different computations when processing options differ.
+
+A local run and a remote run also have different environments. NNsight and NDIF separate an experiment's intervention graph from model execution on shared infrastructure [@FiottoKaufman2024]. A remote inspection thus needs the service, model and execution revisions supplied by that service, in addition to the local package manifest.
+
+## Seeds and random number generators
+
+A **random number generator** is an algorithm with internal state that produces a sequence of pseudo-random values. A **seed** is the value used to initialize that state. Repeating the same seed and the same sequence of generator calls repeats the sequence in a fixed software environment. Adding, removing or reordering a random call changes the state seen by later calls.
+
+Python, NumPy and PyTorch maintain separate generators, so each library used by an experiment needs its own initialization. The configuration in @exm-seed-configuration follows the [Python `random.seed` documentation](https://docs.python.org/3/library/random.html#random.seed), the [NumPy random documentation](https://numpy.org/doc/stable/reference/random/index.html), and the [PyTorch 2.15 reproducibility documentation](https://docs.pytorch.org/docs/2.15/notes/randomness.html):
+
+::: {#exm-seed-configuration}
+## Python, NumPy and PyTorch seeds
+
+```python
+import random
+
+import numpy as np
+import torch
+
+SEED = 7
+
+random.seed(SEED)
+np.random.seed(SEED)
+rng = np.random.default_rng(SEED)
+torch.manual_seed(SEED)
+```
+:::
+
+The calls to `random.seed` and `np.random.seed` initialize global generators for their respective libraries. NumPy recommends its newer `Generator` interface, so `default_rng(SEED)` creates the independent local generator `rng` for code that uses that interface. NumPy's global generator and `rng` do not share state. PyTorch documents `torch.manual_seed(SEED)` as seeding its random number generators on CPU and CUDA devices.
+
+The seed configuration is documentation-backed but was not executed with PyTorch because PyTorch is absent from the local environment. The Python and NumPy calls were executed in @exm-local-reproducibility-check. No run here establishes identical sequences across library versions or platforms.
+
+Seeds do not control operating-system entropy, uninitialized memory, an external service's private state or an algorithm whose result depends on parallel scheduling. Worker processes also need explicit handling. PyTorch documents `DataLoader(worker_init_fn=..., generator=...)` for seeding data-loading workers, while each additional third-party generator requires the procedure specified by its own library.
+
+## Deterministic algorithms and platform limits
+
+A **deterministic algorithm** produces the same output from the same inputs on the same software and hardware. PyTorch's global setting requests such algorithms and rejects an operation when PyTorch knows only a nondeterministic implementation. The [current `torch.use_deterministic_algorithms` documentation](https://docs.pytorch.org/docs/2.15/generated/torch.use_deterministic_algorithms.html) defines the setting and its operation-specific exceptions:
+
+::: {#exm-deterministic-configuration}
+## PyTorch deterministic algorithms
+
+```python
+import torch
+
+torch.use_deterministic_algorithms(True, warn_only=False)
+torch.backends.cudnn.benchmark = False
+```
+:::
+
+With `warn_only=False`, an unsupported operation raises `RuntimeError` instead of silently retaining nondeterministic behavior. Setting `warn_only=True` only changes that error to a warning, so it does not enforce the same guarantee. Disabling cuDNN benchmarking prevents timing measurements from selecting different convolution algorithms between runs. The [PyTorch reproducibility documentation](https://docs.pytorch.org/docs/2.15/notes/randomness.html) explains that the selected algorithm can still be nondeterministic unless the global deterministic setting or `torch.backends.cudnn.deterministic = True` is enabled.
+
+Deterministic algorithms can be slower, and their availability differs between operations and devices. PyTorch lists separate CUDA and MPS restrictions, including operations that raise an error on only one of those platforms. The setting does not detect every invalid program, such as certain in-place writes to overlapping tensor storage. A failed deterministic run is evidence about the attempted operation and platform, not a reason to suppress the error and claim reproducibility.
+
+The guarantee remains narrow even after every supported setting is enabled. PyTorch explicitly does not guarantee complete reproducibility across releases, commits or platforms, or between CPU and GPU executions with identical seeds. A manifest must therefore preserve the environment in @tbl-experiment-manifest rather than treating `torch.use_deterministic_algorithms(True)` as a platform-independent promise. The deterministic configuration was checked against PyTorch 2.15 documentation but was not executed locally.
+
+## Absolute and relative tolerances
+
+A **floating-point number** is a finite-precision representation used for real-valued computation. Arithmetic rounds many results to nearby representable values, so a different summation order can produce a small numerical difference without indicating a different mathematical formula. Exact equality remains appropriate for token IDs, shapes and integer counts, and for repeated floating-point operations with an established bitwise guarantee.
+
+Let $a$ be an observed scalar and let $b$ be its reference value. The **absolute tolerance** $\alpha\geq0$ is the permitted difference independent of scale. The **relative tolerance** $\rho\geq0$ scales the permitted difference with $|b|$. The combined elementwise comparison is:
+
+$$
+|a-b| \leq \alpha + \rho |b|.
+$$ {#eq-numerical-tolerance}
+
+Both terms matter because neither covers every scale. A relative test alone cannot accept a nonzero difference when $b=0$, while a fixed absolute test becomes negligible when $|b|$ is large. Choose both values from the `dtype`, operation and expected platform variation before examining a discrepancy, and record them in the manifest.
+
+For $\alpha=10^{-8}$ and $\rho=10^{-5}$, consider $b=(0,10^6)$ and $a=(10^{-9},10^6+4)$. Applying @eq-numerical-tolerance to each component gives:
+
+$$
+|a-b|=(10^{-9},4),
+\qquad
+\alpha+\rho|b|=(10^{-8},10.00000001).
+$$ {#eq-tolerance-example}
+
+Both components pass because $10^{-9}\leq10^{-8}$ and $4\leq10.00000001$. Replacing the second observed component with $10^6+11$ fails because $11>10.00000001$. The two acceptance bounds are comparison rules, not evidence that every discrepancy within them has a harmless scientific interpretation.
+
+PyTorch implements the same elementwise rule in [`torch.isclose`](https://docs.pytorch.org/docs/2.15/generated/torch.isclose.html). For a test that raises an informative error, use `torch.testing.assert_close(actual, expected, rtol=rho, atol=alpha)` with both tolerances stated explicitly. Its [documentation](https://docs.pytorch.org/docs/2.15/testing.html) also reports checks for shape, device, `dtype` and layout. NumPy provides the corresponding `np.testing.assert_allclose` assertion. Setting `rtol=0` and `atol=0` requests exact numerical equality when that stronger claim is justified.
+
+## Immutable raw outputs and scripted checks
+
+A **raw output** is the serialized numerical result of an experiment before feature selection, summary statistics, plots or other analysis. Raw outputs are **immutable** when later analysis reads them without changing or replacing them. Write derived results to separate paths, and retain the raw arrays beside the manifest so a revised analysis starts from the original evidence.
+
+An **assertion** is an executable condition that raises an error when the condition fails. A scripted check turns reproducibility claims into assertions, including repeated random draws, saved-array integrity and numerical acceptance. It should exit unsuccessfully on a mismatch instead of printing a warning and continuing.
+
+The toy experiment in @exm-local-reproducibility-check uses a fixed matrix $W$ and a seeded two-component input $\mathbf x$. Its raw output is $W\mathbf x$. The script saves that output before making comparisons, uses exclusive file creation to prevent replacement, and reruns the generator sequence for exact same-environment checks. It also exercises @eq-tolerance-example and checks that an out-of-tolerance result is rejected. Run it from a Git worktree and supply a new output directory for each run.
+
+::: {#exm-local-reproducibility-check}
+## A local reproducibility check
+
+```python
+import hashlib
+import json
+import platform
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+SEED = 7
+ATOL = 1e-8
+RTOL = 1e-5
+WEIGHTS = np.array(
+    [[0.25, -0.5], [0.75, 1.0]],
+    dtype=np.float64,
+)
+
+
+def run_once():
+    random.seed(SEED)
+    np.random.seed(SEED)
+    rng = np.random.default_rng(SEED)
+    x = rng.standard_normal(2)
+    return {
+        "python_draw": float(random.random()),
+        "numpy_global_draw": float(np.random.random()),
+        "raw_output": WEIGHTS @ x,
+    }
+
+
+def git_output(*arguments):
+    result = subprocess.run(
+        ["git", *arguments],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
+
+
+first = run_once()
+output_dir = Path(sys.argv[1])
+output_dir.mkdir(parents=True, exist_ok=False)
+raw_path = output_dir / "raw.npz"
+with raw_path.open("xb") as raw_file:
+    np.savez(raw_file, **first)
+
+manifest = {
+    "python_implementation": platform.python_implementation(),
+    "python_version": platform.python_version(),
+    "package_versions": {"numpy": np.__version__},
+    "operating_system": platform.platform(),
+    "machine": platform.machine(),
+    "device": "CPU through NumPy",
+    "dtype": str(first["raw_output"].dtype),
+    "model_identifier": "toy-two-component-linear-map",
+    "weights_revision": "sha256:" + hashlib.sha256(WEIGHTS.tobytes()).hexdigest(),
+    "source_revision": git_output("rev-parse", "HEAD"),
+    "source_dirty": bool(git_output("status", "--porcelain")),
+    "seed": SEED,
+    "atol": ATOL,
+    "rtol": RTOL,
+    "raw_output_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest(),
+    "command": [sys.executable, *sys.argv],
+}
+manifest_path = output_dir / "manifest.json"
+with manifest_path.open("x", encoding="utf-8") as manifest_file:
+    json.dump(manifest, manifest_file, indent=2, sort_keys=True)
+    manifest_file.write("\n")
+
+second = run_once()
+assert first["python_draw"] == second["python_draw"]
+assert first["numpy_global_draw"] == second["numpy_global_draw"]
+np.testing.assert_array_equal(first["raw_output"], second["raw_output"])
+
+reference = np.array([0.0, 1_000_000.0])
+observed = np.array([1e-9, 1_000_004.0])
+out_of_tolerance = np.array([1e-9, 1_000_011.0])
+np.testing.assert_allclose(observed, reference, rtol=RTOL, atol=ATOL)
+assert not np.all(
+    np.isclose(out_of_tolerance, reference, rtol=RTOL, atol=ATOL)
+)
+
+with np.load(raw_path, allow_pickle=False) as saved:
+    assert saved["python_draw"] == first["python_draw"]
+    assert saved["numpy_global_draw"] == first["numpy_global_draw"]
+    np.testing.assert_array_equal(saved["raw_output"], first["raw_output"])
+with manifest_path.open(encoding="utf-8") as manifest_file:
+    assert json.load(manifest_file) == manifest
+
+print(json.dumps({
+    "python_draw": first["python_draw"],
+    "numpy_global_draw": first["numpy_global_draw"],
+    "raw_output": first["raw_output"].tolist(),
+    "checks": "passed",
+}, indent=2))
+```
+:::
+
+Local execution used CPython 3.14.4, NumPy 2.5.4 and macOS on arm64. All assertions passed in two separate processes, and a third process verified that their saved arrays and printed draws matched. The observed values were:
+
+```text
+python_draw 0.32383276483316237
+numpy_global_draw 0.07630828937395717
+raw_output [-0.1490652304148643, 0.2996681525265818]
+checks passed
+```
+
+The execution verifies Python and NumPy behavior in the recorded CPU environment. It does not verify PyTorch, CUDA, MPS, another operating system or cross-platform numerical equality. The SHA-256 values in the manifest identify the exact saved files for integrity checks, while array comparisons establish whether separately written outputs contain the same values.
+
+## Exercises
+
+::: {#exr-manifest-revisions}
+## Manifest revisions
+
+Use the fields in @tbl-experiment-manifest and the `manifest` dictionary in @exm-local-reproducibility-check.
+
+(a) Explain why `model_identifier="toy-two-component-linear-map"` does not replace `weights_revision`.
+
+(b) Explain why `source_revision` does not completely identify the source when `source_dirty` is true.
+
+(c) Add a field for a remote execution service and state which existing fields still remain necessary.
+:::
+
+::: {#exr-seed-streams}
+## Seed streams
+
+Use `SEED`, `run_once()` and the three generator calls in @exm-local-reproducibility-check.
+
+(a) Predict which printed values change when `SEED` changes from 7 to 8 while `WEIGHTS` stays fixed.
+
+(b) Explain why adding a second `rng.standard_normal(2)` call before `x` changes `raw_output` even when `SEED` remains 7.
+
+(c) Name the PyTorch seeding function in @exm-seed-configuration, and give a platform limitation that `torch.manual_seed` cannot remove.
+:::
+
+::: {#exr-tolerance-bounds}
+## Tolerance bounds
+
+Use @eq-numerical-tolerance with $\alpha=10^{-8}$ and $\rho=10^{-5}$. For each pair $(a,b)$, calculate the permitted bound and decide whether the pair passes:
+
+(a) $(a,b)=(2\times10^{-8},0)$.
+
+(b) $(a,b)=(1{,}000{,}005,1{,}000{,}000)$.
+
+(c) $(a,b)=(999{,}990,1{,}000{,}000)$.
+
+(d) Explain why the pairs cannot be checked consistently using only relative tolerance.
+:::
+
+::: {#exr-scripted-immutability}
+## Scripted output integrity
+
+Use `raw_path`, `manifest_path` and the assertions in @exm-local-reproducibility-check.
+
+(a) Explain why a second invocation with the same output directory raises an error instead of replacing the first raw output.
+
+(b) Add an assertion that `saved["raw_output"].dtype` equals `first["raw_output"].dtype`, using the exact object names from the example.
+
+(c) Describe a derived analysis file that can be regenerated from `raw.npz` without modifying `raw.npz` or `manifest.json`.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Reproducible experiment** | An experiment with enough recorded information to recover its inputs and procedure and satisfy a stated comparison rule. |
+| **Pinned version** | An exact package release identifier. |
+| **Source revision** | An immutable identifier for the experiment's source code. |
+| **Weights revision** | An immutable identifier for the model parameters. |
+| **Experiment manifest** | A structured record connecting a run to its environment, inputs and acceptance rules. |
+| **Data type** | The representation of each scalar in an array or tensor, abbreviated as `dtype`. |
+| **Device** | The processing hardware on which a tensor computation runs. |
+| **Random number generator** | An algorithm with internal state that produces pseudo-random values. |
+| **Seed** | A value used to initialize a random number generator's state. |
+| **Deterministic algorithm** | An algorithm that produces the same output from the same inputs on the same software and hardware. |
+| **Floating-point number** | A finite-precision representation used for real-valued computation. |
+| **Absolute tolerance** | A nonnegative permitted numerical difference independent of scale. |
+| **Relative tolerance** | A nonnegative coefficient that scales the permitted difference with the reference magnitude. |
+| **Raw output** | The serialized numerical result before selection, summaries, plots or other analysis. |
+| **Immutable** | Readable by later analysis without modification or replacement. |
+| **Assertion** | An executable condition that raises an error when the condition fails. |
+
+: Vocabulary and notation for reproducible numerical experiments. {#tbl-reproducible-experiments-vocabulary}

@@ -1,0 +1,188 @@
+---
+id: ai-simple-baselines-and-method-minimalism
+title: Simple baselines and method minimalism
+type: concept
+tags: [interpretability, research-methodology, baselines, ablations]
+links:
+  - to: ai-exploration-and-hypothesis-testing
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Baselines and method minimalism](#baselines-and-method-minimalism)
+2. [Baselines for different questions](#baselines-for-different-questions)
+3. [Fair comparisons and ablations](#fair-comparisons-and-ablations)
+4. [A constructed metric comparison](#a-constructed-metric-comparison)
+5. [The smallest sufficient experiment](#the-smallest-sufficient-experiment)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+A **baseline** is a comparison method evaluated to determine whether a proposed method adds anything beyond a simpler alternative. A strong result without a baseline can show that a method produces a number, but it cannot show that the method's extra machinery is necessary. **Method minimalism** is the research practice of starting with the simplest method that can answer the question and adding complexity only when evidence justifies it. Nanda et al. advocate exactly this order for pragmatic interpretability, while allowing complex methods when they verifiably work ([Nanda2025b](https://www.lesswrong.com/posts/StENzDcD3kpfGJssR)).
+
+## Baselines and method minimalism
+
+A baseline supplies the reference value or reference method against which a result gains meaning. The appropriate baseline depends on the claim. A claim about category prediction needs a different comparison from a claim about an internal direction, and a claim about practical behavior change needs a comparison that attempts the same behavior change. A sophisticated method therefore needs more than a weak or irrelevant alternative: it needs the simplest adequate method that a reasonable researcher would try for the same purpose.
+
+Nanda recommends comparing a technique with plausible alternatives and warns against giving the proposed method more tuning effort than its baselines ([Nanda2025a](https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm)). A method intended to change behavior should thus face another behavior-change method, while a method intended to recover information should face another information-recovery method. The comparison tests the usefulness of the added method, not whether complexity is intrinsically undesirable.
+
+Method minimalism also limits the experiment itself. Extra datasets, processing stages and method components consume effort and create more choices that can differ between conditions. Removing an unnecessary stage makes the result easier to interpret and reproduce. Schulman connects the value of an incremental improvement with its complexity because a small gain gives less justification for additional machinery than a large gain ([Schulman2020](http://joschu.net/blog/opinionated-guide-ml-research.html)).
+
+## Baselines for different questions
+
+A **class** is one of $K$ mutually exclusive categories assigned to an item, where $K$ is a positive integer. For a method $m$, let $c_m$ be its number of correct predictions on $n$ test items, where $n$ is a positive integer and $0\leq c_m\leq n$. The **accuracy** $A_m$ is the proportion of correct predictions:
+
+$$
+A_m = \frac{c_m}{n}.
+$$ {#eq-method-accuracy}
+
+A **chance baseline** applies a stated random rule rather than learned information. Uniform random selection among $K$ classes has expected accuracy $1/K$, regardless of the class frequencies:
+
+$$
+A_{\mathrm{chance}} = \frac{1}{K}.
+$$ {#eq-uniform-chance-accuracy}
+
+A chance baseline is appropriate when the question is whether a classifier uses information beyond random guessing. The random rule must match the task and metric, so a binary classification problem has no universal claim to a one-half baseline under every scoring rule. A task with numerical or open-ended outputs also needs a specified random procedure before chance has a definite value.
+
+A **majority-class baseline** always predicts the class that occurs most often in the training data. Its accuracy on test data is the test proportion of that predicted class. This baseline is appropriate for imbalanced classification because high accuracy can come mostly from class frequency. It does not supply a meaningful default when outputs are numerical, open-ended or outside a fixed class set.
+
+A **random-direction baseline** replaces a selected direction in activation space with a direction sampled from a stated random distribution. It is appropriate when a method claims that a particular direction causes an effect. The random and selected directions should have the same magnitude, intervention location and evaluation procedure, because otherwise the comparison changes more than direction identity. Similar effects would weaken the evidence that the selected direction has a special role, but they would not show that every direction has the same effect.
+
+A **linear probe** predicts a class through a weighted sum of fixed model activation components plus an offset, with weights and offset fitted to labeled examples. A linear-probe baseline is appropriate when a more elaborate method claims to recover information from those activations or to use the recovered information for classification. If the linear probe suffices, the task does not justify the elaborate readout. Probe accuracy alone does not establish that the model uses the decoded information to produce its behavior.
+
+A **direct-behavior baseline** attempts the target behavior change or behavior measurement without analyzing model internals. Prompt changes and output resampling are direct-behavior methods when they are evaluated on the same target behavior as an internal intervention. This baseline is appropriate when practical improvement is the research goal. A direct-behavior result cannot by itself answer a mechanistic question, but it can make an internal method unnecessary for a practical objective.
+
+## Fair comparisons and ablations
+
+A **fair comparison** evaluates methods on the same test items with the same metric implementation and equivalent resource allowances. Data used to fit or select a method must be separate from the final test items, and every method should receive the same access to relevant training examples. Reusing test items to select prompts, directions or method settings would give the selected method information that a fair test must withhold.
+
+A **compute budget** is a quantitative allowance for the resources available to fit, select and evaluate a method. Model calls can provide a common budget when every method uses the same model, but equal call counts do not equalize local arithmetic, generated-token counts or elapsed time. A comparison should choose a budget that represents the scarce resource and report other consequential costs. Equalizing only the proposed method's convenient resource would still favor that method.
+
+An **ablation** removes or simplifies one component of a method while keeping the remaining method and evaluation fixed. If the full method and its ablation give the same result, that component contributes no measured benefit under the comparison. If removal reduces performance, the result supports a contribution from the component within that method and task. Nanda recommends removing each part of a fancy method in turn, which tests whether the moving parts earn their place ([Nanda2025a](https://www.lesswrong.com/posts/jP9KDyMkchuv6tHwm)). Changing several components at once would not identify which component caused the difference.
+
+## A constructed metric comparison
+
+The metric comparison in @tbl-constructed-baseline-comparison is entirely constructed and does not describe a model run. Suppose a research question asks whether a proposed feature method improves binary behavior classification beyond simpler methods. Every model-based method receives the same 400 labeled development examples, the same final set of 200 test items, the accuracy rule in @eq-method-accuracy and a budget of 400 development calls plus 200 test calls. The chance row needs no data or model calls. The uniform-chance count is an expectation, while every other count is a constructed result.
+
+| Method | Correct or expected correct | Accuracy | Development examples | Development calls | Test calls |
+|:--|--:|--:|--:|--:|--:|
+| Uniform chance | 100 | 0.500 | 0 | 0 | 0 |
+| Direct-behavior prompt | 164 | 0.820 | 400 | 400 | 200 |
+| Linear probe | 168 | 0.840 | 400 | 400 | 200 |
+| Proposed feature method | 166 | 0.830 | 400 | 400 | 200 |
+| Proposed feature method without reranking | 166 | 0.830 | 400 | 400 | 200 |
+
+: Constructed accuracy and resource comparison on 200 test items. {#tbl-constructed-baseline-comparison}
+
+The assertions verify every accuracy, advantage, tie and resource total in @tbl-constructed-baseline-comparison. They use exact fractions so that decimal rounding cannot change a comparison.
+
+```python
+from fractions import Fraction
+
+n = 200
+correct = {
+    "direct": 164,
+    "linear": 168,
+    "proposed": 166,
+    "ablated": 166,
+}
+accuracy = {name: Fraction(count, n) for name, count in correct.items()}
+chance = Fraction(1, 2)
+
+assert chance == Fraction(100, n)
+assert accuracy["direct"] == Fraction(164, n) == Fraction(82, 100)
+assert accuracy["linear"] == Fraction(168, n) == Fraction(84, 100)
+assert accuracy["proposed"] == Fraction(166, n) == Fraction(83, 100)
+assert accuracy["ablated"] == accuracy["proposed"]
+assert chance < accuracy["direct"] < accuracy["proposed"] < accuracy["linear"]
+assert accuracy["linear"] - accuracy["proposed"] == Fraction(2, n)
+assert accuracy["proposed"] - accuracy["ablated"] == 0
+assert 168 - 166 == 2
+
+development_examples = {name: 400 for name in correct}
+development_calls = {name: 400 for name in correct}
+test_calls = {name: 200 for name in correct}
+for name in correct:
+    assert development_examples[name] == 400
+    assert development_calls[name] == development_examples[name]
+    assert development_calls[name] + test_calls[name] == 600
+
+chance_examples, chance_development_calls, chance_test_calls = 0, 0, 0
+assert (chance_examples, chance_development_calls, chance_test_calls) == (0, 0, 0)
+```
+
+Under the stated minimalist decision, @tbl-constructed-baseline-comparison favors the linear probe because it has the highest accuracy within the shared data and model-call budget. The linear probe predicts two more test items correctly than the proposed feature method. The proposed method and its ablation tie, so reranking supplies no measured benefit in the constructed comparison. None of the numerical comparisons establishes an empirical fact beyond the constructed example.
+
+A baseline win is useful because it can prevent unnecessary method development and identify a simpler sufficient solution. The constructed linear-probe win would direct attention toward what fixed activations already make linearly accessible, rather than toward improving reranking. It would not show that linear probes always win, that the two-item advantage exceeds experimental variability or that the original model uses the probed information.
+
+## The smallest sufficient experiment
+
+The **smallest sufficient experiment** uses the least data, compute and methodological complexity that can distinguish outcomes leading to different research decisions. Sufficiency comes from the question, not from an arbitrary preference for small studies. A classification claim needs enough test items to address the relevant precision, while a practical steering claim needs a direct-behavior alternative before an elaborate internal intervention can be declared necessary. Perez recommends minimal experiments and an order that begins with direct prompting before more expensive training methods, because quick tests can resolve an idea at lower cost ([Perez2024](https://www.alignmentforum.org/posts/dZFpEdKyb9Bf4xYn7)).
+
+The experiment should begin with the baselines that match the claim, apply one metric and budget to every method and add only a component whose absence would change the conclusion. A larger experiment is justified when the smaller one cannot answer the question, not when it merely offers more opportunities to find a favorable number. If an adequate baseline succeeds, accepting that result is research progress: it answers the practical question and removes an unnecessary method from consideration.
+
+![Simple comparisons precede added complexity and one-component ablations.](/figures/out/method-minimalism){#fig-method-minimalism}
+
+@fig-method-minimalism places equal data, metrics and compute around the comparison rather than treating fairness as a later check. The acceptance branch preserves a sufficient baseline, while the other branch tests each added component separately. Both branches can end with a simpler method, and neither requires complexity to survive as a sign of successful research.
+
+## Exercises
+
+::: {#exr-constructed-baseline-arithmetic}
+## Constructed baseline arithmetic
+
+Use the accuracy definition in @eq-method-accuracy, the chance rule in @eq-uniform-chance-accuracy and the constructed values in @tbl-constructed-baseline-comparison.
+
+(a) Recompute the direct-behavior, linear-probe and proposed-feature accuracies from their correct counts and $n=200$.
+
+(b) Compute the accuracy difference between the linear probe and the proposed feature method, and state the corresponding difference in correct counts.
+
+(c) Explain why the tie between the proposed feature method and its ablation supports removing reranking only for the constructed comparison.
+:::
+
+::: {#exr-baseline-selection}
+## Baseline selection
+
+Use the five baseline definitions under [Baselines for different questions](#baselines-for-different-questions).
+
+(a) Choose a baseline for a classifier evaluated on $K\in\{2,3,4\}$ imbalanced classes, and explain why chance alone would not reveal a class-frequency effect.
+
+(b) Choose a baseline for a claim that one selected activation direction changes a target behavior, and name the direction properties that must remain equal.
+
+(c) Choose a baseline for a practical attempt to reduce an unwanted output through an internal intervention, and explain when that baseline would not answer a mechanistic question.
+:::
+
+::: {#exr-minimal-ablation-design}
+## Minimal ablation design
+
+Use the constructed resource allowances in @tbl-constructed-baseline-comparison and the decision procedure in @fig-method-minimalism.
+
+(a) Design one ablation for the proposed feature method that changes reranking only. State the development examples, test items, metric and model-call budget.
+
+(b) State which outcome would make you retain the linear probe and which outcome would justify further examination of the proposed feature method.
+
+(c) Explain why adding another processing stage before resolving the reranking ablation would not be the smallest sufficient experiment.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Baseline** | A comparison method evaluated to determine whether a proposed method adds anything beyond a simpler alternative. |
+| **Method minimalism** | The practice of starting with the simplest adequate method and adding complexity only when evidence justifies it. |
+| **Class** | One of $K$ mutually exclusive categories assigned to an item. |
+| **Accuracy** | For method $m$, the proportion $A_m=c_m/n$ of $n$ test items predicted correctly. |
+| **Chance baseline** | A baseline that applies a stated random rule rather than learned information. |
+| **Majority-class baseline** | A classifier that always predicts the most frequent class in the training data. |
+| **Random-direction baseline** | A baseline that replaces a selected activation direction with a direction sampled from a stated random distribution. |
+| **Linear probe** | A weighted sum of fixed model activation components plus an offset, fitted to labeled examples to predict a class. |
+| **Direct-behavior baseline** | A baseline that attempts the target behavior change or measurement without analyzing model internals. |
+| **Fair comparison** | A comparison with the same test items, metric implementation and equivalent resource allowances. |
+| **Compute budget** | A quantitative allowance for resources used to fit, select and evaluate a method. |
+| **Ablation** | The removal or simplification of one method component while the remaining method and evaluation stay fixed. |
+| **Smallest sufficient experiment** | The experiment with the least data, compute and methodological complexity that can distinguish outcomes leading to different research decisions. |
+
+: Vocabulary for simple baselines and method minimalism. {#tbl-method-minimalism-vocabulary}
