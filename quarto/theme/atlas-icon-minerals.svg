@@ -18,7 +18,7 @@
       <stop offset="0.5" stop-color="#e8e0d0"/>
       <stop offset="1" stop-color="#cfc3aa"/>
     </linearGradient>
-  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ea8f83"/><stop offset="0.5" stop-color="#bf6b60"/><stop offset="1" stop-color="#964c44"/></linearGradient></defs>
+  <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a3bc72"/><stop offset="0.5" stop-color="#7f9650"/><stop offset="1" stop-color="#5f7335"/></linearGradient></defs>
   <title>Atlas</title>
   <g id="Atlas_app_icon" data-name="Atlas app icon">
     <g filter="url(#filter-1)">
