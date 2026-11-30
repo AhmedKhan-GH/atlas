@@ -24,13 +24,13 @@ Linear combinations matter because they describe what can be built from a chosen
 ::: {#def-linear-combination}
 ## Linear Combination
 
-Let $V$ be a [vector space](vector.qmd) over $F$. For a nonzero [natural number](natural-number.qmd) $k$, let $\mathbf{v}_1, \ldots, \mathbf{v}_k \in V$ and $a_1, \ldots, a_k \in F$. The **linear combination** of $\mathbf{v}_1, \ldots, \mathbf{v}_k$ with **coefficients** $a_1, \ldots, a_k$ is the vector
+Let $V$ be a [vector space](vector.qmd) over $F$. For a [natural number](natural-number.qmd) $k$, let $\mathbf{v}_1, \ldots, \mathbf{v}_k \in V$ and $a_1, \ldots, a_k \in F$. The **linear combination** of $\mathbf{v}_1, \ldots, \mathbf{v}_k$ with **coefficients** $a_1, \ldots, a_k$ is the vector
 
 $$
 a_1\mathbf{v}_1 + \cdots + a_k\mathbf{v}_k = \sum_{i=1}^{k} a_i\mathbf{v}_i.
 $$
 
-The expression uses only scalar multiplication and vector addition in $V$.
+When $k = 0$, the **empty linear combination** has no terms and has the value $\mathbf{0}$. Every other expression uses only scalar multiplication and vector addition in $V$.
 :::
 
 ## Explanation

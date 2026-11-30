@@ -67,7 +67,7 @@ $$
 \mathcal{P}(\mathbb{R}) = \left\{a_0 + a_1x + \cdots + a_nx^n = \sum_{i=0}^{n} a_ix^i : n \in \mathbb{N},\ a_i \in \mathbb{R}\right\}.
 $$
 
-The **monomial basis** of $\mathcal{P}(\mathbb{R})$ is $(1, x, x^2, \ldots)$. Every polynomial has a largest power with a nonzero coefficient, so it uses only finitely many vectors from the monomial basis. If a finite combination of monomials equals the zero polynomial, equality of polynomial coefficients forces every coefficient to equal zero. The monomials span $\mathcal{P}(\mathbb{R})$ and are linearly independent [@dummit2004abstract, Section 11.1, p. 409].
+The **monomial basis** of $\mathcal{P}(\mathbb{R})$ is $(1, x, x^2, \ldots)$. Every nonzero polynomial has a largest power with a nonzero coefficient, and the zero polynomial uses the empty linear combination, so every polynomial uses only finitely many vectors from the monomial basis. If a finite combination of monomials equals the zero polynomial, equality of polynomial coefficients forces every coefficient to equal zero. The monomials span $\mathcal{P}(\mathbb{R})$ and are linearly independent [@dummit2004abstract, Section 11.1, p. 409].
 
 ### Existence and Choice
 
