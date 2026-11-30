@@ -100,4 +100,5 @@ No related concepts are declared.
 
 ## References
 
-- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Basic Definitions and Examples”, presents vector spaces and linear combinations over a field [@dummit2004abstract, Section 11.1].
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory,” p. 408, introduces linear combinations over a field [@dummit2004abstract, Section 11.1, p. 408].
+- *Advanced Linear Algebra*, third edition, Chapter 1, “Vector Spaces,” p. 36, defines linear combinations and distinguishes trivial and nontrivial combinations [@roman2008advanced, Chapter 1, p. 36].

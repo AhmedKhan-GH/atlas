@@ -195,5 +195,5 @@ Data rows, word embeddings and sampled signals are handled as lists because each
 
 ## References
 
-- *Linear Algebra and Its Applications*, sixth edition, Chapter 4, Section 4.4, “Coordinate Systems,” pp. 255–260, defines coordinate vectors and coordinate maps and proves that the coordinate map is a one-to-one linear transformation onto $\mathbb{R}^n$.
-- *Advanced Linear Algebra*, third edition, Chapter 1, “Ordered Bases and Coordinate Matrices,” pp. 51–52, defines the coordinate map and states its bijectivity and preservation of vector operations. Chapter 2, “Isomorphisms,” p. 62, identifies the coordinate map as an isomorphism from an $n$-dimensional space to $F^n$.
+- *Linear Algebra and Its Applications*, sixth edition, Global Edition, Chapter 4, Section 4.4, “Coordinate Systems,” pp. 255–260, defines coordinate vectors and coordinate maps and proves that the coordinate map is a one-to-one linear transformation onto $\mathbb{R}^n$ [@lay2022linear, Section 4.4, pp. 255--260].
+- *Advanced Linear Algebra*, third edition, Chapter 1, “Ordered Bases and Coordinate Matrices,” pp. 51–52, defines the coordinate map and states its bijectivity and preservation of vector operations [@roman2008advanced, Chapter 1, pp. 51--52]. Chapter 2, “Isomorphisms,” p. 62, identifies the coordinate map as an isomorphism from an $n$-dimensional space to $F^n$ [@roman2008advanced, Chapter 2, p. 62].

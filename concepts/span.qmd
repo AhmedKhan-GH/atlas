@@ -186,4 +186,5 @@ None.
 
 ## References
 
-*Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory,” for spans of subsets, the empty span and spanning sets [@dummit2004abstract, Section 11.1].
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory,” p. 408, gives spanning terminology for vector spaces over a field [@dummit2004abstract, Section 11.1, p. 408].
+- *Advanced Linear Algebra*, third edition, Chapter 1, “Spanning Sets and Linear Independence,” pp. 44–45, defines spans of nonempty sets and spanning sets [@roman2008advanced, Chapter 1, pp. 44--45].

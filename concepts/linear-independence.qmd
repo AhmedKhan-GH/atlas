@@ -212,4 +212,5 @@ No related concepts are declared.
 
 ## References
 
-- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Basic Definitions and Examples,” presents linear independence for vector spaces over a field [@dummit2004abstract].
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory,” p. 409, defines linear independence for vector spaces over a field [@dummit2004abstract, Section 11.1, p. 409].
+- *Advanced Linear Algebra*, third edition, Chapter 1, “Linear Independence,” pp. 45–46, defines linear independence and proves its equivalence to the condition that no vector is a linear combination of the others [@roman2008advanced, Chapter 1, pp. 45--46].

@@ -27,7 +27,7 @@ This common count makes it possible to compare vector spaces whose elements look
 
 Let $V$ be a [vector space](vector.qmd), and suppose that finitely many vectors span $V$. Then $V$ has a [basis](basis.qmd), every basis of $V$ is finite, and all bases of $V$ contain the same number of vectors. Thus, if $\mathcal{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_m)$ and $\mathcal{C} = (\mathbf{c}_1, \ldots, \mathbf{c}_n)$ are bases of $V$, then $m = n$.
 
-*Abstract Algebra*, third edition, Section 11.1, proves that any two bases of a vector space have the same cardinality and treats the finite case used here [@dummit2004abstract, Section 11.1].
+*Abstract Algebra*, third edition, Section 11.1, proves the equal-size result for a space with a finite basis and then defines dimension [@dummit2004abstract, Section 11.1, pp. 410--411].
 :::
 
 ::: {#def-dimension}
@@ -110,4 +110,5 @@ $$
 
 ## References
 
-- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory”: the theorem that any two bases have the same cardinality, followed by the definitions of dimension, finite-dimensional and infinite-dimensional vector spaces [@dummit2004abstract, Section 11.1].
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory,” pp. 410–411, proves that all bases of a finitely spanned vector space have the same finite size, then defines dimension, finite-dimensional spaces and infinite-dimensional spaces [@dummit2004abstract, Section 11.1, pp. 410--411].
+- *Advanced Linear Algebra*, third edition, Chapter 1, “The Dimension of a Vector Space,” pp. 48–50, proves the comparison between independent and spanning lists, the equal-size theorem and the general equal-cardinality theorem [@roman2008advanced, Chapter 1, pp. 48--50].

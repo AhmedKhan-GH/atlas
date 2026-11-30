@@ -37,7 +37,7 @@ The index set $I$ can be finite or infinite. For a finite basis with $n$ vectors
 
 ### Unique Representation
 
-For an infinite index set, linear independence applies to every finite sublist, and every vector in the span still uses a finite linear combination. These finite combinations give the central property of a basis [@dummit2004abstract, Section 11.3].
+For an infinite index set, linear independence applies to every finite sublist, and every vector in the span still uses a finite linear combination. These finite combinations give the central property of a basis [@roman2008advanced, Chapter 1, p. 47].
 
 ::: {#thm-basis-unique-representation}
 ## Unique Representation in a Basis
@@ -67,17 +67,17 @@ $$
 \mathcal{P}(\mathbb{R}) = \left\{a_0 + a_1x + \cdots + a_nx^n = \sum_{i=0}^{n} a_ix^i : n \in \mathbb{N},\ a_i \in \mathbb{R}\right\}.
 $$
 
-The **monomial basis** of $\mathcal{P}(\mathbb{R})$ is $(1, x, x^2, \ldots)$. Every polynomial has a largest power with a nonzero coefficient, so it uses only finitely many vectors from the monomial basis. If a finite combination of monomials equals the zero polynomial, equality of polynomial coefficients forces every coefficient to equal zero. The monomials span $\mathcal{P}(\mathbb{R})$ and are linearly independent [@dummit2004abstract, Sections 9.1 and 11.3].
+The **monomial basis** of $\mathcal{P}(\mathbb{R})$ is $(1, x, x^2, \ldots)$. Every polynomial has a largest power with a nonzero coefficient, so it uses only finitely many vectors from the monomial basis. If a finite combination of monomials equals the zero polynomial, equality of polynomial coefficients forces every coefficient to equal zero. The monomials span $\mathcal{P}(\mathbb{R})$ and are linearly independent [@dummit2004abstract, Section 11.1, p. 409].
 
 ### Existence and Choice
 
-The **basis existence theorem** states that, with the **axiom of choice**, every vector space has a basis. The axiom of choice says that every family of nonempty sets has a [function](function.qmd) that selects one element from each set [@halmos1960naive, Section 15]. An equivalent principle, **Zorn's lemma**, gives a maximal element in a partially ordered collection when every chain has an upper bound [@halmos1960naive, Section 16].
+The **basis existence theorem** states that, with the **axiom of choice**, every vector space has a basis. The axiom of choice says that every family of nonempty sets has a [function](function.qmd) that selects one element from each set [@halmos1960naive, Section 15, pp. 59--60]. An equivalent principle, **Zorn's lemma**, gives a maximal element in a partially ordered collection when every chain has an upper bound [@halmos1960naive, Section 16, pp. 62--65].
 
-The existence proof considers all linearly independent subsets of $V$, ordered by inclusion. A chain is a collection in which either of two sets is a subset of the other. The union of a chain is linearly independent because every finite sublist from the union lies in one member of the chain. Zorn's lemma gives a maximal linearly independent set $B$. The set $B$ spans $V$, because a vector outside its span could be adjoined to $B$ to give a larger linearly independent set. Thus $B$ is a basis. *Set Theory*, Chapter 5, p. 50, lists this theorem as an application of Zorn's lemma.
+The existence proof considers all linearly independent subsets of $V$, ordered by inclusion. A chain is a collection in which either of two sets is a subset of the other. The union of a chain is linearly independent because every finite sublist from the union lies in one member of the chain. Zorn's lemma gives a maximal linearly independent set $B$. The set $B$ spans $V$, because a vector outside its span could be adjoined to $B$ to give a larger linearly independent set. Thus $B$ is a basis. *Set Theory*, Chapter 5, p. 50, lists this theorem as an application of Zorn's lemma [@jech2002set, Chapter 5, p. 50].
 
 The proof gives no construction. Zorn's lemma guarantees a maximal set without specifying its elements or giving a rule for calculating coefficients. The theorem applies to the vector space of all functions $\mathbb{R} \to \mathbb{R}$ under pointwise operations, but it supplies no explicit basis for that space.
 
-Without the axiom of choice, ZF set theory alone cannot prove the basis existence theorem. More precisely, if ZF is consistent, then it is consistent with ZF that some vector space has no basis. *Set Theory*, Chapter 14, treats the independence of the axiom of choice, and Chapter 15, pp. 252 and 259, describes permutation models and models of ZF in which a vector space has no basis.
+Without the axiom of choice, ZF set theory alone cannot prove the basis existence theorem. More precisely, if ZF is consistent, then it is consistent with ZF that some vector space has no basis. *Set Theory*, Chapter 14, treats the independence of the axiom of choice, and Chapter 15, pp. 252 and 259, describes permutation models and models of ZF in which a vector space has no basis [@jech2002set, Chapters 14--15, pp. 221, 252 and 259].
 
 ### Fourier-Type Series
 
@@ -163,7 +163,8 @@ $$
 
 ## References
 
-- *Abstract Algebra*, third edition, Section 11.3, “Generation of Modules, Direct Sums, and Free Modules,” gives bases and unique expressions in terms of basis elements. Section 9.1, “Definitions and Basic Properties,” treats polynomial rings and their coefficients [@dummit2004abstract, Sections 9.1 and 11.3].
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory,” p. 409, defines a basis and gives the monomial basis of a polynomial space [@dummit2004abstract, Section 11.1, p. 409].
+- *Advanced Linear Algebra*, third edition, Chapter 1, Theorem 1.7, p. 47, characterizes bases through unique linear combinations, and Theorem 1.9, p. 48, proves basis existence with Zorn's lemma [@roman2008advanced, Chapter 1, pp. 47--48].
 - *Naive Set Theory*, Section 15, “The Axiom of Choice,” pp. 59–61, states the axiom of choice, and Section 16, “Zorn's Lemma,” pp. 62–65, presents the equivalent maximality principle [@halmos1960naive, Sections 15--16, pp. 59--65].
-- *Set Theory*, third millennium edition, Chapter 5, “The Axiom of Choice and Cardinal Arithmetic,” p. 50, lists the existence of a basis for every vector space as an application of Zorn's lemma. Chapter 14, “Forcing,” treats independence of the axiom of choice, and Chapter 15, “Applications of Forcing,” pp. 252 and 259, discusses models with vector spaces that have no basis. The source PDF is present in `sources/set-theory/`, but `references.bib` has no entry for this book.
+- *Set Theory*, third millennium edition, Chapter 5, “The Axiom of Choice and Cardinal Arithmetic,” p. 50, lists the existence of a basis for every vector space as an application of Zorn's lemma [@jech2002set, Chapter 5, p. 50]. Chapter 14, “Forcing,” p. 221, states the independence of the axiom of choice, and Chapter 15, “Applications of Forcing,” pp. 252 and 259, discusses permutation models and the transfer of a vector space without a basis to a model of ZF [@jech2002set, Chapters 14--15, pp. 221, 252 and 259].
 - *Real Analysis and Foundations*, fourth edition, Chapter 11, Section 11.2, “The Elements of Fourier Series,” pp. 247–249, defines Fourier coefficients, partial sums and convergence [@krantz2017real, Section 11.2, pp. 247--249].
