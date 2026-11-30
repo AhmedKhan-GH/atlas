@@ -10,28 +10,205 @@ root: false
 
 ## Everyday Introduction
 
-<!-- Explain the concept in everyday language. Use no undefined technical term. -->
+A list of vectors is **linearly independent** when only the combination with every scalar equal to zero gives the zero vector. Any other scalar choice that gives zero makes the list **linearly dependent**. The distinction detects whether one vector can be expressed through the others using only scaling and addition.
 
 ## Prerequisites
 
-<!-- Link every depends_on target as [Title](id.qmd) and give its one-line summary. List no other concept here. -->
+- [Linear Combination](linear-combination.qmd): A vector obtained by scaling finitely many vectors and adding the results.
 
 ## Formal Definition
 
-<!-- Use only declared depends_on concepts, and link each one. For a root, give an informal treatment and a citation instead. -->
+::: {#def-linear-independence}
+## Linear Independence
+
+Let $\mathbf{v}_1, \ldots, \mathbf{v}_k$ be a finite list of vectors in a vector space $V$ over a field $F$. For scalars $a_1, \ldots, a_k \in F$, a [linear combination](linear-combination.qmd) is **trivial** when every scalar is zero and **nontrivial** when at least one scalar is nonzero.
+
+The list is **linearly independent** if only the trivial linear combination gives the zero vector:
+
+$$
+a_1\mathbf{v}_1 + \cdots + a_k\mathbf{v}_k = \sum_{i=1}^{k} a_i\mathbf{v}_i = \mathbf{0}
+\quad\Longrightarrow\quad
+a_1 = \cdots = a_k = 0.
+$$
+
+The list is **linearly dependent** otherwise. Thus there are scalars, with at least one $a_i \ne 0$, whose linear combination gives zero:
+
+$$
+a_1\mathbf{v}_1 + \cdots + a_k\mathbf{v}_k = \sum_{i=1}^{k} a_i\mathbf{v}_i = \mathbf{0}.
+$$
+:::
 
 ## Explanation
 
-<!-- Explain the definition and its parts. Follow STYLE.md and NOTATION.md. -->
+The trivial combination always gives $\mathbf{0}$, because $0\mathbf{v}_i = \mathbf{0}$ for every vector in the list. Independence says that no other scalar choice gives $\mathbf{0}$. The vectors remain fixed, while the scalars are the unknown quantities in the defining equation.
+
+Independence has an equivalent reading: no vector in the list is a linear combination of the others. To prove one direction, suppose that the list is dependent. Choose scalars with $\sum_{i=1}^{k} a_i\mathbf{v}_i = \mathbf{0}$ and $a_i \ne 0$. Moving the other terms to the right and multiplying by $a_i^{-1}$ gives:
+
+$$
+a_i\mathbf{v}_i = -\sum_{j \ne i} a_j\mathbf{v}_j,
+\qquad
+\mathbf{v}_i = \sum_{j \ne i} \left(-\frac{a_j}{a_i}\right)\mathbf{v}_j.
+$$
+
+Thus $\mathbf{v}_i$ is a linear combination of the other vectors. Conversely, suppose that $\mathbf{v}_i = \sum_{j \ne i} b_j\mathbf{v}_j$ for scalars $b_j \in F$. Rearrangement gives:
+
+$$
+\mathbf{v}_i - \sum_{j \ne i} b_j\mathbf{v}_j = \mathbf{0}.
+$$
+
+The coefficient of $\mathbf{v}_i$ is $1$, so this linear combination is nontrivial. The list is therefore dependent, which completes the proof of equivalence.
 
 ## Examples
 
-<!-- State the rules of every example and work at least one example fully. -->
+::: {#exm-independent-list}
+## An Independent List in $\mathbb{R}^3$
+
+Define three vectors in the illustrative space $\mathbb{R}^3$:
+
+$$
+\mathbf{v}_1 =
+\begin{bmatrix}
+1 \\
+2 \\
+1
+\end{bmatrix},
+\qquad
+\mathbf{v}_2 =
+\begin{bmatrix}
+2 \\
+1 \\
+0
+\end{bmatrix},
+\qquad
+\mathbf{v}_3 =
+\begin{bmatrix}
+0 \\
+1 \\
+1
+\end{bmatrix}.
+$$
+
+The zero-vector equation expands component by component:
+
+$$
+a\mathbf{v}_1 + b\mathbf{v}_2 + c\mathbf{v}_3
+=
+\begin{bmatrix}
+a + 2b \\
+2a + b + c \\
+a + c
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 \\
+0 \\
+0
+\end{bmatrix}.
+$$
+
+Equating matching components gives:
+
+$$
+\begin{aligned}
+a + 2b &= 0, \\
+2a + b + c &= 0, \\
+a + c &= 0.
+\end{aligned}
+$$
+
+The first equation gives $a = -2b$, and the third gives $c = -a = 2b$. Substitution into the second equation yields:
+
+$$
+2(-2b) + b + 2b = -b = 0.
+$$
+
+Thus $b = 0$, which forces $a = 0$ and $c = 0$. The only solution is the trivial combination, so $(\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3)$ is linearly independent. No vector in this list is a linear combination of the other two.
+:::
+
+::: {#exm-dependent-list}
+## A Dependent List in $\mathbb{R}^3$
+
+Retain $\mathbf{v}_1$ and $\mathbf{v}_2$ from @exm-independent-list, and define:
+
+$$
+\mathbf{w} =
+\begin{bmatrix}
+4 \\
+5 \\
+2
+\end{bmatrix}.
+$$
+
+For the list $(\mathbf{v}_1, \mathbf{v}_2, \mathbf{w})$, the zero-vector equation is:
+
+$$
+a\mathbf{v}_1 + b\mathbf{v}_2 + c\mathbf{w}
+=
+\begin{bmatrix}
+a + 2b + 4c \\
+2a + b + 5c \\
+a + 2c
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 \\
+0 \\
+0
+\end{bmatrix}.
+$$
+
+Equating matching components gives:
+
+$$
+\begin{aligned}
+a + 2b + 4c &= 0, \\
+2a + b + 5c &= 0, \\
+a + 2c &= 0.
+\end{aligned}
+$$
+
+The third equation gives $a = -2c$. Substitution into the first equation then gives:
+
+$$
+2b + 2c = 0,
+\qquad
+b = -c.
+$$
+
+The second equation imposes no further restriction, because substitution gives:
+
+$$
+2(-2c) + (-c) + 5c = 0.
+$$
+
+Every $c \in \mathbb{R}$ satisfies the system when $a = -2c$ and $b = -c$. Writing $c = t$ gives the complete solution set:
+
+$$
+\{(a,b,c) \in \mathbb{R}^3 : a = -2t,\ b = -t,\ c = t,\ t \in \mathbb{R}\}
+= \{(-2t,-t,t) : t \in \mathbb{R}\}.
+$$
+
+The choice $t = 1$ gives a nontrivial relation and an expression for $\mathbf{w}$:
+
+$$
+-2\mathbf{v}_1 - \mathbf{v}_2 + \mathbf{w} = \mathbf{0},
+\qquad
+\mathbf{w} = 2\mathbf{v}_1 + \mathbf{v}_2
+=
+\begin{bmatrix}
+4 \\
+5 \\
+2
+\end{bmatrix}.
+$$
+
+Thus $(\mathbf{v}_1, \mathbf{v}_2, \mathbf{w})$ is linearly dependent. The vector $\mathbf{w}$ is a linear combination of the other two, as the equivalent reading requires.
+:::
 
 ## Related Concepts
 
-<!-- Link only related targets. These illustrations never count as prerequisites. -->
+No related concepts are declared.
 
 ## References
 
-<!-- Cite real sources from sources/ and references.bib on merit. Use [@key], with a page for a quoted definition. -->
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Basic Definitions and Examples,” presents linear independence for vector spaces over a field [@dummit2004abstract].
