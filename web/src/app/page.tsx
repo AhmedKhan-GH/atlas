@@ -4,7 +4,7 @@ import { SiteFrame } from "@/components/site-frame";
 import { shelfViews } from "@/lib/books";
 import { readAtlas } from "@/lib/content";
 
-// The volumes and notes are read on every request, so an edit shows on the next refresh.
+// The volumes, notes and concepts are read on every request, so an edit shows on the next refresh.
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {

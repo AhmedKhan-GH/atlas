@@ -1,4 +1,4 @@
-"""The browsable site: every note as a page, with its connections, plus indexes by tag, type and a map."""
+"""The browsable site: notes, canonical concept pages, books and indexes."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import yaml
 
 from .build import base_config, copy_shared, fresh_dir, write_qmd
 from .books import book_page, books_index, read_shelves, shelves_path
+from .concepts import Concept, load_concepts
 from .notes import TYPES, Note, load_notes, read_volume, volume_paths
 from .text import figures_relative_to
 from .theme import apply_theme, install_theme
@@ -60,6 +61,11 @@ def note_page(note: Note, notes: dict[str, Note], back: list[tuple[str, str]]) -
     return front, body
 
 
+def concept_page(concept: Concept) -> tuple[dict, str]:
+    front = {"title": concept.title, "subtitle": "Canonical Concept", "description": concept.summary}
+    return front, figures_relative_to(concept.body, "../")
+
+
 def mermaid_map(notes: dict[str, Note]) -> str:
     """The typed links as a flowchart; mermaid ids can't hold hyphens, so nodes are numbered."""
     key = {nid: f"n{i}" for i, nid in enumerate(sorted(notes))}
@@ -78,6 +84,7 @@ def mermaid_map(notes: dict[str, Note]) -> str:
 
 def assemble(root: Path) -> Path:
     notes = load_notes(root)
+    concepts = load_concepts(root)
     dest = fresh_dir(root / "_build" / "site")
     copy_shared(root, dest)
     install_theme(root, dest)
@@ -87,6 +94,7 @@ def assemble(root: Path) -> Path:
         # With no notes the home page is the shelf; the notes listing moves to its own page.
         navbar = config["website"]["navbar"]
         navbar["left"] = [{"href": "index.qmd", "text": "Books"}, {"href": "notes.qmd", "text": "Notes"},
+                          {"href": "concepts/index.qmd", "text": "Concepts"},
                           {"href": "browse/types.qmd", "text": "By type"}, {"href": "browse/map.qmd", "text": "Map"}]
     (dest / "_quarto.yml").write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
 
@@ -94,6 +102,17 @@ def assemble(root: Path) -> Path:
     for note in notes.values():
         front, body = note_page(note, notes, back.get(note.id, []))
         write_qmd(dest / "notes" / f"{note.id}.qmd", front, body)
+
+    for concept in concepts.values():
+        front, body = concept_page(concept)
+        write_qmd(dest / "concepts" / f"{concept.id}.qmd", front, body)
+    concept_list = "\n".join(
+        f"- [{concept.title}]({concept.id}.qmd): {concept.summary}"
+        for concept in sorted(concepts.values(), key=lambda item: item.title.lower())
+    )
+    write_qmd(dest / "concepts" / "index.qmd", {"title": "Concepts"},
+              "Canonical definitions and explanations. Books link to these pages instead of reintroducing concepts.\n\n"
+              + (concept_list or "No concepts yet."))
 
     write_qmd(dest / ("index.qmd" if notes else "notes.qmd"), {
         "title": "Atlas" if notes else "Notes",

@@ -66,6 +66,8 @@ export type NoteContext = {
   before?: { eq: number; fig: number; tbl?: number };
   /** References outside the note, for `@sec-<note id>`. */
   external?: (id: string) => Reference | undefined;
+  /** The site route for relative .qmd links. */
+  noteBase?: string;
 };
 
 export type HeadingEntry = { id: string; text: string; depth: number };
@@ -304,10 +306,10 @@ function setId(node: Nodes, id: string): void {
 
 const NOTE_FILE = /^([a-z0-9][a-z0-9-]*)\.qmd(#.*)?$/;
 
-/** A link to another note's file goes to that note's page. */
-export function noteHref(url: string): string {
+/** A relative .qmd link goes to the matching note or concept route. */
+export function noteHref(url: string, base = "/notes/"): string {
   const match = NOTE_FILE.exec(url);
-  return match ? `/notes/${match[1]}${match[2] ?? ""}` : url;
+  return match ? `${base}${match[1]}${match[2] ?? ""}` : url;
 }
 
 const LOCATOR = String.raw`(?:,\s*[^\];@]+)?`;
@@ -547,7 +549,7 @@ function atlas(context: NoteContext, result: { headings: HeadingEntry[]; referen
     const resolve = (id: string) => result.references.get(id) ?? context.external?.(id);
     const texts: Array<[Parent, Text]> = [];
     for (const node of walk(tree)) {
-      if (node.type === "link") node.url = noteHref(node.url);
+      if (node.type === "link") node.url = noteHref(node.url, context.noteBase);
       if (!isParent(node) || node.type === "link") continue;
       for (const child of node.children) if (child.type === "text") texts.push([node, child]);
     }

@@ -1,6 +1,6 @@
 /**
- * Reading the sources: notes (one .qmd per idea), volumes (a book's outline) and the shelves. This is the
- * TypeScript side of atlas/notes.py and atlas/books.py, and it reads the same files by the same rules. It reads
+ * Reading the sources: notes, canonical concepts, volumes (a book's outline) and the shelves. This is the
+ * TypeScript side of atlas/notes.py, atlas/concepts.py and atlas/books.py, and it reads the same files by the same rules. It reads
  * them on every request, so the YAML and the notes stay the only source and an edit shows on the next refresh.
  */
 import fs from "node:fs";
@@ -38,6 +38,18 @@ export type Note = {
   links: Link[];
   status: string;
   created: string | null;
+};
+
+export type Concept = {
+  id: string;
+  title: string;
+  summary: string;
+  path: string;
+  body: string;
+  dependsOn: string[];
+  related: string[];
+  broader: string | null;
+  root: boolean;
 };
 
 export type Section = {
@@ -171,6 +183,25 @@ export function readNote(file: string): Note {
   return parseNote(fs.readFileSync(file, "utf8"), file);
 }
 
+export function parseConcept(source: string, file: string): Concept {
+  const [meta, body] = splitFrontMatter(source, file);
+  return {
+    id: text(meta.id),
+    title: text(meta.title),
+    summary: text(meta.summary),
+    path: file,
+    body,
+    dependsOn: list(meta.depends_on).map((target) => text(target)),
+    related: list(meta.related).map((target) => text(target)),
+    broader: meta.broader === undefined || meta.broader === null ? null : text(meta.broader),
+    root: meta.root === true,
+  };
+}
+
+export function readConcept(file: string): Concept {
+  return parseConcept(fs.readFileSync(file, "utf8"), file);
+}
+
 /** Ids of the notes a note links to in its text. */
 export function bodyLinks(note: Note): string[] {
   return [...note.body.matchAll(NOTE_LINK)].map((match) => match[1] ?? "");
@@ -189,6 +220,10 @@ export function notePaths(root: string): string[] {
   return sortedFiles(path.join(root, "notes"), ".qmd");
 }
 
+export function conceptPaths(root: string): string[] {
+  return sortedFiles(path.join(root, "concepts"), ".qmd");
+}
+
 /** Every note under notes/, by id. Throws on unreadable files and on an id used twice. */
 export function loadNotes(root: string): Map<string, Note> {
   const notes = new Map<string, Note>();
@@ -199,6 +234,18 @@ export function loadNotes(root: string): Map<string, Note> {
     notes.set(note.id, note);
   }
   return notes;
+}
+
+/** Every canonical concept under concepts/, by id. */
+export function loadConcepts(root: string): Map<string, Concept> {
+  const concepts = new Map<string, Concept>();
+  for (const file of conceptPaths(root)) {
+    const concept = readConcept(file);
+    const other = concepts.get(concept.id);
+    if (other) throw new SourceError(`${file}: id '${concept.id}' is also used by ${other.path}`);
+    concepts.set(concept.id, concept);
+  }
+  return concepts;
 }
 
 function readSection(raw: Raw): Section {
@@ -352,6 +399,7 @@ export function placements(volumes: Volume[]): Map<string, Placement> {
 export function readAtlas(root = atlasRoot()) {
   const volumes = loadVolumes(root);
   const notes = loadNotes(root);
+  const concepts = loadConcepts(root);
   const shelves = readShelves(shelvesPath(root));
-  return { root, volumes, notes, shelves };
+  return { root, volumes, notes, concepts, shelves };
 }

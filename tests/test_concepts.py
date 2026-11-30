@@ -5,6 +5,7 @@ import pytest
 from atlas.check import check, check_concepts
 from atlas.concepts import load_concepts, read_concept
 from atlas.notes import SourceError
+from atlas.site import concept_page
 
 
 def concept(root: Path, nid: str, *, depends: str = "[]", related: str = "[]", broader: str = "", root_flag: str = "false") -> None:
@@ -26,6 +27,15 @@ def test_repository_concept_pages_pass(tmp_path):
     }
     assert concepts["set"].root
     assert concepts["field"].related == ["rational", "integer"]
+
+
+def test_concept_page_uses_canonical_metadata_and_body(tmp_path):
+    concept(tmp_path, "set", root_flag="true")
+    path = tmp_path / "concepts" / "set.qmd"
+    path.write_text(path.read_text(encoding="utf-8") + "\n![Sets.](/figures/out/sets)\n", encoding="utf-8")
+    front, body = concept_page(read_concept(path))
+    assert front == {"title": "Set", "subtitle": "Canonical Concept", "description": "A concept."}
+    assert "![Sets.](../figures/out/sets)" in body
 
 
 def test_concept_ids_are_unique_and_match_file_names(tmp_path):

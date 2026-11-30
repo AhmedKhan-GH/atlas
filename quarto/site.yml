@@ -1,5 +1,5 @@
 # The site's Quarto settings. `atlas site` copies this to _build/site/_quarto.yml unchanged;
-# the pages it lists (index, browse/types, browse/map, notes/*) are generated.
+# the pages it lists (index, browse/types, browse/map, notes/*, concepts/*) are generated.
 project:
   type: website
   output-dir: _site
@@ -11,6 +11,8 @@ website:
     left:
       - href: index.qmd
         text: Notes
+      - href: concepts/index.qmd
+        text: Concepts
       - href: browse/types.qmd
         text: By type
       - href: browse/map.qmd

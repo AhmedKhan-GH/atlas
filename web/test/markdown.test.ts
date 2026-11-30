@@ -60,6 +60,11 @@ test("resolves cross-references, links to notes and @sec references to other not
   assert.ok(html.includes('<a href="/notes/fixture-sets">set</a>'));
 });
 
+test("routes relative concept links to concept pages", () => {
+  const { html } = renderNoteBody("See [set](set.qmd).", { noteBase: "/concepts/" });
+  assert.ok(html.includes('<a href="/concepts/set">set</a>'));
+});
+
 test("renders maths with KaTeX, lettered exercise parts and the end of a proof", () => {
   const { html } = renderFixture();
   assert.ok(html.includes('class="katex"'));
