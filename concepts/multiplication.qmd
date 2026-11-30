@@ -14,12 +14,12 @@ root: false
 
 ## Prerequisites
 
-- [Natural Number](natural-number.qmd): A counting number in the system characterized by zero, successors and recursion.
+- [Natural Number](natural-number.qmd): A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
 - [Addition](addition.qmd): The binary operation on natural numbers defined recursively from zero and successors.
 
 ## Formal Definition
 
-Let $\mathbb{N}$ be the set of [natural numbers](natural-number.qmd), with successor $S$, and let $+$ be [addition](addition.qmd) on $\mathbb{N}$. **Multiplication** is the binary operation $\cdot : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ defined for all $a, b \in \mathbb{N}$ by recursion on its second input:
+Let $\mathbb{N}$ be the set of [natural numbers](natural-number.qmd), with successor $S$, and let $+$ be [addition](addition.qmd) on $\mathbb{N}$. **Multiplication** is the unique operation $\cdot : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ defined for all $a, b \in \mathbb{N}$ by recursion on its second input:
 
 $$
 \begin{aligned}
@@ -130,4 +130,4 @@ No related concepts are needed for the definition, examples or proofs.
 
 ## References
 
-- *Real Analysis and Foundations*, 4th ed., Appendix I, Sections A1.1 and A1.3, for mathematical induction and the associative, commutative and distributive laws [@krantz2017real].
+- *Naive Set Theory*, Section 13, “Arithmetic,” pp. 50–51, defines multiplication by recursion and states the associative, commutative and distributive laws [@halmos1960naive, Section 13, pp. 50--51].

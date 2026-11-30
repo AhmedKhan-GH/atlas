@@ -159,4 +159,5 @@ No related concepts are declared.
 
 ## References
 
-*Real Analysis and Foundations*, fourth edition, presents the Peano axioms and the principle of induction in Appendix A1.1, “The Natural Numbers” [@krantz2017real, pp. 315--316]. The source starts the natural numbers at $1$, while Atlas notation includes $0$ and uses the corresponding zero-based induction principle.
+- *Naive Set Theory*, Section 13, “Arithmetic,” pp. 50–51, defines addition by recursion and states its associative and commutative laws [@halmos1960naive, Section 13, pp. 50--51].
+- *Real Analysis and Foundations*, fourth edition, presents the Peano axioms and the principle of induction in Appendix I, Section A1.1, “The Natural Numbers” [@krantz2017real, Section A1.1, pp. 315--316]. The source starts the natural numbers at $1$, while Atlas notation includes $0$ and uses the corresponding zero-based induction principle.

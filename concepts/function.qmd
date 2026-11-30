@@ -35,7 +35,7 @@ The **domain** is $A$, and the **codomain** is $B$. The **value** of $f$ at $a \
 ::: {#def-binary-operation}
 ## Binary Operation
 
-Let $S$ be a set. A binary operation on $S$ is a function $\ast \colon S \times S \to S$. Its value at $(a, b) \in S \times S$ is written $a \ast b$.
+Let $S$ be a [set](set.qmd). A binary operation on $S$ is a function $\ast \colon S \times S \to S$. Its value at $(a, b) \in S \times S$ is written $a \ast b$.
 :::
 
 ## Explanation
@@ -150,4 +150,5 @@ No related concepts are declared.
 
 ## References
 
-Section 0.1, “Basics,” of *Abstract Algebra* gives the set-theoretic definition of a function and defines a binary operation on a set $A$ as a function $A \times A \to A$ [@dummit2004abstract, Section 0.1].
+- *Naive Set Theory*, Section 8, “Functions,” pp. 30–31, gives the set-theoretic definition of a function [@halmos1960naive, Section 8, pp. 30--31].
+- *Abstract Algebra*, 3rd ed., Section 1.1, “Basic Axioms and Examples,” defines a binary operation on a set $A$ as a function $A \times A \to A$ [@dummit2004abstract, Section 1.1].

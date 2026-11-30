@@ -22,7 +22,7 @@ None. Set is a primitive notion with no mathematical prerequisites.
 
 Set and membership are primitive notions, so no earlier mathematical concepts define them. For an object $x$ and a set $A$, the notation $x \in A$ means that $x$ is an element of $A$, while $x \notin A$ denies membership. A set can itself be an element of another set.
 
-Equality between sets is governed by **extensionality**. *Naive Set Theory* states the axiom of extension as follows (Section 1, p. 2):
+Equality between sets is governed by **extensionality**. *Naive Set Theory* states the axiom of extension as follows [@halmos1960naive, Section 1, p. 2]:
 
 > Two sets are equal if and only if they have the same elements.
 
@@ -162,4 +162,4 @@ None.
 
 ## References
 
-*Naive Set Theory* (1960), Section 1, “The Axiom of Extension”, for elements, membership, equality and subsets; Section 2, “The Axiom of Specification”, for set-builder notation; Section 3, “Unordered Pairs”, for the empty set; and Section 6, “Ordered Pairs”, for ordered pairs and Cartesian products. The source PDF is in `sources/set-theory/`, but the book has no entry in `references.bib`.
+*Naive Set Theory* (1960), Section 1, “The Axiom of Extension”, for elements, membership, equality and subsets; Section 2, “The Axiom of Specification”, for set-builder notation; Section 3, “Unordered Pairs”, for the empty set; and Section 6, “Ordered Pairs”, for ordered pairs and Cartesian products [@halmos1960naive, Sections 1--3 and 6].

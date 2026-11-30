@@ -201,4 +201,4 @@ There are no additional related concepts.
 
 ## References
 
-- *Real Analysis and Foundations*, fourth edition, Appendix: Construction of the Real Numbers, p. 319, constructs the integers from equivalence classes of pairs of natural numbers [@krantz2017real].
+- *Real Analysis and Foundations*, fourth edition, Appendix I, Section A1.2, “The Integers,” pp. 319–323, constructs the integers from equivalence classes of pairs of natural numbers and defines their arithmetic [@krantz2017real, Section A1.2, pp. 319--323].

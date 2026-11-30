@@ -116,14 +116,7 @@ Every field axiom holds, so $(\mathbb{F}_2, +, \cdot)$ is a field.
 ::: {#exm-rational-field}
 ## Rational Arithmetic (Illustrative)
 
-The [rational numbers](rational.qmd) supply the motivating example $(\mathbb{Q}, +, \cdot)$. Their construction and arithmetic rules belong to the [rational](rational.qmd) page. For rational numbers $a/b$ and $c/d$, the addition and multiplication rules are
-
-$$
-\frac{a}{b} + \frac{c}{d} = \frac{ad + cb}{bd}, \qquad
-\frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}.
-$$
-
-The identities are $0 = 0/1$ and $1 = 1/1$. The additive inverse of $a/b$ is $(-a)/b$, and the multiplicative inverse of a nonzero $a/b$ is $b/a$. Rational addition and multiplication are associative and commutative, and multiplication distributes over addition. Thus $\mathbb{Q}$ satisfies every field axiom, and division by any nonzero rational number is multiplication by its inverse.
+The [rational numbers](rational.qmd) supply the motivating example $(\mathbb{Q}, +, \cdot)$. Their construction and arithmetic rules belong to the [rational](rational.qmd) page. Those rules supply the identities, additive inverses and multiplicative inverses of nonzero elements, together with associativity, commutativity and distributivity. With its constructed addition and multiplication, $\mathbb{Q}$ satisfies every field axiom, and division by any nonzero rational number is multiplication by its inverse.
 :::
 
 ## Non-Examples

@@ -49,7 +49,7 @@ Induction also justifies definitions that give an initial value and a rule for e
 ::: {#thm-natural-number-recursion}
 ## Recursion theorem
 
-For every set $X$, every element $a \in X$, and every function $f : X \to X$, there exists a unique function $u : \mathbb{N} \to X$ such that
+For every [set](set.qmd) $X$, every element $a \in X$, and every [function](function.qmd) $f : X \to X$, there exists a unique function $u : \mathbb{N} \to X$ such that
 
 $$
 u(0) = a,
@@ -58,7 +58,7 @@ u(S(n)) = f(u(n)) \quad \text{for every } n \in \mathbb{N}.
 $$
 :::
 
-*Naive Set Theory*, §12, proves the existence part of the recursion theorem and observes that induction gives uniqueness. For the uniqueness proof, suppose that $u$ and $v$ both satisfy the initial condition and the successor rule. Let $A = \{n \in \mathbb{N} : u(n) = v(n)\}$. The initial condition gives $u(0) = a = v(0)$, so $0 \in A$. If $n \in A$, then $u(n) = v(n)$, and the successor rules give
+*Naive Set Theory*, §12, proves the existence part of the recursion theorem and observes that induction gives uniqueness [@halmos1960naive, Section 12]. For the uniqueness proof, suppose that $u$ and $v$ both satisfy the initial condition and the successor rule. Let $A = \{n \in \mathbb{N} : u(n) = v(n)\}$. The initial condition gives $u(0) = a = v(0)$, so $0 \in A$. If $n \in A$, then $u(n) = v(n)$, and the successor rules give
 
 $$
 u(S(n)) = f(u(n)) = f(v(n)) = v(S(n)).
@@ -126,4 +126,4 @@ No related concepts are declared.
 
 ## References
 
-- *Naive Set Theory* (1960), §12, “The Peano Axioms”, pp. 46–49: the Peano axioms, the recursion theorem, and its proof. Section 13, “Arithmetic”, pp. 50–51, applies recursion to arithmetic. The source PDF is in the Atlas library, but `references.bib` has no citation key for this work.
+- *Naive Set Theory* (1960), §12, “The Peano Axioms”, pp. 46–49: the Peano axioms, the recursion theorem, and its proof. Section 13, “Arithmetic”, pp. 50–51, applies recursion to arithmetic [@halmos1960naive, Sections 12--13, pp. 46--51].

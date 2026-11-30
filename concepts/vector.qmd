@@ -3,7 +3,7 @@ id: vector
 title: Vector
 summary: An element of a vector space over a field, with addition and scalar multiplication.
 depends_on: [field, function, set]
-related: [function]
+related: [natural-number]
 broader:
 root: false
 ---
@@ -76,9 +76,9 @@ A vector belongs to a vector space with specified operations. The objects alone 
 
 ## Examples
 
-### The Componentwise Space $F^n$
+### Illustrative Componentwise Space $F^n$
 
-For a positive whole number $n$ and a field $F$, define:
+For a positive [natural number](natural-number.qmd) $n$ and a field $F$, define:
 
 $$
 F^n = \{(v_1, \ldots, v_n) : v_1, \ldots, v_n \in F\}.
@@ -115,17 +115,7 @@ Thus $F^n$ is a vector space over $F$. The coordinate vectors in the interpretab
 
 ### Binary Lists in $\mathbb{F}_2^n$
 
-The two-element field is $\mathbb{F}_2 = \{0, 1\}$, with addition and multiplication rules:
-
-$$
-0 + 0 = 1 + 1 = 0, \qquad 0 + 1 = 1 + 0 = 1,
-$$
-
-$$
-0 \cdot 0 = 0 \cdot 1 = 1 \cdot 0 = 0, \qquad 1 \cdot 1 = 1.
-$$
-
-The set $\mathbb{F}_2^n$ contains all lists of $n$ entries from $\mathbb{F}_2$. Its vector operations are:
+The [two-element field](field.qmd#exm-two-element-field) $\mathbb{F}_2$ supplies the scalars for an illustrative special case of the componentwise construction. The set $\mathbb{F}_2^n$ contains all lists of $n$ entries from $\mathbb{F}_2$, and its vector operations are:
 
 $$
 \mathbf{u} + \mathbf{v} = (u_1 + v_1, \ldots, u_n + v_n), \qquad a\mathbf{v} = (av_1, \ldots, av_n).
@@ -240,7 +230,7 @@ The proposed operations fail the multiplicative identity axiom, so they do not m
 
 ## Related Concepts
 
-- [Function](function.qmd): Functions $\mathbb{R} \to \mathbb{R}$ illustrate vectors under pointwise addition and scalar multiplication.
+- [Natural Number](natural-number.qmd): Positive natural numbers give the list length $n$ in the illustrative componentwise space $F^n$.
 
 ## References
 
