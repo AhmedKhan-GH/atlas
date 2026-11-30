@@ -10,28 +10,113 @@ root: false
 
 ## Everyday Introduction
 
-<!-- Explain the concept in everyday language. Use no undefined technical term. -->
+The **dimension** of a vector space is the number of vectors in any complete, nonredundant list of building blocks for that space. Every vector has exactly one description as a combination of those building blocks, so dimension counts how many numerical coefficients such a description needs. A line needs one coefficient and a plane needs two, while a space of lists with $n$ entries needs $n$ coefficients.
+
+This common count makes it possible to compare vector spaces whose elements look different. Lists of numbers and polynomials can have the same dimension even though their elements belong to different kinds of objects. Some vector spaces need a finite list of building blocks, while others need more vectors than any finite list can supply; dimension distinguishes these two cases.
 
 ## Prerequisites
 
-<!-- Link every depends_on target as [Title](id.qmd) and give its one-line summary. List no other concept here. -->
+- [Basis](basis.qmd): A linearly independent list of vectors whose span is the whole vector space.
+- [Natural Number](natural-number.qmd): A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
 
 ## Formal Definition
 
-<!-- Use only declared depends_on concepts, and link each one. For a root, give an informal treatment and a citation instead. -->
+::: {#thm-bases-have-equal-size}
+## Equal Size of Bases
+
+Let $V$ be a vector space, and suppose that finitely many vectors span $V$. Then $V$ has a [basis](basis.qmd), every basis of $V$ is finite, and all bases of $V$ contain the same number of vectors. Thus, if $\mathcal{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_m)$ and $\mathcal{C} = (\mathbf{c}_1, \ldots, \mathbf{c}_n)$ are bases of $V$, then $m = n$.
+
+*Abstract Algebra*, third edition, Section 11.1, proves that any two bases of a vector space have the same cardinality and treats the finite case used here [@dummit2004abstract, Section 11.1].
+:::
+
+::: {#def-dimension}
+## Dimension
+
+A vector space $V$ is **finite-dimensional** when finitely many vectors span $V$. If $\mathcal{B}$ is a basis of $V$ with $n$ vectors, where $n$ is a [natural number](natural-number.qmd), then the **dimension** of $V$ is
+
+$$
+\dim V = n.
+$$
+
+The equal-size theorem makes $n$ independent of the choice of basis. A vector space is **infinite-dimensional** when no finite list of vectors spans it.
+:::
 
 ## Explanation
 
-<!-- Explain the definition and its parts. Follow STYLE.md and NOTATION.md. -->
+The equal-size theorem first guarantees that a finite spanning list produces a basis. Removing a vector that is a linear combination of the other vectors leaves the span unchanged, and repeating this reduction on a finite list ends with a linearly independent list whose span is still $V$. The empty list handles the zero space, so the construction includes every finite-dimensional space.
+
+The common size of two bases follows from a comparison between linearly independent lists and spanning lists. A linearly independent list cannot be longer than a list that spans the space. If $\mathcal{B}$ and $\mathcal{C}$ are bases with lengths $m$ and $n$, independence of $\mathcal{B}$ and spanning by $\mathcal{C}$ give $m \leq n$. Reversing their roles gives $n \leq m$, so $m = n$. The definition of $\dim V$ therefore does not depend on which basis supplies the count.
+
+An infinite-dimensional space has no finite basis, because a finite basis would itself be a finite spanning list. The notation $\dim V$ assigns a natural number to every finite-dimensional space, with $0 \in \mathbb{N}$ included so that the zero space has a dimension.
 
 ## Examples
 
-<!-- State the rules of every example and work at least one example fully. -->
+::: {#exm-dimension-fn}
+## Dimension of $F^n$
+
+For $n \in \mathbb{N}$, the standard basis of $F^n$ is $\mathcal{E} = (\mathbf{e}_1, \ldots, \mathbf{e}_n)$, where $\mathbf{e}_i$ has $1$ in entry $i$ and $0$ in every other entry. Every vector $\mathbf{v} = (v_1, \ldots, v_n) \in F^n$ has the expansion
+
+$$
+\mathbf{v} = v_1\mathbf{e}_1 + \cdots + v_n\mathbf{e}_n = \sum_{i=1}^{n} v_i\mathbf{e}_i,
+$$
+
+so $\mathcal{E}$ spans $F^n$. To verify linear independence, suppose that $a_1, \ldots, a_n \in F$ satisfy
+
+$$
+a_1\mathbf{e}_1 + \cdots + a_n\mathbf{e}_n = \mathbf{0}.
+$$
+
+The left side is $(a_1, \ldots, a_n)$ and the right side is $(0, \ldots, 0)$, so equality of corresponding entries gives $a_i = 0$ for every $i$. Thus $\mathcal{E}$ is a basis with $n$ vectors, and
+
+$$
+\dim F^n = n.
+$$
+:::
+
+::: {#exm-dimension-polynomials}
+## Illustrative Polynomials of Degree at Most $n$
+
+Let $\mathcal{P}_n(F)$ be the space of formal polynomials with coefficients in a field $F$ and degree at most $n$:
+
+$$
+\mathcal{P}_n(F) = \left\{a_0 + a_1x + \cdots + a_nx^n : a_i \in F\right\}.
+$$
+
+Two formal polynomials are equal exactly when their corresponding coefficients are equal, and the zero polynomial has every coefficient equal to $0$. Every $p \in \mathcal{P}_n(F)$ has the form
+
+$$
+p(x) = a_0 \cdot 1 + a_1x + \cdots + a_nx^n = \sum_{i=0}^{n} a_ix^i,
+$$
+
+so $(1, x, \ldots, x^n)$ spans $\mathcal{P}_n(F)$. If a linear combination of these powers equals the zero polynomial, equality of coefficients forces every coefficient to be $0$. The list is therefore linearly independent and hence a basis. It contains $n + 1$ vectors, which gives
+
+$$
+\dim \mathcal{P}_n(F) = n + 1.
+$$
+
+For $n = 2$, the basis is $(1, x, x^2)$, and a polynomial $p(x) = 2 - 3x + 4x^2$ has the unique expansion $2 \cdot 1 - 3x + 4x^2$. Therefore $\dim \mathcal{P}_2(F) = 3$.
+:::
+
+::: {#exm-dimension-zero-space}
+## The Zero Vector Space
+
+The zero vector space $\{\mathbf{0}\}$ has the empty list $\mathcal{B} = ()$ as a basis. The empty list is linearly independent because it contains no vector that could supply a nontrivial linear combination, and its span is
+
+$$
+\operatorname{span}(\varnothing) = \{\mathbf{0}\}.
+$$
+
+Thus $\mathcal{B}$ spans the zero space and is linearly independent. Its length is $0 \in \mathbb{N}$, so
+
+$$
+\dim \{\mathbf{0}\} = 0.
+$$
+:::
 
 ## Related Concepts
 
-<!-- Link only related targets. These illustrations never count as prerequisites. -->
+No related concepts are declared.
 
 ## References
 
-<!-- Cite real sources from sources/ and references.bib on merit. Use [@key], with a page for a quoted definition. -->
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory”: the theorem that any two bases have the same cardinality, followed by the definitions of dimension, finite-dimensional and infinite-dimensional vector spaces [@dummit2004abstract, Section 11.1].
