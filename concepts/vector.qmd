@@ -1,0 +1,25 @@
+---
+id: vector
+title: Vector
+summary: An element of a vector space over a field, with addition and scalar multiplication.
+depends_on: [field, function, set]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

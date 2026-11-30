@@ -1,0 +1,25 @@
+---
+id: rational
+title: Rational
+summary: An element of the field of quotients of the integers, constructed from equivalence classes with nonzero denominators.
+depends_on: [integer, equivalence-relation]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

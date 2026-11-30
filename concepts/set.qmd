@@ -1,0 +1,25 @@
+---
+id: set
+title: Set
+summary: A collection of objects, with membership, ordered pairs and Cartesian products.
+depends_on: []
+related: []
+broader:
+root: true
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

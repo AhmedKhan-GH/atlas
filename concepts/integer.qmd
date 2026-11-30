@@ -1,0 +1,25 @@
+---
+id: integer
+title: Integer
+summary: An element of the additive completion of the natural numbers, constructed from equivalence classes of pairs.
+depends_on: [natural-number, addition, multiplication, equivalence-relation]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

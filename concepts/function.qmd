@@ -1,0 +1,25 @@
+---
+id: function
+title: Function
+summary: A rule that assigns exactly one output in a codomain to each input in a domain, including binary operations.
+depends_on: [set]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

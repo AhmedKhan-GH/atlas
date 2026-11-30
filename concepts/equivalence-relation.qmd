@@ -1,0 +1,25 @@
+---
+id: equivalence-relation
+title: Equivalence Relation
+summary: A reflexive, symmetric and transitive relation that partitions a set into classes and defines a quotient set.
+depends_on: [set]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

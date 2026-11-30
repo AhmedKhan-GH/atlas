@@ -1,0 +1,25 @@
+---
+id: natural-number
+title: Natural Number
+summary: A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
+depends_on: [set, function]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

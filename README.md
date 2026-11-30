@@ -1,6 +1,6 @@
 # Atlas
 
-Sternbild's knowledge base. Knowledge is written once as notes in Quarto Markdown, one idea per file. From those notes Atlas builds two things:
+Sternbild's knowledge base. Knowledge is written once as notes and canonical concept pages in Quarto Markdown, one idea per file. From those sources Atlas builds two things:
 
 - a **site** to browse them by tag, by type, on a map of their links, or by full-text search;
 - **tomes**: volumes that put chosen notes in a reading order and render them to PDF through LaTeX.
@@ -9,6 +9,7 @@ Sternbild's knowledge base. Knowledge is written once as notes in Quarto Markdow
 
 ```
 notes/           one .qmd file per idea, named after its id
+concepts/        canonical concept pages, their template and shared notation
 volumes/         one .yml file per tome: chapters and the notes in each
 figures/         scripts that draw figures into figures/out (SVG for the site, PDF for the tomes)
 references.bib   the bibliography every note cites from
@@ -53,6 +54,26 @@ Subsections use `##`; the note's title is its first heading.
 - **Math** is LaTeX: `$...$` inline, `$$...$$` displayed.
 - **Citations** are `[@key]` with the key in `references.bib`.
 - **Figures** are `![Caption](/figures/out/<name>)` with no extension.
+
+## A Concept Page
+
+A canonical concept lives at `concepts/<id>.qmd`. Its front matter declares `id`, `title`, `summary`, `depends_on`, `related`, `broader` and `root`. Use an empty list for no `depends_on` or `related` targets, and a blank value for no `broader` target.
+
+```yaml
+---
+id: function
+title: Function
+summary: A rule that assigns exactly one output in a codomain to each input in a domain.
+depends_on: [set]
+related: []
+broader:
+root: false
+---
+```
+
+`depends_on` links are definitional and form an acyclic graph to a root. `related` links are illustrative and never count as prerequisites. A root has `root: true` and no prerequisites.
+
+Copy `concepts/TEMPLATE.md` for the required sections and follow `concepts/NOTATION.md`. [CONCEPTS.md](CONCEPTS.md) describes the registry and the section treatment roles.
 
 ## A volume
 
@@ -110,7 +131,7 @@ All seven fields are required when `latex/covers/<volume>.pdf` exists. The `noti
 
 ```sh
 uv sync
-uv run atlas check            # broken links, unknown types, misnamed notes
+uv run atlas check            # source links, note fields, concept graph and file names
 uv run atlas figures          # run figures/*.py
 uv run atlas site             # _build/site/_site/index.html
 uv run atlas site --preview   # serve the site and rebuild on change
@@ -119,8 +140,8 @@ uv run atlas build            # all of the above
 uv run pytest
 ```
 
-The site is a Next.js app in `web/`, styled like Compass. It reads `volumes/` and `notes/` on every request, so an
-edit shows when you refresh the page; nothing needs rebuilding.
+The site is a Next.js app in `web/`, styled like Compass. It reads `volumes/`, `notes/` and `concepts/` on every request,
+so an edit shows when you refresh the page; nothing needs rebuilding.
 
 ```sh
 cd web

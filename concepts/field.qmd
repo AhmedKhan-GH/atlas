@@ -1,0 +1,25 @@
+---
+id: field
+title: Field
+summary: A set with addition and multiplication in which nonzero elements have multiplicative inverses.
+depends_on: [set, function]
+related: [rational, integer]
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

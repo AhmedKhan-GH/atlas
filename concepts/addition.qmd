@@ -1,0 +1,25 @@
+---
+id: addition
+title: Addition
+summary: The binary operation on natural numbers defined recursively from zero and successors.
+depends_on: [natural-number, function]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+## Prerequisites
+
+## Formal Definition
+
+## Explanation
+
+## Examples
+
+## Non-Examples
+
+## Related Concepts
+
+## References

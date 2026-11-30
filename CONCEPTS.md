@@ -2,17 +2,17 @@
 
 ## Status
 
-This document records a proposal for later work. It does not describe an implemented system. No registry, generated concept pages, or metadata migrations are part of this document.
+Canonical concept pages are implemented. Each concept has a Quarto Markdown file at `concepts/<id>.qmd`. Its YAML front matter records identity and relationships, and its body holds canonical exposition. The initial pages are section skeletons for later drafting. `concepts/TEMPLATE.md` and `concepts/NOTATION.md` govern new pages.
 
 ## Purpose
 
-Atlas needs stable connections between books without direct links between every pair of books. A concept registry can provide those connections through canonical concept identities. Each book can introduce, formalize, or apply a concept at the depth that its reading path needs.
+Atlas needs stable connections between books without direct links between every pair of books. The concept registry provides those connections through canonical concept identities and definitions. Each book links to the canonical page instead of reintroducing the concept, then develops the depth that its reading path needs.
 
-The registry centralizes identity rather than exposition. Definitions and explanations remain in book sections. The build generates links from declarations instead of searching prose for possible connections.
+The registry centralizes identity and canonical exposition. The build generates links from declarations instead of searching prose for possible connections.
 
 ## Design Principles
 
-A concept has one identity, but it can have several valid treatments. A registry entry answers “What is this?” A book section answers “How does this reading path teach it?”
+A concept has one identity and one canonical formal treatment, but it can have several valid pedagogical treatments. A concept page answers “What is this?” A book section answers “How does this reading path motivate, apply or extend it?”
 
 Concept entries can exist before any book treats them. These entries provide stable destinations for planned material without broken book-to-book links. A new treatment changes only the metadata of its section. The build derives the remaining connections.
 
@@ -20,22 +20,28 @@ The system does not need a dense graph of direct book links. Readers move betwee
 
 ## Concept Entries
 
-Each concept has a small registry file with a stable ID, a title, a short disambiguation, and optional relationships.
+Each concept has a canonical page with a stable ID, a title, a short disambiguation, relationships and a root flag.
 
 ```yaml
-# concepts/coordinate-vector.yml
+# concepts/coordinate-vector.qmd
 id: coordinate-vector
 title: Coordinate vector
 summary: A vector viewed as an ordered tuple of real components.
+depends_on: [vector]
+related: []
 broader: vector
+root: false
 ```
 
 ```yaml
-# concepts/linear-transformation.yml
+# concepts/linear-transformation.qmd
 id: linear-transformation
 title: Linear transformation
 summary: A map between vector spaces that preserves addition and scalar multiplication.
 depends_on: [vector]
+related: []
+broader:
+root: false
 ```
 
 The summary distinguishes the concept from nearby concepts. It does not replace a textbook definition, proof, worked example, or exercise.
@@ -66,9 +72,17 @@ The initial role vocabulary has five values:
 
 These roles describe the section's pedagogical work. They do not claim that one treatment is the only valid explanation.
 
-## Generated Concept Pages
+## Canonical Concept Pages
 
-The build can generate one page for each registry entry. The page aggregates treatments from declarations rather than storing a manual list of books.
+The build renders one page for each concept file. The page holds the canonical exposition and can aggregate treatments from declarations rather than storing a manual list of books.
+
+A page presents an everyday introduction, linked prerequisites with summaries, a formal definition, an explanation, examples, useful non-examples, related concepts and references, in that order. A formal definition uses only declared `depends_on` concepts, each with a link. A `related` link illustrates a concept and never counts as a prerequisite.
+
+A root is a primitive notion with `root: true`, no prerequisites, an informal treatment and a citation. The `depends_on` graph is acyclic, and every page reaches a root through that graph.
+
+Book sections link to the concept page instead of repeating its formal definition. The concept page can link back to every treatment. The same mechanism creates concept indexes, prerequisite views and book-to-book paths.
+
+A treatment index can take this form:
 
 ```text
 Coordinate vector
@@ -86,8 +100,6 @@ Used in:
   Hidden state
   Matrix–vector product
 ```
-
-Book sections link to the concept page. The concept page links back to every treatment. The same mechanism creates concept indexes, prerequisite views, and book-to-book paths.
 
 ## Coordinate Vector Example
 
@@ -126,6 +138,8 @@ The build validates declarations instead of scanning prose. It applies these rul
 
 - Concept IDs are unique.
 - Relationship targets exist, including placeholders without treatments.
+- The `depends_on` graph has no cycles, and every page reaches a root through it.
+- Roots have no `depends_on` entries.
 - Roles and relationship types use their controlled vocabularies.
 - Every declared note exists.
 - A section does not apply a concept before its introduction in the same reading path unless it declares `assumes`.
@@ -135,12 +149,12 @@ Validation reports errors against source metadata. It does not infer concept ide
 
 ## Editorial Boundaries
 
-The registry does not impose one explanation, one notation, or one sequence across books. Each book retains its pedagogical order and its appropriate level of detail.
+Canonical pages impose one formal definition and one notation for each concept. Books retain their pedagogical order and their appropriate level of detail. A book can motivate, apply or extend a concept, but it links to the canonical page for the definition.
 
-The registry also does not infer that two terms are synonyms or that two similar passages describe the same concept. Those decisions require editorial judgment. The registry records those decisions once and makes them reusable.
+The registry does not infer that two terms are synonyms or that two similar passages describe the same concept. Those decisions require editorial judgment. The registry records those decisions once and makes them reusable.
 
-## Future Pilot
+## Initial Pages
 
-A future pilot can start with `vector`, `coordinate-vector`, and `linear-transformation`. It can connect the Interpretability opening section with the existing Algebra vector sections. `embedding-matrix` and `unembedding-matrix` can follow after the first links work.
+The initial skeleton runs from the root `set` through arithmetic and `field` to `vector`. Later pages can add `coordinate-vector` and `linear-transformation`, then connect the Interpretability opening section with the existing Algebra vector sections. `embedding-matrix` and `unembedding-matrix` can follow after the first book links work.
 
-The pilot needs only registry entries, section declarations, generated concept pages, and validation. It does not need a complete ontology or connections across the entire library.
+The system needs only concept pages, section declarations and validation. It does not need a complete ontology or connections across the entire library.
