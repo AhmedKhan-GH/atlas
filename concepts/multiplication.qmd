@@ -10,16 +10,124 @@ root: false
 
 ## Everyday Introduction
 
+**Multiplication** gives the total number of objects in equal groups. Three groups with two objects in each group contain six objects altogether, so the **product** of two and three is six. Multiplication gives a short way to express repeated addition and provides the arithmetic needed to describe areas, scale and repeated change.
+
 ## Prerequisites
+
+- [Natural Number](natural-number.qmd): A counting number in the system characterized by zero, successors and recursion.
+- [Addition](addition.qmd): The binary operation on natural numbers defined recursively from zero and successors.
 
 ## Formal Definition
 
+Let $\mathbb{N}$ be the set of [natural numbers](natural-number.qmd), with successor $S$, and let $+$ be [addition](addition.qmd) on $\mathbb{N}$. **Multiplication** is the binary operation $\cdot : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ defined for all $a, b \in \mathbb{N}$ by recursion on its second input:
+
+$$
+\begin{aligned}
+a \cdot 0 &= 0, \\
+a \cdot S(b) &= a \cdot b + a.
+\end{aligned}
+$$ {#eq-multiplication-recursion}
+
+The value $a \cdot b$ is the **product** of $a$ and $b$.
+
 ## Explanation
+
+The **zero rule** $a \cdot 0 = 0$ starts the recursion, and the **successor rule** $a \cdot S(b) = a \cdot b + a$ determines the product with the next natural number from the product with its predecessor. Every natural number is reached from zero by finitely many successors, so the two rules determine exactly one value for every pair of natural numbers. The successor rule adds one more copy of $a$ at each step, with the zero rule supplying the starting value, which makes multiplication repeated addition.
+
+For all $a, b, c \in \mathbb{N}$, multiplication is associative and commutative, and it distributes over addition. @tbl-multiplication-laws states each law in full.
+
+| Law | Rule | Meaning |
+|---|---|---|
+| Associativity | $a \cdot (b \cdot c) = (a \cdot b) \cdot c$ | Grouping does not change the product. |
+| Commutativity | $a \cdot b = b \cdot a$ | The order of the inputs does not change the product. |
+| Distributivity over addition | $a \cdot (b + c) = a \cdot b + a \cdot c$ | A product with a sum expands into a sum of products. |
+
+: Laws of natural-number multiplication. {#tbl-multiplication-laws}
+
+### Distributivity Over Addition
+
+Fix $a, b \in \mathbb{N}$ and use induction on $c \in \mathbb{N}$. When $c = 0$, the zero rules for addition and multiplication give
+
+$$
+a \cdot (b + 0) = a \cdot b = a \cdot b + 0 = a \cdot b + a \cdot 0.
+$$
+
+Assume the induction hypothesis
+
+$$
+a \cdot (b + c) = a \cdot b + a \cdot c.
+$$ {#eq-distributivity-hypothesis}
+
+The successor rule for addition gives $b + S(c) = S(b + c)$. The successor rule for multiplication, the induction hypothesis and associativity of addition then give
+
+$$
+\begin{aligned}
+a \cdot (b + S(c))
+&= a \cdot S(b + c) \\
+&= a \cdot (b + c) + a \\
+&= (a \cdot b + a \cdot c) + a \\
+&= a \cdot b + (a \cdot c + a) \\
+&= a \cdot b + a \cdot S(c).
+\end{aligned}
+$$
+
+This proves the statement for $S(c)$, so induction establishes distributivity for all $a, b, c \in \mathbb{N}$.
 
 ## Examples
 
+Every calculation uses the two multiplication rules in @eq-multiplication-recursion and the two addition rules for all $a, b \in \mathbb{N}$:
+
+$$
+\begin{aligned}
+a + 0 &= a, \\
+a + S(b) &= S(a + b).
+\end{aligned}
+$$ {#eq-addition-rules-for-multiplication}
+
+:::: {#exm-two-times-three}
+## Two Times Three
+
+The zero rule starts the calculation, and three applications of the successor rule reduce $2 \cdot 3$ to repeated addition:
+
+$$
+\begin{aligned}
+2 \cdot 3
+&= 2 \cdot S(2) \\
+&= 2 \cdot 2 + 2 \\
+&= (2 \cdot S(1) + 2) + 2 \\
+&= ((2 \cdot S(0) + 2) + 2) + 2 \\
+&= (((2 \cdot 0) + 2) + 2) + 2 \\
+&= ((0 + 2) + 2) + 2.
+\end{aligned}
+$$
+
+The addition rules reduce each remaining sum completely:
+
+$$
+\begin{aligned}
+0 + 2 &= S(0 + 1) = S(S(0 + 0)) = S(S(0)) = 2, \\
+2 + 2 &= S(2 + 1) = S(S(2 + 0)) = S(S(2)) = 4, \\
+4 + 2 &= S(4 + 1) = S(S(4 + 0)) = S(S(4)) = 6.
+\end{aligned}
+$$
+
+Substitution of each value into the reduced product therefore gives
+
+$$
+2 \cdot 3 = ((0 + 2) + 2) + 2 = (2 + 2) + 2 = 4 + 2 = 6.
+$$
+::::
+
 ## Non-Examples
+
+Addition is not multiplication on natural numbers because it fails the zero rule. Choosing $a = 2$ would require $2 + 0 = 0$, whereas the addition rules give $2 + 0 = 2$.
+
+The operation $\ast : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ with $a \ast b = 0$ for all $a, b \in \mathbb{N}$ satisfies the zero rule but fails the successor rule. Multiplication would require $2 \ast S(0) = 2 \ast 0 + 2 = 2$, whereas this operation gives $2 \ast S(0) = 0$.
 
 ## Related Concepts
 
+No related concepts are needed for the definition, examples or proofs.
+
 ## References
+
+- *Real Analysis and Foundations*, 4th ed., Appendix I, Sections A1.1 and A1.3, for mathematical induction and the associative, commutative and distributive laws [@krantz2017real].
