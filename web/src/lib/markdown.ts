@@ -305,9 +305,12 @@ function setId(node: Nodes, id: string): void {
 }
 
 const NOTE_FILE = /^([a-z0-9][a-z0-9-]*)\.qmd(#.*)?$/;
+const CONCEPT_FILE = /^(?:\.\.\/)?concepts\/([a-z0-9][a-z0-9-]*)\.qmd(#.*)?$/;
 
 /** A relative .qmd link goes to the matching note or concept route. */
 export function noteHref(url: string, base = "/notes/"): string {
+  const concept = CONCEPT_FILE.exec(url);
+  if (concept) return `/concepts/${concept[1]}${concept[2] ?? ""}`;
   const match = NOTE_FILE.exec(url);
   return match ? `${base}${match[1]}${match[2] ?? ""}` : url;
 }

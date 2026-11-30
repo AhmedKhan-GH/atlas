@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readAtlas, TREATMENT_ROLES, type Volume } from "../src/lib/content.ts";
 import { buildConceptGraph, conceptNodeId, graphHighlight } from "../src/lib/concept-map.ts";
-import { FIXTURE } from "./helpers.ts";
+import { FIXTURE, REPOSITORY } from "./helpers.ts";
 
 test("builds concept and section nodes with typed edges from fixture metadata", () => {
   const { concepts, volumes } = readAtlas(FIXTURE);
@@ -68,4 +68,16 @@ test("highlights all prerequisites, dependents and their section treatments", ()
   assert.ok(highlight.nodes.has(conceptNodeId("fixture-group")));
   assert.equal(highlight.nodes.size, 6);
   assert.equal(highlight.edges.size, 9);
+});
+
+test("links the interpretability opening section to coordinate vectors", () => {
+  const { concepts, volumes } = readAtlas(REPOSITORY);
+  const graph = buildConceptGraph(concepts, volumes);
+  const section = graph.nodes.find((node) => node.sectionId === "ai-tokens-embeddings-and-the-unembedding");
+  assert.ok(section);
+  assert.equal(section.book, "interpretability-and-alignment");
+  const edge = graph.edges.find(
+    (candidate) => candidate.source === section.id && candidate.target === conceptNodeId("coordinate-vector"),
+  );
+  assert.equal(edge?.kind, "introduces");
 });

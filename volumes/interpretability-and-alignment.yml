@@ -842,6 +842,9 @@ parts:
       number: '1.1'
       title: Tokens, embedding and unembedding
       summary: Translate text into token vectors and convert a final hidden state into a probability distribution over the next token.
+      concepts:
+      - id: coordinate-vector
+        role: introduces
       sources: Vaswani2017 · Phuong2022 · Radford2019 · Elhage2021 · Holtzman2019
       status: draft
     - id: ai-attention-heads-and-causal-masking
