@@ -10,28 +10,94 @@ root: false
 
 ## Everyday Introduction
 
-<!-- Explain the concept in everyday language. Use no undefined technical term. -->
+A **linear combination** is a vector formed from finitely many vectors by multiplying each vector by a scalar and adding the resulting vectors. The scalars control the separate contributions, and vector addition combines them into one vector of the same space.
+
+Linear combinations matter because they describe what can be built from a chosen collection of vectors with only the two vector space operations. They apply unchanged to arrows, lists, functions and every other vector space, so calculations with components are instances of one general operation.
 
 ## Prerequisites
 
-<!-- Link every depends_on target as [Title](id.qmd) and give its one-line summary. List no other concept here. -->
+- [Vector](vector.qmd): An element of a vector space over a field, with addition and scalar multiplication.
+- [Natural Number](natural-number.qmd): A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
 
 ## Formal Definition
 
-<!-- Use only declared depends_on concepts, and link each one. For a root, give an informal treatment and a citation instead. -->
+::: {#def-linear-combination}
+## Linear Combination
+
+Let $V$ be a [vector space](vector.qmd) over $F$. For a nonzero [natural number](natural-number.qmd) $k$, let $\mathbf{v}_1, \ldots, \mathbf{v}_k \in V$ and $a_1, \ldots, a_k \in F$. The **linear combination** of $\mathbf{v}_1, \ldots, \mathbf{v}_k$ with **coefficients** $a_1, \ldots, a_k$ is the vector
+
+$$
+a_1\mathbf{v}_1 + \cdots + a_k\mathbf{v}_k = \sum_{i=1}^{k} a_i\mathbf{v}_i.
+$$
+
+The expression uses only scalar multiplication and vector addition in $V$.
+:::
 
 ## Explanation
 
-<!-- Explain the definition and its parts. Follow STYLE.md and NOTATION.md. -->
+Each product $a_i\mathbf{v}_i$ is a scalar multiple of one of the chosen vectors. The finite sum is built by repeatedly applying vector addition, which is a binary operation. Associativity makes the grouping of terms irrelevant, commutativity permits their order to change, and closure under both operations ensures that the linear combination belongs to $V$.
+
+The **trivial linear combination** has every coefficient equal to $0$. For every finite list $\mathbf{v}_1, \ldots, \mathbf{v}_k \in V$, the vector space identity $0\mathbf{v}_i = \mathbf{0}$ and repeated use of the additive identity give
+
+$$
+0\mathbf{v}_1 + \cdots + 0\mathbf{v}_k = \mathbf{0} + \cdots + \mathbf{0} = \mathbf{0}.
+$$
+
+Thus the zero vector is always a linear combination of every finite list of vectors.
+
+Every linear combination has finitely many terms, even when the vector space itself is infinite-dimensional. The two vector space operations determine every finite sum, while a sum with infinitely many terms requires an additional rule. The finite-term condition therefore keeps linear combinations within the operations supplied by every vector space.
 
 ## Examples
 
-<!-- State the rules of every example and work at least one example fully. -->
+::: {#exm-real-plane-combination}
+## A Combination in $\mathbb{R}^2$ (Illustrative)
+
+The illustrative componentwise space is $\mathbb{R}^2 = \{(x,y) : x,y \in \mathbb{R}\}$. [Vector addition and scalar multiplication](vector.qmd#exm-componentwise-space) act entry by entry:
+
+$$
+a\begin{bmatrix}u_1 \\ u_2\end{bmatrix} = \begin{bmatrix}au_1 \\ au_2\end{bmatrix}, \qquad \begin{bmatrix}u_1 \\ u_2\end{bmatrix} + \begin{bmatrix}v_1 \\ v_2\end{bmatrix} = \begin{bmatrix}u_1 + v_1 \\ u_2 + v_2\end{bmatrix}.
+$$
+
+Take $\mathbf{u} = (2,-1)$ and $\mathbf{v} = (-3,4)$, with coefficients $3$ and $-2$. Substituting the vectors, multiplying every entry and adding matching entries give every step of the calculation:
+
+$$
+\begin{aligned}
+3\mathbf{u} + (-2)\mathbf{v}
+&= 3\begin{bmatrix}2 \\ -1\end{bmatrix} + (-2)\begin{bmatrix}-3 \\ 4\end{bmatrix} \\
+&= \begin{bmatrix}3 \cdot 2 \\ 3 \cdot (-1)\end{bmatrix} + \begin{bmatrix}(-2) \cdot (-3) \\ (-2) \cdot 4\end{bmatrix} \\
+&= \begin{bmatrix}6 \\ -3\end{bmatrix} + \begin{bmatrix}6 \\ -8\end{bmatrix} \\
+&= \begin{bmatrix}6 + 6 \\ -3 + (-8)\end{bmatrix} \\
+&= \begin{bmatrix}12 \\ -11\end{bmatrix}.
+\end{aligned}
+$$
+
+Thus $3\mathbf{u} + (-2)\mathbf{v}$ is the vector $(12,-11) \in \mathbb{R}^2$.
+:::
+
+::: {#exm-binary-combination}
+## A Combination in $\mathbb{F}_2^3$ (Illustrative)
+
+The illustrative space $\mathbb{F}_2^3 = \{(x_1,x_2,x_3) : x_1,x_2,x_3 \in \mathbb{F}_2\}$ has scalars in $\mathbb{F}_2 = \{0,1\}$ and uses the [binary-list operations](vector.qmd#exm-binary-lists). Scalar multiplication obeys $0x = 0$ and $1x = x$ for every $x \in \mathbb{F}_2$. Addition obeys $0 + 0 = 0$, $0 + 1 = 1 + 0 = 1$ and $1 + 1 = 0$.
+
+Take $\mathbf{u} = (1,0,1)$, $\mathbf{v} = (1,1,0)$ and $\mathbf{w} = (0,1,1)$, with coefficients $1$, $1$ and $0$. Multiplication by $1$ leaves $\mathbf{u}$ and $\mathbf{v}$ unchanged, while $0\mathbf{w} = \mathbf{0}$. Componentwise addition then gives
+
+$$
+\begin{aligned}
+1\mathbf{u} + 1\mathbf{v} + 0\mathbf{w}
+&= \begin{bmatrix}1 \\ 0 \\ 1\end{bmatrix} + \begin{bmatrix}1 \\ 1 \\ 0\end{bmatrix} + \begin{bmatrix}0 \\ 0 \\ 0\end{bmatrix} \\
+&= \begin{bmatrix}1 + 1 \\ 0 + 1 \\ 1 + 0\end{bmatrix} + \begin{bmatrix}0 \\ 0 \\ 0\end{bmatrix} \\
+&= \begin{bmatrix}0 \\ 1 \\ 1\end{bmatrix} + \begin{bmatrix}0 \\ 0 \\ 0\end{bmatrix} \\
+&= \begin{bmatrix}0 \\ 1 \\ 1\end{bmatrix}.
+\end{aligned}
+$$
+
+Thus $1\mathbf{u} + 1\mathbf{v} + 0\mathbf{w} = \mathbf{w}$. The first two vectors combine to $\mathbf{w}$, and the zero coefficient contributes the zero vector.
+:::
 
 ## Related Concepts
 
-<!-- Link only related targets. These illustrations never count as prerequisites. -->
+No related concepts are declared.
 
 ## References
 
-<!-- Cite real sources from sources/ and references.bib on merit. Use [@key], with a page for a quoted definition. -->
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Basic Definitions and Examples”, presents vector spaces and linear combinations over a field [@dummit2004abstract, Section 11.1].
