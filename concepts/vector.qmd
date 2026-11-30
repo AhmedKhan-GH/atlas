@@ -10,9 +10,11 @@ root: false
 
 ## Everyday Introduction
 
-A **vector** is an object that you can add to another object of the same kind and multiply by a number from a chosen number system. Each result stays in that kind, and eight basic rules govern the two operations. This common pattern lets one mathematical framework describe physical steps, numerical data and many other objects.
+A **vector** is anything that you can add to another object of its kind and multiply by a number, provided that the two operations obey the eight rules of a vector space. Nothing else about the object matters: it needs no length, no direction and no picture, so whether something is a vector depends only on how it combines, never on what it looks like.
 
-An arrow from one point to another gives a familiar picture of a vector. If you follow one arrow by a second arrow, the direct arrow from the starting point to the final point represents their **sum**. Multiplying an arrow by $2$ gives an arrow in the same direction with twice the length. Lists of numbers also form vectors when you add matching entries and multiply every entry by the same number. The mathematical definition includes both pictures and applies to objects that have no natural arrow representation.
+An arrow is the most familiar vector, but it is only one instance of the idea. Following one arrow by another gives their **sum**, and doubling an arrow's length multiplies it by $2$, and these two operations obey the rules. Lists of numbers obey the same rules when you add matching entries and multiply every entry by the same number, and so do polynomials, functions and many objects with no geometric shape at all.
+
+That generality is the purpose of the definition. Every result that follows from the eight rules holds at once for every kind of vector, which is why the same mathematics describes forces and velocities in physics, sound as a signal that varies with time, and the lists of numbers that a language model uses to represent words.
 
 ## Prerequisites
 
@@ -72,7 +74,7 @@ $$
 \mathbf{0} = 0\mathbf{v}.
 $$
 
-A vector belongs to a vector space with specified operations. The objects alone do not determine the space, because a different addition or scalar multiplication can give different algebraic behavior.
+Being a vector is a role rather than a shape. An object is a vector only as an element of a vector space with specified operations, and the same objects with a different addition or scalar multiplication can fail the rules or form a different space.
 
 ## Examples
 
