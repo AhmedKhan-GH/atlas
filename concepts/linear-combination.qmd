@@ -37,7 +37,7 @@ The expression uses only scalar multiplication and vector addition in $V$.
 
 Each product $a_i\mathbf{v}_i$ is a scalar multiple of one of the chosen vectors. The finite sum is built by repeatedly applying vector addition, which is a binary operation. Associativity makes the grouping of terms irrelevant, commutativity permits their order to change, and closure under both operations ensures that the linear combination belongs to $V$.
 
-The **trivial linear combination** has every coefficient equal to $0$. For every finite list $\mathbf{v}_1, \ldots, \mathbf{v}_k \in V$, the vector space identity $0\mathbf{v}_i = \mathbf{0}$ and repeated use of the additive identity give
+The **trivial linear combination** has every coefficient equal to $0$, while a **nontrivial linear combination** has at least one nonzero coefficient. For every finite list $\mathbf{v}_1, \ldots, \mathbf{v}_k \in V$, the vector space identity $0\mathbf{v}_i = \mathbf{0}$ and repeated use of the additive identity give
 
 $$
 0\mathbf{v}_1 + \cdots + 0\mathbf{v}_k = \mathbf{0} + \cdots + \mathbf{0} = \mathbf{0}.
@@ -45,7 +45,7 @@ $$
 
 Thus the zero vector is always a linear combination of every finite list of vectors.
 
-Every linear combination has finitely many terms, even when the vector space itself is infinite-dimensional. The two vector space operations determine every finite sum, while a sum with infinitely many terms requires an additional rule. The finite-term condition therefore keeps linear combinations within the operations supplied by every vector space.
+Every linear combination has finitely many terms, even when the chosen vectors come from an infinite set. The two vector space operations determine every finite sum, while a sum with infinitely many terms requires an additional rule. The finite-term condition therefore keeps linear combinations within the operations supplied by every vector space.
 
 ## Examples
 

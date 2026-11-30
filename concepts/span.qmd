@@ -2,7 +2,7 @@
 id: span
 title: Span
 summary: The set of all linear combinations of a given set of vectors.
-depends_on: [linear-combination, set]
+depends_on: [linear-combination, set, vector]
 related: []
 broader:
 root: false
@@ -18,13 +18,14 @@ One nonzero vector in $\mathbb{R}^2$ produces all of its scalar multiples. Two s
 
 - [Linear Combination](linear-combination.qmd): A vector obtained by scaling finitely many vectors and adding the results.
 - [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
+- [Vector](vector.qmd): An element of a vector space over a field, with addition and scalar multiplication.
 
 ## Formal Definition
 
 ::: {#def-span}
 ## Span
 
-Let $V$ be a vector space over a field $F$, and let $S \subseteq V$ be a [set](set.qmd). For $S \ne \varnothing$, the **span of $S$**, written $\operatorname{span}(S)$, is the set of all [linear combinations](linear-combination.qmd) of vectors in $S$:
+Let $V$ be a [vector space](vector.qmd) over $F$, and let $S \subseteq V$ be a [set](set.qmd). For $S \ne \varnothing$, the **span of $S$**, written $\operatorname{span}(S)$, is the set of all [linear combinations](linear-combination.qmd) of vectors in $S$:
 
 $$
 \operatorname{span}(S) = \{\mathbf{v} \in V : \mathbf{v} \text{ is a linear combination of vectors in } S\}.

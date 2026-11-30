@@ -3,7 +3,7 @@ id: vector
 title: Vector
 summary: An element of a vector space over a field, with addition and scalar multiplication.
 depends_on: [field, function, set]
-related: [natural-number]
+related: [natural-number, basis, coordinate-vector, dimension]
 broader:
 root: false
 ---
@@ -75,6 +75,8 @@ $$
 $$
 
 Being a vector is a role rather than a shape. An object is a vector only as an element of a vector space with specified operations, and the same objects with a different addition or scalar multiplication can fail the rules or form a different space.
+
+Choosing a [basis](basis.qmd) gives every vector of a [finite-dimensional](dimension.qmd) space a list of components, and its [coordinate vector](coordinate-vector.qmd) records that list relative to the ordered basis. The [Basis](basis.qmd) page covers infinite-dimensional spaces.
 
 ## Examples
 
@@ -210,6 +212,9 @@ Multiplying $\mathbf{u}$ by $2$ gives $2\mathbf{u} = (4,2)$, represented by the 
 ## Related Concepts
 
 - [Natural Number](natural-number.qmd): Positive natural numbers give the list length $n$ in the illustrative componentwise space $F^n$.
+- [Basis](basis.qmd): An ordered basis supplies the coefficients that represent a vector.
+- [Coordinate Vector](coordinate-vector.qmd): The coordinate vector records the components relative to an ordered basis.
+- [Dimension](dimension.qmd): Finite dimension gives the length of a basis and of its coordinate lists.
 
 ## References
 

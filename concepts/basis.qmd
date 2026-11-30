@@ -2,27 +2,29 @@
 id: basis
 title: Basis
 summary: A linearly independent list of vectors whose span is the whole vector space.
-depends_on: [span, linear-independence]
-related: []
+depends_on: [span, linear-independence, vector, set]
+related: [dimension, function, natural-number]
 broader:
 root: false
 ---
 
 ## Everyday Introduction
 
-A **basis** is a fixed list of building blocks for a vector space. You multiply the blocks by scalars and add the results to build vectors. The list spans the space when every vector can be built, and it is independent when only the combination with zero coefficients gives the zero vector. Together, the two properties give every vector exactly one list of coefficients, so a basis supplies a precise way to describe and calculate with vectors.
+A **basis** is a fixed list of building blocks for a vector space. You multiply the blocks by scalars and add the results to build vectors. Its spanning and independence properties give every vector exactly one list of coefficients, so a basis supplies a precise way to describe and calculate with vectors.
 
 ## Prerequisites
 
 - [Span](span.qmd): The set of all linear combinations of a given set of vectors.
 - [Linear Independence](linear-independence.qmd): A property of a list of vectors in which only the trivial linear combination gives the zero vector.
+- [Vector](vector.qmd): An element of a vector space over a field, with addition and scalar multiplication.
+- [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
 
 ## Formal Definition
 
 ::: {#def-basis}
 ## Basis
 
-Let $V$ be a vector space over a field $F$. A **basis of $V$** is an ordered list $\mathcal{B} = (\mathbf{b}_i)_{i \in I}$ of vectors in $V$ that is [linearly independent](linear-independence.qmd) and whose [span](span.qmd) is $V$:
+Let $V$ be a [vector space](vector.qmd) over $F$, and let $I$ be an [index set](set.qmd). A **basis of $V$** is an ordered list $\mathcal{B} = (\mathbf{b}_i)_{i \in I}$ of vectors in $V$ that is [linearly independent](linear-independence.qmd) and whose [span](span.qmd) is $V$:
 
 $$
 \operatorname{span}(\{\mathbf{b}_i : i \in I\}) = V.
@@ -59,7 +61,7 @@ Spanning supplies existence, and linear independence supplies uniqueness. The co
 
 ### Infinite-Dimensional Spaces
 
-An infinite-dimensional space can have an infinite basis, but its algebraic linear combinations remain finite. Let $\mathcal{P}(\mathbb{R})$ be the vector space of real polynomials:
+An [infinite-dimensional](dimension.qmd) space can have an infinite basis, but its algebraic linear combinations remain finite. Let $\mathcal{P}(\mathbb{R})$ be the vector space of real polynomials, with $n$ a [natural number](natural-number.qmd):
 
 $$
 \mathcal{P}(\mathbb{R}) = \left\{a_0 + a_1x + \cdots + a_nx^n = \sum_{i=0}^{n} a_ix^i : n \in \mathbb{N},\ a_i \in \mathbb{R}\right\}.
@@ -69,13 +71,13 @@ The **monomial basis** of $\mathcal{P}(\mathbb{R})$ is $(1, x, x^2, \ldots)$. Ev
 
 ### Existence and Choice
 
-The **basis existence theorem** states that every vector space has a basis when the **axiom of choice** is available. The axiom of choice says that every family of nonempty sets has a function that selects one element from each set [@halmos1960naive, Section 15]. An equivalent principle, **Zorn's lemma**, gives a maximal element in a partially ordered collection when every chain has an upper bound [@halmos1960naive, Section 16].
+The **basis existence theorem** states that, with the **axiom of choice**, every vector space has a basis. The axiom of choice says that every family of nonempty sets has a [function](function.qmd) that selects one element from each set [@halmos1960naive, Section 15]. An equivalent principle, **Zorn's lemma**, gives a maximal element in a partially ordered collection when every chain has an upper bound [@halmos1960naive, Section 16].
 
 The existence proof considers all linearly independent subsets of $V$, ordered by inclusion. A chain is a collection in which either of two sets is a subset of the other. The union of a chain is linearly independent because every finite sublist from the union lies in one member of the chain. Zorn's lemma gives a maximal linearly independent set $B$. The set $B$ spans $V$, because a vector outside its span could be adjoined to $B$ to give a larger linearly independent set. Thus $B$ is a basis. *Set Theory*, Chapter 5, p. 50, lists this theorem as an application of Zorn's lemma.
 
-The proof gives no construction. Zorn's lemma guarantees a maximal set without specifying its elements or giving a rule for calculating coefficients. The theorem applies to the vector space of all functions $\mathbb{R} \to \mathbb{R}$ under pointwise operations, but it supplies no explicit basis for that space. No such basis is available for anyone to write down, even though the choice-based theorem guarantees that one exists.
+The proof gives no construction. Zorn's lemma guarantees a maximal set without specifying its elements or giving a rule for calculating coefficients. The theorem applies to the vector space of all functions $\mathbb{R} \to \mathbb{R}$ under pointwise operations, but it supplies no explicit basis for that space.
 
-Without the axiom of choice, ZF set theory alone cannot prove the basis existence theorem. If ZF is consistent, it is consistent that some vector spaces have no basis. *Set Theory*, Chapter 14, treats the independence of the axiom of choice, and Chapter 15, pp. 252 and 259, describes permutation models and models of ZF in which a vector space has no basis.
+Without the axiom of choice, ZF set theory alone cannot prove the basis existence theorem. More precisely, if ZF is consistent, then it is consistent with ZF that some vector space has no basis. *Set Theory*, Chapter 14, treats the independence of the axiom of choice, and Chapter 15, pp. 252 and 259, describes permutation models and models of ZF in which a vector space has no basis.
 
 ### Fourier-Type Series
 
@@ -155,7 +157,9 @@ $$
 
 ## Related Concepts
 
-No related concepts are declared.
+- [Dimension](dimension.qmd): Infinite-dimensional spaces can have infinite bases, while every algebraic linear combination remains finite.
+- [Function](function.qmd): Choice functions illustrate the axiom of choice, and the space of all real functions illustrates a nonconstructive basis existence result.
+- [Natural Number](natural-number.qmd): Natural numbers index the finite degrees that occur in the polynomial basis example.
 
 ## References
 

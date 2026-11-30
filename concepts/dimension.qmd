@@ -2,8 +2,8 @@
 id: dimension
 title: Dimension
 summary: The common number of vectors in every basis of a finite-dimensional vector space.
-depends_on: [basis, natural-number]
-related: []
+depends_on: [basis, natural-number, vector]
+related: [linear-combination]
 broader:
 root: false
 ---
@@ -18,13 +18,14 @@ This common count makes it possible to compare vector spaces whose elements look
 
 - [Basis](basis.qmd): A linearly independent list of vectors whose span is the whole vector space.
 - [Natural Number](natural-number.qmd): A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
+- [Vector](vector.qmd): An element of a vector space over a field, with addition and scalar multiplication.
 
 ## Formal Definition
 
 ::: {#thm-bases-have-equal-size}
 ## Equal Size of Bases
 
-Let $V$ be a vector space, and suppose that finitely many vectors span $V$. Then $V$ has a [basis](basis.qmd), every basis of $V$ is finite, and all bases of $V$ contain the same number of vectors. Thus, if $\mathcal{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_m)$ and $\mathcal{C} = (\mathbf{c}_1, \ldots, \mathbf{c}_n)$ are bases of $V$, then $m = n$.
+Let $V$ be a [vector space](vector.qmd), and suppose that finitely many vectors span $V$. Then $V$ has a [basis](basis.qmd), every basis of $V$ is finite, and all bases of $V$ contain the same number of vectors. Thus, if $\mathcal{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_m)$ and $\mathcal{C} = (\mathbf{c}_1, \ldots, \mathbf{c}_n)$ are bases of $V$, then $m = n$.
 
 *Abstract Algebra*, third edition, Section 11.1, proves that any two bases of a vector space have the same cardinality and treats the finite case used here [@dummit2004abstract, Section 11.1].
 :::
@@ -43,7 +44,7 @@ The equal-size theorem makes $n$ independent of the choice of basis. A vector sp
 
 ## Explanation
 
-The equal-size theorem first guarantees that a finite spanning list produces a basis. Removing a vector that is a linear combination of the other vectors leaves the span unchanged, and repeating this reduction on a finite list ends with a linearly independent list whose span is still $V$. The empty list handles the zero space, so the construction includes every finite-dimensional space.
+The equal-size theorem first guarantees that a finite spanning list produces a basis. Removing a vector that is a [linear combination](linear-combination.qmd) of the other vectors leaves the span unchanged, and repeating this reduction on a finite list ends with a linearly independent list whose span is still $V$. The empty list handles the zero space, so the construction includes every finite-dimensional space.
 
 The common size of two bases follows from a comparison between linearly independent lists and spanning lists. A linearly independent list cannot be longer than a list that spans the space. If $\mathcal{B}$ and $\mathcal{C}$ are bases with lengths $m$ and $n$, independence of $\mathcal{B}$ and spanning by $\mathcal{C}$ give $m \leq n$. Reversing their roles gives $n \leq m$, so $m = n$. The definition of $\dim V$ therefore does not depend on which basis supplies the count.
 
@@ -54,29 +55,19 @@ An infinite-dimensional space has no finite basis, because a finite basis would 
 ::: {#exm-dimension-fn}
 ## Dimension of $F^n$
 
-For $n \in \mathbb{N}$, the standard basis of $F^n$ is $\mathcal{E} = (\mathbf{e}_1, \ldots, \mathbf{e}_n)$, where $\mathbf{e}_i$ has $1$ in entry $i$ and $0$ in every other entry. Every vector $\mathbf{v} = (v_1, \ldots, v_n) \in F^n$ has the expansion
-
-$$
-\mathbf{v} = v_1\mathbf{e}_1 + \cdots + v_n\mathbf{e}_n = \sum_{i=1}^{n} v_i\mathbf{e}_i,
-$$
-
-so $\mathcal{E}$ spans $F^n$. To verify linear independence, suppose that $a_1, \ldots, a_n \in F$ satisfy
-
-$$
-a_1\mathbf{e}_1 + \cdots + a_n\mathbf{e}_n = \mathbf{0}.
-$$
-
-The left side is $(a_1, \ldots, a_n)$ and the right side is $(0, \ldots, 0)$, so equality of corresponding entries gives $a_i = 0$ for every $i$. Thus $\mathcal{E}$ is a basis with $n$ vectors, and
+For $n \in \mathbb{N}$, the [standard basis](basis.qmd#exm-standard-basis) of $F^n$ is $\mathcal{E} = (\mathbf{e}_1, \ldots, \mathbf{e}_n)$. It contains $n$ vectors, so the definition of dimension gives
 
 $$
 \dim F^n = n.
 $$
+
+For $n = 2$, the basis is $((1,0),(0,1))$, and therefore $\dim F^2 = 2$ for every field $F$.
 :::
 
 ::: {#exm-dimension-polynomials}
 ## Illustrative Polynomials of Degree at Most $n$
 
-Let $\mathcal{P}_n(F)$ be the space of formal polynomials with coefficients in a field $F$ and degree at most $n$:
+For $n \in \mathbb{N}$, let $\mathcal{P}_n(F)$ be the space of formal polynomials with coefficients in a field $F$ and degree at most $n$:
 
 $$
 \mathcal{P}_n(F) = \left\{a_0 + a_1x + \cdots + a_nx^n : a_i \in F\right\}.
@@ -115,7 +106,7 @@ $$
 
 ## Related Concepts
 
-No related concepts are declared.
+- [Linear Combination](linear-combination.qmd): Removing a vector that is a linear combination of the others reduces a finite spanning list to a basis.
 
 ## References
 
