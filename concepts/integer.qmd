@@ -10,16 +10,195 @@ root: false
 
 ## Everyday Introduction
 
+An **integer** is a whole number that can be positive, negative or zero. Integers record both gains and losses, and they make every subtraction possible. This makes them essential for quantities such as a bank balance, a temperature change or a position on either side of a starting point.
+
+Two counting numbers can record a difference without requiring negative numbers in advance. The pairs $(9, 5)$ and $(7, 3)$ both record a gain of four because nine exceeds five by the same amount that seven exceeds three. The integers arise when all pairs that record the same difference form one number.
+
 ## Prerequisites
+
+- [Natural Number](natural-number.qmd): A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
+- [Addition](addition.qmd): The binary operation on natural numbers defined recursively from zero and successors.
+- [Multiplication](multiplication.qmd): The binary operation on natural numbers defined recursively through repeated addition.
+- [Equivalence Relation](equivalence-relation.qmd): A reflexive, symmetric and transitive relation that partitions a set into classes and defines a quotient set.
 
 ## Formal Definition
 
+Let $\mathbb{N}$ be the set of [natural numbers](natural-number.qmd), with [addition](addition.qmd) and [multiplication](multiplication.qmd). Define a relation $\sim$ on $\mathbb{N} \times \mathbb{N}$ by
+
+$$
+(a, b) \sim (c, d) \quad\Longleftrightarrow\quad a + d = b + c
+$$ {#eq-integer-pair-relation}
+
+for all $a, b, c, d \in \mathbb{N}$. The relation $\sim$ is an [equivalence relation](equivalence-relation.qmd).
+
+::: {#def-integer}
+## Integer
+
+The set of **integers** is the quotient set
+
+$$
+\mathbb{Z} = (\mathbb{N} \times \mathbb{N}) / {\sim}
+= \{[(a, b)] : (a, b) \in \mathbb{N} \times \mathbb{N}\}.
+$$ {#eq-integer-set}
+
+An **integer** is an element of $\mathbb{Z}$. Its members are equivalence classes of pairs of natural numbers.
+:::
+
+For all $a, b, c, d \in \mathbb{N}$, the operations $+ \colon \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$ and $\cdot \colon \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$, and negation $- \colon \mathbb{Z} \to \mathbb{Z}$, obey the rules
+
+$$
+\begin{aligned}
+[(a, b)] + [(c, d)] &= [(a + c,\ b + d)], \\
+[(a, b)] \cdot [(c, d)] &= [(ac + bd,\ ad + bc)], \\
+-[(a, b)] &= [(b, a)].
+\end{aligned}
+$$ {#eq-integer-operations}
+
+The function $\iota \colon \mathbb{N} \to \mathbb{Z}$ embeds the natural numbers in the integers by
+
+$$
+\iota(n) = [(n, 0)].
+$$ {#eq-natural-embedding}
+
+The integers $0 = \iota(0) = [(0, 0)]$ and $1 = \iota(1) = [(1, 0)]$ are the additive and multiplicative identities. After the construction, $a - b$ abbreviates $[(a, b)]$ for $a, b \in \mathbb{N}$. This abbreviation does not assume subtraction on $\mathbb{N}$. For $x, y \in \mathbb{Z}$, subtraction is
+
+$$
+x - y = x + (-y).
+$$ {#eq-integer-subtraction}
+
 ## Explanation
+
+The relation $\sim$ is reflexive because commutativity of addition gives $a + b = b + a$, and hence $(a, b) \sim (a, b)$. It is symmetric because $a + d = b + c$ is equivalent to $c + b = d + a$. For transitivity, suppose $(a, b) \sim (c, d)$ and $(c, d) \sim (e, f)$. The equations $a + d = b + c$ and $c + f = d + e$ give
+
+$$
+(a + f) + (c + d) = (b + e) + (c + d).
+$$ {#eq-integer-transitivity}
+
+Cancellation of $c + d$ leaves $a + f = b + e$, so $(a, b) \sim (e, f)$. Thus each pair belongs to exactly one class, and
+
+$$
+[(a, b)] = [(c, d)] \quad\Longleftrightarrow\quad a + d = b + c.
+$$ {#eq-integer-class-equality}
+
+A rule on classes is **well defined** when its result does not depend on the chosen representatives. For addition, suppose $(a, b) \sim (a', b')$ and $(c, d) \sim (c', d')$. Then $a + b' = b + a'$ and $c + d' = d + c'$, which give
+
+$$
+\begin{aligned}
+(a + c) + (b' + d')
+&= (a + b') + (c + d') \\
+&= (b + a') + (d + c') \\
+&= (b + d) + (a' + c').
+\end{aligned}
+$$ {#eq-integer-addition-well-defined}
+
+Thus $(a + c, b + d) \sim (a' + c', b' + d')$, so addition is well defined. For negation, the equation $a + b' = b + a'$ also says $b + a' = a + b'$. Therefore $(b, a) \sim (b', a')$, so negation is well defined.
+
+For multiplication, fix $(c, d)$ and suppose again that $(a, b) \sim (a', b')$. Multiplying $a + b' = b + a'$ by $c$ and by $d$ gives
+
+$$
+ac + b'c = a'c + bc, \qquad a'd + bd = ad + b'd.
+$$ {#eq-integer-product-equations}
+
+Addition of these equations and rearrangement give
+
+$$
+(ac + bd) + (a'd + b'c) = (ad + bc) + (a'c + b'd).
+$$ {#eq-integer-multiplication-well-defined}
+
+Thus $(ac + bd, ad + bc) \sim (a'c + b'd, a'd + b'c)$. The product rule is symmetric in its two arguments, so the same calculation applies to the second argument. Two changes of representative therefore give the same product, and multiplication is well defined.
+
+The embedding $\iota$ is injective because $\iota(n) = \iota(m)$ requires $n + 0 = 0 + m$, which gives $n = m$. It also preserves addition and multiplication:
+
+$$
+\begin{aligned}
+\iota(m) + \iota(n)
+&= [(m + n,\ 0)] = \iota(m + n), \\
+\iota(m) \cdot \iota(n)
+&= [(mn + 0,\ 0 + 0)] = \iota(mn).
+\end{aligned}
+$$ {#eq-embedding-preserves-operations}
+
+Identifying $n \in \mathbb{N}$ with $\iota(n) \in \mathbb{Z}$ therefore preserves natural-number arithmetic. Negation supplies an additive inverse for every integer $x = [(a, b)]$, because
+
+$$
+x + (-x) = [(a + b,\ b + a)] = [(0, 0)] = 0.
+$$ {#eq-integer-additive-inverse}
+
+The last class equality follows from $(a + b) + 0 = (b + a) + 0$.
 
 ## Examples
 
+The addition rule adds corresponding entries, and the multiplication rule combines all four products $ac$, $bd$, $ad$ and $bc$. Negation exchanges the two entries. The embedding sends $n$ to the class with second entry $0$.
+
+::: {#exm-integer-sum-and-product}
+## A Sum and a Product of Integers
+
+Let $x = [(4, 0)] = 4$ and $y = [(0, 7)] = -7$. The addition rule gives
+
+$$
+\begin{aligned}
+x + y
+&= [(4 + 0,\ 0 + 7)] \\
+&= [(4, 7)] \\
+&= 4 - 7 = -3.
+\end{aligned}
+$$ {#eq-worked-integer-sum}
+
+The multiplication rule gives
+
+$$
+\begin{aligned}
+x \cdot y
+&= [(4 \cdot 0 + 0 \cdot 7,\ 4 \cdot 7 + 0 \cdot 0)] \\
+&= [(0 + 0,\ 28 + 0)] \\
+&= [(0, 28)] \\
+&= 0 - 28 = -28.
+\end{aligned}
+$$ {#eq-worked-integer-product}
+
+The negation rule gives $-y = [(7, 0)] = 7$, and addition confirms the inverse law:
+
+$$
+y + (-y) = [(0 + 7,\ 7 + 0)] = [(7, 7)] = [(0, 0)] = 0.
+$$ {#eq-worked-integer-negation}
+
+Other representatives give the same answers. The pairs $(9, 5)$ and $(4, 0)$ represent $x$ because $9 + 0 = 5 + 4$. The pairs $(2, 9)$ and $(0, 7)$ represent $y$ because $2 + 7 = 9 + 0$. Addition with the new representatives gives
+
+$$
+[(9, 5)] + [(2, 9)] = [(11, 14)] = [(4, 7)],
+$$ {#eq-worked-integer-sum-new-representatives}
+
+where the last equality follows from $11 + 7 = 14 + 4 = 18$. Multiplication gives
+
+$$
+[(9, 5)] \cdot [(2, 9)]
+= [(9 \cdot 2 + 5 \cdot 9,\ 9 \cdot 9 + 5 \cdot 2)]
+= [(63, 91)] = [(0, 28)],
+$$ {#eq-worked-integer-product-new-representatives}
+
+where the last equality follows from $63 + 28 = 91 + 0 = 91$.
+:::
+
 ## Non-Examples
+
+A pair of natural numbers is not an integer. The pair $(7, 3)$ represents the integer $[(7, 3)] = 4$, but the pair and its equivalence class are different objects.
+
+Different pairs need not represent the same integer. The pairs $(1, 5)$ and $(7, 3)$ are not equivalent because $1 + 3 = 4$, while $5 + 7 = 12$. Their classes are therefore different.
+
+Componentwise multiplication of representatives does not define integer multiplication. The proposed rule $[(a, b)] \ast [(c, d)] = [(ac, bd)]$ depends on representatives. The equal classes $[(1, 0)]$ and $[(2, 1)]$ combine with $[(0, 1)]$ to give
+
+$$
+[(1 \cdot 0,\ 0 \cdot 1)] = [(0, 0)],
+\qquad
+[(2 \cdot 0,\ 1 \cdot 1)] = [(0, 1)].
+$$ {#eq-componentwise-product-fails}
+
+These results differ because $0 + 1 \ne 0 + 0$. The proposed rule therefore assigns two answers to one operation and is not well defined.
 
 ## Related Concepts
 
+There are no additional related concepts.
+
 ## References
+
+- *Real Analysis and Foundations*, fourth edition, Appendix: Construction of the Real Numbers, p. 319, constructs the integers from equivalence classes of pairs of natural numbers [@krantz2017real].
