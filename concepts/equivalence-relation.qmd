@@ -131,21 +131,6 @@ $$
 $$
 :::
 
-## Relations That Fail One Condition
-
-On $A = \{a, b\}$, the empty relation $R = \varnothing$ is symmetric and transitive, but it is not reflexive because $(a, a) \notin R$.
-
-On $A = \{a, b\}$, the relation $R = \{(a, a), (b, b), (a, b)\}$ is reflexive and transitive, but it is not symmetric because $(a, b) \in R$ while $(b, a) \notin R$.
-
-On $A = \{a, b, c\}$, define
-
-$$
-R = \{(a, a), (b, b), (c, c), (a, b), (b, a), (b, c), (c, b)\}.
-$$
-
-This relation is reflexive and symmetric, but it is not transitive because $(a, b) \in R$ and $(b, c) \in R$ while $(a, c) \notin R$.
-:::
-
 ## Related Concepts
 
 - [Integer](integer.qmd): The illustrative parity relation divides the integers into even and odd equivalence classes. Arithmetic is not required for the general definition.

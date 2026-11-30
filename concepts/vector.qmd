@@ -76,7 +76,8 @@ A vector belongs to a vector space with specified operations. The objects alone 
 
 ## Examples
 
-### Illustrative Componentwise Space $F^n$
+::: {#exm-componentwise-space}
+## Illustrative Componentwise Space $F^n$
 
 For a positive [natural number](natural-number.qmd) $n$ and a field $F$, define:
 
@@ -103,8 +104,10 @@ a(\mathbf{u} + \mathbf{v}) = (a(u_1 + v_1), \ldots, a(u_n + v_n)) = (au_1 + av_1
 $$
 
 Thus $F^n$ is a vector space over $F$. The vectors that the interpretability book treats as ordered lists of numbers are elements of $F^n$, and their components are the entries $v_1, \ldots, v_n$. An abstract vector need not have a list representation, but every element of $F^n$ is a vector under these operations.
+:::
 
-### Binary Lists in $\mathbb{F}_2^n$
+::: {#exm-binary-lists}
+## Binary Lists in $\mathbb{F}_2^n$
 
 The [two-element field](field.qmd#exm-two-element-field) $\mathbb{F}_2$ supplies the scalars for an illustrative special case of the componentwise construction. The set $\mathbb{F}_2^n$ contains all lists of $n$ entries from $\mathbb{F}_2$, and its vector operations are:
 
@@ -126,8 +129,10 @@ The space $\mathbb{F}_2^2$ has only four vectors, so its whole addition fits in 
 : Vector addition in $\mathbb{F}_2^2$. {#tbl-f2-vector-addition}
 
 The table is symmetric about its diagonal, which is commutative addition, and its diagonal is all $\mathbf{0}$, which shows that every vector is its own inverse. Scalar multiplication needs no table, because $0\mathbf{v} = \mathbf{0}$ and $1\mathbf{v} = \mathbf{v}$ for each of the four vectors.
+:::
 
-### Illustrative Polynomials
+::: {#exm-polynomials}
+## Illustrative Polynomials
 
 Real polynomials of degree at most $n$ form an illustrative vector space over $\mathbb{R}$. Write two such polynomials with sigma notation and expanded coefficients:
 
@@ -150,8 +155,10 @@ The zero vector is the zero polynomial $z(x) = 0$, and the additive inverse has 
 $$
 (p + q)(x) = 4 + x + 3x^2, \qquad (2p)(x) = 2 + 4x - 2x^2.
 $$
+:::
 
-### Illustrative Functions $\mathbb{R} \to \mathbb{R}$
+::: {#exm-real-functions}
+## Illustrative Functions $\mathbb{R} \to \mathbb{R}$
 
 The set $\mathcal{F} = \{f : f : \mathbb{R} \to \mathbb{R}\}$ gives another illustrative vector space over $\mathbb{R}$. Addition and scalar multiplication act at every input $x \in \mathbb{R}$:
 
@@ -170,8 +177,10 @@ The commutative law shows the pointwise reasoning in full:
 $$
 (f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x).
 $$
+:::
 
-### Illustrative Arrows in the Plane
+::: {#exm-plane-arrows}
+## Illustrative Arrows in the Plane
 
 An arrow from $A = (a_1, a_2)$ to $B = (b_1, b_2)$ represents the vector $(b_1 - a_1, b_2 - a_2) \in \mathbb{R}^2$. Arrows with the same components represent the same vector, regardless of their starting points.
 
@@ -194,6 +203,7 @@ $$
 $$
 
 Multiplying $\mathbf{u}$ by $2$ gives $2\mathbf{u} = (4,2)$, represented by the arrow from $(1,1)$ to $(5,3)$.
+:::
 
 ## Related Concepts
 
