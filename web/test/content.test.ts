@@ -62,7 +62,7 @@ test("reads a fixture Atlas with notes and counts what is written", () => {
 
 test("reads canonical concept metadata from the repository", () => {
   const concepts = loadConcepts(REPOSITORY);
-  assert.equal(concepts.size, 10);
+  assert.equal(concepts.size, 16);
   assert.equal(concepts.get("set")?.root, true);
   assert.deepEqual(concepts.get("field")?.dependsOn, ["set", "function"]);
   assert.deepEqual(concepts.get("field")?.related, ["rational", "integer"]);

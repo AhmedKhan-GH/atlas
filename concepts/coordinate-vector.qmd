@@ -1,0 +1,37 @@
+---
+id: coordinate-vector
+title: Coordinate Vector
+summary: The list of components of a vector relative to an ordered basis of a finite-dimensional space.
+depends_on: [basis, dimension, vector, function]
+related: [linear-combination]
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+<!-- Explain the concept in everyday language. Use no undefined technical term. -->
+
+## Prerequisites
+
+<!-- Link every depends_on target as [Title](id.qmd) and give its one-line summary. List no other concept here. -->
+
+## Formal Definition
+
+<!-- Use only declared depends_on concepts, and link each one. For a root, give an informal treatment and a citation instead. -->
+
+## Explanation
+
+<!-- Explain the definition and its parts. Follow STYLE.md and NOTATION.md. -->
+
+## Examples
+
+<!-- State the rules of every example and work at least one example fully. -->
+
+## Related Concepts
+
+<!-- Link only related targets. These illustrations never count as prerequisites. -->
+
+## References
+
+<!-- Cite real sources from sources/ and references.bib on merit. Use [@key], with a page for a quoted definition. -->

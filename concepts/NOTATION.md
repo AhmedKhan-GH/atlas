@@ -31,3 +31,8 @@ A field is $(F, +, \cdot)$, with additive identity $0$, multiplicative identity 
 ## Vector Spaces and Vectors
 
 A vector space is $V$ over $F$. Vectors are bold, such as $\mathbf{u}$ and $\mathbf{v}$, and the zero vector is $\mathbf{0}$. Scalars are italic, such as $a \in F$. Scalar multiplication is juxtaposition, $a\mathbf{v}$. The space of lists of length $n$ with entries in $F$ is $F^n$; in particular, $\mathbb{F}_2^n$ is the space of binary lists of length $n$.
+
+## Linear Combinations, Span and Bases
+
+A linear combination of $\mathbf{v}_1, \ldots, \mathbf{v}_k$ is $a_1\mathbf{v}_1 + \cdots + a_k\mathbf{v}_k$, also written $\sum_{i=1}^{k} a_i\mathbf{v}_i$, with scalars $a_i \in F$. Every linear combination has finitely many terms. The span of a set $S$ of vectors is $\operatorname{span}(S)$, and $\operatorname{span}(\varnothing) = \{\mathbf{0}\}$. A basis is written as an ordered list $\mathcal{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_n)$. The dimension of $V$ is $\dim V$. The coordinate vector of $\mathbf{v}$ relative to $\mathcal{B}$ is $[\mathbf{v}]_{\mathcal{B}} \in F^n$, and its entries are the components of $\mathbf{v}$ relative to $\mathcal{B}$. The standard basis of $F^n$ is $(\mathbf{e}_1, \ldots, \mathbf{e}_n)$, where $\mathbf{e}_i$ has $1$ in entry $i$ and $0$ elsewhere.
+
