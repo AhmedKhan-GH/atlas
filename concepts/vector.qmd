@@ -96,20 +96,11 @@ $$
 \mathbf{0} = (0, \ldots, 0), \qquad -\mathbf{v} = (-v_1, \ldots, -v_n).
 $$
 
-Both operations return elements of $F^n$, because $F$ is closed under its addition and multiplication. Every vector space axiom reduces to a field axiom in each component. The checks for an arbitrary component $i$ are:
+Both operations return elements of $F^n$, because $F$ is closed under its addition and multiplication. Each axiom in @tbl-vector-space-axioms holds because the matching [field](field.qmd) axiom holds in every component. Distribution over vector addition shows the pattern, since the field's distributivity applies to each entry:
 
-| Axiom | Check in component $i$ |
-|:--|:--|
-| Commutative addition | $u_i + v_i = v_i + u_i$ |
-| Associative addition | $(u_i + v_i) + w_i = u_i + (v_i + w_i)$ |
-| Additive identity | $u_i + 0 = u_i$ |
-| Additive inverse | $u_i + (-u_i) = 0$ |
-| Distribution over vector addition | $a(u_i + v_i) = au_i + av_i$ |
-| Distribution over scalar addition | $(a + b)u_i = au_i + bu_i$ |
-| Associative scalar multiplication | $a(bu_i) = (ab)u_i$ |
-| Multiplicative identity | $1u_i = u_i$ |
-
-: Componentwise verification of the eight axioms for $F^n$. {#tbl-fn-axiom-checks}
+$$
+a(\mathbf{u} + \mathbf{v}) = (a(u_1 + v_1), \ldots, a(u_n + v_n)) = (au_1 + av_1, \ldots, au_n + av_n) = a\mathbf{u} + a\mathbf{v}.
+$$
 
 Thus $F^n$ is a vector space over $F$. The vectors that the interpretability book treats as ordered lists of numbers are elements of $F^n$, and their components are the entries $v_1, \ldots, v_n$. An abstract vector need not have a list representation, but every element of $F^n$ is a vector under these operations.
 
@@ -123,20 +114,18 @@ $$
 
 The zero vector is $\mathbf{0} = (0, \ldots, 0)$. Every vector is its own additive inverse because $0 + 0 = 0$ and $1 + 1 = 0$, so $-\mathbf{v} = \mathbf{v}$. Multiplication by $0$ gives $\mathbf{0}$, and multiplication by $1$ leaves the vector unchanged. The componentwise proof for $F^n$ establishes all eight axioms.
 
-The space $\mathbb{F}_2^2$ has only four vectors: $(0,0)$, $(0,1)$, $(1,0)$ and $(1,1)$. Take $\mathbf{u} = (1,0)$, $\mathbf{v} = (1,1)$ and $\mathbf{w} = (0,1)$. Every axiom has a direct hand check:
+The space $\mathbb{F}_2^2$ has only four vectors, so its whole addition fits in one table:
 
-| Axiom | Hand check |
-|:--|:--|
-| Commutative addition | $\mathbf{u} + \mathbf{v} = (0,1) = \mathbf{v} + \mathbf{u}$ |
-| Associative addition | $(\mathbf{u} + \mathbf{v}) + \mathbf{w} = (0,0) = \mathbf{u} + (\mathbf{v} + \mathbf{w})$ |
-| Additive identity | $\mathbf{u} + \mathbf{0} = (1,0) = \mathbf{u}$ |
-| Additive inverse | $\mathbf{u} + \mathbf{u} = (0,0) = \mathbf{0}$ |
-| Distribution over vector addition | $1(\mathbf{u} + \mathbf{v}) = (0,1) = 1\mathbf{u} + 1\mathbf{v}$ |
-| Distribution over scalar addition | $(1 + 1)\mathbf{v} = (0,0) = 1\mathbf{v} + 1\mathbf{v}$ |
-| Associative scalar multiplication | $1(0\mathbf{v}) = (0,0) = (1 \cdot 0)\mathbf{v}$ |
-| Multiplicative identity | $1\mathbf{v} = (1,1) = \mathbf{v}$ |
+| $+$ | $(0,0)$ | $(0,1)$ | $(1,0)$ | $(1,1)$ |
+|:--:|:--:|:--:|:--:|:--:|
+| $(0,0)$ | $(0,0)$ | $(0,1)$ | $(1,0)$ | $(1,1)$ |
+| $(0,1)$ | $(0,1)$ | $(0,0)$ | $(1,1)$ | $(1,0)$ |
+| $(1,0)$ | $(1,0)$ | $(1,1)$ | $(0,0)$ | $(0,1)$ |
+| $(1,1)$ | $(1,1)$ | $(1,0)$ | $(0,1)$ | $(0,0)$ |
 
-: Hand checks of all eight axioms in $\mathbb{F}_2^2$. {#tbl-f2-vector-checks}
+: Vector addition in $\mathbb{F}_2^2$. {#tbl-f2-vector-addition}
+
+The table is symmetric about its diagonal, which is commutative addition, and its diagonal is all $\mathbf{0}$, which shows that every vector is its own inverse. Scalar multiplication needs no table, because $0\mathbf{v} = \mathbf{0}$ and $1\mathbf{v} = \mathbf{v}$ for each of the four vectors.
 
 ### Illustrative Polynomials
 
