@@ -1,0 +1,10 @@
+---
+id: fixture-group
+title: Fixture group
+summary: A concept with two prerequisites.
+depends_on: [fixture-set, fixture-function]
+related: []
+broader:
+root: false
+---
+A fixture concept.

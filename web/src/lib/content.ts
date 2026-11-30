@@ -52,6 +52,10 @@ export type Concept = {
   root: boolean;
 };
 
+export const TREATMENT_ROLES = ["introduces", "formalizes", "applies", "reviews", "assumes"] as const;
+export type TreatmentRole = (typeof TREATMENT_ROLES)[number];
+export type ConceptTreatment = { id: string; role: TreatmentRole };
+
 export type Section = {
   id: string;
   title: string;
@@ -60,6 +64,7 @@ export type Section = {
   summary: string;
   svOnly: boolean;
   compass: string[];
+  concepts: ConceptTreatment[];
   status: string;
 };
 
@@ -257,6 +262,13 @@ function readSection(raw: Raw): Section {
     summary: textOr(raw.summary),
     svOnly: Boolean(raw.sv_only),
     compass: list(raw.compass).map((tag) => text(tag)),
+    concepts: list(raw.concepts).flatMap((treatment) => {
+      if (!isMapping(treatment)) return [];
+      const role = text(treatment.role);
+      return TREATMENT_ROLES.includes(role as TreatmentRole)
+        ? [{ id: text(treatment.id), role: role as TreatmentRole }]
+        : [];
+    }),
     status: text(raw.status, "planned"),
   };
 }

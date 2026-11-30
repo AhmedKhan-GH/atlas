@@ -17,14 +17,23 @@ parts:
       number: '1.1'
       title: Sets
       sources: FX 1
+      concepts:
+      - {id: fixture-set, role: introduces}
+      - {id: fixture-function, role: reviews}
       status: written
     - id: fixture-groups
       number: '1.2'
       title: Groups
       sources: FX 1
       compass: [Groups]
+      concepts:
+      - {id: fixture-function, role: applies}
+      - {id: fixture-set, role: assumes}
+      - {id: fixture-group, role: formalizes}
       status: written
     - id: fixture-rings
       number: '1.3'
       title: Rings
+      concepts:
+      - {id: fixture-group, role: reviews}
       status: planned

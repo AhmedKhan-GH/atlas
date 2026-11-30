@@ -1,0 +1,10 @@
+---
+id: fixture-function
+title: Fixture function
+summary: A concept with a prerequisite and a broader concept.
+depends_on: [fixture-set]
+related: [fixture-group]
+broader: fixture-set
+root: false
+---
+A fixture concept.
