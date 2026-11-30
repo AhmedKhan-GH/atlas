@@ -10,16 +10,135 @@ root: false
 
 ## Everyday Introduction
 
+A **field** is a collection of values with **addition** and **multiplication**, two ways of combining any two values that follow the familiar rules of arithmetic. Addition and multiplication each have a special value that leaves other values unchanged, every value has an additive inverse, and every value other than zero has a multiplicative inverse. Fields matter because their rules permit subtraction and division by nonzero values, even when the values and arithmetic rules differ from ordinary numbers.
+
 ## Prerequisites
+
+- [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
+- [Function](function.qmd): A rule that assigns exactly one output in a codomain to each input in a domain, including binary operations.
 
 ## Formal Definition
 
+::: {#def-field}
+## Field
+
+A **field** is a [set](set.qmd) $F$ with two [functions](function.qmd)
+
+$$
++ : F \times F \to F, \qquad \cdot : F \times F \to F,
+$$
+
+written $(F, +, \cdot)$. The functions are **binary operations**, with values $a + b$ and $a \cdot b$, or $ab$, for $a, b \in F$. There are elements $0, 1 \in F$ with $1 \ne 0$ such that the following **field axioms** hold for all $a, b, c \in F$.
+
+| Axiom | Rule |
+|:--|:--|
+| Associativity of addition | $(a + b) + c = a + (b + c)$ |
+| Commutativity of addition | $a + b = b + a$ |
+| Additive identity | $a + 0 = a$ |
+| Additive inverses | For each $a$, there is an element $-a \in F$ such that $a + (-a) = 0$. |
+| Associativity of multiplication | $(ab)c = a(bc)$ |
+| Commutativity of multiplication | $ab = ba$ |
+| Multiplicative identity | $a \cdot 1 = a$ |
+| Multiplicative inverses | For each $a \ne 0$, there is an element $a^{-1} \in F$ such that $aa^{-1} = 1$. |
+| Distributivity | $a(b + c) = ab + ac$ |
+
+: The field axioms. {#tbl-field-axioms}
+:::
+
 ## Explanation
+
+The field axioms are the rules that every field's operations obey. Each field supplies its own set and its own addition and multiplication rules, so the symbols $+$, $\cdot$, $0$ and $1$ take their meanings from the field under discussion. The operation signatures require every ordered pair of elements to have a sum and a product in that same set.
+
+Associativity makes the grouping of three terms irrelevant, while commutativity makes their order irrelevant. The elements $0$ and $1$ are the **additive identity** and **multiplicative identity**, and the condition $1 \ne 0$ ensures that they are distinct. An **additive inverse** $-a$ combines with $a$ to give $0$. A **multiplicative inverse** $a^{-1}$ combines with a nonzero $a$ to give $1$, which makes division by $a$ possible through multiplication by $a^{-1}$. Distributivity connects the two operations by expanding a product over a sum.
 
 ## Examples
 
+::: {#exm-two-element-field}
+## The Two-Element Field
+
+The set $\mathbb{F}_2 = \{0, 1\}$ has the addition and multiplication rules in @tbl-f2-addition and @tbl-f2-multiplication.
+
+| $+$ | $0$ | $1$ |
+|:--:|:--:|:--:|
+| $0$ | $0$ | $1$ |
+| $1$ | $1$ | $0$ |
+
+: Addition in the two-element field. {#tbl-f2-addition}
+
+| $\cdot$ | $0$ | $1$ |
+|:--:|:--:|:--:|
+| $0$ | $0$ | $0$ |
+| $1$ | $0$ | $1$ |
+
+: Multiplication in the two-element field. {#tbl-f2-multiplication}
+
+Every ordered pair in $\mathbb{F}_2 \times \mathbb{F}_2$ occurs exactly once as a row and column heading, and every table entry belongs to $\mathbb{F}_2$. The tables therefore define binary operations on $\mathbb{F}_2$.
+
+Associativity holds for every one of the eight triples $(a, b, c)$, as @tbl-f2-associativity checks directly.
+
+| $(a,b,c)$ | $(a+b)+c$ | $a+(b+c)$ | $(ab)c$ | $a(bc)$ |
+|:--:|:--:|:--:|:--:|:--:|
+| $(0,0,0)$ | $0$ | $0$ | $0$ | $0$ |
+| $(0,0,1)$ | $1$ | $1$ | $0$ | $0$ |
+| $(0,1,0)$ | $1$ | $1$ | $0$ | $0$ |
+| $(0,1,1)$ | $0$ | $0$ | $0$ | $0$ |
+| $(1,0,0)$ | $1$ | $1$ | $0$ | $0$ |
+| $(1,0,1)$ | $0$ | $0$ | $0$ | $0$ |
+| $(1,1,0)$ | $0$ | $0$ | $0$ | $0$ |
+| $(1,1,1)$ | $1$ | $1$ | $1$ | $1$ |
+
+: Associativity for every triple in the two-element field. {#tbl-f2-associativity}
+
+For commutativity, equal inputs give identical expressions on both sides. The only unequal inputs give $0 + 1 = 1 = 1 + 0$ and $0 \cdot 1 = 0 = 1 \cdot 0$, so both operations are commutative.
+
+The identity checks are $0 + 0 = 0$ and $1 + 0 = 1$ for addition, and $0 \cdot 1 = 0$ and $1 \cdot 1 = 1$ for multiplication. Thus $0$ is the additive identity and $1$ is the multiplicative identity. The two elements are distinct, so $1 \ne 0$.
+
+The additive inverse checks are $0 + 0 = 0$ and $1 + 1 = 0$, so $-0 = 0$ and $-1 = 1$. The only nonzero element is $1$, and $1 \cdot 1 = 1$, so $1^{-1} = 1$. Every element has an additive inverse, and every nonzero element has a multiplicative inverse.
+
+@tbl-f2-distributivity checks distributivity for all eight triples.
+
+| $(a,b,c)$ | $a(b+c)$ | $ab+ac$ |
+|:--:|:--:|:--:|
+| $(0,0,0)$ | $0$ | $0$ |
+| $(0,0,1)$ | $0$ | $0$ |
+| $(0,1,0)$ | $0$ | $0$ |
+| $(0,1,1)$ | $0$ | $0$ |
+| $(1,0,0)$ | $0$ | $0$ |
+| $(1,0,1)$ | $1$ | $1$ |
+| $(1,1,0)$ | $1$ | $1$ |
+| $(1,1,1)$ | $0$ | $0$ |
+
+: Distributivity for every triple in the two-element field. {#tbl-f2-distributivity}
+
+Every field axiom holds, so $(\mathbb{F}_2, +, \cdot)$ is a field.
+:::
+
+::: {#exm-rational-field}
+## Rational Arithmetic (Illustrative)
+
+The [rational numbers](rational.qmd) supply the motivating example $(\mathbb{Q}, +, \cdot)$. Their construction and arithmetic rules belong to the [rational](rational.qmd) page. For rational numbers $a/b$ and $c/d$, the addition and multiplication rules are
+
+$$
+\frac{a}{b} + \frac{c}{d} = \frac{ad + cb}{bd}, \qquad
+\frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}.
+$$
+
+The identities are $0 = 0/1$ and $1 = 1/1$. The additive inverse of $a/b$ is $(-a)/b$, and the multiplicative inverse of a nonzero $a/b$ is $b/a$. Rational addition and multiplication are associative and commutative, and multiplication distributes over addition. Thus $\mathbb{Q}$ satisfies every field axiom, and division by any nonzero rational number is multiplication by its inverse.
+:::
+
 ## Non-Examples
+
+::: {#exm-integers-not-field}
+## Integer Arithmetic (Illustrative)
+
+The [integers](integer.qmd) with their usual addition and multiplication satisfy the associative, commutative, identity, additive inverse and distributive axioms, but not the multiplicative inverse axiom. The integer $2$ is nonzero, yet no integer $x$ satisfies $2x = 1$. If $x > 0$, then $2x \ge 2$. If $x = 0$, then $2x = 0$, and if $x < 0$, then $2x < 0$. Thus $(\mathbb{Z}, +, \cdot)$ is not a field because $2$ has no multiplicative inverse in $\mathbb{Z}$.
+:::
 
 ## Related Concepts
 
+- [Rational](rational.qmd): The field of quotients of the integers, with nonzero denominators and familiar fractional arithmetic.
+- [Integer](integer.qmd): The additive completion of the natural numbers, which fails the field requirement for multiplicative inverses of nonzero elements.
+
 ## References
+
+*Abstract Algebra*, 3rd ed., Section 1.1, “Basic Axioms and Examples,” states the field axioms and gives the standard arithmetic examples [@dummit2004abstract, Section 1.1].
