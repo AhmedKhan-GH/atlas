@@ -6,6 +6,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
+import { TREATMENT_ROLES, type TreatmentRole } from "./treatments.ts";
+
+export { TREATMENT_ROLES } from "./treatments.ts";
+export type { TreatmentRole } from "./treatments.ts";
 
 export const TYPES = ["concept", "method", "result", "person", "project", "decision", "source"] as const;
 export const RELATIONS = ["depends-on", "refines", "contradicts", "example-of", "part-of", "see-also"] as const;
@@ -52,8 +56,6 @@ export type Concept = {
   root: boolean;
 };
 
-export const TREATMENT_ROLES = ["introduces", "formalizes", "applies", "reviews", "assumes"] as const;
-export type TreatmentRole = (typeof TREATMENT_ROLES)[number];
 export type ConceptTreatment = { id: string; role: TreatmentRole };
 
 export type Section = {

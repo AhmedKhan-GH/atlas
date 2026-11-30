@@ -15,7 +15,10 @@ export default function ConceptsPage() {
       <div className="atlas-page">
         <article className="atlas-main">
           <h1 className="atlas-title">Concepts</h1>
-          <p>Canonical definitions and explanations. Books link to these pages instead of reintroducing concepts.</p>
+          <p>
+            Canonical definitions and explanations. Books link to these pages instead of reintroducing concepts.{" "}
+            <Link href="/concepts/map">Explore the concept map</Link>.
+          </p>
           {sorted.length ? (
             <table className="sb-table atlas-table">
               <thead>

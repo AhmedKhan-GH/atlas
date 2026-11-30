@@ -1,4 +1,4 @@
-import { allChapters, type Concept, type TreatmentRole, type Volume } from "./content.ts";
+import type { Concept, TreatmentRole, Volume } from "./content.ts";
 
 export type ConceptEdgeKind = "depends-on" | "related" | "broader";
 export type GraphEdgeKind = ConceptEdgeKind | TreatmentRole;
@@ -76,7 +76,7 @@ export function buildConceptGraph(concepts: ReadonlyMap<string, Concept>, volume
   }
 
   for (const volume of volumes)
-    for (const chapter of allChapters(volume))
+    for (const chapter of [...volume.chapters, ...volume.parts.flatMap((part) => part.chapters)])
       for (const section of chapter.sections) {
         const treatments = section.concepts.filter((treatment) => concepts.has(treatment.id));
         if (!treatments.length) continue;
