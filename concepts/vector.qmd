@@ -3,23 +3,246 @@ id: vector
 title: Vector
 summary: An element of a vector space over a field, with addition and scalar multiplication.
 depends_on: [field, function, set]
-related: []
+related: [function]
 broader:
 root: false
 ---
 
 ## Everyday Introduction
 
+A **vector** is an object that you can add to another object of the same kind and multiply by a number from a chosen number system. Each result stays in that kind, and eight basic rules govern the two operations. This common pattern lets one mathematical framework describe physical steps, numerical data and many other objects.
+
+An arrow from one point to another gives a familiar picture of a vector. If you follow one arrow by a second arrow, the direct arrow from the starting point to the final point represents their **sum**. Multiplying an arrow by $2$ gives an arrow in the same direction with twice the length. Lists of numbers also form vectors when you add matching entries and multiply every entry by the same number. The mathematical definition includes both pictures and applies to objects that have no natural arrow representation.
+
 ## Prerequisites
+
+- [Field](field.qmd): A set with addition and multiplication in which nonzero elements have multiplicative inverses.
+- [Function](function.qmd): A rule that assigns exactly one output in a codomain to each input in a domain, including binary operations.
+- [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
 
 ## Formal Definition
 
+::: {#def-vector-space}
+## Vector Space
+
+Let $(F, +, \cdot)$ be a [field](field.qmd), and let $V$ be a [set](set.qmd). A **vector space over $F$** is a triple $(V, +, \cdot)$ with two [functions](function.qmd):
+
+- **Vector addition** $+ : V \times V \to V$, with value $\mathbf{u} + \mathbf{v}$ at $(\mathbf{u}, \mathbf{v})$.
+- **Scalar multiplication** $\cdot : F \times V \to V$, with value $a\mathbf{v}$ at $(a, \mathbf{v})$.
+
+The eight axioms in @tbl-vector-space-axioms hold for all $\mathbf{u}, \mathbf{v}, \mathbf{w} \in V$ and all $a, b \in F$. The symbols $0$ and $1$ denote the additive and multiplicative identities of $F$.
+
+| Axiom | Rule |
+|:--|:--|
+| Commutative addition | $\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$ |
+| Associative addition | $(\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})$ |
+| Additive identity | An element $\mathbf{0} \in V$ exists with $\mathbf{v} + \mathbf{0} = \mathbf{v}$ for every $\mathbf{v} \in V$ |
+| Additive inverse | For every $\mathbf{v} \in V$, an element $-\mathbf{v} \in V$ exists with $\mathbf{v} + (-\mathbf{v}) = \mathbf{0}$ |
+| Distribution over vector addition | $a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}$ |
+| Distribution over scalar addition | $(a + b)\mathbf{v} = a\mathbf{v} + b\mathbf{v}$ |
+| Associative scalar multiplication | $a(b\mathbf{v}) = (ab)\mathbf{v}$ |
+| Multiplicative identity | $1\mathbf{v} = \mathbf{v}$ |
+
+: The eight vector space axioms. {#tbl-vector-space-axioms}
+
+A **vector** is an element $\mathbf{v} \in V$, and a **scalar** is an element $a \in F$. The element $\mathbf{0}$ is the **zero vector**. When the operations are clear from context, the set $V$ names the vector space.
+:::
+
 ## Explanation
+
+Vectors use bold type, as in $\mathbf{u}$ and $\mathbf{v}$, while scalars use italic type, as in $a$ and $b$. The bold $\mathbf{0}$ distinguishes the zero vector from the scalar $0$. Scalar multiplication uses juxtaposition, so $a\mathbf{v}$ means the value of the scalar multiplication function at $(a, \mathbf{v})$.
+
+The operation signatures require closure. Vector addition must return an element of $V$, and scalar multiplication must also return an element of $V$. The identity and inverse axioms then require $\mathbf{0}$ and every $-\mathbf{v}$ to belong to $V$. No operation multiplies two vectors, because the definition supplies only addition of vectors and multiplication of a vector by a scalar.
+
+The zero vector is unique. If $\mathbf{z}$ also satisfies $\mathbf{v} + \mathbf{z} = \mathbf{v}$ for every $\mathbf{v} \in V$, the two identity properties and commutative addition give:
+
+$$
+\mathbf{z} = \mathbf{z} + \mathbf{0} = \mathbf{0} + \mathbf{z} = \mathbf{0}.
+$$
+
+The scalar $0$ always produces the zero vector. Distribution over scalar addition gives:
+
+$$
+0\mathbf{v} = (0 + 0)\mathbf{v} = 0\mathbf{v} + 0\mathbf{v}.
+$$
+
+Adding $-(0\mathbf{v})$ to both sides leaves:
+
+$$
+\mathbf{0} = 0\mathbf{v}.
+$$
+
+A vector belongs to a vector space with specified operations. The objects alone do not determine the space, because a different addition or scalar multiplication can give different algebraic behavior.
 
 ## Examples
 
+### The Componentwise Space $F^n$
+
+For a positive whole number $n$ and a field $F$, define:
+
+$$
+F^n = \{(v_1, \ldots, v_n) : v_1, \ldots, v_n \in F\}.
+$$
+
+Each element is a list of $n$ scalars, and two lists are equal exactly when all matching entries are equal. Vector addition and scalar multiplication act component by component:
+
+$$
+\mathbf{u} + \mathbf{v} = (u_1 + v_1, \ldots, u_n + v_n), \qquad a\mathbf{v} = (av_1, \ldots, av_n).
+$$
+
+The zero vector and additive inverse have the rules:
+
+$$
+\mathbf{0} = (0, \ldots, 0), \qquad -\mathbf{v} = (-v_1, \ldots, -v_n).
+$$
+
+Both operations return elements of $F^n$, because $F$ is closed under its addition and multiplication. Every vector space axiom reduces to a field axiom in each component. The checks for an arbitrary component $i$ are:
+
+| Axiom | Check in component $i$ |
+|:--|:--|
+| Commutative addition | $u_i + v_i = v_i + u_i$ |
+| Associative addition | $(u_i + v_i) + w_i = u_i + (v_i + w_i)$ |
+| Additive identity | $u_i + 0 = u_i$ |
+| Additive inverse | $u_i + (-u_i) = 0$ |
+| Distribution over vector addition | $a(u_i + v_i) = au_i + av_i$ |
+| Distribution over scalar addition | $(a + b)u_i = au_i + bu_i$ |
+| Associative scalar multiplication | $a(bu_i) = (ab)u_i$ |
+| Multiplicative identity | $1u_i = u_i$ |
+
+: Componentwise verification of the eight axioms for $F^n$. {#tbl-fn-axiom-checks}
+
+Thus $F^n$ is a vector space over $F$. The coordinate vectors in the interpretability book are elements of $F^n$. Their coordinates are the entries $v_1, \ldots, v_n$, and their arithmetic follows the componentwise rules. An abstract vector need not have a list representation, but every element of $F^n$ is a vector under these operations.
+
+### Binary Lists in $\mathbb{F}_2^n$
+
+The two-element field is $\mathbb{F}_2 = \{0, 1\}$, with addition and multiplication rules:
+
+$$
+0 + 0 = 1 + 1 = 0, \qquad 0 + 1 = 1 + 0 = 1,
+$$
+
+$$
+0 \cdot 0 = 0 \cdot 1 = 1 \cdot 0 = 0, \qquad 1 \cdot 1 = 1.
+$$
+
+The set $\mathbb{F}_2^n$ contains all lists of $n$ entries from $\mathbb{F}_2$. Its vector operations are:
+
+$$
+\mathbf{u} + \mathbf{v} = (u_1 + v_1, \ldots, u_n + v_n), \qquad a\mathbf{v} = (av_1, \ldots, av_n).
+$$
+
+The zero vector is $\mathbf{0} = (0, \ldots, 0)$. Every vector is its own additive inverse because $0 + 0 = 0$ and $1 + 1 = 0$, so $-\mathbf{v} = \mathbf{v}$. Multiplication by $0$ gives $\mathbf{0}$, and multiplication by $1$ leaves the vector unchanged. The componentwise proof for $F^n$ establishes all eight axioms.
+
+The space $\mathbb{F}_2^2$ has only four vectors: $(0,0)$, $(0,1)$, $(1,0)$ and $(1,1)$. Take $\mathbf{u} = (1,0)$, $\mathbf{v} = (1,1)$ and $\mathbf{w} = (0,1)$. Every axiom has a direct hand check:
+
+| Axiom | Hand check |
+|:--|:--|
+| Commutative addition | $\mathbf{u} + \mathbf{v} = (0,1) = \mathbf{v} + \mathbf{u}$ |
+| Associative addition | $(\mathbf{u} + \mathbf{v}) + \mathbf{w} = (0,0) = \mathbf{u} + (\mathbf{v} + \mathbf{w})$ |
+| Additive identity | $\mathbf{u} + \mathbf{0} = (1,0) = \mathbf{u}$ |
+| Additive inverse | $\mathbf{u} + \mathbf{u} = (0,0) = \mathbf{0}$ |
+| Distribution over vector addition | $1(\mathbf{u} + \mathbf{v}) = (0,1) = 1\mathbf{u} + 1\mathbf{v}$ |
+| Distribution over scalar addition | $(1 + 1)\mathbf{v} = (0,0) = 1\mathbf{v} + 1\mathbf{v}$ |
+| Associative scalar multiplication | $1(0\mathbf{v}) = (0,0) = (1 \cdot 0)\mathbf{v}$ |
+| Multiplicative identity | $1\mathbf{v} = (1,1) = \mathbf{v}$ |
+
+: Hand checks of all eight axioms in $\mathbb{F}_2^2$. {#tbl-f2-vector-checks}
+
+### Illustrative Polynomials
+
+Real polynomials of degree at most $n$ form an illustrative vector space over $\mathbb{R}$. Write two such polynomials with sigma notation and expanded coefficients:
+
+$$
+p(x) = a_0 + a_1x + \cdots + a_nx^n = \sum_{i=0}^{n} a_ix^i, \qquad q(x) = b_0 + b_1x + \cdots + b_nx^n = \sum_{i=0}^{n} b_ix^i.
+$$
+
+Addition and scalar multiplication act on matching coefficients:
+
+$$
+(p + q)(x) = (a_0 + b_0) + \cdots + (a_n + b_n)x^n = \sum_{i=0}^{n}(a_i + b_i)x^i,
+$$
+
+$$
+(cp)(x) = ca_0 + \cdots + ca_nx^n = \sum_{i=0}^{n}ca_ix^i.
+$$
+
+The zero vector is the zero polynomial $z(x) = 0$, and the additive inverse has coefficients $-a_i$. The eight axioms hold because the real coefficients obey the corresponding field laws. For $p(x) = 1 + 2x - x^2$ and $q(x) = 3 - x + 4x^2$, the operations give:
+
+$$
+(p + q)(x) = 4 + x + 3x^2, \qquad (2p)(x) = 2 + 4x - 2x^2.
+$$
+
+### Illustrative Functions $\mathbb{R} \to \mathbb{R}$
+
+The set $\mathcal{F} = \{f : f : \mathbb{R} \to \mathbb{R}\}$ gives another illustrative vector space over $\mathbb{R}$. Addition and scalar multiplication act at every input $x \in \mathbb{R}$:
+
+$$
+(f + g)(x) = f(x) + g(x), \qquad (cf)(x) = cf(x).
+$$
+
+The zero vector is the function $z$ with $z(x) = 0$ for every $x$, and the additive inverse satisfies $(-f)(x) = -f(x)$. Each axiom holds because its two sides have equal values at every $x$. For $f(x) = x^2$ and $g(x) = 3x$, the rules give:
+
+$$
+(f + g)(x) = x^2 + 3x, \qquad (2f)(x) = 2x^2.
+$$
+
+The commutative law shows the pointwise reasoning in full:
+
+$$
+(f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x).
+$$
+
+### Illustrative Arrows in the Plane
+
+An arrow from $A = (a_1, a_2)$ to $B = (b_1, b_2)$ represents the vector $(b_1 - a_1, b_2 - a_2) \in \mathbb{R}^2$. Arrows with the same components represent the same vector, regardless of their starting points.
+
+![Tip-to-tail addition and the parallelogram.](/figures/out/vector-addition-parallelogram){#fig-vector-addition}
+
+For addition, place the tail of $\mathbf{v}$ at the tip of $\mathbf{u}$. The sum $\mathbf{u} + \mathbf{v}$ runs from the tail of $\mathbf{u}$ to the tip of $\mathbf{v}$. Scalar multiplication by $c$ multiplies every component by $c$. The zero vector runs from a point to itself, and the additive inverse reverses the arrow. The coordinate rules are:
+
+$$
+\mathbf{u} + \mathbf{v} = (u_1 + v_1, u_2 + v_2), \qquad c\mathbf{v} = (cv_1, cv_2),
+$$
+
+$$
+\mathbf{0} = (0,0), \qquad -\mathbf{v} = (-v_1, -v_2).
+$$
+
+These are the $F^2$ rules with $F = \mathbb{R}$, so all eight axioms hold. The arrow from $(1,1)$ to $(3,2)$ represents $\mathbf{u} = (2,1)$. If $\mathbf{v} = (-1,2)$ starts at $(3,2)$, its tip is $(2,4)$. The direct arrow from $(1,1)$ to $(2,4)$ represents:
+
+$$
+\mathbf{u} + \mathbf{v} = (2 - 1, 1 + 2) = (1,3).
+$$
+
+Multiplying $\mathbf{u}$ by $2$ gives $2\mathbf{u} = (4,2)$, represented by the arrow from $(1,1)$ to $(5,3)$.
+
 ## Non-Examples
+
+### A Set Without Addition Closure
+
+Consider $S = \{(0,1), (1,0), (1,1)\}$ with the addition rule from $\mathbb{F}_2^2$. Addition is not a function $S \times S \to S$, because:
+
+$$
+(0,1) + (0,1) = (0,0) \notin S.
+$$
+
+The set also contains no zero vector. Thus $S$ with componentwise addition is not a vector space over $\mathbb{F}_2$.
+
+### Scalar Multiplication Without Identity
+
+Give $V = \mathbb{F}_2^2$ its usual vector addition, but propose a scalar multiplication that returns $\mathbf{0}$ for every scalar and every vector. For every nonzero $\mathbf{v} \in V$, this rule gives:
+
+$$
+1\mathbf{v} = \mathbf{0} \ne \mathbf{v}.
+$$
+
+The proposed operations fail the multiplicative identity axiom, so they do not make $V$ a vector space.
 
 ## Related Concepts
 
+- [Function](function.qmd): Functions $\mathbb{R} \to \mathbb{R}$ illustrate vectors under pointwise addition and scalar multiplication.
+
 ## References
+
+- *Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Basic Definitions and Examples” [@dummit2004abstract].
+- *Calculus: Early Transcendentals*, ninth edition, Chapter 12, Section 12.2, “Vectors” [@stewart2021calculus].
