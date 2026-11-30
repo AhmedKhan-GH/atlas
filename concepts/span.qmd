@@ -10,28 +10,179 @@ root: false
 
 ## Everyday Introduction
 
-<!-- Explain the concept in everyday language. Use no undefined technical term. -->
+A **span** collects every vector that a set of vectors can produce through scalar multiplication and addition. Each calculation uses finitely many vectors from the set, but the span includes every possible choice of scalars. Span thus describes the full reach of a collection of vectors under the two operations of its vector space.
+
+One nonzero vector in $\mathbb{R}^2$ produces all of its scalar multiples. Two suitable vectors in $\mathbb{R}^2$ produce every vector in the plane, so their span is all of $\mathbb{R}^2$. The empty set has the special span $\{\mathbf{0}\}$, which supplies the zero vector when no vectors are available for a combination.
 
 ## Prerequisites
 
-<!-- Link every depends_on target as [Title](id.qmd) and give its one-line summary. List no other concept here. -->
+- [Linear Combination](linear-combination.qmd): A vector obtained by scaling finitely many vectors and adding the results.
+- [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
 
 ## Formal Definition
 
-<!-- Use only declared depends_on concepts, and link each one. For a root, give an informal treatment and a citation instead. -->
+::: {#def-span}
+## Span
+
+Let $V$ be a vector space over a field $F$, and let $S \subseteq V$ be a [set](set.qmd). For $S \ne \varnothing$, the **span of $S$**, written $\operatorname{span}(S)$, is the set of all [linear combinations](linear-combination.qmd) of vectors in $S$:
+
+$$
+\operatorname{span}(S) = \{\mathbf{v} \in V : \mathbf{v} \text{ is a linear combination of vectors in } S\}.
+$$
+
+The span of the empty set contains only the zero vector:
+
+$$
+\operatorname{span}(\varnothing) = \{\mathbf{0}\}.
+$$
+:::
 
 ## Explanation
 
-<!-- Explain the definition and its parts. Follow STYLE.md and NOTATION.md. -->
+Every linear combination has finitely many terms, even when $S$ is infinite. The scalars belong to $F$, and all additions and scalar multiplications take place in $V$. Each vector $\mathbf{s} \in S$ belongs to $\operatorname{span}(S)$ because $\mathbf{s} = 1\mathbf{s}$. For nonempty $S$, the zero vector also belongs to the span because $0\mathbf{s} = \mathbf{0}$ for any $\mathbf{s} \in S$. The separate rule for $\operatorname{span}(\varnothing)$ covers the case with no available vectors.
+
+### Closure Under Vector Operations
+
+A span is **closed under addition** because the sum of two elements of the span belongs to the span. It is **closed under scalar multiplication** because every scalar multiple of an element of the span belongs to the span.
+
+To prove both properties for nonempty $S$, take $\mathbf{x}, \mathbf{y} \in \operatorname{span}(S)$ and $c \in F$. Choose a finite list $\mathbf{v}_1, \ldots, \mathbf{v}_k \in S$ that includes every vector used in either linear combination. Give a vector coefficient $0$ in an expression where it does not occur. The two elements then have the forms:
+
+$$
+\mathbf{x} = a_1\mathbf{v}_1 + \cdots + a_k\mathbf{v}_k = \sum_{i=1}^{k} a_i\mathbf{v}_i, \qquad \mathbf{y} = b_1\mathbf{v}_1 + \cdots + b_k\mathbf{v}_k = \sum_{i=1}^{k} b_i\mathbf{v}_i.
+$$
+
+Vector addition and scalar multiplication give:
+
+$$
+\mathbf{x} + \mathbf{y} = (a_1 + b_1)\mathbf{v}_1 + \cdots + (a_k + b_k)\mathbf{v}_k = \sum_{i=1}^{k} (a_i + b_i)\mathbf{v}_i.
+$$
+
+Each coefficient $a_i + b_i$ belongs to $F$, so $\mathbf{x} + \mathbf{y} \in \operatorname{span}(S)$. Scalar multiplication similarly gives:
+
+$$
+c\mathbf{x} = (ca_1)\mathbf{v}_1 + \cdots + (ca_k)\mathbf{v}_k = \sum_{i=1}^{k} (ca_i)\mathbf{v}_i.
+$$
+
+Each coefficient $ca_i$ belongs to $F$, so $c\mathbf{x} \in \operatorname{span}(S)$. For $S = \varnothing$, the only element is $\mathbf{0}$, and $\mathbf{0} + \mathbf{0} = \mathbf{0}$ and $c\mathbf{0} = \mathbf{0}$ both belong to $\{\mathbf{0}\}$. Thus every span is closed under addition and scalar multiplication.
+
+### Spanning a Vector Space
+
+A set $S \subseteq V$ **spans $V$** when $\operatorname{span}(S) = V$, and $S$ is then a **spanning set** for $V$. The equality means that every $\mathbf{v} \in V$ has at least one representation as a linear combination of vectors in $S$.
 
 ## Examples
 
-<!-- State the rules of every example and work at least one example fully. -->
+::: {#exm-one-vector-real-plane}
+## One Vector in $\mathbb{R}^2$
+
+Let $S = \{\mathbf{v}\} \subseteq \mathbb{R}^2$, where $\mathbf{v} = (2,1)$. Addition and scalar multiplication in $\mathbb{R}^2$ obey:
+
+$$
+(x_1,y_1) + (x_2,y_2) = (x_1 + x_2,y_1 + y_2), \qquad a(x,y) = (ax,ay).
+$$
+
+A linear combination of vectors from $S$ reduces to $a\mathbf{v}$ for some $a \in \mathbb{R}$, because repeated terms combine by scalar addition. Applying scalar multiplication gives:
+
+$$
+a\mathbf{v} = a(2,1) = (2a,a).
+$$
+
+Consequently:
+
+$$
+\operatorname{span}(S) = \{(2a,a) : a \in \mathbb{R}\} = \{(x,y) \in \mathbb{R}^2 : x = 2y\}.
+$$
+
+Every pair $(2a,a)$ satisfies $x = 2y$. For the reverse inclusion, a pair with $x = 2y$ equals $(2y,y)$, which is $a(2,1)$ with $a = y$. The vector $(6,3)$ corresponds to $a = 3$:
+
+$$
+3(2,1) = (3 \cdot 2,3 \cdot 1) = (6,3).
+$$
+:::
+
+::: {#exm-two-vectors-real-plane}
+## Two Vectors in $\mathbb{R}^2$
+
+Use the componentwise operations for $\mathbb{R}^2$ in @exm-one-vector-real-plane, and let $S = \{\mathbf{u},\mathbf{v}\}$, where $\mathbf{u} = (1,2)$ and $\mathbf{v} = (2,1)$. Every linear combination of vectors in $S$ reduces to $a\mathbf{u} + b\mathbf{v}$ with $a,b \in \mathbb{R}$. The componentwise rules give:
+
+$$
+a\mathbf{u} + b\mathbf{v} = a(1,2) + b(2,1) = (a + 2b,2a + b).
+$$
+
+An arbitrary $(x,y) \in \mathbb{R}^2$ belongs to $\operatorname{span}(S)$ exactly when scalars $a$ and $b$ satisfy:
+
+$$
+a + 2b = x, \qquad 2a + b = y.
+$$
+
+Twice the second equation minus the first gives $3a = 2y - x$. Twice the first equation minus the second gives $3b = 2x - y$. Thus the only candidate coefficients are:
+
+$$
+a = \frac{2y - x}{3}, \qquad b = \frac{2x - y}{3}.
+$$
+
+Substitution confirms both equations:
+
+$$
+a + 2b = \frac{2y - x + 4x - 2y}{3} = x, \qquad 2a + b = \frac{4y - 2x + 2x - y}{3} = y.
+$$
+
+Every $(x,y) \in \mathbb{R}^2$ has a representation as a linear combination of $\mathbf{u}$ and $\mathbf{v}$, so:
+
+$$
+\operatorname{span}(S) = \mathbb{R}^2.
+$$
+
+Thus $S$ spans $\mathbb{R}^2$.
+:::
+
+::: {#exm-one-vector-binary-plane}
+## One Vector in $\mathbb{F}_2^2$
+
+Let $S = \{\mathbf{v}\} \subseteq \mathbb{F}_2^2$, where $\mathbf{v} = (1,1)$. Componentwise addition uses the field rules:
+
+$$
+0 + 0 = 0, \qquad 0 + 1 = 1 + 0 = 1, \qquad 1 + 1 = 0.
+$$
+
+Scalar multiplication obeys $0\mathbf{v} = \mathbf{0}$ and $1\mathbf{v} = \mathbf{v}$. Since $0$ and $1$ are the only available coefficients, the complete calculation is:
+
+$$
+0(1,1) = (0,0), \qquad 1(1,1) = (1,1).
+$$
+
+No other coefficient choices exist, so the span has exactly two elements:
+
+$$
+\operatorname{span}(S) = \{(0,0),(1,1)\}.
+$$
+:::
+
+::: {#exm-two-vectors-binary-plane}
+## Two Vectors in $\mathbb{F}_2^2$
+
+Use the componentwise operations for $\mathbb{F}_2^2$ in @exm-one-vector-binary-plane, and let $S = \{\mathbf{u},\mathbf{v}\}$, where $\mathbf{u} = (1,0)$ and $\mathbf{v} = (1,1)$. Every linear combination has the form $a\mathbf{u} + b\mathbf{v}$ with $a,b \in \mathbb{F}_2$. The four possible coefficient pairs give:
+
+$$
+0\mathbf{u} + 0\mathbf{v} = (0,0), \qquad 1\mathbf{u} + 0\mathbf{v} = (1,0),
+$$
+
+$$
+0\mathbf{u} + 1\mathbf{v} = (1,1), \qquad 1\mathbf{u} + 1\mathbf{v} = (1 + 1,0 + 1) = (0,1).
+$$
+
+The four calculations exhaust all coefficient choices and produce four distinct vectors. Thus the complete span is:
+
+$$
+\operatorname{span}(S) = \{(0,0),(1,0),(0,1),(1,1)\} = \mathbb{F}_2^2.
+$$
+
+Thus $S$ spans $\mathbb{F}_2^2$.
+:::
 
 ## Related Concepts
 
-<!-- Link only related targets. These illustrations never count as prerequisites. -->
+None.
 
 ## References
 
-<!-- Cite real sources from sources/ and references.bib on merit. Use [@key], with a page for a quoted definition. -->
+*Abstract Algebra*, third edition, Chapter 11, Section 11.1, “Definitions and Basic Theory,” for spans of subsets, the empty span and spanning sets [@dummit2004abstract, Section 11.1].
