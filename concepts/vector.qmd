@@ -3,7 +3,7 @@ id: vector
 title: Vector
 summary: An element of a vector space over a field, with addition and scalar multiplication.
 depends_on: [field, function, set]
-related: [natural-number, coordinate-vector]
+related: [natural-number]
 broader:
 root: false
 ---
@@ -111,7 +111,7 @@ Both operations return elements of $F^n$, because $F$ is closed under its additi
 
 : Componentwise verification of the eight axioms for $F^n$. {#tbl-fn-axiom-checks}
 
-Thus $F^n$ is a vector space over $F$. The [coordinate vectors](coordinate-vector.qmd) in the interpretability book are elements of $F^n$, and their components are the entries $v_1, \ldots, v_n$. An abstract vector need not have a list representation, but every element of $F^n$ is a vector under these operations.
+Thus $F^n$ is a vector space over $F$. The vectors that the interpretability book treats as ordered lists of numbers are elements of $F^n$, and their components are the entries $v_1, \ldots, v_n$. An abstract vector need not have a list representation, but every element of $F^n$ is a vector under these operations.
 
 ### Binary Lists in $\mathbb{F}_2^n$
 
@@ -209,7 +209,6 @@ Multiplying $\mathbf{u}$ by $2$ gives $2\mathbf{u} = (4,2)$, represented by the 
 ## Related Concepts
 
 - [Natural Number](natural-number.qmd): Positive natural numbers give the list length $n$ in the illustrative componentwise space $F^n$.
-- [Coordinate Vector](coordinate-vector.qmd): The list view of a vector in $F^n$ illustrates the componentwise space and connects it with the interpretability book's opening treatment.
 
 ## References
 

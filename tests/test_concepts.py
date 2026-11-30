@@ -23,7 +23,7 @@ def test_repository_concept_pages_pass(tmp_path):
     concepts = load_concepts(root)
     assert set(concepts) == {
         "set", "function", "equivalence-relation", "natural-number", "addition",
-        "multiplication", "integer", "rational", "field", "vector", "coordinate-vector",
+        "multiplication", "integer", "rational", "field", "vector",
     }
     assert concepts["set"].root
     assert concepts["field"].related == ["rational", "integer"]

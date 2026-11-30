@@ -118,7 +118,7 @@ Linear transformation
 └── Introduced by Interpretability 1.1
 ```
 
-The Interpretability section introduces `coordinate-vector`. It does not claim to provide the complete treatment of `vector`.
+The Interpretability opening section now declares that it introduces `vector`, the canonical page whose $F^n$ section matches its list-first treatment. A basis-relative `coordinate-vector` page waits for `basis`, `span` and linear independence.
 
 ## Relationship Vocabulary
 
@@ -155,6 +155,6 @@ The registry does not infer that two terms are synonyms or that two similar pass
 
 ## Initial Pages
 
-The initial skeleton runs from the root `set` through arithmetic and `field` to `vector`. Later pages can add `coordinate-vector` and `linear-transformation`, then connect the Interpretability opening section with the existing Algebra vector sections. `embedding-matrix` and `unembedding-matrix` can follow after the first book links work.
+The initial skeleton runs from the root `set` through arithmetic and `field` to `vector`. The Interpretability opening section links to `vector`. Later pages can add `basis`, a basis-relative `coordinate-vector` and `linear-transformation`, then connect the existing Algebra vector sections. `embedding-matrix` and `unembedding-matrix` can follow after the first book links work.
 
 The system needs only concept pages, section declarations and validation. It does not need a complete ontology or connections across the entire library.

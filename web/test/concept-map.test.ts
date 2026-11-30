@@ -70,14 +70,14 @@ test("highlights all prerequisites, dependents and their section treatments", ()
   assert.equal(highlight.edges.size, 9);
 });
 
-test("links the interpretability opening section to coordinate vectors", () => {
+test("links the interpretability opening section to vectors", () => {
   const { concepts, volumes } = readAtlas(REPOSITORY);
   const graph = buildConceptGraph(concepts, volumes);
   const section = graph.nodes.find((node) => node.sectionId === "ai-tokens-embeddings-and-the-unembedding");
   assert.ok(section);
   assert.equal(section.book, "interpretability-and-alignment");
   const edge = graph.edges.find(
-    (candidate) => candidate.source === section.id && candidate.target === conceptNodeId("coordinate-vector"),
+    (candidate) => candidate.source === section.id && candidate.target === conceptNodeId("vector"),
   );
   assert.equal(edge?.kind, "introduces");
 });
