@@ -119,9 +119,6 @@ Every field axiom holds, so $(\mathbb{F}_2, +, \cdot)$ is a field.
 The [rational numbers](rational.qmd) supply the motivating example $(\mathbb{Q}, +, \cdot)$. Their construction and arithmetic rules belong to the [rational](rational.qmd) page. Those rules supply the identities, additive inverses and multiplicative inverses of nonzero elements, together with associativity, commutativity and distributivity. With its constructed addition and multiplication, $\mathbb{Q}$ satisfies every field axiom, and division by any nonzero rational number is multiplication by its inverse.
 :::
 
-## Non-Examples
-
-::: {#exm-integers-not-field}
 ## Integer Arithmetic (Illustrative)
 
 The [integers](integer.qmd) with their usual addition and multiplication satisfy the associative, commutative, identity, additive inverse and distributive axioms, but not the multiplicative inverse axiom. The integer $2$ is nonzero, yet no integer $x$ satisfies $2x = 1$. If $x > 0$, then $2x \ge 2$. If $x = 0$, then $2x = 0$, and if $x < 0$, then $2x < 0$. Thus $(\mathbb{Z}, +, \cdot)$ is not a field because $2$ has no multiplicative inverse in $\mathbb{Z}$.

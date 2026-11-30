@@ -179,22 +179,6 @@ $$ {#eq-worked-integer-product-new-representatives}
 where the last equality follows from $63 + 28 = 91 + 0 = 91$.
 :::
 
-## Non-Examples
-
-A pair of natural numbers is not an integer. The pair $(7, 3)$ represents the integer $[(7, 3)] = 4$, but the pair and its equivalence class are different objects.
-
-Different pairs need not represent the same integer. The pairs $(1, 5)$ and $(7, 3)$ are not equivalent because $1 + 3 = 4$, while $5 + 7 = 12$. Their classes are therefore different.
-
-Componentwise multiplication of representatives does not define integer multiplication. The proposed rule $[(a, b)] \ast [(c, d)] = [(ac, bd)]$ depends on representatives. The equal classes $[(1, 0)]$ and $[(2, 1)]$ combine with $[(0, 1)]$ to give
-
-$$
-[(1 \cdot 0,\ 0 \cdot 1)] = [(0, 0)],
-\qquad
-[(2 \cdot 0,\ 1 \cdot 1)] = [(0, 1)].
-$$ {#eq-componentwise-product-fails}
-
-These results differ because $0 + 1 \ne 0 + 0$. The proposed rule therefore assigns two answers to one operation and is not well defined.
-
 ## Related Concepts
 
 There are no additional related concepts.

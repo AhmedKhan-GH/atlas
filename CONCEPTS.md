@@ -76,7 +76,7 @@ These roles describe the section's pedagogical work. They do not claim that one 
 
 The build renders one page for each concept file. The page holds the canonical exposition and can aggregate treatments from declarations rather than storing a manual list of books.
 
-A page presents an everyday introduction, linked prerequisites with summaries, a formal definition, an explanation, examples, useful non-examples, related concepts and references, in that order. A formal definition uses only declared `depends_on` concepts, each with a link. A `related` link illustrates a concept and never counts as a prerequisite.
+A page presents an everyday introduction, linked prerequisites with summaries, a formal definition, an explanation, examples, related concepts and references, in that order. A formal definition uses only declared `depends_on` concepts, each with a link. A `related` link illustrates a concept and never counts as a prerequisite.
 
 A root is a primitive notion with `root: true`, no prerequisites, an informal treatment and a citation. The `depends_on` graph is acyclic, and every page reaches a root through that graph.
 

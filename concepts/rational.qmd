@@ -200,20 +200,6 @@ $$
 where $15/15 = 1/1$ because $15 \cdot 1 = 15 \cdot 1$.
 :::
 
-## Non-Examples
-
-The pair $(2, 0)$ does not represent a rational number, because its second integer violates the condition $q \ne 0$. The expression $2/0$ therefore has no meaning in this construction.
-
-Adding the upper and lower numbers separately does not define addition on rational numbers. The proposed rule
-
-$$
-\frac{p}{q} \ast \frac{r}{s} = \frac{p + r}{q + s}
-$$
-
-is not well defined. Since $1/2 = 2/4$, one pair of representatives would give $1/2 \ast 2/3 = 3/5$, while another would give $2/4 \ast 2/3 = 4/7$. These classes differ because $3 \cdot 7 = 21$ and $5 \cdot 4 = 20$.
-
-The rational number $0$ does not satisfy the nonzero hypothesis of the inverse rule. Every product $0 \cdot r/s$ has representative $(0, s)$, which belongs to the zero class, so no rational number has product $1$ with $0$.
-
 ## Related Concepts
 
 [Field](field.qmd): A set with addition and multiplication in which nonzero elements have multiplicative inverses. With the operations constructed here, $\mathbb{Q}$ is the first field in Atlas, while the field concept supplies the general laws without being a prerequisite for the construction.

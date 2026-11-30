@@ -44,10 +44,6 @@ $$
 Reversing the components of $\mathbf{u}$ gives $(0, 1)$, which differs from $\mathbf{u}$ because their first components differ.
 :::
 
-## Non-Examples
-
-An unordered collection of components does not determine a coordinate vector because it assigns no component to a position. Coordinate vectors of different lengths do not belong to the same $F^n$, so componentwise addition is not defined for them.
-
 ## Related Concepts
 
 None.

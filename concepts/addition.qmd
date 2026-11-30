@@ -147,12 +147,6 @@ $$
 $$
 :::
 
-## Non-Examples
-
-The successor function $S : \mathbb{N} \to \mathbb{N}$ is not addition because its domain is $\mathbb{N}$, whereas addition has domain $\mathbb{N} \times \mathbb{N}$.
-
-The function $\ast : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ defined by $a \ast b=a$ for all $a,b \in \mathbb{N}$ is also not addition. It satisfies the zero rule because $a \ast 0=a$, but it fails the successor rule because $a \ast S(b)=a$ while $S(a \ast b)=S(a)$, and no natural number equals its successor.
-
 ## Related Concepts
 
 No related concepts are declared.

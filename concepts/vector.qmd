@@ -206,28 +206,6 @@ $$
 
 Multiplying $\mathbf{u}$ by $2$ gives $2\mathbf{u} = (4,2)$, represented by the arrow from $(1,1)$ to $(5,3)$.
 
-## Non-Examples
-
-### A Set Without Addition Closure
-
-Consider $S = \{(0,1), (1,0), (1,1)\}$ with the addition rule from $\mathbb{F}_2^2$. Addition is not a function $S \times S \to S$, because:
-
-$$
-(0,1) + (0,1) = (0,0) \notin S.
-$$
-
-The set also contains no zero vector. Thus $S$ with componentwise addition is not a vector space over $\mathbb{F}_2$.
-
-### Scalar Multiplication Without Identity
-
-Give $V = \mathbb{F}_2^2$ its usual vector addition, but propose a scalar multiplication that returns $\mathbf{0}$ for every scalar and every vector. For every nonzero $\mathbf{v} \in V$, this rule gives:
-
-$$
-1\mathbf{v} = \mathbf{0} \ne \mathbf{v}.
-$$
-
-The proposed operations fail the multiplicative identity axiom, so they do not make $V$ a vector space.
-
 ## Related Concepts
 
 - [Natural Number](natural-number.qmd): Positive natural numbers give the list length $n$ in the illustrative componentwise space $F^n$.

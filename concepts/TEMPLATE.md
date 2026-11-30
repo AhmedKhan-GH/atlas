@@ -28,10 +28,6 @@ root: false
 
 <!-- State the rules of every example and work at least one example fully. -->
 
-## Non-Examples
-
-<!-- Give useful non-examples and name the condition that each one fails. Omit this section when none is useful. -->
-
 ## Related Concepts
 
 <!-- Link only related targets. These illustrations never count as prerequisites. -->

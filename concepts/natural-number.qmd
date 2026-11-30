@@ -112,14 +112,6 @@ $$
 The initial rule and the successor rule therefore determine $u(0) = 1$, $u(1) = 2$, and $u(2) = 3$ without leaving any step unspecified.
 :::
 
-## Non-Examples
-
-**A return to zero.** Take $A = \{0, 1\}$ and define $T : A \to A$ by $T(0) = 1$ and $T(1) = 0$. The function $T$ is injective, but zero is a successor because $T(1) = 0$. The third axiom fails.
-
-**A merger.** Take $A = \{0, 1, 2\}$ and define $T : A \to A$ by $T(0) = 1$, $T(1) = 2$, and $T(2) = 2$. Zero is not a successor, but $T(1) = T(2)$ while $1 \ne 2$. The injectivity axiom fails.
-
-**An extra cycle.** Take $A = \mathbb{N} \cup \{a, b\}$ with $a, b \notin \mathbb{N}$. Define $T : A \to A$ by $T(n) = S(n)$ for $n \in \mathbb{N}$, together with $T(a) = b$ and $T(b) = a$. Then $T$ is injective, and no element has successor $0$. But $\mathbb{N} \subseteq A$ contains $0$ and is closed under $T$, while $\mathbb{N} \ne A$ because $a \in A$ and $a \notin \mathbb{N}$. The induction axiom fails.
-
 ## Related Concepts
 
 No related concepts are declared.

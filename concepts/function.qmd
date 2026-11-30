@@ -106,9 +106,6 @@ b \ast a = a, \qquad b \ast b = b.
 $$
 :::
 
-## Non-Examples
-
-::: {#nonexm-missing-input}
 ## Input Without A Value
 
 For the sets $A$ and $B$ in @exm-finite-function, define

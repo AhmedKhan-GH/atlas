@@ -148,14 +148,6 @@ $$
 The pair $(a, c)$ belongs to $A \times B$ because $a \in A$ and $c \in B$. It does not belong to $B \times A$ because $a \notin B$. The defining property of ordered pairs also gives $(a, c) \ne (c, a)$, because their first coordinates differ. Finally, $A \times \varnothing = \varnothing$ because no second coordinate can belong to $\varnothing$.
 :::
 
-## Non-Examples
-
-The set $\{\varnothing\}$ is not empty. It has $\varnothing$ as an element, whereas $\varnothing$ has no elements.
-
-Membership does not imply inclusion. Let $A = \{\text{red}\}$ and $B = \{A\}$. Then $A \in B$, but $A \nsubseteq B$, because red belongs to $A$ but not to $B$.
-
-An unordered listing does not determine an ordered pair. When $a \ne b$, the equality $\{a, b\} = \{b, a\}$ holds, but the defining property of ordered pairs gives $(a, b) \ne (b, a)$.
-
 ## Related Concepts
 
 None.

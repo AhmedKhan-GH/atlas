@@ -131,9 +131,6 @@ $$
 $$
 :::
 
-## Non-Examples
-
-::: {#exm-relations-that-are-not-equivalence-relations}
 ## Relations That Fail One Condition
 
 On $A = \{a, b\}$, the empty relation $R = \varnothing$ is symmetric and transitive, but it is not reflexive because $(a, a) \notin R$.
