@@ -10,28 +10,156 @@ root: false
 
 ## Everyday Introduction
 
-<!-- Explain the concept in everyday language. Use no undefined technical term. -->
+A **basis** is a fixed list of building blocks for a vector space. You multiply the blocks by scalars and add the results to build vectors. The list spans the space when every vector can be built, and it is independent when only the combination with zero coefficients gives the zero vector. Together, the two properties give every vector exactly one list of coefficients, so a basis supplies a precise way to describe and calculate with vectors.
 
 ## Prerequisites
 
-<!-- Link every depends_on target as [Title](id.qmd) and give its one-line summary. List no other concept here. -->
+- [Span](span.qmd): The set of all linear combinations of a given set of vectors.
+- [Linear Independence](linear-independence.qmd): A property of a list of vectors in which only the trivial linear combination gives the zero vector.
 
 ## Formal Definition
 
-<!-- Use only declared depends_on concepts, and link each one. For a root, give an informal treatment and a citation instead. -->
+::: {#def-basis}
+## Basis
+
+Let $V$ be a vector space over a field $F$. A **basis of $V$** is an ordered list $\mathcal{B} = (\mathbf{b}_i)_{i \in I}$ of vectors in $V$ that is [linearly independent](linear-independence.qmd) and whose [span](span.qmd) is $V$:
+
+$$
+\operatorname{span}(\{\mathbf{b}_i : i \in I\}) = V.
+$$
+
+The index set $I$ can be finite or infinite. For a finite basis with $n$ vectors, write $\mathcal{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_n)$.
+:::
 
 ## Explanation
 
-<!-- Explain the definition and its parts. Follow STYLE.md and NOTATION.md. -->
+### Unique Representation
+
+For an infinite index set, linear independence applies to every finite sublist, and every vector in the span still uses a finite linear combination. These finite combinations give the central property of a basis [@dummit2004abstract, Section 11.3].
+
+::: {#thm-basis-unique-representation}
+## Unique Representation in a Basis
+
+Let $\mathcal{B} = (\mathbf{b}_i)_{i \in I}$ be a basis of $V$ over $F$. For every $\mathbf{v} \in V$, exactly one assignment of scalars $a_i \in F$, with only finitely many nonzero scalars, satisfies:
+
+$$
+\mathbf{v} = \sum_{i \in I} a_i\mathbf{b}_i.
+$$
+
+**Proof.** The spanning condition gives at least one assignment of coefficients. Suppose that assignments $a_i$ and $c_i$ represent the same vector $\mathbf{v}$. Only finitely many coefficients in either assignment are nonzero, so subtraction involves one finite sublist of $\mathcal{B}$:
+
+$$
+\mathbf{0} = \mathbf{v} - \mathbf{v} = \sum_{i \in I} a_i\mathbf{b}_i - \sum_{i \in I} c_i\mathbf{b}_i = \sum_{i \in I} (a_i - c_i)\mathbf{b}_i.
+$$
+
+Linear independence forces $a_i - c_i = 0$ for every $i \in I$, so $a_i = c_i$. The representation exists and is unique. $\square$
+:::
+
+Spanning supplies existence, and linear independence supplies uniqueness. The coefficients belong to the ordered basis list, so changing the order of the list changes the order of the coefficients without changing the vector.
+
+### Infinite-Dimensional Spaces
+
+An infinite-dimensional space can have an infinite basis, but its algebraic linear combinations remain finite. Let $\mathcal{P}(\mathbb{R})$ be the vector space of real polynomials:
+
+$$
+\mathcal{P}(\mathbb{R}) = \left\{a_0 + a_1x + \cdots + a_nx^n = \sum_{i=0}^{n} a_ix^i : n \in \mathbb{N},\ a_i \in \mathbb{R}\right\}.
+$$
+
+The **monomial basis** of $\mathcal{P}(\mathbb{R})$ is $(1, x, x^2, \ldots)$. Every polynomial has a largest power with a nonzero coefficient, so it uses only finitely many vectors from the monomial basis. If a finite combination of monomials equals the zero polynomial, equality of polynomial coefficients forces every coefficient to equal zero. The monomials span $\mathcal{P}(\mathbb{R})$ and are linearly independent [@dummit2004abstract, Sections 9.1 and 11.3].
+
+### Existence and Choice
+
+The **basis existence theorem** states that every vector space has a basis when the **axiom of choice** is available. The axiom of choice says that every family of nonempty sets has a function that selects one element from each set [@halmos1960naive, Section 15]. An equivalent principle, **Zorn's lemma**, gives a maximal element in a partially ordered collection when every chain has an upper bound [@halmos1960naive, Section 16].
+
+The existence proof considers all linearly independent subsets of $V$, ordered by inclusion. A chain is a collection in which either of two sets is a subset of the other. The union of a chain is linearly independent because every finite sublist from the union lies in one member of the chain. Zorn's lemma gives a maximal linearly independent set $B$. The set $B$ spans $V$, because a vector outside its span could be adjoined to $B$ to give a larger linearly independent set. Thus $B$ is a basis. *Set Theory*, Chapter 5, p. 50, lists this theorem as an application of Zorn's lemma.
+
+The proof gives no construction. Zorn's lemma guarantees a maximal set without specifying its elements or giving a rule for calculating coefficients. The theorem applies to the vector space of all functions $\mathbb{R} \to \mathbb{R}$ under pointwise operations, but it supplies no explicit basis for that space. No such basis is available for anyone to write down, even though the choice-based theorem guarantees that one exists.
+
+Without the axiom of choice, ZF set theory alone cannot prove the basis existence theorem. If ZF is consistent, it is consistent that some vector spaces have no basis. *Set Theory*, Chapter 14, treats the independence of the axiom of choice, and Chapter 15, pp. 252 and 259, describes permutation models and models of ZF in which a vector space has no basis.
+
+### Fourier-Type Series
+
+A Fourier-type series uses a limit of finite partial sums rather than one finite linear combination. For suitable coefficients $c_n$, define the partial sums and the expansion by:
+
+$$
+S_N(f)(x) = \sum_{n=-N}^{N} c_ne^{inx}, \qquad f(x) = \lim_{N \to \infty} S_N(f)(x).
+$$
+
+The limit can involve infinitely many nonzero coefficients, and its existence depends on the function and the chosen notion of convergence. *Real Analysis and Foundations*, Section 11.2, defines Fourier coefficients and partial sums and distinguishes the formal series from its convergence [@krantz2017real, Section 11.2, pp. 247--249]. Fourier-type series use a limit-based notion of expansion that belongs to analysis and differs from an algebraic basis.
 
 ## Examples
 
-<!-- State the rules of every example and work at least one example fully. -->
+::: {#exm-standard-basis}
+## The Standard Basis of $F^n$
+
+For each $i \in \{1, \ldots, n\}$, define $\mathbf{e}_i = (e_{i1}, \ldots, e_{in}) \in F^n$ by the component rule:
+
+$$
+e_{ij} =
+\begin{cases}
+1, & j = i, \\
+0, & j \ne i.
+\end{cases}
+$$
+
+The **standard basis of $F^n$** is $(\mathbf{e}_1, \ldots, \mathbf{e}_n)$. Every vector $\mathbf{v} = (v_1, \ldots, v_n) \in F^n$ has the explicit representation:
+
+$$
+\sum_{i=1}^{n} v_i\mathbf{e}_i = (v_1, 0, \ldots, 0) + \cdots + (0, \ldots, 0, v_n) = (v_1, \ldots, v_n) = \mathbf{v}.
+$$
+
+The standard vectors span $F^n$. To check linear independence, suppose that:
+
+$$
+(a_1, \ldots, a_n) = \sum_{i=1}^{n} a_i\mathbf{e}_i = \mathbf{0} = (0, \ldots, 0).
+$$
+
+Equality of corresponding entries gives $a_i = 0$ for every $i$, so only the trivial combination gives $\mathbf{0}$. The standard vectors are linearly independent and span $F^n$, which completes the verification that they form a basis.
+:::
+
+::: {#exm-nonstandard-plane-basis}
+## A Non-Standard Basis of $\mathbb{R}^2$
+
+Consider the ordered list $\mathcal{B} = (\mathbf{b}_1, \mathbf{b}_2)$ with:
+
+$$
+\mathbf{b}_1 = (1, 2), \qquad \mathbf{b}_2 = (3, 5).
+$$
+
+For an arbitrary vector $(x, y) \in \mathbb{R}^2$, the coefficient equations are:
+
+$$
+a + 3b = x, \qquad 2a + 5b = y.
+$$
+
+Subtracting twice the first equation from the second gives $-b = y - 2x$, and substitution into the first equation gives the complete solution:
+
+$$
+b = 2x - y, \qquad a = -5x + 3y.
+$$
+
+The coefficients satisfy the required representation:
+
+$$
+(-5x + 3y)(1, 2) + (2x - y)(3, 5) = (x, y).
+$$
+
+The two vectors span $\mathbb{R}^2$. Setting $x = y = 0$ in the coefficient solution gives $a = b = 0$, so the vectors are also linearly independent. Thus $\mathcal{B}$ is a basis of $\mathbb{R}^2$.
+
+For $(7, 11)$, the formulas give $a = -5(7) + 3(11) = -2$ and $b = 2(7) - 11 = 3$. Its unique representation is:
+
+$$
+(7, 11) = -2(1, 2) + 3(3, 5).
+$$
+:::
 
 ## Related Concepts
 
-<!-- Link only related targets. These illustrations never count as prerequisites. -->
+No related concepts are declared.
 
 ## References
 
-<!-- Cite real sources from sources/ and references.bib on merit. Use [@key], with a page for a quoted definition. -->
+- *Abstract Algebra*, third edition, Section 11.3, “Generation of Modules, Direct Sums, and Free Modules,” gives bases and unique expressions in terms of basis elements. Section 9.1, “Definitions and Basic Properties,” treats polynomial rings and their coefficients [@dummit2004abstract, Sections 9.1 and 11.3].
+- *Naive Set Theory*, Section 15, “The Axiom of Choice,” pp. 59–61, states the axiom of choice, and Section 16, “Zorn's Lemma,” pp. 62–65, presents the equivalent maximality principle [@halmos1960naive, Sections 15--16, pp. 59--65].
+- *Set Theory*, third millennium edition, Chapter 5, “The Axiom of Choice and Cardinal Arithmetic,” p. 50, lists the existence of a basis for every vector space as an application of Zorn's lemma. Chapter 14, “Forcing,” treats independence of the axiom of choice, and Chapter 15, “Applications of Forcing,” pp. 252 and 259, discusses models with vector spaces that have no basis. The source PDF is present in `sources/set-theory/`, but `references.bib` has no entry for this book.
+- *Real Analysis and Foundations*, fourth edition, Chapter 11, Section 11.2, “The Elements of Fourier Series,” pp. 247–249, defines Fourier coefficients, partial sums and convergence [@krantz2017real, Section 11.2, pp. 247--249].
