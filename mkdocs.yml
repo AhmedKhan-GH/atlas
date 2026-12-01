@@ -29,7 +29,7 @@ plugins:
   - awesome-nav
   - sternbild:
       icon: assets/brand/atlas-icon-minerals.svg
-      # product_font: atlas
+      product_font: atlas
 markdown_extensions:
   - admonition
   - attr_list
