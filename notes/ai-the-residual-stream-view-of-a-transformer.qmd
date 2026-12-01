@@ -1,0 +1,234 @@
+---
+id: ai-the-residual-stream-view-of-a-transformer
+title: The residual stream view of a transformer
+type: concept
+tags: [transformers, residual-connections, representations]
+links:
+  - to: ai-mlp-blocks-and-layer-normalisation
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Residual Connections](#residual-connections)
+2. [The Residual Stream at One Position](#the-residual-stream-at-one-position)
+3. [The Direct Path to the Unembedding](#the-direct-path-to-the-unembedding)
+4. [Exact Updates at One Position](#exact-updates-at-one-position)
+5. [Reading the Final Residual State](#reading-the-final-residual-state)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+A **residual connection** adds a computed update to the input vector of a transformer block, and the **residual stream** is the sequence of vectors produced by those additions at one position. The stream gives a precise account of what the unembedding receives: the initial embedding together with updates from attention and MLP blocks. It also distinguishes the state at a position from the output of any single block.
+
+## Residual Connections
+
+Let $\mathbf r \in \mathbb R^d$ be the input vector to a block, and let $\mathbf u \in \mathbb R^d$ be the update computed by that block. The residual connection produces the output vector $\mathbf r'$ by componentwise addition:
+
+$$
+\mathbf r' = \mathbf r + \mathbf u.
+$$ {#eq-residual-connection}
+
+The prime distinguishes the output $\mathbf r'$ from the input $\mathbf r$. Because the input remains one term in the sum, the block supplies an update rather than a replacement for its input. Vaswani et al. place a residual connection around each attention and feed-forward block in the original Transformer [@vaswani2017attention, p. 2]. That architecture applies layer normalisation after the sum, while other architectures normalise the block input. Both arrangements retain the additive connection in @eq-residual-connection.
+
+## The Residual Stream at One Position
+
+At position $t$, write $\mathbf r_t^{(0)} \in \mathbb R^d$ for the initial residual state supplied by embedding. The superscript $0$ labels the state before any attention or MLP update. For $J$ successive block updates, let $\mathbf u_t^{(j)} \in \mathbb R^d$ be update $j$, where $j \in \{1,\ldots,J\}$. The residual states then satisfy
+
+$$
+\mathbf r_t^{(j)} = \mathbf r_t^{(j-1)} + \mathbf u_t^{(j)},
+\qquad j \in \{1,\ldots,J\}.
+$$ {#eq-general-residual-stream}
+
+The residual stream at position $t$ is the ordered sequence
+
+$$
+(\mathbf r_t^{(0)}, \mathbf r_t^{(1)}, \ldots, \mathbf r_t^{(J)}),
+$$ {#eq-residual-stream-sequence}
+
+and each vector in that sequence is a **residual state**. Elhage et al. describe the residual stream as the sum of the original embedding and the outputs of all preceding blocks [@elhage2021mathematical]. The index $t$ remains fixed throughout @eq-general-residual-stream, so the residual vector at another position belongs to a different stream even when attention uses several positions to compute an update.
+
+## The Direct Path to the Unembedding
+
+With one attention update $\mathbf a_t \in \mathbb R^d$ followed by one MLP update $\mathbf m_t \in \mathbb R^d$, the final residual state expands as
+
+$$
+\mathbf r_t^{(2)}
+= \mathbf r_t^{(0)} + \mathbf a_t + \mathbf m_t.
+$$ {#eq-expanded-residual-state}
+
+The **direct path** from embedding to unembedding carries $\mathbf r_t^{(0)}$ to the output without passing through a block update. Because unembedding is linear, its logit contribution appears as a separate term:
+
+$$
+\mathbf z_t
+= U\mathbf r_t^{(2)}
+= U\mathbf r_t^{(0)} + U\mathbf a_t + U\mathbf m_t.
+$$ {#eq-direct-logit-path}
+
+An **indirect path** includes at least one block update, so $U\mathbf a_t$ and $U\mathbf m_t$ are contributions from indirect paths. The term $U\mathbf r_t^{(0)}$ therefore remains in the expanded logits even when $\mathbf r_t^{(2)}$ differs from $\mathbf r_t^{(0)}$. Elhage et al. identify $U\mathbf r_t^{(0)}$ with the direct path from a token embedding to the unembedding [@elhage2021mathematical]. This decomposition records the origin of each term, but it does not by itself measure a block's effect on model behavior.
+
+## Exact Updates at One Position
+
+Suppose the initial residual state and the two block outputs at one position are
+
+$$
+\mathbf r_t^{(0)} =
+\begin{bmatrix}
+0.4 \\
+-0.6
+\end{bmatrix},
+\qquad
+\mathbf a_t =
+\begin{bmatrix}
+0.7 \\
+0.2
+\end{bmatrix},
+\qquad
+\mathbf m_t =
+\begin{bmatrix}
+-0.3 \\
+0.5
+\end{bmatrix}.
+$$ {#eq-residual-example-inputs}
+
+The attention block's residual connection gives the first new state:
+
+$$
+\mathbf r_t^{(1)}
+= \mathbf r_t^{(0)} + \mathbf a_t
+=
+\begin{bmatrix}
+0.4 \\
+-0.6
+\end{bmatrix}
++
+\begin{bmatrix}
+0.7 \\
+0.2
+\end{bmatrix}
+=
+\begin{bmatrix}
+1.1 \\
+-0.4
+\end{bmatrix}.
+$$ {#eq-attention-residual-update}
+
+The MLP block reads $\mathbf r_t^{(1)}$ and supplies its own update, so the next state is
+
+$$
+\mathbf r_t^{(2)}
+= \mathbf r_t^{(1)} + \mathbf m_t
+=
+\begin{bmatrix}
+1.1 \\
+-0.4
+\end{bmatrix}
++
+\begin{bmatrix}
+-0.3 \\
+0.5
+\end{bmatrix}
+=
+\begin{bmatrix}
+0.8 \\
+0.1
+\end{bmatrix}.
+$$ {#eq-mlp-residual-update}
+
+The attention output is $\mathbf a_t = (0.7,0.2)$, not $\mathbf r_t^{(1)}$, and the MLP output is $\mathbf m_t = (-0.3,0.5)$, not $\mathbf r_t^{(2)}$. The three boxes on the left of @fig-residual-states are residual states, while the additions between them are block outputs. The separate route on the right preserves the direct path from the initial state to the unembedding.
+
+![Residual states at one position, two additive updates, and the direct path to the unembedding.](/figures/out/residual-states){#fig-residual-states}
+
+## Reading the Final Residual State
+
+The unembedding reads the final residual state $\mathbf r_t^{(2)}$, rather than the MLP update $\mathbf m_t$ alone. Phuong and Hutter's formal decoder algorithm likewise applies the unembedding after the transformer blocks have produced their final representations [@phuong2022formal]. For the worked stream, use the unembedding matrix
+
+$$
+U =
+\begin{bmatrix}
+0.5 & 0.2 \\
+-0.4 & 0.6 \\
+0.3 & -0.5 \\
+0.8 & 0.4 \\
+-0.2 & 0.7
+\end{bmatrix}.
+$$ {#eq-residual-unembedding-matrix}
+
+Applying that matrix to the final state in @eq-mlp-residual-update gives five exact logits:
+
+$$
+\mathbf z_t
+= U\mathbf r_t^{(2)}
+=
+\begin{bmatrix}
+0.5 & 0.2 \\
+-0.4 & 0.6 \\
+0.3 & -0.5 \\
+0.8 & 0.4 \\
+-0.2 & 0.7
+\end{bmatrix}
+\begin{bmatrix}
+0.8 \\
+0.1
+\end{bmatrix}
+=
+\begin{bmatrix}
+0.42 \\
+-0.26 \\
+0.19 \\
+0.68 \\
+-0.09
+\end{bmatrix}
+\begin{matrix}
+\ \leftarrow \text{.} \\
+\ \leftarrow \text{\ cat} \\
+\ \leftarrow \text{\ dog} \\
+\ \leftarrow \text{\ sat} \\
+\ \leftarrow \text{The}
+\end{matrix}.
+$$ {#eq-final-residual-logits}
+
+The first logit is $(0.5)(0.8)+(0.2)(0.1)=0.42$, and row 3 gives the largest logit, $0.68$, to `␣sat`. The unembedding can also be applied to $\mathbf r_t^{(0)}$ to isolate the direct-path term in @eq-direct-logit-path, but the model's output logits come from the full final state.
+
+## Exercises
+
+::: {#exr-successive-residual-states}
+## Successive Residual States
+
+At one position, let $\mathbf r_t^{(0)}=(-0.2,0.5)$, $\mathbf a_t=(0.4,-0.3)$, and $\mathbf m_t=(0.1,0.6)$ be vectors in $\mathbb R^2$.
+
+(a) Using @eq-attention-residual-update, compute $\mathbf r_t^{(1)}$.
+
+(b) Using @eq-mlp-residual-update, compute $\mathbf r_t^{(2)}$.
+
+(c) Identify the two block outputs and the two new residual states among the vectors in parts (a) and (b).
+:::
+
+::: {#exr-identify-direct-path}
+## The Direct Path
+
+(a) In @fig-residual-states, identify the arrow that represents the direct path from embedding to unembedding.
+
+(b) Using @eq-direct-logit-path, explain why the direct-path contribution remains in the expanded logits when the final residual state differs from the initial residual state.
+:::
+
+::: {#exr-final-state-and-block-output}
+## Final State and Block Output
+
+Using @eq-mlp-residual-update and @eq-final-residual-logits, explain why the final residual state is not identical to the output of the last block. State which vector the unembedding matrix $U$ in @eq-residual-unembedding-matrix multiplies.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Residual connection** | The operation $\mathbf r'=\mathbf r+\mathbf u$ that adds a block update $\mathbf u$ to its input vector $\mathbf r$. |
+| **Residual stream** | The ordered sequence $(\mathbf r_t^{(0)},\mathbf r_t^{(1)},\ldots,\mathbf r_t^{(J)})$ of states produced by successive residual connections at position $t$. |
+| **Residual state** | One vector $\mathbf r_t^{(j)}$ in the residual stream at position $t$. |
+| **Direct path** | The route from the initial residual state $\mathbf r_t^{(0)}$ to the unembedding that contributes $U\mathbf r_t^{(0)}$ without a block update. |
+| **Indirect path** | A route to the unembedding that includes at least one block update. |
+
+: Vocabulary and notation for the residual stream. {#tbl-residual-stream-vocabulary}

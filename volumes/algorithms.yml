@@ -1,5 +1,13 @@
 title: Algorithms from Euclid to Satisfiability
 author: Sternbild
+frontmatter:
+  series: Computer science
+  short_title: Algorithms
+  subtitle: from Euclid to Satisfiability
+  edition: First Edition
+  status: Draft
+  display_date: November 2026
+  notice: Draft for editorial review.
 preface: |
   This book teaches you to design and analyse algorithms and data structures. It starts with Euclid's algorithm and ends
   with satisfiability solvers.

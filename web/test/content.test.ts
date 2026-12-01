@@ -6,7 +6,9 @@ import {
   chapterCount,
   defaultDescription,
   findVolume,
+  loadConcepts,
   loadVolumes,
+  parseConcept,
   parseNote,
   readAtlas,
   readShelves,
@@ -56,6 +58,20 @@ test("reads a fixture Atlas with notes and counts what is written", () => {
   assert.deepEqual(groups.links, [{ to: "fixture-sets", rel: "depends-on" }]);
   assert.equal(groups.created, "2026-11-14");
   assert.deepEqual(groups.tags, ["algebra", "structures"]);
+});
+
+test("reads canonical concept metadata from the repository", () => {
+  const concepts = loadConcepts(REPOSITORY);
+  assert.equal(concepts.size, 16);
+  assert.equal(concepts.get("set")?.root, true);
+  assert.deepEqual(concepts.get("field")?.dependsOn, ["set", "function"]);
+  assert.deepEqual(concepts.get("field")?.related, ["rational", "integer"]);
+  const parsed = parseConcept(
+    "---\nid: sample\ntitle: Sample\nsummary: A sample.\ndepends_on: [set]\nrelated: []\nbroader: set\nroot: false\n---\nBody\n",
+    "sample.qmd",
+  );
+  assert.equal(parsed.broader, "set");
+  assert.equal(parsed.body, "Body\n");
 });
 
 test("rejects a note without a header, as atlas check does", () => {

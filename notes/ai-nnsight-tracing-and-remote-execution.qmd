@@ -1,0 +1,277 @@
+---
+id: ai-nnsight-tracing-and-remote-execution
+title: nnsight tracing and remote execution
+type: concept
+tags: [nnsight, ndif, tracing, remote-execution]
+links:
+  - to: ai-transformerlens-and-the-transformerbridge
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Model Wrappers and Tracing Contexts](#model-wrappers-and-tracing-contexts)
+2. [Exact Values in a Tiny Trace](#exact-values-in-a-tiny-trace)
+3. [Invocations and Deferred Execution](#invocations-and-deferred-execution)
+4. [Remote Execution Through NDIF](#remote-execution-through-ndif)
+5. [Sessions and Execution Requirements](#sessions-and-execution-requirements)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+nnsight is a Python library for reading and changing values during a PyTorch model's forward pass. An nnsight **model wrapper** presents the modules of an underlying model through their existing attribute names and adds access to their inputs and outputs. The **National Deep Inference Fabric (NDIF)** is a service that executes nnsight requests on hosted models. Together, nnsight and NDIF provide one tracing interface for local and hosted models. The hosted weights remain on a server [@FiottoKaufman2024].
+
+The examples follow the nnsight 0.8 interface in the official walkthrough and remote-execution guide [@NNsight2026Walkthrough; @NNsight2026Remote]. Neither nnsight nor PyTorch is installed in the drafting environment, so every nnsight code path is **unexecuted**. A separate Python check with the standard `fractions` module verified the exact arithmetic. No value is presented as output from an nnsight run, and the drafting process submitted no remote job.
+
+## Model Wrappers and Tracing Contexts
+
+The `NNsight` class wraps an existing `torch.nn.Module` without changing its module hierarchy. If a sequential network contains a module named `layer1`, the wrapper exposes that module as `model.layer1`. For a Hugging Face model, `TransformersModel` is the primary nnsight 0.8 wrapper and supplies model loading and input processing. `LanguageModel` remains as a deprecated alias, so new code should use `TransformersModel` rather than copy the older wrapper name [@NNsight2026Walkthrough].
+
+A **tracing context** is the `with model.trace(...)` block that specifies a model execution and the values to access during it. Passing an input directly to `.trace(...)` associates that input with the trace. Inside the block, `model.layer1.input` accesses the first positional argument received by `layer1`, while `model.layer1.output` accesses its return value. The wrapper's root `model.output` is the return value of the whole model. Module paths come from the wrapped network, so a path that exists for one architecture need not exist for another.
+
+## Exact Values in a Tiny Trace
+
+A fixed two-layer network makes the boundary between tracing and arithmetic visible. For an input row vector $\mathbf x\in\mathbb R^2$, each `torch.nn.Linear` module computes $\mathbf xW^{\mathsf T}+\mathbf b$. Here $W$ is its weight matrix, and $\mathbf b$ is its bias vector. The parameters in the trace code are
+
+$$
+W_1=
+\begin{bmatrix}
+1 & 2\\
+0 & -1
+\end{bmatrix},
+\qquad
+\mathbf b_1=\left(\frac12,-\frac12\right),
+\qquad
+W_2=
+\begin{bmatrix}
+2 & 1\\
+-1 & 3
+\end{bmatrix},
+\qquad
+\mathbf b_2=(0,1).
+$$ {#eq-nnsight-tiny-parameters}
+
+A **saved value** is a value marked with `.save()` for retention after the tracing context ends. The assignment `hidden = model.layer1.output.save()` binds the saved tensor to `hidden` when the trace completes. The local path is unexecuted because nnsight and PyTorch are unavailable in the drafting environment. Its object paths and assertions follow the official nnsight 0.8 walkthrough [@NNsight2026Walkthrough].
+
+::: {#nnsight-local-trace-code}
+```python
+# UNEXECUTED: documentation-verified nnsight 0.8 path; no run output is claimed.
+from collections import OrderedDict
+
+import torch
+from nnsight import NNsight
+
+net = torch.nn.Sequential(OrderedDict([
+    ("layer1", torch.nn.Linear(2, 2)),
+    ("layer2", torch.nn.Linear(2, 2)),
+]))
+
+with torch.no_grad():
+    net.layer1.weight.copy_(torch.tensor([[1.0, 2.0], [0.0, -1.0]]))
+    net.layer1.bias.copy_(torch.tensor([0.5, -0.5]))
+    net.layer2.weight.copy_(torch.tensor([[2.0, 1.0], [-1.0, 3.0]]))
+    net.layer2.bias.copy_(torch.tensor([0.0, 1.0]))
+
+net.requires_grad_(False)
+model = NNsight(net)
+inputs = torch.tensor([[2.0, -1.0]])
+
+with model.trace(inputs):
+    hidden = model.layer1.output.save()
+    layer2_input = model.layer2.input.save()
+    output = model.output.save()
+
+expected_hidden = torch.tensor([[0.5, 0.5]])
+expected_output = torch.tensor([[1.5, 2.0]])
+assert torch.equal(hidden, expected_hidden)
+assert torch.equal(layer2_input, expected_hidden)
+assert torch.equal(output, expected_output)
+```
+:::
+
+The expected values in the assertions are exact calculations from @eq-nnsight-tiny-parameters, not captured execution results. For $\mathbf x=(2,-1)$, the first layer produces
+
+$$
+\mathbf h
+=\mathbf xW_1^{\mathsf T}+\mathbf b_1
+=(2,-1)
+\begin{bmatrix}
+1 & 0\\
+2 & -1
+\end{bmatrix}
++\left(\frac12,-\frac12\right)
+=\left(\frac12,\frac12\right),
+$$ {#eq-nnsight-tiny-hidden}
+
+and the second layer produces
+
+$$
+\mathbf y
+=\mathbf hW_2^{\mathsf T}+\mathbf b_2
+=\left(\frac12,\frac12\right)
+\begin{bmatrix}
+2 & -1\\
+1 & 3
+\end{bmatrix}
++(0,1)
+=\left(\frac32,2\right).
+$$ {#eq-nnsight-tiny-output}
+
+The hidden tensor has shape $(1,2)$ because the code supplies a batch containing one row. `layer2_input` and `hidden` have the same expected values because `layer1.output` is the positional input to `layer2` in the sequential network. The equality is a property of the sequential network, not a general rule that adjacent modules must have identical boundaries.
+
+The three `.save()` expressions read values without replacing them. By contrast, an assignment to `model.layer1.output` requests a replacement for that module's output and can change later computation. The trace in the [local trace code](#nnsight-local-trace-code) contains no such assignment, so its assertions describe the original network.
+
+## Invocations and Deferred Execution
+
+An **invoker** is an input-specific context within a tracing context. Supplying an input directly to `.trace(inputs)` creates the invocation implicitly. Calling `.trace()` without an input and entering `tracer.invoke(...)` blocks makes each invocation explicit. Multiple invokers contribute their input rows to one batched forward pass, while each block accesses the values for its own input [@NNsight2026Walkthrough].
+
+The explicit-invoker path is also unexecuted. It reuses `model`, `inputs`, and `expected_hidden` from the [local trace code](#nnsight-local-trace-code), with a second input $\mathbf x_2=(0,1)$.
+
+::: {#nnsight-explicit-invokers-code}
+```python
+# UNEXECUTED: documentation-verified nnsight 0.8 path; no run output is claimed.
+second_inputs = torch.tensor([[0.0, 1.0]])
+
+with model.trace() as tracer:
+    with tracer.invoke(inputs):
+        first_hidden = model.layer1.output.save()
+
+    with tracer.invoke(second_inputs):
+        second_hidden = model.layer1.output.save()
+
+assert torch.equal(first_hidden, expected_hidden)
+assert torch.equal(second_hidden, torch.tensor([[2.5, -1.5]]))
+```
+:::
+
+The second assertion follows by applying @eq-nnsight-tiny-hidden to $\mathbf x_2$:
+
+$$
+(0,1)W_1^{\mathsf T}+\mathbf b_1
+=(2,-1)+\left(\frac12,-\frac12\right)
+=\left(\frac52,-\frac32\right).
+$$ {#eq-nnsight-second-hidden}
+
+**Deferred execution** separates the construction of a trace from completion of the model run. Entering a tracing context does not make every requested value immediately available. NNsight compiles the block and interleaves it with the forward pass, so an `.output` access resumes when execution reaches the selected module. Module accesses must therefore follow model execution order. Saved variables receive their values when execution completes, which is why the assertions appear after the `with` blocks [@NNsight2026Walkthrough].
+
+Deferred execution does not make an unsaved value available for later use. Only values marked by `.save()` persist after the trace. In the nnsight 0.8 interface, `hidden` itself is the returned tensor after the context, so appending the older `.value` accessor is unnecessary. Saving only required positions or summary tensors also limits memory use and, for remote execution, network transfer [@NNsight2026Remote].
+
+## Remote Execution Through NDIF
+
+**Remote execution** runs the model and tracing code on an NDIF server rather than in the local process. With `remote=True`, nnsight sends the model inputs and traced source code to the server, which holds the model weights and performs the forward pass. The server returns the values marked by `.save()`. Consequently, prompt text, input tensors, and the operations inside the trace leave the local machine. Saved results travel back from the server, while unsaved intermediate values remain there for the duration of the job [@NNsight2026Remote].
+
+A **meta device** is a PyTorch device whose tensors describe shape and data type without allocating real weight storage. Constructing `TransformersModel` without `dispatch=True` for remote use creates the model architecture on that device, so module paths are available without loading local weights. Configuration files can still be obtained during model construction. The hosted service supplies the real parameters during remote execution.
+
+![Schematic comparison of local tracing with NDIF remote execution. Inputs and trace source move to the remote server, and only saved values return.](/figures/out/nnsight-tracing){#fig-nnsight-local-remote}
+
+The local and remote paths in @fig-nnsight-local-remote use the same tracing operations, but they move code and data between different execution environments. The remote path is unexecuted because the drafting environment lacks nnsight and no remote service was contacted. It contains no authentication details or service endpoint, and it shows no predicted result.
+
+::: {#nnsight-remote-trace-code}
+```python
+# UNEXECUTED: no remote job was submitted and no result is claimed.
+from nnsight import TransformersModel
+
+remote_model = TransformersModel("openai-community/gpt2")
+
+with remote_model.trace(
+    "A prompt approved for remote processing",
+    remote=True,
+):
+    final_hidden = remote_model.transformer.h[-1].output.save()
+    predicted_id = remote_model.lm_head.output[0, -1].argmax(dim=-1).save()
+```
+:::
+
+The remote example uses module paths specific to GPT-2; it does not establish those paths for other architectures. It saves a full final-layer activation only to demonstrate the API. A data-efficient request should select required positions or compute a smaller summary before saving when the full tensor is unnecessary.
+
+Trace source is not the only code that can move. Helper functions and classes defined in the main script can be serialized by value. Local helper modules used by a trace must also be available on the server. NNsight can register local working-tree modules for by-value serialization, while `nnsight.register(module)` explicitly marks a module for that treatment. Remote execution therefore requires review of helper code as well as input data. Package differences can also change behavior or prevent the server from rebuilding the request [@NNsight2026Remote].
+
+## Sessions and Execution Requirements
+
+A **session** is a context that bundles multiple traces into one NDIF job. The `remote=True` argument belongs on `model.session(...)`, not on the traces nested inside it. A session uses one request and one queue wait, and values can pass between its traces without returning to the local process. A value still needs `.save()` to return from the server to the client. Sessions reduce request overhead rather than the computation performed by each forward pass [@NNsight2026Remote].
+
+The remote session path is unexecuted and reuses `remote_model` from the [remote trace code](#nnsight-remote-trace-code). It reads two activations and performs no replacement.
+
+::: {#nnsight-remote-session-code}
+```python
+# UNEXECUTED: no remote session was created and no result is claimed.
+with remote_model.session(remote=True):
+    with remote_model.trace("First prompt approved for remote processing"):
+        first_remote_hidden = remote_model.transformer.h[-1].output.save()
+
+    with remote_model.trace("Second prompt approved for remote processing"):
+        second_remote_hidden = remote_model.transformer.h[-1].output.save()
+```
+:::
+
+Local and remote traces share module-path and execution-order errors, but their environments create different additional requirements. @tbl-nnsight-execution-requirements separates the execution requirements from the code and data movement in @fig-nnsight-local-remote.
+
+| Requirement or failure | Local execution | NDIF remote execution |
+|:--|:--|:--|
+| Model parameters | Local memory must hold the weights. | The requested model and task must be deployed on the service. |
+| Python environment | Local package versions determine behavior. | Local and server packages must rebuild and run the trace compatibly. |
+| Inputs and trace source | They remain in the local process. | They leave the local machine for the server. |
+| Results | `.save()` retains requested values after the trace. | `.save()` also selects values transferred to the client. |
+| Service conditions | No service queue or remote connection is involved. | Authentication, network access, queueing, and service availability affect execution. |
+| Helper code | Local imports must resolve in the local environment. | Helpers must exist on the server or be serialized by value. |
+| Multiple traces in a session | Traces execute in the local session. | One failing trace aborts the remote session. |
+
+: Execution requirements and failure modes for nnsight traces. {#tbl-nnsight-execution-requirements}
+
+A local run can fail because weights or saved activations exceed available memory. Both execution modes can fail because a module path does not exist, a tensor index is invalid, or module accesses occur out of order. Remote execution adds unavailable deployments, queue delays, connection failures, package mismatches, serialization errors, server-side exceptions, and result-transfer failures. Checking model availability and comparing environments can prevent some remote failures, but the network checks are outside the unexecuted examples.
+
+## Exercises
+
+::: {#exr-nnsight-exact-trace}
+## Saved Values in the Tiny Trace
+
+Use the parameters in @eq-nnsight-tiny-parameters, the calculations in @eq-nnsight-tiny-hidden and @eq-nnsight-tiny-output, and the [local trace code](#nnsight-local-trace-code).
+
+(a) Recompute $\mathbf h$ and $\mathbf y$ for $\mathbf x=(2,-1)$, and identify the saved variable that holds each tensor.
+
+(b) Explain why `layer2_input` has the same expected tensor as `hidden` in the [local trace code](#nnsight-local-trace-code).
+
+(c) Which line in the [local trace code](#nnsight-local-trace-code) reads `layer1.output` without replacing it, and what would an assignment to `model.layer1.output` change?
+:::
+
+::: {#exr-nnsight-invokers}
+## Explicit Invokers
+
+Use the [explicit-invoker code](#nnsight-explicit-invokers-code) and @eq-nnsight-second-hidden.
+
+(a) Compute the expected `second_hidden` tensor from $\mathbf x_2=(0,1)$ and the parameters in @eq-nnsight-tiny-parameters.
+
+(b) State why `first_hidden` and `second_hidden` must be used after the outer tracing context, and explain the role of `.save()` in making them available there.
+
+(c) Replace neither output. Explain why the two invokers can describe two input rows in one batched forward pass without making them sequential model runs.
+:::
+
+::: {#exr-nnsight-remote-movement}
+## Remote Code and Data Movement
+
+Use @fig-nnsight-local-remote, the [remote trace code](#nnsight-remote-trace-code), the [remote session code](#nnsight-remote-session-code), and @tbl-nnsight-execution-requirements.
+
+(a) Identify which objects leave the local machine, which object supplies the weights, and which values return to the client.
+
+(b) Explain why saving `predicted_id` alone would transfer less data than saving both `final_hidden` and `predicted_id` in the [remote trace code](#nnsight-remote-trace-code).
+
+(c) In the [remote session code](#nnsight-remote-session-code), explain why `remote=True` appears on `remote_model.session(...)` rather than on either nested `.trace(...)` call. State one failure that affects the whole session.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Model wrapper** | The nnsight object that exposes an underlying model's module hierarchy and module inputs and outputs. |
+| **Tracing context** | The `with model.trace(...)` block that specifies a model execution and accesses during it. |
+| **Saved value** | A value marked with `.save()` for retention after a trace and, in remote execution, return to the client. |
+| **Invoker** | An input-specific context within a tracing context. |
+| **Deferred execution** | The separation of trace construction from completion of the interleaved model run and saved-value binding. |
+| **Remote execution** | Execution of model and trace code on an NDIF server, with inputs and trace source sent to it and saved values returned. |
+| **Meta device** | A PyTorch device whose tensors carry metadata without allocating real weight storage. |
+| **Session** | A context that bundles multiple traces into one NDIF job with a shared server-side execution environment. |
+
+: Vocabulary for nnsight tracing and remote execution. {#tbl-nnsight-vocabulary}

@@ -1,0 +1,121 @@
+---
+id: natural-number
+title: Natural Number
+summary: A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
+depends_on: [set, function]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+A **natural number** is one of the numbers $0, 1, 2, \ldots$ used to count and to label successive steps. Natural numbers support arithmetic and give a precise way to specify values one at a time. Their rules start at zero, give each number a next number, and extend a claim from zero to every number when each step preserves the claim.
+
+## Prerequisites
+
+- [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
+- [Function](function.qmd): A rule that assigns exactly one output in a codomain to each input in a domain, including binary operations.
+
+## Formal Definition
+
+::: {#def-natural-numbers}
+## Natural numbers
+
+The **natural numbers** are the elements of a [set](set.qmd) $\mathbb{N}$ with a distinguished element $0 \in \mathbb{N}$ and a [function](function.qmd) $S : \mathbb{N} \to \mathbb{N}$. The value $S(n)$ is the **successor** of $n \in \mathbb{N}$, and $S$ is the **successor function**. The structure $(\mathbb{N}, 0, S)$ satisfies the five **Peano axioms**:
+
+1. **Zero.** $0 \in \mathbb{N}$.
+2. **Successor closure.** $S(n) \in \mathbb{N}$ for every $n \in \mathbb{N}$.
+3. **Zero is not a successor.** $S(n) \ne 0$ for every $n \in \mathbb{N}$.
+4. **Injectivity.** For all $m, n \in \mathbb{N}$, if $S(m) = S(n)$, then $m = n$. Thus $S$ is **injective**, or one-to-one.
+5. **Induction.** For every subset $A \subseteq \mathbb{N}$, if $0 \in A$ and $S(n) \in A$ whenever $n \in A$, then $A = \mathbb{N}$.
+
+The notation for the set of natural numbers is $\mathbb{N} = \{0, 1, 2, \ldots\}$.
+:::
+
+## Explanation
+
+Zero supplies the starting element, and the successor function assigns exactly one next element to each natural number. The third axiom prevents any successor from returning to zero. Injectivity also prevents two different natural numbers from having the same successor:
+
+$$
+m \ne n \quad\Rightarrow\quad S(m) \ne S(n)
+\qquad \text{for all } m, n \in \mathbb{N}.
+$$
+
+The induction axiom turns a step-by-step argument into a proof about every natural number. To prove a statement $P(n)$ for every $n \in \mathbb{N}$, form $A = \{n \in \mathbb{N} : P(n)\}$. Prove the **base case** $P(0)$, and then prove the **induction step** that $P(n)$ implies $P(S(n))$ for an arbitrary $n \in \mathbb{N}$. The two proofs give $0 \in A$ and closure of $A$ under $S$, so induction gives $A = \mathbb{N}$. Thus $P(n)$ holds for every natural number.
+
+Induction also justifies definitions that give an initial value and a rule for every successor.
+
+::: {#thm-natural-number-recursion}
+## Recursion theorem
+
+For every [set](set.qmd) $X$, every element $a \in X$, and every [function](function.qmd) $f : X \to X$, there exists a unique function $u : \mathbb{N} \to X$ such that
+
+$$
+u(0) = a,
+\qquad
+u(S(n)) = f(u(n)) \quad \text{for every } n \in \mathbb{N}.
+$$
+:::
+
+*Naive Set Theory*, §12, proves the existence part of the recursion theorem and observes that induction gives uniqueness [@halmos1960naive, Section 12]. For the uniqueness proof, suppose that $u$ and $v$ both satisfy the initial condition and the successor rule. Let $A = \{n \in \mathbb{N} : u(n) = v(n)\}$. The initial condition gives $u(0) = a = v(0)$, so $0 \in A$. If $n \in A$, then $u(n) = v(n)$, and the successor rules give
+
+$$
+u(S(n)) = f(u(n)) = f(v(n)) = v(S(n)).
+$$
+
+Thus $S(n) \in A$ whenever $n \in A$. Induction gives $A = \mathbb{N}$, so $u(n) = v(n)$ for every $n \in \mathbb{N}$, which proves $u = v$.
+
+The recursion theorem separates the existence of a recursively defined function from the calculation of its values. The initial condition and successor rule determine every value, while the theorem guarantees that the two rules define a function on all of $\mathbb{N}$.
+
+## Examples
+
+::: {#exm-natural-number-names}
+## Names for the first nonzero natural numbers
+
+The naming rule starts with $0$ and applies $S$ once for $1$, twice for $2$, and three times for $3$. Substituting each name into the next rule gives
+
+$$
+\begin{aligned}
+1 &= S(0), \\
+2 &= S(1) = S(S(0)), \\
+3 &= S(2) = S(S(S(0))).
+\end{aligned}
+$$
+
+Thus the numeral $2$ names the successor of the successor of zero, and the numeral $3$ names the successor of that number.
+:::
+
+::: {#exm-recursion-with-successor}
+## A function defined by the successor rule
+
+Take $X = \mathbb{N}$, $a = 1$, and $f = S$ in the recursion theorem. The theorem gives a unique function $u : \mathbb{N} \to \mathbb{N}$ with the rules
+
+$$
+u(0) = 1,
+\qquad
+u(S(n)) = S(u(n)) \quad \text{for every } n \in \mathbb{N}.
+$$
+
+The initial rule gives $u(0) = 1$. Applying the successor rule at $n = 0$ and using $1 = S(0)$ gives
+
+$$
+u(1) = u(S(0)) = S(u(0)) = S(1) = 2.
+$$
+
+Applying the same rule at $n = 1$ and using $2 = S(1)$ gives
+
+$$
+u(2) = u(S(1)) = S(u(1)) = S(2) = 3.
+$$
+
+The initial rule and the successor rule therefore determine $u(0) = 1$, $u(1) = 2$, and $u(2) = 3$ without leaving any step unspecified.
+:::
+
+## Related Concepts
+
+No related concepts are declared.
+
+## References
+
+- *Naive Set Theory* (1960), §12, “The Peano Axioms”, pp. 46–49: the Peano axioms, the recursion theorem, and its proof. Section 13, “Arithmetic”, pp. 50–51, applies recursion to arithmetic [@halmos1960naive, Sections 12--13, pp. 46--51].

@@ -544,7 +544,7 @@ Let $\mathbf{a}$, $\mathbf{b}$ and $\mathbf{c}$ be the steps from a point $O$ to
 ::: {#exr-consequences-of-laws}
 ## Consequences of the eight laws
 
-Use only the eight laws, naming one at each step. The statements hold for all vectors $\mathbf{v}$, $\mathbf{z}$ and every scalar $c$.
+Use only the eight laws in @tbl-vector-laws, naming one at each step. The statements hold for all vectors $\mathbf{v}$, $\mathbf{z}$ and every scalar $c$.
 
 (a) If $\mathbf{v} + \mathbf{z} = \mathbf{v}$, then $\mathbf{z} = \mathbf{0}$.
 

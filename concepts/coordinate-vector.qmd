@@ -1,0 +1,167 @@
+---
+id: coordinate-vector
+title: Coordinate Vector
+summary: The list of components of a vector relative to an ordered basis of a finite-dimensional space.
+depends_on: [basis, dimension, vector, function]
+related: [linear-combination, field]
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+A **coordinate vector** is an ordered list of numbers that records how to build a vector from a chosen ordered basis. Each number multiplies one basis vector, and adding the results recreates the original vector. The representation turns addition and scalar multiplication into entry-by-entry arithmetic, so calculations in any vector space with finitely many basis vectors can use familiar lists of numbers.
+
+The numbers depend on the basis as much as on the vector. Changing the basis, or even changing the order of its vectors, changes the coordinate list while the original vector stays the same. A coordinate vector is therefore complete only when its ordered basis is known.
+
+## Prerequisites
+
+- [Basis](basis.qmd): A linearly independent list of vectors whose span is the whole vector space.
+- [Dimension](dimension.qmd): The common number of vectors in every basis of a finite-dimensional vector space.
+- [Vector](vector.qmd): An element of a vector space over a field, with addition and scalar multiplication.
+- [Function](function.qmd): A rule that assigns exactly one output in a codomain to each input in a domain, including binary operations.
+
+## Formal Definition
+
+::: {#def-coordinate-vector}
+## Coordinate Vector
+
+Let $V$ be a [vector space](vector.qmd) over $F$ with [dimension](dimension.qmd) $\dim V = n$, and let $\mathcal{B} = (\mathbf{b}_1, \ldots, \mathbf{b}_n)$ be an ordered [basis](basis.qmd) of $V$. For every $\mathbf{v} \in V$, there are unique scalars $a_1, \ldots, a_n \in F$ such that
+
+$$
+\mathbf{v} = a_1\mathbf{b}_1 + \cdots + a_n\mathbf{b}_n = \sum_{i=1}^{n} a_i\mathbf{b}_i.
+$$ {#eq-coordinate-expansion}
+
+The scalars $a_1, \ldots, a_n$ are the **components** of $\mathbf{v}$ relative to $\mathcal{B}$. The **coordinate vector** of $\mathbf{v}$ relative to $\mathcal{B}$ is
+
+$$
+[\mathbf{v}]_{\mathcal{B}} =
+\begin{bmatrix}
+a_1 \\
+\vdots \\
+a_n
+\end{bmatrix}
+\in F^n.
+$$ {#eq-coordinate-vector}
+
+Its inline form is $(a_1, \ldots, a_n)$. The **coordinate map** determined by $\mathcal{B}$ is the [function](function.qmd)
+
+$$
+C_{\mathcal{B}} : V \to F^n, \qquad C_{\mathcal{B}}(\mathbf{v}) = [\mathbf{v}]_{\mathcal{B}}.
+$$ {#eq-coordinate-map}
+:::
+
+## Explanation
+
+Existence and uniqueness of the components come from the defining properties of a basis. Spanning supplies at least one component list for each vector, and linear independence prevents two different lists from representing the same vector. Because the basis is ordered, entry $i$ always multiplies $\mathbf{b}_i$. Reordering the basis therefore reorders the entries, while choosing another basis can change all the entries.
+
+The vector and its coordinate vector can belong to different sets, and the subscript in $[\mathbf{v}]_{\mathcal{B}}$ identifies the rule that connects them. The same vector has one coordinate vector for each ordered basis, so removing the subscript discards information needed to interpret the components.
+
+### The Coordinate Map
+
+The coordinate map preserves addition and scalar multiplication. To prove both properties, let $\mathbf{u}, \mathbf{v} \in V$ have components $a_i$ and $c_i$ relative to $\mathcal{B}$, so that $\mathbf{u} = \sum_{i=1}^{n} a_i\mathbf{b}_i$ and $\mathbf{v} = \sum_{i=1}^{n} c_i\mathbf{b}_i$. Vector addition and distribution give
+
+$$
+\mathbf{u} + \mathbf{v}
+= \sum_{i=1}^{n} a_i\mathbf{b}_i + \sum_{i=1}^{n} c_i\mathbf{b}_i
+= \sum_{i=1}^{n} (a_i + c_i)\mathbf{b}_i.
+$$
+
+Uniqueness of components then gives
+
+$$
+C_{\mathcal{B}}(\mathbf{u} + \mathbf{v})
+= (a_1 + c_1, \ldots, a_n + c_n)
+= C_{\mathcal{B}}(\mathbf{u}) + C_{\mathcal{B}}(\mathbf{v}).
+$$ {#eq-coordinate-addition}
+
+For every scalar $r \in F$, distribution over vector addition and associative scalar multiplication give
+
+$$
+r\mathbf{u}
+= r\sum_{i=1}^{n} a_i\mathbf{b}_i
+= \sum_{i=1}^{n} (ra_i)\mathbf{b}_i,
+$$
+
+and uniqueness of components gives
+
+$$
+C_{\mathcal{B}}(r\mathbf{u})
+= (ra_1, \ldots, ra_n)
+= rC_{\mathcal{B}}(\mathbf{u}).
+$$ {#eq-coordinate-scalar-multiplication}
+
+The coordinate map is also a bijection. If $C_{\mathcal{B}}(\mathbf{u}) = C_{\mathcal{B}}(\mathbf{v})$, then $a_i = c_i$ for every $i$, because lists are equal exactly when their matching entries are equal. The expansions of $\mathbf{u}$ and $\mathbf{v}$ are therefore identical, so $\mathbf{u} = \mathbf{v}$. A function with this property is **injective**. Given any $(d_1, \ldots, d_n) \in F^n$, the vector $\mathbf{w} = \sum_{i=1}^{n} d_i\mathbf{b}_i$ satisfies $C_{\mathcal{B}}(\mathbf{w}) = (d_1, \ldots, d_n)$. The coordinate map is thus **surjective**, which means that every element of its codomain is a value. A function that is injective and surjective is a **bijection**.
+
+Consequently, every $n$-dimensional vector space over $F$ works exactly like $F^n$ for addition and scalar multiplication once an ordered basis is chosen. Calculations can use coordinate vectors in $F^n$, and the expansion in @eq-coordinate-expansion recovers the corresponding vector in $V$. The bijection preserves every vector operation and loses no vector information.
+
+This is why data rows, word embeddings and sampled signals are stored as lists: each lives in a finite-dimensional space with a chosen basis, usually the standard basis, so the stored entries are the components. A change of basis would change every stored entry while every vector stayed the same.
+
+## Examples
+
+::: {#exm-polynomial-two-bases}
+## A Polynomial in Two Bases
+
+Polynomials of degree at most $2$ with real coefficients form an illustrative three-dimensional vector space over $\mathbb{R}$, with the usual addition of polynomials and multiplication by real numbers. A polynomial is not a list, yet a basis turns it into one. Take
+
+$$
+p(x) = 3 + 2x - x^2.
+$$
+
+The basis $\mathcal{B} = (1, x, x^2)$ reads the coefficients directly, because $p = 3 \cdot 1 + 2 \cdot x + (-1) \cdot x^2$:
+
+$$
+[p]_{\mathcal{B}} = (3, 2, -1).
+$$
+
+The basis $\mathcal{C} = (1, x - 1, (x - 1)^2)$ describes the same polynomial around $x = 1$ instead of around $0$. Because $(x - 1)^2 = x^2 - 2x + 1$,
+
+$$
+4 - (x - 1)^2 = 4 - x^2 + 2x - 1 = 3 + 2x - x^2 = p(x),
+$$
+
+so $p = 4 \cdot 1 + 0 \cdot (x - 1) + (-1) \cdot (x - 1)^2$ and
+
+$$
+[p]_{\mathcal{C}} = (4, 0, -1).
+$$
+
+The two lists differ while the polynomial is the same. Each list also carries meaning from its basis: the first entry of $[p]_{\mathcal{C}}$ is the value $p(1) = 4$, and its second entry is $0$ because the graph of $p$ is level at $x = 1$.
+:::
+
+::: {#exm-binary-coordinates}
+## Coordinates over the Two-Element Field
+
+Coordinates are elements of whatever field the space is over. In $\mathbb{F}_2^3$, with the arithmetic of the [two-element field](field.qmd#exm-two-element-field), take $\mathbf{v} = (1, 0, 1)$. Relative to the standard basis $\mathcal{E} = (\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$, its coordinate vector repeats its entries:
+
+$$
+[\mathbf{v}]_{\mathcal{E}} = (1, 0, 1).
+$$
+
+The list $\mathcal{B} = ((1,1,0), (0,1,1), (1,1,1))$ is another ordered basis of $\mathbb{F}_2^3$. Writing $\mathbf{v} = a(1,1,0) + b(0,1,1) + c(1,1,1)$ and matching entries gives three equations in $\mathbb{F}_2$:
+
+$$
+a + c = 1, \qquad a + b + c = 0, \qquad b + c = 1.
+$$
+
+Adding the first equation to the second gives $b = 1$, because $1 + 1 = 0$ in $\mathbb{F}_2$. The third equation then gives $c = 0$, and the first gives $a = 1$. The check
+
+$$
+(1,1,0) + (0,1,1) = (1, 0, 1) = \mathbf{v}
+$$
+
+confirms the components, so
+
+$$
+[\mathbf{v}]_{\mathcal{B}} = (1, 1, 0).
+$$
+:::
+
+## Related Concepts
+
+- [Linear Combination](linear-combination.qmd): The expansion in @eq-coordinate-expansion is the unique linear combination of basis vectors that produces $\mathbf{v}$. Because the coordinate map preserves addition and scalar multiplication, it sends a linear combination of vectors to the same linear combination of their coordinate vectors.
+
+## References
+
+- *Linear Algebra and Its Applications*, sixth edition, Global Edition, Chapter 4, Section 4.4, “Coordinate Systems,” pp. 255–260, defines coordinate vectors and coordinate maps and proves that the coordinate map is a one-to-one linear transformation onto $\mathbb{R}^n$ [@lay2022linear, Section 4.4, pp. 255--260].
+- *Advanced Linear Algebra*, third edition, Chapter 1, “Ordered Bases and Coordinate Matrices,” pp. 51–52, defines the coordinate map and states its bijectivity and preservation of vector operations [@roman2008advanced, Chapter 1, pp. 51--52]. Chapter 2, “Isomorphisms,” p. 62, identifies the coordinate map as an isomorphism from an $n$-dimensional space to $F^n$ [@roman2008advanced, Chapter 2, p. 62].

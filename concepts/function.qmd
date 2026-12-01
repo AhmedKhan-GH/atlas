@@ -1,0 +1,116 @@
+---
+id: function
+title: Function
+summary: A rule that assigns exactly one output in a codomain to each input in a domain, including binary operations.
+depends_on: [set]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+A **function** is a rule that gives exactly one output for every input in a fixed collection. It can record which locker belongs to each student or which light comes on for each button, and the exact correspondence makes such rules available to mathematical reasoning. Every input must have an output, and no input can have two different outputs.
+
+A **binary operation** accepts two objects from one collection and returns one object from that same collection. Writing every input and its output as a pair gives a complete record of either kind of rule, even when the collections contain only a few objects.
+
+## Prerequisites
+
+- [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
+
+## Formal Definition
+
+::: {#def-function}
+## Function
+
+Let $A$ and $B$ be [sets](set.qmd). A function $f \colon A \to B$ is a subset $f \subseteq A \times B$ such that
+
+$$
+\forall a \in A\ \exists! b \in B\quad (a, b) \in f.
+$$
+
+The **domain** is $A$, and the **codomain** is $B$. The **value** of $f$ at $a \in A$ is the unique $b \in B$ for which $(a, b) \in f$, written $f(a) = b$.
+:::
+
+::: {#def-binary-operation}
+## Binary Operation
+
+Let $S$ be a [set](set.qmd). A binary operation on $S$ is a function $\ast \colon S \times S \to S$. Its value at $(a, b) \in S \times S$ is written $a \ast b$.
+:::
+
+## Explanation
+
+The condition in @def-function has two parts. Existence requires every $a \in A$ to occur in at least one pair $(a, b) \in f$, and uniqueness prevents it from occurring with two different second entries. The value notation expresses the same condition:
+
+$$
+f(a) = b \quad\Longleftrightarrow\quad (a, b) \in f.
+$$
+
+Different inputs can have the same value, and an element of the codomain can be the value of no input. The definition requires only that every domain element have exactly one value in the codomain.
+
+A binary operation applies to every ordered pair in $S \times S$, because that product is its domain. Its codomain is $S$, so $a \ast b \in S$ for all $a, b \in S$. The notation $a \ast b$ replaces the ordinary function notation $\ast((a, b))$.
+
+## Examples
+
+::: {#exm-finite-function}
+## Function Between Finite Sets
+
+Define sets $A$ and $B$ and a subset $f$ of $A \times B$ by
+
+$$
+A = \{a, b, c\}, \qquad B = \{u, v\}, \qquad
+f = \{(a, u), (b, v), (c, u)\}.
+$$
+
+Each of $a$, $b$ and $c$ occurs exactly once as the first entry of a pair, so $f$ is a function $f \colon A \to B$. Reading the three pairs gives every value:
+
+$$
+f(a) = u, \qquad f(b) = v, \qquad f(c) = u.
+$$
+
+The domain is $A$, the codomain is $B$, and the repeated value $u$ does not violate uniqueness because it belongs to two different inputs.
+:::
+
+::: {#exm-constant-function}
+## Function With An Unused Codomain Element
+
+Use the sets $A$ and $B$ from @exm-finite-function, and define
+
+$$
+g = \{(u, b), (v, b)\} \subseteq B \times A.
+$$
+
+Both elements of $B$ occur exactly once as first entries, so $g \colon B \to A$ is a function with $g(u) = b$ and $g(v) = b$. The elements $a$ and $c$ belong to the codomain but are not values of $g$.
+:::
+
+::: {#exm-binary-operation}
+## Binary Operation On Two Elements
+
+Let $S = \{a, b\}$, whose Cartesian product with itself is
+
+$$
+S \times S = \{(a, a), (a, b), (b, a), (b, b)\}.
+$$
+
+Define $\ast \subseteq (S \times S) \times S$ by the complete list
+
+$$
+\ast = \{((a, a), a), ((a, b), b), ((b, a), a), ((b, b), b)\}.
+$$
+
+Every ordered pair in $S \times S$ occurs exactly once as a first entry, and every second entry belongs to $S$. Thus $\ast$ is a binary operation on $S$, with values
+
+$$
+a \ast a = a, \qquad a \ast b = b, \qquad
+b \ast a = a, \qquad b \ast b = b.
+$$
+:::
+
+## Related Concepts
+
+No related concepts are declared.
+
+## References
+
+- *Naive Set Theory*, Section 8, “Functions,” pp. 30–31, gives the set-theoretic definition of a function [@halmos1960naive, Section 8, pp. 30--31].
+- *Abstract Algebra*, 3rd ed., Section 1.1, “Basic Axioms and Examples,” defines a binary operation on a set $A$ as a function $A \times A \to A$ [@dummit2004abstract, Section 1.1].

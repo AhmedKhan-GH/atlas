@@ -1,19 +1,24 @@
 % The Sternbild tome style, added to every volume's preamble.
-% EB Garamond for the text (set in quarto/tome.yml). Sternbild Display, a capitals-only face, for the
-% title and chapter titles, so those are set in capitals. The Atlas mark sits above the title.
-% Paths are relative to the assembled book's folder.
+% EB Garamond sets all book, part and chapter titles. Sternbild Display is reserved for the
+% institutional and project lockups in frontmatter.tex. Paths are relative to the assembled book.
+\usepackage{xcolor,eso-pic,needspace,longtable,booktabs,array,fvextra}
+\fvset{breaklines=true,breakanywhere=true,breakindent=1em}
+\setlength{\emergencystretch}{2em}
+\definecolor{atlasrule}{HTML}{8A8378}
+\definecolor{atlasmuted}{HTML}{5A544C}
 \newfontfamily\sternbilddisplay{SternbildDisplay-Regular.otf}[Path=latex/fonts/, LetterSpace=6]
 \setkomafont{disposition}{\rmfamily}
-\setkomafont{chapter}{\sternbilddisplay\huge\MakeUppercase}
-\setkomafont{chapterprefix}{\sternbilddisplay\large\MakeUppercase}
-\setkomafont{part}{\sternbilddisplay\huge\MakeUppercase}
-\setkomafont{title}{\sternbilddisplay}
-% The title is uppercased as text, not through its font setting, so KOMA keeps its line spacing.
-\makeatletter
-\AtBeginDocument{\let\atlas@title\@title\renewcommand*{\@title}{\MakeUppercase{\atlas@title}}}
-\makeatother
+\setkomafont{chapter}{\rmfamily\bfseries\LARGE}
+\setkomafont{chapterprefix}{\rmfamily\mdseries\large}
+\setkomafont{part}{\rmfamily\bfseries\huge}
+\setkomafont{partprefix}{\rmfamily\mdseries\large}
+\setkomafont{title}{\rmfamily\bfseries\huge}
 \setkomafont{subtitle}{\rmfamily\itshape\Large}
-\titlehead{\centering\includegraphics[width=42mm]{latex/atlas-mark.png}}
+% Contents entries show chapter, section and subsection as a clear hierarchy.
+\RedeclareSectionCommand[tocindent=2.5em,tocnumwidth=3em]{section}
+\RedeclareSectionCommand[tocindent=5em,tocnumwidth=3.5em]{subsection}
+% Floats fit the text block; explicit dimensions on front-matter assets are unaffected.
+\AtBeginEnvironment{figure}{\setkeys{Gin}{width=\textwidth,height=0.75\textheight,keepaspectratio}}
 % Exercises: lettered parts on separate lines, with a little room between them.
 \usepackage{enumitem}
 \setlist[enumerate]{itemsep=0.35em, topsep=0.5em}

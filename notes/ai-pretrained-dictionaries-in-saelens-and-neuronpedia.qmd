@@ -1,0 +1,309 @@
+---
+id: ai-pretrained-dictionaries-in-saelens-and-neuronpedia
+title: Pretrained dictionaries in SAELens and Neuronpedia
+type: concept
+tags: [interpretability, sparse-autoencoders, saelens, neuronpedia]
+links:
+  - to: ai-nnsight-tracing-and-remote-execution
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Sparse Autoencoders and Pretrained Dictionaries](#sparse-autoencoders-and-pretrained-dictionaries)
+2. [A Toy Encode–Decode Calculation](#a-toy-encode-decode-calculation)
+3. [Loading and Identifying a Dictionary with SAELens](#loading-and-identifying-a-dictionary-with-saelens)
+4. [Sparsity and Reconstruction Error](#sparsity-and-reconstruction-error)
+5. [Feature Evidence in Neuronpedia](#feature-evidence-in-neuronpedia)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+A **sparse autoencoder (SAE)** is a learned function that represents a model activation with a sparse vector and reconstructs the activation from that vector. Its **encoder** maps an input activation to **feature activations**, and its **decoder** maps those feature activations to a **reconstruction** in the original activation space. A **pretrained dictionary** is a released SAE whose learned parameters and configuration are available for inspection, so you can examine another researcher's encoder and decoder without another training run. SAELens loads dictionaries and computes their activations and reconstructions, while Neuronpedia presents documented evidence about individual features [@SAELens; @Neuronpedia].
+
+## Sparse Autoencoders and Pretrained Dictionaries
+
+Let $\mathbf{x}\in\mathbb{R}^d$ be the activation at one token position and one chosen model hook point. A local [nnsight trace](ai-nnsight-tracing-and-remote-execution.qmd) can supply this vector, and the SAE then performs a separate computation on the saved value [@FiottoKaufman2024]. For a dictionary with $m$ features, the standard ReLU form uses an encoder matrix $E\in\mathbb{R}^{m\times d}$, an encoder offset $\mathbf{b}_{\mathrm{enc}}\in\mathbb{R}^m$, a decoder matrix $D\in\mathbb{R}^{d\times m}$, and a decoder offset $\mathbf{b}_{\mathrm{dec}}\in\mathbb{R}^d$. The encoder produces $\mathbf{a}\in\mathbb{R}^m$, and the decoder produces $\widehat{\mathbf{x}}\in\mathbb{R}^d$:
+
+$$
+\mathbf{a}
+=\operatorname{ReLU}\!\left(E(\mathbf{x}-\mathbf{b}_{\mathrm{dec}})+\mathbf{b}_{\mathrm{enc}}\right),
+\qquad
+\widehat{\mathbf{x}}=D\mathbf{a}+\mathbf{b}_{\mathrm{dec}}.
+$$ {#eq-standard-sae}
+
+ReLU acts component by component (Section 1.3). The component $a_j$ is the feature activation for feature $j$, and column $\mathbf{d}_j$ of $D$ is its **decoder direction**. If $a_1,\ldots,a_m$ are the feature activations, the decoder combines directions by addition:
+
+$$
+\widehat{\mathbf{x}}
+=a_1\mathbf{d}_1+\cdots+a_m\mathbf{d}_m+\mathbf{b}_{\mathrm{dec}}
+=\sum_{j=1}^{m}a_j\mathbf{d}_j+\mathbf{b}_{\mathrm{dec}}.
+$$ {#eq-decoder-direction-sum}
+
+The subtraction of $\mathbf{b}_{\mathrm{dec}}$ matches the standard SAELens architecture when `apply_b_dec_to_input` is true. Other released architectures can use different activation functions and preprocessing, so @eq-standard-sae is the standard ReLU form rather than a universal equation for every dictionary. In SAELens, the tensor attributes `W_enc` and `W_dec` have shapes $d\times m$ and $m\times d$, which correspond to $E=W_{\mathrm{enc}}^{\mathsf T}$ and $D=W_{\mathrm{dec}}^{\mathsf T}$ in the column-vector notation of @eq-standard-sae [@SAELens].
+
+The **sparsity** of one feature-activation vector is its $L_0$ count, the number of nonzero components:
+
+$$
+L_0(\mathbf{a})
+=\left|\left\{j\in\{1,\ldots,m\}:a_j\neq0\right\}\right|.
+$$ {#eq-feature-l0}
+
+The **reconstruction error** is the vector $\mathbf{e}=\mathbf{x}-\widehat{\mathbf{x}}$. Its **mean squared error (MSE)** averages the squared components:
+
+$$
+\operatorname{MSE}(\mathbf{x},\widehat{\mathbf{x}})
+=\frac{1}{d}\sum_{k=1}^{d}e_k^2
+=\frac{\lVert\mathbf{e}\rVert^2}{d}.
+$$ {#eq-reconstruction-mse}
+
+Sparsity counts active features, whereas reconstruction error measures numerical disagreement between two activation vectors. Neither quantity assigns a meaning to a feature.
+
+## A Toy Encode–Decode Calculation
+
+::: {#exm-toy-sae}
+## A Two-Component Activation through a Three-Feature SAE
+
+This calculation is an explicitly toy example with $d=2$ and $m=3$. It does not use measured model activations or released dictionary weights. Choose $\mathbf{x}=(3,1)$, $\mathbf{b}_{\mathrm{dec}}=(1,0)$, $\mathbf{b}_{\mathrm{enc}}=(0,-1,0)$, and
+
+$$
+E=
+\begin{bmatrix}
+1 & 0 \\
+0 & 1 \\
+1 & -1
+\end{bmatrix},
+\qquad
+D=
+\begin{bmatrix}
+1 & 0 & 1 \\
+0 & 1 & 1
+\end{bmatrix}.
+$$ {#eq-toy-sae-parameters}
+
+The input after subtraction of the decoder offset is $\mathbf{x}-\mathbf{b}_{\mathrm{dec}}=(2,1)$. The encoder calculation in @eq-standard-sae gives
+
+$$
+E(\mathbf{x}-\mathbf{b}_{\mathrm{dec}})+\mathbf{b}_{\mathrm{enc}}
+=
+\begin{bmatrix}
+1(2)+0(1)+0 \\
+0(2)+1(1)-1 \\
+1(2)-1(1)+0
+\end{bmatrix}
+=
+\begin{bmatrix}
+2 \\
+0 \\
+1
+\end{bmatrix},
+\qquad
+\mathbf{a}=\operatorname{ReLU}\!\left(
+\begin{bmatrix}
+2 \\
+0 \\
+1
+\end{bmatrix}
+\right)
+=
+\begin{bmatrix}
+2 \\
+0 \\
+1
+\end{bmatrix}.
+$$ {#eq-toy-sae-encoding}
+
+Features 1 and 3 are active, while feature 2 has activation $0$. The decoder directions are $\mathbf{d}_1=(1,0)$, $\mathbf{d}_2=(0,1)$ and $\mathbf{d}_3=(1,1)$, so @eq-decoder-direction-sum gives
+
+$$
+\widehat{\mathbf{x}}
+=2\begin{bmatrix}1\\0\end{bmatrix}
++0\begin{bmatrix}0\\1\end{bmatrix}
++1\begin{bmatrix}1\\1\end{bmatrix}
++\begin{bmatrix}1\\0\end{bmatrix}
+=
+\begin{bmatrix}4\\1\end{bmatrix}.
+$$ {#eq-toy-sae-decoding}
+
+@eq-feature-l0 gives $L_0(\mathbf{a})=2$, and @eq-reconstruction-mse gives
+
+$$
+\mathbf{e}
+=\begin{bmatrix}3\\1\end{bmatrix}
+-\begin{bmatrix}4\\1\end{bmatrix}
+=\begin{bmatrix}-1\\0\end{bmatrix},
+\qquad
+\operatorname{MSE}(\mathbf{x},\widehat{\mathbf{x}})
+=\frac{(-1)^2+0^2}{2}
+=\frac{1}{2}.
+$$ {#eq-toy-sae-error}
+
+The toy dictionary uses two of three features and does not reconstruct its input exactly. The numbers describe only @eq-toy-sae-parameters through @eq-toy-sae-error and support no interpretation of features 1, 2 or 3.
+:::
+
+## Loading and Identifying a Dictionary with SAELens
+
+A **dictionary release** is a published collection of dictionaries with stable identifiers. The SAELens registry maps a release and an SAE identifier to a model repository and a dictionary path. Its entry for `gemma-scope-2b-pt-res-canonical` maps `layer_20/width_16k/canonical` to repository `google/gemma-scope-2b-pt-res` and path `layer_20/width_16k/average_l0_71`. The same registry entry supplies Neuronpedia source `gemma-2-2b/20-gemmascope-res-16k`, so you can connect the two inspection interfaces without an assumption that similarly named dictionaries are identical [@SAELens].
+
+The documented `SAE.from_pretrained` call downloads configuration and weights when they are not cached. The loading recipe is unexecuted because the verification environment does not contain SAELens or PyTorch and no dictionary assets may be downloaded. It prints metadata for a run record but does not claim output values:
+
+```python
+from sae_lens import SAE
+
+release = "gemma-scope-2b-pt-res-canonical"
+sae_id = "layer_20/width_16k/canonical"
+layer = 20
+
+sae = SAE.from_pretrained(
+    release=release,
+    sae_id=sae_id,
+    device="cpu",
+    fold_W_dec_norm=True,
+)
+
+print({
+    "release": release,
+    "sae_id": sae_id,
+    "layer": layer,
+    "model_name": sae.cfg.metadata.model_name,
+    "hook_name": sae.cfg.metadata.hook_name,
+    "d_in": sae.cfg.d_in,
+    "d_sae": sae.cfg.d_sae,
+})
+```
+
+The `fold_W_dec_norm=True` option rescales supported decoder directions to unit norm and moves their norms into the encoder without changing reconstructions. SAELens documents this option for comparisons with Neuronpedia, whose activation values use folded decoder norms. The option is not supported for every architecture, so a loading record must preserve its value rather than assume that two runs used equivalent scaling [@SAELens].
+
+Once `activations` contains the tensor captured at the dictionary's configured hook point, the current inference methods implement the encode–decode path directly:
+
+```python
+feature_acts = sae.encode(activations)
+reconstructed = sae.decode(feature_acts)
+l0 = (feature_acts != 0).sum(dim=-1)
+reconstruction_mse = (activations - reconstructed).pow(2).mean(dim=-1)
+```
+
+The `encode` method returns feature activations, and `decode` returns a tensor with the activation shape. The last dimension contains feature or activation components, so `l0` and `reconstruction_mse` retain the batch and sequence dimensions. The encode–decode recipe is also unexecuted because it requires the loaded dictionary and a compatible activation tensor [@SAELens].
+
+Identifiers prevent a feature index from becoming detached from its model and dictionary. @tbl-dictionary-identifiers records the exact objects used in the loading recipe and the Neuronpedia inspection.
+
+| Record field | Verified value |
+|:--|:--|
+| SAELens release | `gemma-scope-2b-pt-res-canonical` |
+| SAELens SAE identifier | `layer_20/width_16k/canonical` |
+| Model repository | `google/gemma-scope-2b-pt-res` |
+| Repository dictionary path | `layer_20/width_16k/average_l0_71` |
+| Neuronpedia model identifier | `gemma-2-2b` |
+| Layer | `20` |
+| Hook point | `blocks.20.hook_resid_post` |
+| Neuronpedia source | `gemma-2-2b/20-gemmascope-res-16k` |
+| Neuronpedia feature index | `10956` |
+
+: Source identifiers for the documented Gemma Scope dictionary and feature. {#tbl-dictionary-identifiers}
+
+## Sparsity and Reconstruction Error
+
+The toy feature vector in @eq-toy-sae-encoding has $L_0=2$, but @eq-toy-sae-error has nonzero reconstruction error. A larger active set can represent more directions, while a smaller active set omits more contributions from @eq-decoder-direction-sum. This trade-off is not a law that fixes either metric, because changing encoder parameters can change both activations and reconstructions. Compare the two quantities separately on the same inputs and record the dictionary, activation preprocessing and decoder-norm convention.
+
+MSE also depends on activation scale and dimension. The value $\frac12$ in @eq-toy-sae-error has the squared units of the toy activation components, and an MSE from another hook point need not be directly comparable. A zero residual implies exact numerical reconstruction of the supplied vector, but it does not show that any active feature has a stable human-readable meaning. Conversely, a large residual shows imperfect reconstruction without identifying which feature interpretation is wrong.
+
+Feature identifiers have the same limitation. Index 3 in @exm-toy-sae selects the third row of $E$ and third column of $D$, while index `10956` in @tbl-dictionary-identifiers selects one feature in one Neuronpedia source. Neither index is a semantic label, and the same integer in another source selects a different learned direction.
+
+## Feature Evidence in Neuronpedia
+
+Neuronpedia organizes features into **sources** and **source sets**. A source is a group of features in one model layer, and one SAE is one source. A source set groups sources that use the same method and hook across layers. A full feature identifier has the form `[MODEL_ID]/[SOURCE_ID]/[INDEX]`, so the identifiers in @tbl-dictionary-identifiers give [feature `10956`](https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/10956) without a separate model or layer assumption [@Neuronpedia].
+
+The feature dashboard exposes several kinds of evidence with different meanings. Its configuration reports the layer, hook point, architecture, feature count and data used for dashboard prompts. Its **Top Activations** panel displays input text with token-level activation highlights, and its activation-density display reports how often the feature fires and the distribution of activation values. Positive and negative logit displays instead concern output tokens whose logits increase or decrease under the dashboard's calculation. These displays are observations about a feature in specified contexts, not definitions of a concept [@Neuronpedia].
+
+The live dashboard and JSON endpoint for feature `gemma-2-2b/20-gemmascope-res-16k/10956` were retrieved on 2026-11-26 without downloading model or dictionary assets. @tbl-neuronpedia-evidence preserves the distinction between retrieved evidence and interpretation. The positive-logit entries are output-side evidence, not input strings selected from Top Activations.
+
+| Dashboard item | Documented content | Evidential status |
+|:--|:--|:--|
+| Configuration | Layer `20`, hook `blocks.20.hook_resid_post`, architecture `jumprelu`, and `16,384` features | Dictionary metadata |
+| Positive logits | Tokens `▁proud`, `▁committed` and `proud` among the displayed positive entries | Output-token associations under the dashboard calculation |
+| Top Activations | Input text with token-level activation highlights | Input-context evidence for the displayed examples |
+| Explanation | “phrases indicating commitment and quality of service in healthcare or support contexts”, with method `oai_token-act-pair` and model `gpt-4o-mini` | A proposed interpretation displayed by Neuronpedia |
+
+: Evidence and interpretation for Neuronpedia feature `gemma-2-2b/20-gemmascope-res-16k/10956`, retrieved on 2026-11-26. {#tbl-neuronpedia-evidence}
+
+An **explanation** on Neuronpedia is a short text label for a feature. Neuronpedia documents that AI models write most explanations and that the dashboard displays the method, source model and available score for each explanation. An explanation is therefore a hypothesis to inspect alongside the evidence, not a property established by the feature index. A careful record quotes the explanation, preserves its method and score, and separately records the activation contexts or logit effects that support or challenge it [@Neuronpedia].
+
+The dashboard also accepts custom text when inference is enabled for the source. Such a test supplies another activation observation, but it does not prove that the proposed explanation covers every context. Feature inspection can thus remain useful without a final meaning: retain the full feature identifier, quote the displayed evidence, label interpretations as interpretations, and record the retrieval date.
+
+## Exercises
+
+::: {#exr-toy-sae-new-input}
+## A New Toy Activation
+
+Use the standard SAE equations in @eq-standard-sae and the toy parameters in @eq-toy-sae-parameters with input $\mathbf{x}=(2,2)$.
+
+(a) Compute $\mathbf{x}-\mathbf{b}_{\mathrm{dec}}$ and the pre-activation vector $E(\mathbf{x}-\mathbf{b}_{\mathrm{dec}})+\mathbf{b}_{\mathrm{enc}}$.
+
+(b) Compute the feature activations $\mathbf{a}$ and use @eq-feature-l0 to find $L_0(\mathbf{a})$.
+
+(c) Use @eq-decoder-direction-sum to compute $\widehat{\mathbf{x}}$.
+
+(d) Use @eq-reconstruction-mse to compute $\mathbf{e}$ and $\operatorname{MSE}(\mathbf{x},\widehat{\mathbf{x}})$.
+:::
+
+::: {#exr-dictionary-identifiers}
+## Complete Source Identifiers
+
+Use the release, SAE identifier, repository path, hook point and Neuronpedia identifiers in @tbl-dictionary-identifiers.
+
+(a) Explain why feature index `10956` alone does not identify a unique learned direction.
+
+(b) Write the full Neuronpedia feature identifier and its URL.
+
+(c) Identify which registry fields connect the SAELens loading recipe to the Neuronpedia source.
+
+(d) Explain why `fold_W_dec_norm=True` belongs in a numerical comparison record.
+:::
+
+::: {#exr-feature-evidence}
+## Evidence and Interpretation
+
+Use the configuration, positive logits, Top Activations description and explanation in @tbl-neuronpedia-evidence.
+
+(a) Classify each item as dictionary metadata, input-context evidence, output-side evidence or proposed interpretation.
+
+(b) Explain why the positive-logit token `▁proud` is not an observed Top Activations input example.
+
+(c) Describe one custom-text observation that could challenge the quoted explanation without proving a replacement interpretation.
+:::
+
+::: {#exr-sparsity-error-comparison}
+## Two Metric Reports
+
+Dictionary A has average $L_0=20$ and MSE $0.5$ on a fixed set of activation vectors. Dictionary B has average $L_0=40$ and MSE $0.1$ on the same vectors, with the same activation preprocessing and units.
+
+(a) State which report has larger average $L_0$ and which has smaller MSE.
+
+(b) Explain why neither comparison establishes that one dictionary has more meaningful features.
+
+(c) Identify two additional identifiers from @tbl-dictionary-identifiers that must accompany the metrics before another researcher can reproduce the comparison.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Sparse autoencoder (SAE)** | A learned encoder–decoder function that represents an activation with a sparse feature vector and reconstructs the activation from that vector. |
+| **Pretrained dictionary** | A released SAE with learned parameters and configuration available for inspection. |
+| **Encoder** | The SAE map from an input activation to feature activations. |
+| **Feature activation** | The coefficient $a_j$ that feature $j$ receives for one input activation. |
+| **Decoder** | The SAE map from feature activations to a reconstruction in activation space. |
+| **Decoder direction** | The vector $\mathbf{d}_j$ contributed to reconstruction with coefficient $a_j$. |
+| **Reconstruction** | The decoder output $\widehat{\mathbf{x}}$ intended to approximate input activation $\mathbf{x}$. |
+| **Sparsity** | The number of nonzero feature activations, measured by $L_0$ for one input vector. |
+| **Reconstruction error** | The residual $\mathbf{e}=\mathbf{x}-\widehat{\mathbf{x}}$, often summarized by mean squared error. |
+| **Mean squared error (MSE)** | The average $\frac{1}{d}\sum_{k=1}^{d}e_k^2$ of squared reconstruction-error components. |
+| **Dictionary release** | A published collection of dictionaries with stable identifiers. |
+| **Source** | A Neuronpedia group of features in one model layer. One SAE is one source. |
+| **Source set** | A Neuronpedia group of sources that use the same method and hook across layers. |
+| **Explanation** | A short text label proposed for a feature, with its method and source model recorded when available. |
+
+: Vocabulary and notation for pretrained dictionaries in SAELens and Neuronpedia. {#tbl-saelens-neuronpedia-vocabulary}

@@ -1,0 +1,157 @@
+---
+id: addition
+title: Addition
+summary: The binary operation on natural numbers defined recursively from zero and successors.
+depends_on: [natural-number, function]
+related: []
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+Addition combines two counts into a single count. If you have two apples and receive two more, you have four apples altogether. The familiar sign $+$ records this combination, and the result of adding $a$ and $b$ is their **sum**, written $a+b$.
+
+Starting with any count, adding zero changes nothing. Adding one advances the count to the next number, so repeated steps of this kind determine every sum.
+
+## Prerequisites
+
+- [Natural Number](natural-number.qmd): A counting number in the system characterized by the Peano axioms, with zero, successors and recursion.
+- [Function](function.qmd): A rule that assigns exactly one output in a codomain to each input in a domain, including binary operations.
+
+## Formal Definition
+
+Let $\mathbb{N}$ be the set of [natural numbers](natural-number.qmd), with zero $0$ and successor $S(n)$ for each $n \in \mathbb{N}$. **Addition** is the unique [function](function.qmd)
+
+$$
++ : \mathbb{N} \times \mathbb{N} \to \mathbb{N}
+$$
+
+that satisfies the following two equations for all $a,b \in \mathbb{N}$:
+
+$$
+\begin{aligned}
+a + 0 &= a, \\
+a + S(b) &= S(a + b).
+\end{aligned}
+$$ {#eq-addition-recursion}
+
+The value $a+b$ is the **sum** of $a$ and $b$.
+
+## Explanation
+
+For each fixed $a \in \mathbb{N}$, the first equation gives the sum at $b=0$, and the second equation gives the sum at $S(b)$ once the sum at $b$ is known. Recursion therefore determines $a+b$ for every $b \in \mathbb{N}$. The recursion acts on the second input, while the first input remains fixed.
+
+The usual numerals abbreviate repeated successors:
+
+$$
+1 = S(0), \qquad 2 = S(1), \qquad 3 = S(2), \qquad 4 = S(3).
+$$
+
+### Associativity
+
+Addition is **associative**, which means that grouping does not change a sum. For all $a,b,c \in \mathbb{N}$,
+
+$$
+(a+b)+c = a+(b+c).
+$$ {#eq-addition-associative}
+
+Fix $a$ and $b$, and use induction on $c$. The zero rule proves the base case:
+
+$$
+(a+b)+0 = a+b = a+(b+0).
+$$
+
+Assume $(a+b)+c = a+(b+c)$ for some $c \in \mathbb{N}$. The successor rule, the induction hypothesis and two reverse uses of the successor rule give
+
+$$
+\begin{aligned}
+(a+b)+S(c)
+&= S((a+b)+c) \\
+&= S(a+(b+c)) \\
+&= a+S(b+c) \\
+&= a+(b+S(c)).
+\end{aligned}
+$$
+
+Induction therefore proves associativity for all $a,b,c \in \mathbb{N}$.
+
+### Commutativity
+
+Addition is **commutative**, which means that interchanging the inputs does not change their sum. For all $a,b \in \mathbb{N}$,
+
+$$
+a+b = b+a.
+$$ {#eq-addition-commutative}
+
+Two preliminary identities support an induction on $b$. The first identity is $0+b=b$. Its base case is $0+0=0$, and its inductive step follows from the assumption $0+b=b$:
+
+$$
+0+S(b) = S(0+b) = S(b).
+$$
+
+The second identity is $S(a)+b=S(a+b)$ for every fixed $a \in \mathbb{N}$. At $b=0$, both sides equal $S(a)$. If $S(a)+b=S(a+b)$, then
+
+$$
+S(a)+S(b) = S(S(a)+b) = S(S(a+b)) = S(a+S(b)).
+$$
+
+Both identities therefore hold for all $a,b \in \mathbb{N}$. Now fix $a$ and prove $a+b=b+a$ by induction on $b$. The base case follows from the zero rule and the first preliminary identity:
+
+$$
+a+0 = a = 0+a.
+$$
+
+Assume $a+b=b+a$. The successor rule, the induction hypothesis and the second preliminary identity give
+
+$$
+a+S(b) = S(a+b) = S(b+a) = S(b)+a.
+$$
+
+Induction therefore proves commutativity for all $a,b \in \mathbb{N}$.
+
+## Examples
+
+::: {#exm-addition-zero-and-one}
+## Addition of Zero and One
+
+Use the zero rule $a+0=a$ and the successor rule $a+S(b)=S(a+b)$ from @eq-addition-recursion. Adding zero requires only the first rule:
+
+$$
+3+0 = 3.
+$$
+
+Because $1=S(0)$ and $4=S(3)$, adding one uses both rules:
+
+$$
+3+1 = 3+S(0) = S(3+0) = S(3) = 4.
+$$
+:::
+
+::: {#exm-addition-two-plus-two}
+## Two Plus Two
+
+Use $2=S(1)$, $1=S(0)$, $3=S(2)$ and $4=S(3)$, together with both rules in @eq-addition-recursion. The successor rule applies twice before the zero rule completes the calculation:
+
+$$
+\begin{aligned}
+2+2
+&= 2+S(1) \\
+&= S(2+1) \\
+&= S(2+S(0)) \\
+&= S(S(2+0)) \\
+&= S(S(2)) \\
+&= S(3) \\
+&= 4.
+\end{aligned}
+$$
+:::
+
+## Related Concepts
+
+No related concepts are declared.
+
+## References
+
+- *Naive Set Theory*, Section 13, “Arithmetic,” pp. 50–51, defines addition by recursion and states its associative and commutative laws [@halmos1960naive, Section 13, pp. 50--51].
+- *Real Analysis and Foundations*, fourth edition, presents the Peano axioms and the principle of induction in Appendix I, Section A1.1, “The Natural Numbers” [@krantz2017real, Section A1.1, pp. 315--316]. The source starts the natural numbers at $1$, while Atlas notation includes $0$ and uses the corresponding zero-based induction principle.

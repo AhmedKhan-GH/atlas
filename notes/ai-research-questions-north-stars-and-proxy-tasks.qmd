@@ -1,0 +1,175 @@
+---
+id: ai-research-questions-north-stars-and-proxy-tasks
+title: Research questions, north stars and proxy tasks
+type: concept
+tags: [research-methodology, interpretability, evaluation, experimental-design]
+links:
+  - to: ai-reproducible-experiments-with-pinned-versions-seeds-and-numerical-tolerances
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Research Questions and North Stars](#research-questions-and-north-stars)
+2. [Proxy Tasks, Metrics and Baselines](#proxy-tasks-metrics-and-baselines)
+3. [Predictions and Research Briefs](#predictions-and-research-briefs)
+4. [A Constructed Sequence-Copying Brief](#a-constructed-sequence-copying-brief)
+5. [Proxy Limitations and Decision Rules](#proxy-limitations-and-decision-rules)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+A **research question** is a question that evidence can answer, while a **north star** is the behavior or capability that a researcher ultimately cares about. The research question makes a study answerable, and the north star keeps its answer connected to a purpose beyond a convenient measurement.
+
+A broad interest in how language models copy text does not yet specify evidence that could distinguish one answer from another. A question about the effect of a named model component on copying can do so, provided the researcher also states why copying matters and which smaller task will supply the evidence.
+
+## Research Questions and North Stars
+
+Evidence answers a research question only when possible observations correspond to different answers. “Is copying interesting?” supplies no such correspondence, because it names a topic rather than an observable claim. A question that names model behavior, a comparison and conditions under which the comparison occurs gives evidence a clear role.
+
+An **accuracy question** asks how often a model produces outputs that satisfy a stated correctness rule. A **mechanistic question** asks how internal components or computations produce model behavior. Accuracy can establish that copying succeeds or fails without identifying the computation responsible, while a mechanistic answer requires evidence about internal computation rather than correctness alone. Nanda distinguishes understanding through model internals from work that only controls or measures behavior [@Nanda2025a].
+
+The north star describes why either answer matters. It might be reliable prediction of the computations that copy information in natural language, rather than high accuracy on one synthetic dataset. Nanda et al. use a north star to keep empirical feedback tied to the real goal, and Schulman likewise recommends research organized around a larger goal rather than an isolated method improvement [@Nanda2025b; @Schulman2020]. A north star can concern understanding, provided the resulting research question still has an observable answer.
+
+## Proxy Tasks, Metrics and Baselines
+
+A **proxy task** is a smaller measurable task used to study north-star behavior. It supplies evidence under specified inputs, model conditions and output rules, but it is not the final goal itself. Nanda et al. propose asking whether success on a proxy would justify an update toward progress on the north star; if it would not, the proxy does not perform its research role [@Nanda2025b].
+
+A **metric** is a rule that assigns a numerical value to model behavior on stated evaluation items. Accuracy, loss and a difference between two conditions are metrics only after their outputs, comparisons and populations of items are specified. A number without those definitions cannot support a precise research answer.
+
+A **baseline** is a comparison method or condition evaluated with the same items and metric. It shows what happens without the proposed intervention or method, which makes an observed value interpretable. Nanda recommends comparison with plausible simple alternatives rather than treating a seemingly good value as sufficient evidence [@Nanda2025a]. The appropriate baseline depends on the research question: unchanged model behavior can be the baseline for an internal intervention, while a simple copying rule can be the baseline for an accuracy method.
+
+## Predictions and Research Briefs
+
+An **intervention** is a deliberate change to a model component or computation during evaluation. A **prediction** states the expected direction of a metric relative to its baseline before outcomes are collected. The prediction can be as simple as “the intervened condition has lower exact-copy accuracy,” because its scientific content comes from specifying the comparison before seeing which values occur. Nanda recommends tracking which claims preceded the relevant outcomes so that later analysis is not presented as a confirmed prior prediction [@Nanda2025a].
+
+A **research brief** records the research question, north star, proxy task, model behavior, intervention if any, metric, baseline and prediction before the main evaluation. It also records each **proxy limitation**, meaning a specific way that evidence from the proxy task could fail to support the north star. These records make the proposed evidence inspectable before convenient results can alter the question or analysis.
+
+@fig-research-design-links separates the objects in a research brief. The research question determines what evidence is needed, the north star determines why that evidence matters, and the proxy task supplies measurements under explicit limitations. The metric and baseline express the prediction as a comparison rather than as an unsupported expectation.
+
+![A schematic linking a research question and north star to a proxy task, measurement plan, and explicit limitations.](/figures/out/research-design-links){#fig-research-design-links}
+
+## A Constructed Sequence-Copying Brief
+
+::: {#exm-sequence-copying-research-brief}
+## A Constructed Sequence-Copying Research Brief
+
+**Constructed status.** The example is a research design, not an experiment report. It contains no executed model evaluation, observed outcome or asserted numerical performance.
+
+**North star.** The behavior that matters is reliable prediction of the internal computations by which transformer language models copy information from earlier context to later output in natural language.
+
+**Proxy task and model behavior.** Let $M$ be a fixed decoder-only transformer with frozen weights and a vocabulary containing $V=128$ task tokens. For each evaluation item, choose a length $L\in\{4,8,16,32\}$, draw $L$ tokens independently and uniformly from that vocabulary, and present the sequence followed by a separator token. The target behavior is production of the original $L$ tokens in their original order. Random tokens remove semantic cues that could make copying easier, but they do not establish that $M$ copies accurately.
+
+**Mechanistic question.** Does the output of a prespecified attention head $h$ causally contribute to copying at the output positions in the stated model and proxy task? The question concerns an internal component, so exact-copy accuracy for the unchanged model cannot answer it alone.
+
+**Accuracy question.** How often does $M$ reproduce every token at each length in the proxy task? Accuracy concerns output correctness, so its value does not identify which internal computation produced the copies.
+
+**Intervention and baseline.** In condition $c=1$, replace the output of head $h$ by a zero vector of the same shape at every output position, with no other direct change to the model. In baseline condition $c=0$, leave $M$ unchanged. Evaluate both conditions on the same generated items with the same decoding procedure. The intervention tests the mechanistic question, while condition $c=0$ supplies the accuracy measurement.
+
+**Metrics.** Let $N$ be a positive integer and let $i\in\{1,\ldots,N\}$ index held-out items with length $L_i$. For output position $t\in\{1,\ldots,L_i\}$, let $y_{it}$ be the target token and let $\hat y_{it}^{(c)}$ be the token produced under condition $c\in\{0,1\}$. The indicator $\mathbf 1[S]$ equals $1$ when statement $S$ is true and $0$ otherwise, and $\land$ denotes logical conjunction. Exact-copy accuracy and token accuracy are:
+
+$$
+\begin{aligned}
+A_{\mathrm{exact}}(c)
+&= \frac{1}{N}\sum_{i=1}^{N}
+  \mathbf 1\!\left[\hat y_{i1}^{(c)}=y_{i1}
+  \mathbin{\land}\cdots\mathbin{\land}
+  \hat y_{iL_i}^{(c)}=y_{iL_i}\right], \\
+A_{\mathrm{token}}(c)
+&= \frac{\sum_{i=1}^{N}\sum_{t=1}^{L_i}
+  \mathbf 1\!\left[\hat y_{it}^{(c)}=y_{it}\right]}
+  {\sum_{i=1}^{N}L_i}.
+\end{aligned}
+$$ {#eq-copy-accuracy-metrics}
+
+The mechanistic metric is the change in exact-copy accuracy from the baseline to the intervention:
+
+$$
+\Delta_h=A_{\mathrm{exact}}(1)-A_{\mathrm{exact}}(0).
+$$ {#eq-copy-intervention-effect}
+
+**Prediction.** Before collecting outcomes, the brief predicts $\Delta_h<0$ in @eq-copy-intervention-effect. A negative value would support a causal contribution from head $h$ under the stated intervention and items, but it would not show that head $h$ performs copying alone. A nonnegative value would conflict with that prediction rather than establish that the head has no role in any other copying condition.
+
+**Saturation.** **Saturation** occurs when baseline performance is so close to a floor or ceiling that the metric cannot reveal a meaningful decrease or increase. Before the held-out evaluation, use separate development items to check that $A_{\mathrm{exact}}(0)$ and $A_{\mathrm{token}}(0)$ leave room for the predicted change. Revise the task difficulty before the main evaluation if every length is saturated, and do not describe that development check as a result about head $h$.
+
+**Contamination.** **Contamination** is overlap between evaluation material and material used to train or select the model, which can make evaluation measure prior exposure rather than the intended computation. Generate new random sequences from a documented generator and withhold the task's token permutation during task construction. If the pretraining data or earlier model-selection evaluations are unknown, new generation cannot prove the absence of contamination, so the brief limits its claim accordingly.
+
+**Construct match.** **Construct match** is the extent to which proxy behavior represents the behavior named by the north star. Random-token copying tests ordered information transfer without semantic cues, but natural-language copying can involve longer contexts, meaningful tokens and varied formatting. Evidence from random-token copying in $M$ therefore supports a claim about synthetic copying in that model, not a general claim about natural-language copying in other models.
+
+**Aggregate metrics.** An **aggregate metric** combines outcomes across items or positions into one summary. Both accuracy rules in @eq-copy-accuracy-metrics can conceal failures concentrated at one length or output position, and token accuracy can remain high when exact-copy accuracy is low. Report $A_{\mathrm{exact}}(c)$ by length, inspect token accuracy by output position, and preserve individual item outcomes alongside the aggregate values.
+
+**Scope of evidence.** The brief distinguishes a predicted mechanism from an accuracy description and states what could conflict with the prediction. Its proxy limitations restrict the justified conclusion even if the predicted direction occurs.
+:::
+
+## Proxy Limitations and Decision Rules
+
+A proxy limitation calls for a decision about the evidence, not merely a disclaimer after the evidence appears. Nanda et al. recommend actively looking for ways a proxy can diverge from its north star and changing the proxy when it stops tracking the goal [@Nanda2025b]. Saturation requires a more sensitive task or metric, contamination requires a defensible account of data exposure, and weak construct match requires evidence closer to the north star. Increasing only the item count repairs none of those limitations.
+
+Aggregate summaries also require a decision about representation. The two metrics in @eq-copy-accuracy-metrics answer different questions because exact-copy accuracy requires every position to be correct, whereas token accuracy counts positions independently. Length-specific and position-specific results can reveal structure hidden by either total, while individual outcomes show whether a summary depends on a small subset of items. Quantitative summaries and direct inspection therefore play complementary roles, consistent with Nanda's recommendation to combine quantitative work with examination of model outputs [@Nanda2025a].
+
+The constructed brief in @exm-sequence-copying-research-brief also prevents an accuracy answer from being mistaken for a mechanistic one. High unchanged accuracy would establish successful behavior on the proxy but would not identify head $h$ as its cause. Conversely, a change under the intervention would bear on the head's contribution without establishing a complete copying algorithm or generalizing beyond the stated model and task. A research conclusion should inherit those boundaries rather than repeat only the sign of $\Delta_h$ in @eq-copy-intervention-effect.
+
+## Exercises
+
+::: {#exr-research-brief-objects}
+## Research Brief Objects
+
+Use the constructed research brief in @exm-sequence-copying-research-brief and the metric definitions in @eq-copy-accuracy-metrics.
+
+(a) Identify the north star, proxy task, baseline and prediction in @exm-sequence-copying-research-brief.
+
+(b) Explain why $A_{\mathrm{exact}}(0)$ answers the accuracy question but does not by itself answer the mechanistic question.
+
+(c) State which condition supplies $c=0$ and which supplies $c=1$ in @eq-copy-accuracy-metrics, and identify the intervention that distinguishes them in @exm-sequence-copying-research-brief.
+:::
+
+::: {#exr-proxy-failure-decisions}
+## Proxy Failure Decisions
+
+Use the saturation, contamination, construct-match and aggregate-metric plans in @exm-sequence-copying-research-brief.
+
+(a) Suppose the unchanged model copies no development item exactly at length $L=32$. Explain which limitation this would indicate and why an observed $\Delta_h=0$ at that length would provide weak evidence about the prediction in @eq-copy-intervention-effect.
+
+(b) Explain why newly generated sequences reduce some contamination concerns in @exm-sequence-copying-research-brief but cannot prove that contamination is absent when the model's training data are unknown.
+
+(c) Give one difference between random-token copying and natural-language copying that limits construct match in @exm-sequence-copying-research-brief, and state the corresponding restriction on the research conclusion.
+
+(d) Using @eq-copy-accuracy-metrics, explain how token accuracy can exceed exact-copy accuracy on the same items and why reporting only token accuracy could conceal a systematic failure.
+:::
+
+::: {#exr-evidence-scope}
+## Evidence Scope
+
+Use the prediction and scope of evidence in @exm-sequence-copying-research-brief together with @eq-copy-intervention-effect.
+
+(a) State what $\Delta_h<0$ would support and what it would not prove about head $h$.
+
+(b) State what $\Delta_h\geq0$ would imply about the brief's prediction and why it would not prove that head $h$ has no copying role under every model, input and intervention.
+
+(c) Rewrite the broad interest “understanding copying in language models” as one accuracy question and one mechanistic question. Give each question a model behavior, proxy task, metric and baseline, and name one proxy limitation without reporting any outcome.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Research question** | A question that evidence can answer. |
+| **North star** | The behavior or capability that a researcher ultimately cares about. |
+| **Accuracy question** | A question about how often model outputs satisfy a stated correctness rule. |
+| **Mechanistic question** | A question about how internal components or computations produce model behavior. |
+| **Proxy task** | A smaller measurable task used to study north-star behavior. |
+| **Metric** | A rule that assigns a numerical value to model behavior on stated evaluation items. |
+| **Baseline** | A comparison method or condition evaluated with the same items and metric. |
+| **Intervention** | A deliberate change to a model component or computation during evaluation. |
+| **Prediction** | A statement of the expected direction of a metric relative to its baseline before outcomes are collected. |
+| **Research brief** | A record of the question, goal, task, behavior, intervention, measurement, comparison, prediction and limitations made before the main evaluation. |
+| **Proxy limitation** | A specific way that proxy-task evidence can fail to support the north star. |
+| **Saturation** | Performance so close to a metric's floor or ceiling that the metric cannot reveal a meaningful change. |
+| **Contamination** | Overlap between evaluation material and material used to train or select the model. |
+| **Construct match** | The extent to which proxy behavior represents the behavior named by the north star. |
+| **Aggregate metric** | A summary that combines outcomes across items or positions. |
+
+: Vocabulary for research questions, north stars and proxy tasks. {#tbl-research-design-vocabulary}

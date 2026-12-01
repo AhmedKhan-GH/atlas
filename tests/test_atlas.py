@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from atlas.check import check
-from atlas.text import links_to_anchors, links_to_refs, shift_headings, unnumber_headings
+from atlas.text import keep_contents_together, label_display_equations, links_to_anchors, links_to_refs, shift_headings, style_vocabulary, unnumber_headings
 
 
 def note(root: Path, nid: str, body: str = "", **front) -> None:
@@ -46,3 +46,29 @@ def test_text_rewrites():
 
 def test_note_headings_are_unnumbered_in_tomes():
     assert unnumber_headings("### Names\n```\n## code\n```\n### Kept {#x}\n") == "### Names {.unnumbered}\n```\n## code\n```\n### Kept {#x}\n"
+
+
+def test_every_display_equation_gets_an_id():
+    source = "$$\nx\n$$\n\n$$\ny\n$$ {#eq-y}\n\n```\n$$\nz\n$$\n```\n"
+    labelled = label_display_equations(source, "demo")
+    assert "$$ {#eq-display-demo-1}" in labelled
+    assert "$$ {#eq-y}" in labelled
+    assert labelled.count("eq-display-demo-") == 1
+    assert labelled.endswith("$$\n```\n")
+
+
+def test_opening_contents_stays_on_one_print_page():
+    source = "::: {.atlas-section-contents}\n**Contents**\n\n1. [One](#one)\n2. [Two](#two)\n:::\n"
+    converted = keep_contents_together(source)
+    assert converted.startswith("\\Needspace{12\\baselineskip}\n\n::: {.atlas-section-contents}")
+    assert "1. [One](#one)" in converted
+    assert "Needspace" not in source
+
+
+def test_vocabulary_rows_have_spacing_and_dotted_leaders():
+    source = "| Term | Formal definition |\n|:--|:--|\n| **Vector** | An ordered tuple. |\n\n: Chapter vocabulary. {#tbl-vocabulary}\n"
+    converted = style_vocabulary(source)
+    assert "\\renewcommand{\\arraystretch}{1.2}" in converted
+    assert "\\dotfill" not in converted
+    assert "\\textbf{Vector} & An ordered tuple. \\\\" in converted
+    assert "\\caption{Chapter vocabulary.}\\label{tbl-vocabulary}" in converted

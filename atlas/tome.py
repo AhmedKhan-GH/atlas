@@ -11,31 +11,76 @@ import yaml
 
 from .build import base_config, copy_shared, fresh_dir, has_references, write_qmd
 from .notes import Note, Volume, load_notes, read_volume
-from .text import figures_relative_to, links_to_refs, shift_headings, unnumber_headings
+from .text import figures_relative_to, keep_contents_together, label_display_equations, links_to_refs, shift_headings, style_vocabulary, unnumber_headings
 
 
 def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "chapter"
 
 
-def note_section(note: Note, notes: dict[str, Note], titles: dict[str, str]) -> str:
+def latex_text(text: str) -> str:
+    replacements = {
+        "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
+        "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    }
+    return "".join(replacements.get(character, character) for character in text)
+
+
+def write_frontmatter_metadata(volume: Volume, dest: Path) -> None:
+    if volume.frontmatter is None:
+        raise SystemExit(f"Volume {volume.name}: frontmatter metadata is required when a cover is present")
+    values = {
+        "AtlasSeries": volume.frontmatter.series,
+        "AtlasShortTitle": volume.frontmatter.short_title,
+        "AtlasSubtitle": volume.frontmatter.subtitle,
+        "AtlasEdition": volume.frontmatter.edition,
+        "AtlasStatus": volume.frontmatter.status,
+        "AtlasDisplayDate": volume.frontmatter.display_date,
+        "AtlasNotice": volume.frontmatter.notice,
+        "AtlasFullTitle": volume.title,
+    }
+    macros = "\n".join(f"\\newcommand{{\\{name}}}{{{latex_text(value)}}}" for name, value in values.items())
+    (dest / "latex" / "metadata.tex").write_text(macros + "\n", encoding="utf-8")
+
+
+def note_section(note: Note, notes: dict[str, Note], titles: dict[str, str], summaries: dict[str, str]) -> str:
     """A note as a section of its chapter: its title is a level-2 heading anchored at sec-<id>, so other
     sections can cross-reference it by number."""
-    lead = ""
-    builds_on = [l.to for l in note.links if l.rel == "depends-on" and l.to in titles]
-    if builds_on:
-        refs = ", ".join(f"@sec-{t}" for t in builds_on)
-        lead = f"*Builds on {refs}.*\n\n"
-    body = unnumber_headings(shift_headings(links_to_refs(figures_relative_to(note.body, "../"), titles), 1))
+    lead = summaries.get(note.id, "")
+    if lead:
+        lead += "\n\n"
+    labelled = style_vocabulary(keep_contents_together(label_display_equations(note.body, note.id)))
+    body = unnumber_headings(shift_headings(links_to_refs(figures_relative_to(labelled, "../"), titles), 1))
     return f"## {note.title} {{#sec-{note.id}}}\n\n{lead}{body.strip()}\n"
+
+
+def chapter_overview(chapter, notes: dict[str, Note]) -> str:
+    """A linked list of the chapter's written sections before the first section begins."""
+    if chapter.sections:
+        entries = [(section.number, section.title, section.summary, section.id)
+                   for section in chapter.sections if section.id in notes]
+    else:
+        entries = [("", notes[nid].title, "", nid) for nid in chapter.notes if nid in notes]
+    if not entries:
+        return ""
+    lines = ["## Chapter overview {.unnumbered}", ""]
+    lines += [f"{index}. [{number + ' ' if number else ''}{title}](#sec-{nid})" +
+              (f": {summary}" if summary else "")
+              for index, (number, title, summary, nid) in enumerate(entries, 1)]
+    return "\n".join(lines) + "\n"
 
 
 def assemble(root: Path, volume: Volume) -> Path:
     notes = load_notes(root)
     titles = {nid: notes[nid].title for c in volume.chapters for nid in c.notes}
+    summaries = {section.id: section.summary for chapter in volume.chapters for section in chapter.sections}
     dest = fresh_dir(root / "_build" / "tome" / volume.name)
     copy_shared(root, dest)
     shutil.copytree(root / "latex", dest / "latex")
+    cover = root / "latex" / "covers" / f"{volume.name}.pdf"
+    if cover.exists():
+        shutil.copyfile(cover, dest / "latex" / "cover.pdf")
+        write_frontmatter_metadata(volume, dest)
 
     write_qmd(dest / "index.qmd", {}, "# Preface {.unnumbered}\n\n" + (volume.preface or f"This volume collects {sum(len(c.notes) for c in volume.chapters)} notes from Atlas."))
     chapters = ["index.qmd"]
@@ -44,7 +89,10 @@ def assemble(root: Path, volume: Volume) -> Path:
         parts = [f"# {chapter.title}\n"]
         if chapter.opening:
             parts.append(chapter.opening + "\n")
-        parts += [note_section(notes[nid], notes, titles) for nid in chapter.notes]
+        overview = chapter_overview(chapter, notes)
+        if overview:
+            parts.append(overview)
+        parts += [note_section(notes[nid], notes, titles, summaries) for nid in chapter.notes]
         (dest / name).parent.mkdir(parents=True, exist_ok=True)
         (dest / name).write_text("\n".join(parts), encoding="utf-8")
         chapters.append(name)
@@ -53,6 +101,11 @@ def assemble(root: Path, volume: Volume) -> Path:
         chapters.append("references.qmd")
 
     config = base_config(root, "tome")
+    if cover.exists():
+        pdf = config["format"]["pdf"]
+        headers = pdf.get("include-in-header", [])
+        headers = [headers] if isinstance(headers, str) else headers
+        pdf["include-in-header"] = [*headers, "latex/metadata.tex", "latex/frontmatter.tex"]
     config["project"] = {"type": "book", "output-dir": "_book"}
     config["book"] = {
         "title": volume.title,

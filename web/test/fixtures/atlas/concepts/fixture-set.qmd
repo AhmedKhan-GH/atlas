@@ -1,0 +1,10 @@
+---
+id: fixture-set
+title: Fixture set
+summary: A root concept for graph tests.
+depends_on: []
+related: []
+broader:
+root: true
+---
+A fixture concept.

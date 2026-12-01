@@ -1,0 +1,266 @@
+---
+id: ai-research-logs-write-ups-and-replication
+title: Research logs, write-ups and replication
+type: concept
+tags: [research-methodology, research-logs, replication, reproducibility]
+links:
+  - rel: depends-on
+    to: ai-controls-seeds-and-negative-results
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Plans before results](#plans-before-results)
+2. [Dated research logs](#dated-research-logs)
+3. [Raw outputs and scripted derivations](#raw-outputs-and-scripted-derivations)
+4. [Honest research reports](#honest-research-reports)
+5. [Replication packages](#replication-packages)
+6. [Replication and reproduction](#replication-and-reproduction)
+7. [Exercises](#exercises)
+8. [Vocabulary](#vocabulary)
+:::
+
+A **research record** is the connected collection of plans, decisions, evidence and reports for a research project. The record preserves why each result exists and how each claim follows from stored evidence, which lets another researcher inspect the work instead of trusting memory or a polished summary. It also retains failures and changes of direction, because a report that contains only favorable results gives an incomplete account of the evidence.
+
+## Plans before results
+
+A **preregistered plan** is a dated research plan saved before the main outcomes are inspected. The plan states the research question, hypotheses and predictions, together with the model and data, baselines, controls, random seeds and analysis. It also states the stopping rule, exclusion criteria and expected checks, so seeing an inconvenient outcome cannot silently change the question or the rule for judging it. Nanda recommends tracking which claims preceded the experimental results because a specified prediction supplies different evidence from an explanation invented after inspection [@Nanda2025a].
+
+The **primary metric** is the measurement designated in advance for judging the main prediction. Secondary measurements can add information, but they do not replace an unfavorable primary result. Preregistration does not prohibit exploration or amendments. A dated amendment records the change and its reason, while results outside the original plan remain labeled exploratory rather than acquiring the status of a confirmed prediction.
+
+::: {#exm-constructed-preregistered-plan}
+## A constructed preregistered plan
+
+The constructed entries describe a record-keeping example. No experiment has been performed, and the identifiers do not refer to a real model or dataset.
+
+| Field | Preregistered entry |
+|:--|:--|
+| Research question | Does the constructed intervention reduce exact-sequence copying relative to an unchanged input and a random-direction control? |
+| Prediction | Intervention accuracy will be lower than accuracy under both comparison conditions. |
+| Primary metric | Exact-sequence accuracy, the fraction of examples whose complete output matches the target. |
+| Data and conditions | The frozen constructed prompt set `prompts-v1.csv`, with unchanged, random-direction and intervention conditions. |
+| Seeds | $s\in\{17,23,31\}$ for each condition, using the same prompts for every paired run. |
+| Analysis | Report every run and each condition mean, then compute intervention mean minus random-control mean in percentage points. |
+| Stopping and exclusion | Stop after the nine planned runs. Exclude a run only for a recorded execution failure, and report the failure and replacement run. |
+| Expected checks | The unchanged-input check must reproduce every target, and all nine raw files must contain a seed, condition and accuracy. |
+:::
+
+The constructed plan distinguishes execution failure from an unfavorable measurement. A crash can justify a documented replacement run under the stated exclusion rule, while a low accuracy value remains evidence and cannot be removed merely because it conflicts with the prediction.
+
+## Dated research logs
+
+A **research log** is a chronological, dated record of experimental activity and research decisions. Each entry identifies the code revision, meaning the exact version of the code, and the configuration, meaning the settings that determine a run. Entries link to stored outputs and record failures, configuration changes and exploratory decisions while their context is still available. Schulman recommends daily notebook entries and regular reviews that condense findings, code progress and next steps [@Schulman2020]. Perez likewise describes maintaining a research log as experiments produce plots, statistics and observations [@Perez2024].
+
+A log complements the preregistered plan rather than replacing it. The plan fixes the intended comparison, while the log records what actually happened, including a failed control or an unplanned inspection. Corrections receive new dated entries so the original mistake and its resolution remain visible.
+
+::: {#exm-constructed-research-log}
+## A constructed research-log excerpt
+
+Every entry is invented, and the excerpt does not describe a completed study. The output paths show which objects a real package would preserve.
+
+| Date | Code revision | Configuration | Event and decision | Linked output |
+|:--|:--|:--|:--|:--|
+| 2026-02-03 | `a13c9e2` | `plan-v1.yml` | Saved the preregistered plan before inspecting main outcomes. | `plan/plan-v1.yml` |
+| 2026-02-03 | `a13c9e2` | `smoke.yml`, seed 17 | The unchanged-input smoke check failed because the target reader omitted the final token. No accuracy was produced. | `raw/smoke-001.stderr.txt` |
+| 2026-02-04 | `b72d4f0` | `smoke.yml`, seed 17 | Corrected the target reader and recorded the configuration change. The smoke check passed. | `raw/smoke-002.json` |
+| 2026-02-04 | `b72d4f0` | `main.yml`, seeds 17, 23, 31 | Started the planned runs. An additional prompt-length plot was marked exploratory and did not alter the primary metric. | `manifest/main-runs.json` |
+:::
+
+The failed smoke run belongs in the research record even though it supplies no metric. Its dated entry prevents a later reader from mistaking a corrected input pipeline for the version that produced the failure.
+
+## Raw outputs and scripted derivations
+
+A research **artifact** is a stored object used or produced by the research process, such as a data file, model weight file, configuration, log or table. A **raw output** is the direct output of an executed run before selection, summary or manual editing. Raw outputs are **immutable**, which means their stored bytes are never overwritten or revised. A correction creates a new artifact with a new identifier, and the log explains the relationship between the two versions.
+
+A **checksum** is a value computed from artifact bytes to detect a later change. Recording a SHA-256 checksum beside each raw filename lets a researcher compare files without comparing their contents manually. The checksum detects altered bytes but does not itself prevent alteration, so the storage system must also protect the original. A **derived output** is a table, figure or summary computed from raw artifacts. Scripts read immutable raw outputs and write derived outputs to separate paths, which makes every reported value traceable to its source and prevents manual copying from becoming an undocumented computation.
+
+@tbl-constructed-raw-runs supplies six invented raw accuracy values for the constructed plan in @exm-constructed-preregistered-plan. The three unchanged-input runs are omitted only to keep the excerpt small, not because their results may be discarded. The values demonstrate a file format and a calculation, not an empirical result.
+
+| Run file | Condition | Seed $s$ | Exact-sequence accuracy |
+|:--|:--|--:|--:|
+| `raw/control-017.json` | `control` | 17 | 0.62 |
+| `raw/control-023.json` | `control` | 23 | 0.58 |
+| `raw/control-031.json` | `control` | 31 | 0.60 |
+| `raw/intervention-017.json` | `intervention` | 17 | 0.46 |
+| `raw/intervention-023.json` | `intervention` | 23 | 0.50 |
+| `raw/intervention-031.json` | `intervention` | 31 | 0.44 |
+
+: Constructed raw outputs for the random-direction control and intervention conditions. {#tbl-constructed-raw-runs}
+
+The script in @exm-scripted-derivation reads the two constructed conditions directly from their raw JSON files, writes a summary table and draws every run in a figure. The assertions provide expected checks for the constructed values. A real package would also validate the full set of planned runs and fail when a required file or field is absent.
+
+::: {#exm-scripted-derivation}
+## Scripted table and figure derivation
+
+```python
+from collections import defaultdict
+import csv
+import json
+from math import isclose
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+
+runs = defaultdict(list)
+for name in ("control", "intervention"):
+    for path in sorted(Path("raw").glob(f"{name}-*.json")):
+        with path.open() as handle:
+            row = json.load(handle)
+        assert row["condition"] == name
+        runs[name].append(float(row["accuracy"]))
+
+assert set(runs) == {"control", "intervention"}
+assert all(len(values) == 3 for values in runs.values())
+means = {name: sum(values) / len(values) for name, values in runs.items()}
+effect_size = means["intervention"] - means["control"]
+assert isclose(means["control"], 3 / 5)
+assert isclose(means["intervention"], 7 / 15)
+assert isclose(effect_size, -2 / 15)
+
+Path("derived").mkdir(exist_ok=True)
+with Path("derived/summary.csv").open("w", newline="") as handle:
+    writer = csv.writer(handle)
+    writer.writerow(["condition", "mean_accuracy", "runs"])
+    for name in ("control", "intervention"):
+        writer.writerow([name, f"{means[name]:.9f}", len(runs[name])])
+
+fig, ax = plt.subplots()
+for position, name in enumerate(("control", "intervention")):
+    ax.scatter([position] * len(runs[name]), runs[name])
+ax.set_xticks([0, 1], ["control", "intervention"])
+ax.set_ylabel("Exact-sequence accuracy")
+fig.savefig("derived/accuracy-by-run.svg")
+```
+:::
+
+An **effect size** is a number that expresses the magnitude and direction of a difference or relationship. For the constructed accuracies, the preregistered effect size $\Delta$ is the intervention condition mean minus the random-control condition mean:
+
+$$
+\Delta
+= \frac{0.46+0.50+0.44}{3}
+- \frac{0.62+0.58+0.60}{3}
+= -\frac{2}{15}
+\approx -0.133.
+$$ {#eq-constructed-effect-size}
+
+The constructed difference is approximately $-13.333$ percentage points, because one proportion unit equals 100 percentage points. The sign and units are part of the reported effect size. The individual runs remain visible beside the mean so a single average does not conceal their variation.
+
+## Honest research reports
+
+A research report gives a reader enough information to understand the question, reproduce the methods and evaluate the claims. It identifies the data, model, code revisions, configurations, baselines, controls and primary metric. It reports effect sizes, individual runs and **uncertainty**, which is a description of remaining doubt about an estimate under stated assumptions. Variation across seeds or a suitably justified interval can communicate uncertainty, but neither device guarantees that all sources of error are represented.
+
+A **limitation** is a restriction on the evidence, method or scope that constrains a justified conclusion. Honest limitations name the relevant restriction and its consequence instead of offering a generic caution. Negative and inconclusive results receive the same methodological description as favorable results (Section 3.4), while exploratory findings stay distinct from preregistered tests. Nanda explicitly recommends acknowledging limitations, avoiding cherry-picking and sharing well-analyzed negative or inconclusive results rather than overstating positive ones [@Nanda2025a].
+
+::: {#exm-constructed-report-paragraph}
+## A constructed report paragraph
+
+The constructed paragraph demonstrates calibrated wording for the invented values in @tbl-constructed-raw-runs. It is not a finding about a real model.
+
+> Across three constructed paired seeds, intervention accuracy averaged 0.467 and random-control accuracy averaged 0.600. The preregistered effect size was $-0.133$, or $-13.333$ percentage points. Individual intervention accuracies ranged from 0.44 to 0.50. The three invented seed pairs describe no sampling uncertainty for a real model, and the single constructed task supplies no evidence about other prompts, models or interventions.
+:::
+
+The report paragraph includes the effect size and the available run-level variation without predicting the outcome of further runs. A complete report would also describe the failed smoke run in @exm-constructed-research-log, distinguish the exploratory prompt-length plot from the planned analysis and link each derived result to its generating script.
+
+## Replication packages
+
+A **replication package** is an organized collection of artifacts and instructions that lets another researcher run the reported analysis and inspect its evidence. The package identifies the software and hardware environment, pins dependency versions and supplies the exact commands for the planned run and analysis. It includes code revisions, configurations and seeds, together with data or precise data-access and preprocessing instructions. Model weight files receive stable identifiers, and raw outputs receive checksums.
+
+The package also contains scripts for every table and figure, the preregistered plan, the research log and expected checks. Each check states any allowed numerical difference when exact equality is inappropriate. A fresh-machine test checks whether the instructions work without files or settings that exist only on the author's computer. Nanda recommends sharing code, data and models where practical and testing the package on a fresh machine [@Nanda2025a].
+
+@tbl-constructed-replication-checklist is a checklist for the constructed plan, not a claim that a package exists. Unchecked boxes identify what a researcher would still need to supply.
+
+| Check | Package component | Acceptance condition |
+|:--:|:--|:--|
+| [ ] | Plan and log | `plan/plan-v1.yml` and the dated log include amendments, failures and exploratory decisions. |
+| [ ] | Code and configuration | Revision identifiers, configuration files and one documented command reproduce each planned run. |
+| [ ] | Environment | Dependency versions, operating system, runtime, hardware and nondeterminism settings are recorded. |
+| [ ] | Data and model | Frozen data or access instructions, preprocessing code, licenses and model weight identifiers are present. |
+| [ ] | Seeds and run manifest | All planned seeds and run filenames are listed, including failures and replacements. |
+| [ ] | Immutable raw outputs | Raw files are separate from derived files, and their SHA-256 checksums match the manifest. |
+| [ ] | Scripted derivations | One command regenerates every report table and figure without manual copying. |
+| [ ] | Expected checks | Assertions check the unchanged-input behavior, required fields, run counts and declared allowed differences. |
+| [ ] | Independent execution | A researcher following the README on a fresh environment reaches the expected checks without local repairs. |
+
+: Constructed replication checklist for the plan in @exm-constructed-preregistered-plan. {#tbl-constructed-replication-checklist}
+
+Data restrictions can prevent public release, but they do not remove the need for precise records of data origin. A restricted package can state the data version, access procedure, license, preprocessing steps and checksums while sharing every artifact that may lawfully be distributed.
+
+## Replication and reproduction
+
+**Same-artifact replication** reruns the original code, data, model weights, configurations and seeds, then compares the new outputs with the expected checks. It tests whether the reported computation can be recovered from the package. Matching results support computational repeatability, but they do not establish that the code implements the intended method correctly or that the conclusion generalizes.
+
+**New-data reproduction** applies the same research question and analysis to newly collected or newly generated data. It tests whether a conclusion persists across a new sample, while differences in data construction remain part of the interpretation. **New-implementation reproduction** uses independently written code to evaluate the same method and comparison. It can expose dependence on a particular implementation, although shared misunderstandings or shared data problems can remain.
+
+| Activity | Objects held fixed | Objects changed | Evidence supplied |
+|:--|:--|:--|:--|
+| Same-artifact replication | Code, data, model weights, configurations and seeds | Execution instance, with environment changes recorded | The packaged computation can be rerun and checked. |
+| New-data reproduction | Research question, method and analysis plan | Data sample | Evidence about persistence across the stated change in data. |
+| New-implementation reproduction | Research question, method and comparison | Implementation, with any environment changes recorded | Evidence about dependence on one codebase. |
+
+: Replication and reproduction address different sources of failure. {#tbl-replication-and-reproduction}
+
+A failed check localizes a question for investigation rather than proving a universal negative. The researcher compares configurations, environment details and intermediate artifacts before deciding whether the difference comes from execution, data, implementation or an unsupported original claim. Schulman recommends reimplementing published algorithms and comparing their results with published results as a way to understand the methods and inspect the original evidence [@Schulman2020]. That comparison gains force when successes and discrepancies both receive dated records and precise artifact references.
+
+## Exercises
+
+::: {#exr-plan-and-log-audit}
+## Plan and log audit
+
+Use the preregistered entries in @exm-constructed-preregistered-plan and the four dated entries in @exm-constructed-research-log.
+
+(a) Identify the primary metric, the three seeds and the exclusion rule, and explain which log entry documents an execution failure without an accuracy value.
+
+(b) Write a dated amendment that adds a secondary prompt-length analysis without changing the primary metric. Label the new analysis exploratory.
+
+(c) Explain why deleting the `2026-02-03` failed smoke entry would weaken the research record even though the failed run produced no accuracy.
+:::
+
+::: {#exr-raw-and-derived-evidence}
+## Raw and derived evidence
+
+For conditions $c\in\{\texttt{control},\texttt{intervention}\}$ and seeds $s\in\{17,23,31\}$, use the six values in @tbl-constructed-raw-runs, the script in @exm-scripted-derivation and @eq-constructed-effect-size.
+
+(a) Recompute both condition means and the effect size in percentage points, and check the results against the three numerical assertions in @exm-scripted-derivation.
+
+(b) Classify `raw/control-017.json`, `derived/summary.csv` and `derived/accuracy-by-run.svg` as raw or derived outputs, and state the source objects for each derived output.
+
+(c) Use the wording and numerical scope of @exm-constructed-report-paragraph to explain why the effect size does not establish a repeatable difference or generality to another model.
+:::
+
+::: {#exr-replication-design}
+## Replication design
+
+Use the package requirements in @tbl-constructed-replication-checklist and the distinctions in @tbl-replication-and-reproduction.
+
+(a) Classify a rerun of the packaged code and frozen data on another computer, a rerun with a newly collected prompt set, and a rerun with independently written analysis code.
+
+(b) Select three expected checks from @tbl-constructed-replication-checklist that a same-artifact replication should run, and state what a pass would and would not establish.
+
+(c) A new-implementation reproduction produces a different effect size. Give a sequence of comparisons using the run manifest, configurations and intermediate artifacts that could locate the discrepancy without rewriting the original raw outputs.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Research record** | The connected collection of plans, decisions, evidence and reports for a research project. |
+| **Preregistered plan** | A dated research plan saved before the main outcomes are inspected. |
+| **Primary metric** | The measurement designated in advance for judging the main prediction. |
+| **Research log** | A chronological, dated record of experimental activity and research decisions. |
+| **Artifact** | A stored object used or produced by the research process. |
+| **Raw output** | The direct output of an executed run before selection, summary or manual editing. |
+| **Immutable** | Stored so that the original bytes are never overwritten or revised. |
+| **Checksum** | A value computed from artifact bytes to detect a later change. |
+| **Derived output** | A table, figure or summary computed from raw artifacts. |
+| **Effect size** | A number that expresses the magnitude and direction of a difference or relationship. |
+| **Uncertainty** | A description of remaining doubt about an estimate under stated assumptions. |
+| **Limitation** | A restriction on evidence, method or scope that constrains a justified conclusion. |
+| **Replication package** | An organized collection of artifacts and instructions for rerunning and inspecting reported research. |
+| **Same-artifact replication** | A rerun of the original code, data, model weights, configurations and seeds with expected checks. |
+| **New-data reproduction** | An evaluation of the same research question and analysis on newly collected or newly generated data. |
+| **New-implementation reproduction** | An evaluation of the same method and comparison through independently written code. |
+
+: Vocabulary for research records, reports and replication. {#tbl-research-replication-vocabulary}

@@ -483,7 +483,7 @@ Two ropes in $\mathbb{R}^2$ pull on a ring at the origin, with forces measured i
 
 Let $\mathbf{u}$ and $\mathbf{v}$ be vectors in $\mathbb{R}^3$, and let $c \in \mathbb{R}$ be a scalar.
 
-(a) Using $\mathbf{v} - \mathbf{u} = (-1)(\mathbf{u} - \mathbf{v})$ and the scaling law for magnitude, prove without expanding into components that $\|\mathbf{u} - \mathbf{v}\| = \|\mathbf{v} - \mathbf{u}\|$.
+(a) Using $\mathbf{v} - \mathbf{u} = (-1)(\mathbf{u} - \mathbf{v})$ and the scaling law in @tbl-magnitude-laws, prove without expanding into components that $\|\mathbf{u} - \mathbf{v}\| = \|\mathbf{v} - \mathbf{u}\|$.
 
 (b) Assuming $\mathbf{v} \ne \mathbf{0}$, find all $c \in \mathbb{R}$ such that $\|c\mathbf{v}\| = 4$.
 
@@ -493,7 +493,7 @@ Let $\mathbf{u}$ and $\mathbf{v}$ be vectors in $\mathbb{R}^3$, and let $c \in \
 ::: {#exr-triangle-inequality-consequences}
 ## Bounds on magnitudes and sums of unit vectors
 
-Assume the triangle inequality $\|\mathbf{p} + \mathbf{q}\| \le \|\mathbf{p}\| + \|\mathbf{q}\|$ for all $\mathbf{p}, \mathbf{q} \in \mathbb{R}^3$.
+Assume the triangle inequality in @tbl-magnitude-laws, $\|\mathbf{p} + \mathbf{q}\| \le \|\mathbf{p}\| + \|\mathbf{q}\|$ for all $\mathbf{p}, \mathbf{q} \in \mathbb{R}^3$.
 
 (a) Substitute $\mathbf{p} = \mathbf{u} - \mathbf{v}$ and $\mathbf{q} = \mathbf{v}$ to prove that $\|\mathbf{u}\| - \|\mathbf{v}\| \le \|\mathbf{u} - \mathbf{v}\|$ for all $\mathbf{u}, \mathbf{v} \in \mathbb{R}^3$.
 

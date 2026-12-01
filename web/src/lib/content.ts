@@ -1,11 +1,15 @@
 /**
- * Reading the sources: notes (one .qmd per idea), volumes (a book's outline) and the shelves. This is the
- * TypeScript side of atlas/notes.py and atlas/books.py, and it reads the same files by the same rules. It reads
+ * Reading the sources: notes, canonical concepts, volumes (a book's outline) and the shelves. This is the
+ * TypeScript side of atlas/notes.py, atlas/concepts.py and atlas/books.py, and it reads the same files by the same rules. It reads
  * them on every request, so the YAML and the notes stay the only source and an edit shows on the next refresh.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
+import { TREATMENT_ROLES, type TreatmentRole } from "./treatments.ts";
+
+export { TREATMENT_ROLES } from "./treatments.ts";
+export type { TreatmentRole } from "./treatments.ts";
 
 export const TYPES = ["concept", "method", "result", "person", "project", "decision", "source"] as const;
 export const RELATIONS = ["depends-on", "refines", "contradicts", "example-of", "part-of", "see-also"] as const;
@@ -40,13 +44,29 @@ export type Note = {
   created: string | null;
 };
 
+export type Concept = {
+  id: string;
+  title: string;
+  summary: string;
+  path: string;
+  body: string;
+  dependsOn: string[];
+  related: string[];
+  broader: string | null;
+  root: boolean;
+};
+
+export type ConceptTreatment = { id: string; role: TreatmentRole };
+
 export type Section = {
   id: string;
   title: string;
   number: string;
   sources: string;
+  summary: string;
   svOnly: boolean;
   compass: string[];
+  concepts: ConceptTreatment[];
   status: string;
 };
 
@@ -170,6 +190,25 @@ export function readNote(file: string): Note {
   return parseNote(fs.readFileSync(file, "utf8"), file);
 }
 
+export function parseConcept(source: string, file: string): Concept {
+  const [meta, body] = splitFrontMatter(source, file);
+  return {
+    id: text(meta.id),
+    title: text(meta.title),
+    summary: text(meta.summary),
+    path: file,
+    body,
+    dependsOn: list(meta.depends_on).map((target) => text(target)),
+    related: list(meta.related).map((target) => text(target)),
+    broader: meta.broader === undefined || meta.broader === null ? null : text(meta.broader),
+    root: meta.root === true,
+  };
+}
+
+export function readConcept(file: string): Concept {
+  return parseConcept(fs.readFileSync(file, "utf8"), file);
+}
+
 /** Ids of the notes a note links to in its text. */
 export function bodyLinks(note: Note): string[] {
   return [...note.body.matchAll(NOTE_LINK)].map((match) => match[1] ?? "");
@@ -188,6 +227,10 @@ export function notePaths(root: string): string[] {
   return sortedFiles(path.join(root, "notes"), ".qmd");
 }
 
+export function conceptPaths(root: string): string[] {
+  return sortedFiles(path.join(root, "concepts"), ".qmd");
+}
+
 /** Every note under notes/, by id. Throws on unreadable files and on an id used twice. */
 export function loadNotes(root: string): Map<string, Note> {
   const notes = new Map<string, Note>();
@@ -200,14 +243,34 @@ export function loadNotes(root: string): Map<string, Note> {
   return notes;
 }
 
+/** Every canonical concept under concepts/, by id. */
+export function loadConcepts(root: string): Map<string, Concept> {
+  const concepts = new Map<string, Concept>();
+  for (const file of conceptPaths(root)) {
+    const concept = readConcept(file);
+    const other = concepts.get(concept.id);
+    if (other) throw new SourceError(`${file}: id '${concept.id}' is also used by ${other.path}`);
+    concepts.set(concept.id, concept);
+  }
+  return concepts;
+}
+
 function readSection(raw: Raw): Section {
   return {
     id: text(raw.id),
     title: text(raw.title),
     number: text(raw.number),
     sources: textOr(raw.sources),
+    summary: textOr(raw.summary),
     svOnly: Boolean(raw.sv_only),
     compass: list(raw.compass).map((tag) => text(tag)),
+    concepts: list(raw.concepts).flatMap((treatment) => {
+      if (!isMapping(treatment)) return [];
+      const role = text(treatment.role);
+      return TREATMENT_ROLES.includes(role as TreatmentRole)
+        ? [{ id: text(treatment.id), role: role as TreatmentRole }]
+        : [];
+    }),
     status: text(raw.status, "planned"),
   };
 }
@@ -350,6 +413,7 @@ export function placements(volumes: Volume[]): Map<string, Placement> {
 export function readAtlas(root = atlasRoot()) {
   const volumes = loadVolumes(root);
   const notes = loadNotes(root);
+  const concepts = loadConcepts(root);
   const shelves = readShelves(shelvesPath(root));
-  return { root, volumes, notes, shelves };
+  return { root, volumes, notes, concepts, shelves };
 }

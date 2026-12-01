@@ -51,6 +51,7 @@ export default async function NotePage({ params }: Props) {
             ))}
             {note.created && <span className="atlas-mono">{note.created}</span>}
           </p>
+          {place?.section.summary && <p className="atlas-note-summary">{place.section.summary}</p>}
           <div className="atlas-prose atlas-note-body" dangerouslySetInnerHTML={{ __html: html }} />
           {linked.length > 0 && (
             <section className="atlas-connections">

@@ -10,6 +10,68 @@ FIGURE = re.compile(r"\]\(/figures/")
 FENCE = re.compile(r"^(```|~~~)")
 
 
+def label_display_equations(body: str, note_id: str) -> str:
+    """Give every display equation a stable id, preserving explicit labels and code blocks."""
+    out, in_code, in_math, count = [], False, False, 0
+    for line in body.splitlines():
+        if FENCE.match(line):
+            in_code = not in_code
+        elif not in_code and re.match(r"^\s*\$\$", line):
+            if not in_math:
+                in_math = True
+            else:
+                count += 1
+                if not re.search(r"\{#eq-[^}]+\}", line):
+                    line = line.rstrip() + f" {{#eq-display-{note_id}-{count}}}"
+                in_math = False
+        out.append(line)
+    return "\n".join(out) + ("\n" if body.endswith("\n") else "")
+
+
+def keep_contents_together(body: str) -> str:
+    """Keep an opening contents heading and its links on one print page."""
+    return body.replace(
+        "::: {.atlas-section-contents}",
+        "\\Needspace{12\\baselineskip}\n\n::: {.atlas-section-contents}",
+        1,
+    )
+
+
+def style_vocabulary(body: str) -> str:
+    """Give a chapter vocabulary table spaced rows and dotted leaders in the tome."""
+    marker = "| Term | Formal definition |"
+    if marker not in body:
+        return body
+    start = body.index(marker)
+    caption_start = body.index("\n: ", start)
+    table_end = body.rfind("\n\n", start, caption_start)
+    caption_end = body.index("\n", caption_start + 1)
+    caption = body[caption_start + 3:caption_end]
+    label = re.search(r"\{(#[^}]+)\}", caption)
+    if not label:
+        return body
+    caption_text = caption[:caption.index(" {#")].strip()
+    rows = []
+    for line in body[start:table_end].splitlines()[2:]:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 2:
+            rows.append(" & ".join(re.sub(r"\*\*([^*]+)\*\*", r"\\textbf{\1}", cell) for cell in cells) + r" \\")
+    table = "\n".join([
+        r"\begingroup",
+        r"\renewcommand{\arraystretch}{1.2}",
+        r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.65\textwidth}@{}}",
+        f"\\caption{{{caption_text}}}\\label{{{label.group(1).lstrip('#')}}}\\\\",
+        r"\toprule",
+        r"\textbf{Term} & \textbf{Formal definition} \\",
+        r"\midrule",
+        *rows,
+        r"\bottomrule",
+        r"\end{longtable}",
+        r"\endgroup",
+    ])
+    return body[:start] + table + body[caption_end:]
+
+
 def figures_relative_to(body: str, prefix: str) -> str:
     """Notes refer to figures as /figures/out/name; a generated file one folder down needs ../figures/."""
     return FIGURE.sub(f"]({prefix}figures/", body)

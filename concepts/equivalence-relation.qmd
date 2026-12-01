@@ -1,0 +1,140 @@
+---
+id: equivalence-relation
+title: Equivalence Relation
+summary: A reflexive, symmetric and transitive relation that partitions a set into classes and defines a quotient set.
+depends_on: [set]
+related: [integer]
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+An **equivalence relation** is a rule that decides when two objects belong together for a chosen purpose. Every object must belong with itself, and the order of a comparison must not change its result. If a first object belongs with a second and the second belongs with a third, then the first must belong with the third. The rule then divides a collection into separate groups, with every object in exactly one group. Each group can stand for all its members when only the chosen distinction matters.
+
+## Prerequisites
+
+- [Set](set.qmd): A collection of objects, with membership, ordered pairs and Cartesian products.
+
+## Formal Definition
+
+Let $A$ be a [set](set.qmd). A **relation on $A$** is a subset $R \subseteq A \times A$. The notation $a \sim b$ means $(a, b) \in R$.
+
+The standard definition has three conditions [@dummit2004abstract, p. 3]:
+
+> A relation is an equivalence relation if it is reflexive, symmetric and transitive.
+
+::: {#def-equivalence-relation}
+## Equivalence Relation
+
+A relation $\sim$ on $A$ is an equivalence relation when the following conditions hold for all $a, b, c \in A$:
+
+1. **Reflexive:** $a \sim a$.
+2. **Symmetric:** if $a \sim b$, then $b \sim a$.
+3. **Transitive:** if $a \sim b$ and $b \sim c$, then $a \sim c$.
+:::
+
+For $a \in A$, the **equivalence class** $[a]$ contains every element related to $a$. The **quotient set** $A/{\sim}$ contains all the equivalence classes:
+
+$$
+[a] = \{x \in A : x \sim a\},
+\qquad
+A/{\sim} = \{[a] : a \in A\}.
+$$
+
+## Explanation
+
+Reflexivity places every element in its own equivalence class. Symmetry makes the result of a comparison independent of the order of its elements. Transitivity ensures that every chain $a \sim b \sim c$ also gives $a \sim c$.
+
+A **partition** of $A$ is a set of nonempty subsets of $A$ such that every element of $A$ belongs to exactly one subset. The quotient set of an equivalence relation always has this property.
+
+::: {#thm-equivalence-classes-partition}
+## Equivalence Classes Form a Partition
+
+For every equivalence relation $\sim$ on a set $A$, the quotient set $A/{\sim}$ is a partition of $A$.
+:::
+
+**Proof.** Each $a \in A$ belongs to $[a]$ because reflexivity gives $a \sim a$, so every equivalence class is nonempty and every element belongs to at least one class.
+
+Suppose $a \sim b$. If $x \in [a]$, then $x \sim a$, and transitivity with $a \sim b$ gives $x \sim b$. Thus $x \in [b]$, which proves $[a] \subseteq [b]$. Symmetry gives $b \sim a$, so reversing the roles of $a$ and $b$ proves $[b] \subseteq [a]$. Therefore $a \sim b$ implies $[a] = [b]$. Conversely, if $[a] = [b]$, then $b \in [a]$ because $b \in [b]$ by reflexivity. This gives $b \sim a$, and symmetry gives $a \sim b$. Hence related elements have the same class, and equal classes contain related elements:
+
+$$
+a \sim b
+\quad \Longleftrightarrow \quad
+[a] = [b].
+$$
+
+Now suppose an element $c$ belongs to both $[a]$ and $[b]$. Then $c \sim a$ and $c \sim b$. Symmetry gives $a \sim c$, and transitivity gives $a \sim b$, so $[a] = [b]$. Two equivalence classes with a common element are therefore identical. Each element of $A$ belongs to exactly one member of $A/{\sim}$, which completes the proof.
+
+## Examples
+
+::: {#exm-equality-equivalence-relation}
+## Equality on a Set
+
+Let $A$ be any set, and define $a \sim b$ exactly when $a = b$. Equality is reflexive because $a = a$, symmetric because $a = b$ implies $b = a$, and transitive because $a = b$ and $b = c$ imply $a = c$. Thus equality is an equivalence relation. Each class contains exactly one element:
+
+$$
+[a] = \{a\},
+\qquad
+A/{\sim} = \{\{a\} : a \in A\}.
+$$
+:::
+
+::: {#exm-finite-equivalence-relation}
+## Equivalence Classes on a Four-Element Set
+
+Let $A = \{a, b, c, d\}$, and let $x \sim y$ exactly when $(x, y)$ belongs to
+
+$$
+\begin{aligned}
+R = \{&(a, a), (b, b), (c, c), (d, d), \\
+      &(a, c), (c, a), (b, d), (d, b)\}.
+\end{aligned}
+$$
+
+Reflexivity holds because $R$ contains $(x, x)$ for every $x \in A$. Symmetry holds because each pair with distinct entries also occurs in reverse order. Transitivity holds because $R$ contains every ordered pair within $\{a, c\}$ and every ordered pair within $\{b, d\}$, with no pair between those sets. Every chain $x \sim y$ and $y \sim z$ therefore stays within one of those sets, so $(x, z) \in R$.
+
+The equivalence classes are
+
+$$
+[a] = [c] = \{a, c\},
+\qquad
+[b] = [d] = \{b, d\},
+$$
+
+so the quotient set is
+
+$$
+A/{\sim} = \{\{a, c\}, \{b, d\}\}.
+$$
+
+Every element of $A$ occurs in exactly one class, so the quotient set partitions $A$.
+:::
+
+::: {#exm-parity-equivalence-relation}
+## Illustrative Parity Relation on the Integers
+
+This numerical example is illustrative and uses the [integers](integer.qmd), which are not a prerequisite for the definition. An integer $n$ is even when $n = 2k$ for some $k \in \mathbb{Z}$, and odd when $n = 2k + 1$ for some $k \in \mathbb{Z}$. Define $m \sim n$ exactly when $m$ and $n$ have the same parity, which means both are even or both are odd.
+
+The relation is reflexive because every integer has the same parity as itself. It is symmetric because shared parity does not depend on the order of $m$ and $n$. It is transitive because $m$ and $p$ have the same parity whenever both share the parity of $n$.
+
+Let $E$ contain the even integers and $O$ contain the odd integers. The two classes and the quotient set are
+
+$$
+E = \{n \in \mathbb{Z} : n \text{ is even}\},
+\qquad
+O = \{n \in \mathbb{Z} : n \text{ is odd}\},
+$$
+
+$$
+\mathbb{Z}/{\sim} = \{E, O\}.
+$$
+:::
+
+## Related Concepts
+
+- [Integer](integer.qmd): The illustrative parity relation divides the integers into even and odd equivalence classes. Arithmetic is not required for the general definition.
+
+## References
+
+*Abstract Algebra*, 3rd ed., Preliminaries, Section 0.1, “Basics,” defines equivalence relations and equivalence classes, and states their connection with partitions [@dummit2004abstract].

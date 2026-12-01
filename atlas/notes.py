@@ -55,6 +55,7 @@ class Section:
     title: str
     number: str = ""
     sources: str = ""
+    summary: str = ""
     sv_only: bool = False
     compass: list[str] = field(default_factory=list)
     status: str = "planned"
@@ -90,6 +91,17 @@ class Source:
 
 
 @dataclass
+class Frontmatter:
+    series: str
+    short_title: str
+    subtitle: str
+    edition: str
+    status: str
+    display_date: str
+    notice: str
+
+
+@dataclass
 class Volume:
     """A book. The original format lists notes in `chapters`; the parts format holds `parts`, whose
     chapters hold `sections`. `chapters` stays empty in the parts format; use `all_chapters`."""
@@ -104,6 +116,7 @@ class Volume:
     sources: list[Source] = field(default_factory=list)
     reading: str = ""
     languages: bool = False
+    frontmatter: Frontmatter | None = None
 
     @property
     def all_chapters(self) -> list[Chapter]:
@@ -163,6 +176,18 @@ def load_notes(root: Path) -> dict[str, Note]:
     return notes
 
 
+def _read_frontmatter(raw: object, path: Path) -> Frontmatter | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise SourceError(f"{path}: frontmatter must be a mapping")
+    fields = ("series", "short_title", "subtitle", "edition", "status", "display_date", "notice")
+    missing = [name for name in fields if not raw.get(name)]
+    if missing:
+        raise SourceError(f"{path}: frontmatter is missing {', '.join(missing)}")
+    return Frontmatter(**{name: str(raw[name]) for name in fields})
+
+
 def read_volume(path: Path) -> Volume:
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -180,7 +205,8 @@ def read_volume(path: Path) -> Volume:
     return Volume(name=path.stem, title=str(data.get("title", path.stem)), path=path, chapters=chapters,
                   subtitle=data.get("subtitle"), author=data.get("author"),
                   preface=str(data.get("preface") or "").strip(), parts=parts, sources=sources,
-                  reading=str(data.get("reading") or "").strip(), languages=bool(data.get("languages")))
+                  reading=str(data.get("reading") or "").strip(), languages=bool(data.get("languages")),
+                  frontmatter=_read_frontmatter(data.get("frontmatter"), path))
 
 
 def _read_chapter(raw: dict) -> Chapter:
@@ -194,7 +220,7 @@ def _read_chapter(raw: dict) -> Chapter:
 
 def _read_section(raw: dict) -> Section:
     return Section(id=str(raw.get("id", "")), title=str(raw.get("title", "")), number=str(raw.get("number", "")),
-                   sources=str(raw.get("sources") or ""), sv_only=bool(raw.get("sv_only")),
+                   sources=str(raw.get("sources") or ""), summary=str(raw.get("summary") or ""), sv_only=bool(raw.get("sv_only")),
                    compass=[str(t) for t in raw.get("compass") or []], status=str(raw.get("status", "planned")))
 
 

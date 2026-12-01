@@ -66,6 +66,8 @@ export type NoteContext = {
   before?: { eq: number; fig: number; tbl?: number };
   /** References outside the note, for `@sec-<note id>`. */
   external?: (id: string) => Reference | undefined;
+  /** The site route for relative .qmd links. */
+  noteBase?: string;
 };
 
 export type HeadingEntry = { id: string; text: string; depth: number };
@@ -303,11 +305,14 @@ function setId(node: Nodes, id: string): void {
 }
 
 const NOTE_FILE = /^([a-z0-9][a-z0-9-]*)\.qmd(#.*)?$/;
+const CONCEPT_FILE = /^(?:\.\.\/)?concepts\/([a-z0-9][a-z0-9-]*)\.qmd(#.*)?$/;
 
-/** A link to another note's file goes to that note's page. */
-export function noteHref(url: string): string {
+/** A relative .qmd link goes to the matching note or concept route. */
+export function noteHref(url: string, base = "/notes/"): string {
+  const concept = CONCEPT_FILE.exec(url);
+  if (concept) return `/concepts/${concept[1]}${concept[2] ?? ""}`;
   const match = NOTE_FILE.exec(url);
-  return match ? `/notes/${match[1]}${match[2] ?? ""}` : url;
+  return match ? `${base}${match[1]}${match[2] ?? ""}` : url;
 }
 
 const LOCATOR = String.raw`(?:,\s*[^\];@]+)?`;
@@ -460,25 +465,24 @@ function atlas(context: NoteContext, result: { headings: HeadingEntry[]; referen
           classes(node, ...attributes.classes);
         }
       }
+      if (node.type === "math") {
+        const number = next("eq");
+        const id = node.data?.atlasDiv?.id || `eq-display-${number.replace(/\./g, "-")}`;
+        result.references.set(id, { label: `Equation ${number}`, number, href: `#${id}` });
+        node.data = {
+          ...node.data,
+          hName: "div",
+          hProperties: { id, className: ["atlas-equation"] },
+          hChildren: [
+            { type: "element", tagName: "div", properties: { className: ["math", "math-display"] }, children: [{ type: "text", value: node.value }] },
+            { type: "element", tagName: "span", properties: { className: ["atlas-equation-number"] }, children: [{ type: "text", value: `(${number})` }] },
+          ],
+        };
+        continue;
+      }
       const attributes = node.data?.atlasDiv;
       if (!attributes) continue;
       const prefix = attributes.id.split("-")[0] ?? "";
-      if (node.type === "math") {
-        if (prefix === "eq") {
-          const number = next("eq");
-          result.references.set(attributes.id, { label: `Equation ${number}`, number, href: `#${attributes.id}` });
-          node.data = {
-            ...node.data,
-            hName: "div",
-            hProperties: { id: attributes.id, className: ["atlas-equation"] },
-            hChildren: [
-              { type: "element", tagName: "div", properties: { className: ["math", "math-display"] }, children: [{ type: "text", value: node.value }] },
-              { type: "element", tagName: "span", properties: { className: ["atlas-equation-number"] }, children: [{ type: "text", value: `(${number})` }] },
-            ],
-          };
-        }
-        continue;
-      }
       if (node.type !== "blockquote") continue;
       const div = node;
       if (div.data?.hName === "figure") {
@@ -548,7 +552,7 @@ function atlas(context: NoteContext, result: { headings: HeadingEntry[]; referen
     const resolve = (id: string) => result.references.get(id) ?? context.external?.(id);
     const texts: Array<[Parent, Text]> = [];
     for (const node of walk(tree)) {
-      if (node.type === "link") node.url = noteHref(node.url);
+      if (node.type === "link") node.url = noteHref(node.url, context.noteBase);
       if (!isParent(node) || node.type === "link") continue;
       for (const child of node.children) if (child.type === "text") texts.push([node, child]);
     }

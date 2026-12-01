@@ -1,0 +1,281 @@
+---
+id: ai-training-objective-sampling-and-chat-templates
+title: Training objective, sampling and chat templates
+type: concept
+tags: [transformers, training, decoding, chat-templates]
+links:
+  - rel: depends-on
+    to: ai-the-residual-stream-view-of-a-transformer
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Target tokens](#target-tokens)
+2. [Negative log-likelihood](#negative-log-likelihood)
+3. [Teacher forcing and sequence loss](#teacher-forcing-and-sequence-loss)
+4. [Greedy decoding and sampling](#greedy-decoding-and-sampling)
+5. [Temperature](#temperature)
+6. [Nucleus sampling](#nucleus-sampling)
+7. [Chat templates](#chat-templates)
+8. [Exercises](#exercises)
+9. [Vocabulary](#vocabulary)
+:::
+
+A next-token distribution has two distinct uses: it supplies a numerical training objective by scoring observed text, and it supplies choices for generating new text. Keeping those uses separate prevents a selected token from being confused with an observed target. The same distinction applies to chat text, where role markers and message boundaries become tokens but the model still computes next-token distributions.
+
+## Target tokens
+
+Consider a training sequence of token IDs $(x_1,x_2,\ldots,x_n)$, where $n \ge 2$ is the sequence length. At position $t$, the model receives the observed IDs through $x_t$ and computes a distribution over the token at the next position. The **target token** is the token that actually follows that observed prefix in the training text, and $y_t$ denotes its vocabulary ID:
+
+$$
+y_t = x_{t+1}, \qquad t \in \{1,\ldots,n-1\}.
+$$ {#eq-target-token}
+
+The target is data, not a token chosen by the model. For the sequence `The cat sat.`, the target after `The` is `␣cat`, even if the model assigns greater probability to `␣dog`. The final token has no target within the sequence because no following token is observed.
+
+## Negative log-likelihood
+
+The **natural logarithm** $\ln$ is the inverse of the exponential function, so $\ln(\exp(a))=a$ for every real number $a$. The **negative log-likelihood** at position $t$ is the negative natural logarithm of the probability assigned to the target token:
+
+$$
+\ell_t = -\ln p_{t,y_t}.
+$$ {#eq-negative-log-likelihood}
+
+A target probability near one gives a small loss, while a smaller target probability gives a larger loss. If $0<a<b\le 1$, then $\ln a<\ln b$, which gives $-\ln a>-\ln b$. The loss reaches zero when the target probability is one.
+
+For one position of the five-token toy model, let the logits in vocabulary order be
+
+$$
+\mathbf z_t =
+\begin{bmatrix}
+\ln 8 \\
+\ln 4 \\
+\ln 2 \\
+0 \\
+0
+\end{bmatrix}.
+$$ {#eq-toy-next-token-logits}
+
+The exponentials are $(8,4,2,1,1)$, whose sum is 16. Softmax thus gives the exact distribution
+
+$$
+\mathbf p_t =
+\begin{bmatrix}
+1/2 \\
+1/4 \\
+1/8 \\
+1/16 \\
+1/16
+\end{bmatrix}
+\begin{matrix}
+\ \leftarrow \text{.} \\
+\ \leftarrow \text{\ cat} \\
+\ \leftarrow \text{\ dog} \\
+\ \leftarrow \text{\ sat} \\
+\ \leftarrow \text{The}
+\end{matrix}.
+$$ {#eq-toy-next-token-probabilities}
+
+If the observed target is the period, @eq-negative-log-likelihood gives $\ell_t=\ln 2$. If the observed target is `The` under the same distribution, the loss is $\ln 16$:
+
+$$
+\begin{aligned}
+\text{target “.”:}\quad &-\ln(1/2)=\ln 2 \approx 0.693,\\
+\text{target “The”:}\quad &-\ln(1/16)=\ln 16 \approx 2.773.
+\end{aligned}
+$$ {#eq-target-loss-examples}
+
+Only the observed target contributes to the loss at that position. The loss for `The` shows the penalty that the same distribution would assign to a less probable target.
+
+![Negative log-likelihood decreases as target probability increases.](/figures/out/target-probability-loss){#fig-target-probability-loss}
+
+## Teacher forcing and sequence loss
+
+**Teacher forcing** uses the observed previous tokens as the input at every training position. The prediction at position $t+1$ still receives the observed $x_{t+1}$ as input, regardless of the probability assigned to that token at position $t$. No model-generated token replaces an observed token during this computation.
+
+The **sequence loss** is the sum of negative log-likelihoods over all positions that have targets:
+
+$$
+\mathcal L
+= \sum_{t=1}^{n-1} \ell_t
+= -\sum_{t=1}^{n-1}\ln p_{t,x_{t+1}}.
+$$ {#eq-sequence-loss}
+
+For `The cat sat.`, suppose the model assigns the exact target probabilities in @tbl-teacher-forcing-losses. Each row uses an observed prefix, so the low probability at the second position does not alter the prefix used at the third position.
+
+| Position $t$ | Observed prefix | Target token | Target probability | Loss $\ell_t$ |
+|:--:|:--|:--:|--:|--:|
+| 1 | `The` | `␣cat` | $1/2$ | $\ln 2$ |
+| 2 | `The cat` | `␣sat` | $1/4$ | $\ln 4$ |
+| 3 | `The cat sat` | `.` | $3/4$ | $\ln(4/3)$ |
+
+: Exact target probabilities and losses under teacher forcing. {#tbl-teacher-forcing-losses}
+
+The sequence loss in @eq-sequence-loss is
+
+$$
+\mathcal L
+= \ln 2+\ln 4+\ln(4/3)
+= \ln(32/3)
+\approx 2.367.
+$$ {#eq-toy-sequence-loss}
+
+Because logarithms convert products into sums, the sequence loss is also the negative logarithm of the product of the target probabilities. This next-token objective is the basic language-modeling objective used for GPT-2 [@radford2019language].
+
+## Greedy decoding and sampling
+
+**Greedy decoding** selects a token with the greatest probability. In @eq-toy-next-token-probabilities, the period has probability $1/2$, which exceeds every other probability, so greedy decoding selects `.`. **Sampling** instead draws each token with its assigned probability. Under the same distribution, repeated independent draws select the period about half the time and `The` about one sixteenth of the time, without changing the distribution itself.
+
+After a decoding rule selects a token, that token is appended to the input and the model computes a new distribution at the new final position. Generation repeats this computation and selection process. Teacher forcing differs because every position uses the observed sequence rather than tokens produced by earlier decoding steps. Holtzman et al. distinguish maximization-based decoding from stochastic decoding and show that the choice of decoding rule affects generated text even when the underlying model is unchanged [@holtzman2019curious].
+
+## Temperature
+
+**Temperature** is a positive number $\tau$ that divides the logits before softmax. Write $p_{t,i}(\tau)$ for the resulting probability of token $i$, so the original distribution is $p_{t,i}(1)$:
+
+$$
+p_{t,i}(\tau)
+= \frac{\exp(z_{t,i}/\tau)}
+{\sum_{j=0}^{N_V-1}\exp(z_{t,j}/\tau)},
+\qquad \tau>0.
+$$ {#eq-temperature-softmax}
+
+Dividing by a positive number preserves the order of the logits, so temperature does not change the token selected by greedy decoding. It does change sampling probabilities. A temperature below one increases the differences between logits and concentrates probability on larger logits, while a temperature above one decreases those differences and moves the distribution toward uniformity.
+
+For the logits in @eq-toy-next-token-logits, choosing $\tau=1/2$ doubles every logit. The adjusted logits are $(\ln 64,\ln 16,\ln 4,0,0)$, so their exponentials sum to $64+16+4+1+1=86$. @eq-temperature-softmax gives the exact distribution
+
+$$
+\mathbf p_t(1/2) =
+\begin{bmatrix}
+64/86 \\
+16/86 \\
+4/86 \\
+1/86 \\
+1/86
+\end{bmatrix}
+=
+\begin{bmatrix}
+32/43 \\
+8/43 \\
+2/43 \\
+1/86 \\
+1/86
+\end{bmatrix}.
+$$ {#eq-half-temperature-probabilities}
+
+The period's probability rises from $1/2$ to $32/43\approx0.744$, while the probability of `The` falls from $1/16$ to $1/86\approx0.012$. @fig-temperature-comparison shows the complete change without altering the token order.
+
+![Temperature one half concentrates probability on tokens with larger logits.](/figures/out/temperature-comparison){#fig-temperature-comparison}
+
+## Nucleus sampling
+
+**Nucleus sampling** restricts sampling to the smallest set of highest-probability tokens whose total probability reaches a chosen threshold $\rho\in(0,1]$, then normalizes the retained probabilities to sum to one. The retained set $\mathcal N_\rho$ is the **nucleus**. At a fixed position, write $p_i$ for the original probability of token $i$ and $q_i$ for its adjusted probability:
+
+$$
+q_i =
+\begin{cases}
+\dfrac{p_i}{\sum_{j\in\mathcal N_\rho}p_j}, & i\in\mathcal N_\rho,\\[6pt]
+0, & i\notin\mathcal N_\rho.
+\end{cases}
+$$ {#eq-nucleus-renormalization}
+
+The threshold $\rho$ controls the retained probability mass rather than the number of tokens, so the nucleus can contain different numbers of tokens at different positions. Holtzman et al. introduced this rule to truncate low-probability tokens while retaining a variable-sized candidate set [@holtzman2019curious, pp. 4–5].
+
+For @eq-toy-next-token-probabilities with $\rho=3/4$, the period alone contributes only $1/2$. Adding `␣cat` reaches $1/2+1/4=3/4$, so $\mathcal N_{3/4}=\{0,1\}$, using the established token IDs. @eq-nucleus-renormalization then gives
+
+$$
+q_0=\frac{1/2}{3/4}=\frac23,
+\qquad
+q_1=\frac{1/4}{3/4}=\frac13,
+\qquad
+q_2=q_3=q_4=0.
+$$ {#eq-exact-nucleus-example}
+
+Sampling after this restriction selects only the period or `␣cat`, with their relative probabilities preserved. Temperature changes probabilities before any nucleus restriction, while nucleus sampling removes tokens and normalizes the probabilities that remain.
+
+## Chat templates
+
+A **chat template** is a convention for representing roles and message boundaries in text. A **role marker** identifies a speaker such as the user or assistant, and a **message boundary** marks where a message starts or ends. The template determines the string passed to the tokenizer; it does not introduce a separate computation for each speaker.
+
+The markers `<user>`, `<assistant>` and `<end>` in @exm-toy-chat-template are invented for an explicitly toy template. Each complete marker is one token by stipulation. The visible symbol `␊` denotes a newline character, and `␣` denotes a leading space that belongs to a token.
+
+::: {#exm-toy-chat-template}
+## A toy chat string and its tokens
+
+A user message and an assistant message produce the single string
+
+```text
+<user>␊Which animal?␊<end>␊<assistant>␊␣cat␊<end>␊
+```
+
+@tbl-toy-chat-tokens marks every token boundary with a comma. The role markers identify the speakers, while `<end>` and the newline tokens make both message boundaries explicit in the token sequence.
+
+| Message | Tokens in order |
+|:--|:--|
+| User | `<user>`, `␊`, `Which`, `␣animal`, `?`, `␊`, `<end>`, `␊` |
+| Assistant | `<assistant>`, `␊`, `␣cat`, `␊`, `<end>`, `␊` |
+
+: Token boundaries in the explicitly toy chat template. {#tbl-toy-chat-tokens}
+:::
+
+The model receives one token sequence, including the role markers and boundaries. At every position, the final residual state still supplies logits and softmax still supplies a next-token distribution. A decoding rule can select `␣cat`, `<end>`, or any other token assigned positive probability; the template itself neither chooses the answer nor changes the next-token computation.
+
+## Exercises
+
+::: {#exr-target-and-sequence-losses}
+## Target and sequence losses
+
+Use the negative log-likelihood in @eq-negative-log-likelihood and the distribution in @eq-toy-next-token-probabilities.
+
+(a) Compute the exact loss when the target is `␣dog`, and give its decimal value to six places.
+
+(b) Compute the exact loss when the target is `␣sat`, and explain why it exceeds the loss in part (a).
+
+(c) Three teacher-forced positions have target probabilities $1/2$, $1/8$ and $3/4$. Use @eq-sequence-loss to compute their exact sequence loss.
+:::
+
+::: {#exr-temperature-and-nucleus}
+## Temperature and nucleus sampling
+
+Use the logits in @eq-toy-next-token-logits and the temperature rule in @eq-temperature-softmax.
+
+(a) Compute the exact five probabilities at temperature $\tau=2$. Leave square roots in the answer.
+
+(b) Which token does greedy decoding select at $\tau=2$, and why does @eq-temperature-softmax imply that answer without numerical approximation?
+
+(c) Apply @eq-nucleus-renormalization to @eq-toy-next-token-probabilities with $\rho=1/2$. State the nucleus and all five adjusted probabilities.
+:::
+
+::: {#exr-chat-boundaries}
+## Chat role markers and boundaries
+
+Use the toy string in @exm-toy-chat-template and the token boundaries in @tbl-toy-chat-tokens.
+
+(a) Identify both role markers and the token that ends each message.
+
+(b) Which tokens separate the `?` token from the assistant's `␣cat` token?
+
+(c) Explain why the template does not replace the next-token distribution with a separate assistant computation.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Target token** | The token with ID $y_t=x_{t+1}$ that follows the observed prefix through position $t$ in training text. |
+| **Natural logarithm** | The inverse function of the natural exponential, written $\ln$. |
+| **Negative log-likelihood** | The position loss $\ell_t=-\ln p_{t,y_t}$ assigned to the observed target token. |
+| **Teacher forcing** | The use of observed previous tokens as input at every training position, rather than model-generated tokens. |
+| **Sequence loss** | The sum $\mathcal L=\sum_{t=1}^{n-1}\ell_t$ over every position with a target. |
+| **Greedy decoding** | A decoding rule that selects a token with the greatest probability. |
+| **Sampling** | A decoding rule that draws each token with its assigned probability. |
+| **Temperature** | A positive divisor $\tau$ applied to every logit before softmax. |
+| **Nucleus sampling** | A decoding rule that samples from the smallest highest-probability set with total probability at least $\rho$, after normalizing the retained probabilities. |
+| **Nucleus** | The retained token set $\mathcal N_\rho$ used by nucleus sampling at threshold $\rho$. |
+| **Chat template** | A convention for representing roles and message boundaries as text for tokenization. |
+| **Role marker** | Text that identifies the speaker of a chat message. |
+| **Message boundary** | Text that marks the start or end of a chat message. |
+
+: Vocabulary and notation for training, decoding and chat templates. {#tbl-training-decoding-vocabulary}

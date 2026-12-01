@@ -250,7 +250,7 @@ Let $A = (8, 3)$, $B = (2, 7)$, $C = (5, 0)$, $D = (4, 9)$ and $E = (11, 6)$.
 ::: {#exr-class-arithmetic}
 ## Arithmetic with classes
 
-Let $x = [(6, 2)]$, $y = [(1, 8)]$ and $z = [(0, 3)]$.
+Let $x = [(6, 2)]$, $y = [(1, 8)]$ and $z = [(0, 3)]$, and use the operation rules in @tbl-integer-operations.
 
 (a) Find $x + y$, $x - y$ and $-z$.
 
@@ -274,7 +274,7 @@ Let $x, y \in \mathbb{Z}$.
 ::: {#exr-ring-consequences}
 ## Consequences of the ring laws
 
-Let $(R, +, \cdot, 0, 1)$ be a commutative ring and $a, b \in R$.
+Let $(R, +, \cdot, 0, 1)$ be a commutative ring and $a, b \in R$. Use the laws in @tbl-ring-laws.
 
 (a) Show that $(-1) \cdot a = -a$.
 
@@ -308,7 +308,7 @@ Let $2\mathbb{Z} = \{2k : k \in \mathbb{Z}\}$.
 ::: {#exr-order-consequences}
 ## Consequences of the order
 
-Let $x, y, z \in \mathbb{Z}$.
+Let $x, y, z \in \mathbb{Z}$, and use the order laws in @tbl-order-laws.
 
 (a) Show that $x \le y$ implies $-y \le -x$.
 

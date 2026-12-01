@@ -1,0 +1,269 @@
+---
+id: ai-mlp-blocks-and-layer-normalisation
+title: MLP blocks and layer normalisation
+type: concept
+tags: [transformers, neural-networks, normalisation]
+links:
+  - to: ai-attention-heads-and-causal-masking
+    rel: depends-on
+status: draft
+created: 2026-11-26
+---
+
+::: {.atlas-section-contents}
+**Contents**
+
+1. [Position-wise feed-forward networks](#position-wise-feed-forward-networks)
+2. [An exact MLP calculation](#an-exact-mlp-calculation)
+3. [Layer normalisation](#layer-normalisation)
+4. [An exact normalisation calculation](#an-exact-normalisation-calculation)
+5. [Two meanings of normalisation](#two-meanings-of-normalisation)
+6. [Exercises](#exercises)
+7. [Vocabulary](#vocabulary)
+:::
+
+A **position-wise feed-forward network** is a function that applies the same learned computation independently to the vector at every sequence position. A **multilayer perceptron (MLP) block** is such a network with two linear maps separated by a nonlinear function, while **layer normalisation** is a vector function based on component averages and squared deviations. These operations transform hidden states without exchanging values between positions, and their exact arithmetic can be checked one vector at a time.
+
+## Position-wise feed-forward networks
+
+Let $\mathbf{x}_t \in \mathbb{R}^d$ be the hidden state at position $t$. An attention output is one possible input to the block, but the feed-forward computation depends only on the vector supplied to it. For a positive integer $m$, choose matrices $W_1 \in \mathbb{R}^{m \times d}$ and $W_2 \in \mathbb{R}^{d \times m}$, offset vectors $\mathbf{b}_1 \in \mathbb{R}^m$ and $\mathbf{b}_2 \in \mathbb{R}^d$, and a nonlinear **activation function** $\phi \colon \mathbb{R} \to \mathbb{R}$ that acts component by component. The feed-forward function $f \colon \mathbb{R}^d \to \mathbb{R}^d$ is
+
+$$
+f(\mathbf{x}_t) = W_2\,\phi(W_1\mathbf{x}_t + \mathbf{b}_1) + \mathbf{b}_2.
+$$ {#eq-position-wise-mlp}
+
+The matrix $W_1$ supplies the first linear map, and $W_2$ supplies the second. The intermediate vector has $m$ components, so the computation can use a different width between its $d$-component input and output. All four parameters $W_1$, $\mathbf{b}_1$, $W_2$ and $\mathbf{b}_2$ are learned, and every position uses the same values.
+
+The **rectified linear unit (ReLU)** is the activation function
+
+$$
+\operatorname{ReLU}(a) = \max(0,a), \qquad a \in \mathbb{R},
+$$ {#eq-relu-definition}
+
+applied independently to each component of a vector. ReLU is nonlinear because it maps every negative input to $0$ rather than preserving multiplication by negative numbers. The original Transformer uses two linear transformations with a ReLU activation between them, applied separately and identically at each position [@vaswani2017attention, p. 5]. Other architectures can choose other activation functions without changing the two-map form of @eq-position-wise-mlp.
+
+![The same MLP function acts independently at each sequence position.](/figures/out/mlp-position-wise){#fig-mlp-position-wise}
+
+For a sequence with $n$ positions, the sequence matrix has shape $n \times d$, with one hidden state in each row. Applying $f$ independently to every row gives a function
+
+$$
+F \colon \mathbb{R}^{n \times d} \to \mathbb{R}^{n \times d},
+$$ {#eq-mlp-sequence-shape}
+
+whose output row $t$ contains $f(\mathbf{x}_t)$. No row of the output depends on a different input row.
+
+## An exact MLP calculation
+
+::: {#exm-two-map-mlp}
+## A two-component vector through an MLP
+
+Take $d=2$ and $m=3$ in @eq-position-wise-mlp, with input $\mathbf{x}=(2,-1)$ and parameters
+
+$$
+W_1 =
+\begin{bmatrix}
+1 & 2 \\
+-1 & 1 \\
+2 & 0
+\end{bmatrix},
+\qquad
+\mathbf{b}_1 =
+\begin{bmatrix}
+1 \\
+0 \\
+-1
+\end{bmatrix},
+\qquad
+W_2 =
+\begin{bmatrix}
+1 & 0 & -1 \\
+2 & 1 & 1
+\end{bmatrix},
+\qquad
+\mathbf{b}_2 =
+\begin{bmatrix}
+0 \\
+-2
+\end{bmatrix}.
+$$ {#eq-mlp-parameters}
+
+The first matrix product and offset give the three-component vector
+
+$$
+W_1\mathbf{x}+\mathbf{b}_1
+=
+\begin{bmatrix}
+1(2)+2(-1)+1 \\
+-1(2)+1(-1)+0 \\
+2(2)+0(-1)-1
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 \\
+-3 \\
+3
+\end{bmatrix}.
+$$ {#eq-mlp-first-map}
+
+ReLU changes only the negative component:
+
+$$
+\mathbf{r}=\operatorname{ReLU}(W_1\mathbf{x}+\mathbf{b}_1)
+=(1,0,3).
+$$ {#eq-mlp-relu-output}
+
+The second matrix product and offset then give the output
+
+$$
+f(\mathbf{x})=W_2\mathbf{r}+\mathbf{b}_2
+=
+\begin{bmatrix}
+1(1)+0(0)-1(3)+0 \\
+2(1)+1(0)+1(3)-2
+\end{bmatrix}
+=
+\begin{bmatrix}
+-2 \\
+3
+\end{bmatrix}.
+$$ {#eq-mlp-final-output}
+
+The input and output both have two components because $W_2$ maps the three-component activated vector back into $\mathbb{R}^2$.
+:::
+
+## Layer normalisation
+
+Layer normalisation acts within one vector $\mathbf{x}=(x_1,\ldots,x_d)\in\mathbb{R}^d$. Its **component mean** is the average of the entries:
+
+$$
+\mu(\mathbf{x})=\frac{1}{d}\sum_{k=1}^{d}x_k.
+$$ {#eq-component-mean}
+
+Its **component variance** is the average squared deviation from that mean:
+
+$$
+\sigma^2(\mathbf{x})=\frac{1}{d}\sum_{k=1}^{d}(x_k-\mu(\mathbf{x}))^2.
+$$ {#eq-component-variance}
+
+The divisor is $d$, so the calculation describes the variance of the $d$ components themselves rather than an estimate from a sample. The mean and variance use components of one position's vector, not values collected from different positions.
+
+![The mean and variance summarize the components within one vector.](/figures/out/layer-normalisation-mean-variance){#fig-layer-mean-variance}
+
+Let $\epsilon>0$ be a small numerical-stability constant, and let $\boldsymbol{\gamma},\boldsymbol{\beta}\in\mathbb{R}^d$ be learned scale and offset vectors. Layer normalisation first produces the normalised components
+
+$$
+\widehat{x}_k=\frac{x_k-\mu(\mathbf{x})}{\sqrt{\sigma^2(\mathbf{x})+\epsilon}},
+\qquad k=1,\ldots,d,
+$$ {#eq-layer-normalisation}
+
+and then applies the learned parameters component by component:
+
+$$
+y_k=\gamma_k\widehat{x}_k+\beta_k,
+\qquad
+\operatorname{LN}(\mathbf{x})=\mathbf{y}=(y_1,\ldots,y_d).
+$$ {#eq-layer-scale-offset}
+
+Adding $\epsilon$ keeps the denominator positive even when every component is equal and the variance is $0$. Phuong and Hutter give the same component mean, population variance and element-wise scale and offset in their layer-normalisation algorithm [@phuong2022formal, p. 7]. The function preserves width, so $\operatorname{LN}\colon\mathbb{R}^d\to\mathbb{R}^d$. Applying it independently at every position also maps $\mathbb{R}^{n\times d}$ to $\mathbb{R}^{n\times d}$.
+
+## An exact normalisation calculation
+
+::: {#exm-layer-normalisation}
+## Normalising three components
+
+For $\mathbf{x}=(0,1,2)$, @eq-component-mean gives
+
+$$
+\mu(\mathbf{x})=\frac{0+1+2}{3}=1.
+$$ {#eq-layer-example-mean}
+
+@eq-component-variance then gives
+
+$$
+\sigma^2(\mathbf{x})
+=\frac{(0-1)^2+(1-1)^2+(2-1)^2}{3}
+=\frac{2}{3}.
+$$ {#eq-layer-example-variance}
+
+Choose $\epsilon=\frac{1}{3}$. The denominator in @eq-layer-normalisation is $\sqrt{\frac{2}{3}+\frac{1}{3}}=1$, so
+
+$$
+\widehat{\mathbf{x}}
+=\left(
+\frac{0-1}{\sqrt{\frac{2}{3}+\frac{1}{3}}},
+\frac{1-1}{\sqrt{\frac{2}{3}+\frac{1}{3}}},
+\frac{2-1}{\sqrt{\frac{2}{3}+\frac{1}{3}}}
+\right)
+=(-1,0,1).
+$$ {#eq-layer-normalised-example}
+
+Now choose $\boldsymbol{\gamma}=(2,-1,\frac{1}{2})$ and $\boldsymbol{\beta}=(1,0,-1)$. @eq-layer-scale-offset gives
+
+$$
+\mathbf{y}
+=\left(2(-1)+1,\,-1(0)+0,\,\frac{1}{2}(1)-1\right)
+=\left(-1,0,-\frac{1}{2}\right).
+$$ {#eq-layer-output-example}
+
+The normalised vector has mean $0$, but its variance is $\frac{2}{3}$ rather than $1$ because $\epsilon$ is positive. When $\epsilon=0$ and $\sigma^2(\mathbf{x})>0$, the same formula gives normalised components with mean $0$ and variance $1$.
+:::
+
+## Two meanings of normalisation
+
+Layer normalisation does not produce probabilities. The vector in @eq-layer-normalised-example sums to $0$ and contains a negative component, while the output in @eq-layer-output-example sums to $-\frac{3}{2}$. Neither is a probability distribution, which requires non-negative components that sum to one.
+
+Softmax (Section 1.1) exponentiates logits and divides by the sum of those exponentials, so its outputs are positive and sum to one. Probability normalisation similarly divides non-negative values with a positive sum by that sum. Layer normalisation instead subtracts the component mean, divides by the square root of the component variance plus $\epsilon$, and applies learned scale and offset. Its outputs can be positive, negative or zero, and their sum is not constrained to one.
+
+## Exercises
+
+::: {#exr-mlp-new-input}
+## A new MLP input
+
+Use the ReLU definition in @eq-relu-definition and the matrices and offsets in @eq-mlp-parameters with input $\mathbf{x}=(1,2)$.
+
+(a) Compute $W_1\mathbf{x}+\mathbf{b}_1$.
+
+(b) Apply ReLU to obtain $\mathbf{r}$.
+
+(c) Use @eq-position-wise-mlp to compute $f(\mathbf{x})$.
+:::
+
+::: {#exr-normalisation-new-vector}
+## Mean, variance and normalised components
+
+Let $\mathbf{x}=(1,1,1,5)$ and $\epsilon=1$.
+
+(a) Use @eq-component-mean to compute $\mu(\mathbf{x})$.
+
+(b) Use @eq-component-variance to compute $\sigma^2(\mathbf{x})$.
+
+(c) Use @eq-layer-normalisation to compute $\widehat{\mathbf{x}}$.
+
+(d) Apply $\boldsymbol{\gamma}=(1,2,1,-1)$ and $\boldsymbol{\beta}=(0,1,-1,2)$ with @eq-layer-scale-offset. Explain why the result is not necessarily a probability distribution.
+:::
+
+::: {#exr-normalisation-equal-components}
+## Equal components and numerical stability
+
+Let $\mathbf{x}=(c,c,\ldots,c)\in\mathbb{R}^d$ for a positive integer $d$ and any $c\in\mathbb{R}$, and let $\epsilon>0$.
+
+(a) Use @eq-component-mean and @eq-component-variance to find the component mean and variance.
+
+(b) Use @eq-layer-normalisation to determine every normalised component $\widehat{x}_k$.
+
+(c) Use @eq-layer-scale-offset to express $\operatorname{LN}(\mathbf{x})$ in terms of $\boldsymbol{\beta}$. Explain why the denominator remains defined when $c$ changes.
+:::
+
+## Vocabulary
+
+| Term | Formal definition |
+|:--|:--|
+| **Position-wise feed-forward network** | A function $f\colon\mathbb{R}^d\to\mathbb{R}^d$ applied independently and with the same parameters to the vector at every sequence position. |
+| **Multilayer perceptron (MLP) block** | A position-wise feed-forward network $f(\mathbf{x})=W_2\phi(W_1\mathbf{x}+\mathbf{b}_1)+\mathbf{b}_2$ with two learned linear maps and a componentwise activation between them. |
+| **Activation function** | A nonlinear function $\phi\colon\mathbb{R}\to\mathbb{R}$ applied component by component between the two linear maps. |
+| **Rectified linear unit (ReLU)** | The activation function $\operatorname{ReLU}(a)=\max(0,a)$ for $a\in\mathbb{R}$. |
+| **Component mean** | The average $\mu(\mathbf{x})=\frac{1}{d}\sum_{k=1}^{d}x_k$ of the components of $\mathbf{x}\in\mathbb{R}^d$. |
+| **Component variance** | The average squared deviation $\sigma^2(\mathbf{x})=\frac{1}{d}\sum_{k=1}^{d}(x_k-\mu(\mathbf{x}))^2$ from the component mean. |
+| **Layer normalisation** | The function $\operatorname{LN}\colon\mathbb{R}^d\to\mathbb{R}^d$ whose components are $y_k=\gamma_k(x_k-\mu(\mathbf{x}))/\sqrt{\sigma^2(\mathbf{x})+\epsilon}+\beta_k$, with $\epsilon>0$ and learned $\gamma_k,\beta_k\in\mathbb{R}$. |
+
+: Vocabulary and notation for MLP blocks and layer normalisation. {#tbl-mlp-layer-normalisation-vocabulary}

@@ -18,7 +18,7 @@ These are the rules every Atlas section follows. They come from the founder's co
 - **No scene-setting filler.** Every sentence states something.
   - Rejected: "Picture the wind blowing across a weather station."
   - Accepted: "Wind blowing at 20 kilometres per hour towards the north-east has a velocity with two parts, a speed and a direction."
-- **No roadmaps.** Never preview what the section will do. Introduce each concept where it is needed and elaborate on it there.
+- **Overviews are substantive, not roadmaps.** A chapter opens with linked section titles and summaries. A section opens with a concise summary followed by linked Contents. Do not narrate a sequence of writing steps such as “first we prove” or “next we show”. Introduce each concept where it is needed and elaborate on it there.
 
 ## Sentences and paragraphs
 
@@ -70,6 +70,9 @@ These are the rules every Atlas section follows. They come from the founder's co
 - **No reminders of where the reader met something.**
   - Rejected: "which you met as the Cartesian plane in Section 9.1".
   - A bare parenthetical back-reference to a prerequisite, such as "(Chapter 12)", is fine where it helps.
+- **Identify reused objects explicitly in questions.** When an exercise or worked question uses an earlier figure, table, equation, example, definition or section, name the object and include its cross-reference at the point of use.
+  - Rejected: "Use the toy unembedding matrix $U$."
+  - Accepted: "Use the unembedding matrix $U$ in @eq-unembedding-matrix."
 - **No meta remarks** that explain why the book does something. A remark must add mathematics.
   - Rejected: a remark titled "Why name the laws".
 
@@ -88,10 +91,13 @@ These are the rules every Atlas section follows. They come from the founder's co
 - **Lead with prose, then the picture, then the centred formula, then the box.** A page is never a list of definition boxes. Use few definition boxes, only for terms that need precision.
 - **Breaks are purposeful:** definitions, figures, tables and displayed equations. Paragraphs carry everything else.
 - **Every displayed equation is centred,** sits on its own lines with a blank line before and after, and ends with punctuation. A sentence leads into its display with a colon.
+- **Displayed equations are numbered universally.** The web and tome renderers number every display, including unlabeled ones. Give an explicit `#eq-…` ID to any equation that later text or a question references, and cite that ID instead of a figure that merely shows the same object.
 - **Examples are boxed** (`#exm-`), worked step by step. Material that develops the main idea, such as bases or a change of basis, belongs in the text with its own heading, not in an example box.
 - **Block titles say plainly what the block contains,** and definitions are titled by the term they define. No abstract labels.
 - **Tables** summarise laws, rules and examples. A table carries a caption with an id, `: Example vector spaces. {#tbl-…}`, which numbers it per chapter. Laws go in a table of name, rule and meaning, and wide tables are marked `.nowrap` and fit the text width.
 - **Figures** are drawn for every idea that has a picture. They are generated from `figures/*.py` in the Atlas colours and carry an id, `![Plain caption.](/figures/out/name){#fig-…}`. Captions are plain text with no maths, and the text refers to figures and tables by reference (`@fig-…`, `@tbl-…`).
+- **Crisp geometry, never soft decoration.** The Sternbild house look rejects "vibe-coded" soft styling: figures, concept maps, boxes, legends and colour swatches use sharp 90° corners (`Rectangle`, mitred joins) and crisp rules—never rounded or pill corners, and never decorative taglines.
+- **Worked examples use readable precision.** Prefer simple fractions and small integers. Display at most three decimal places unless the extra digits serve the example's purpose. Preserve full precision in raw data and numerical-tolerance checks rather than in ordinary worked arithmetic.
 - **Exercises** are separate `#exr-` blocks, graded from routine to thoughtful, with lettered parts on separate lines and the range of every variable stated.
 
 ## Citations and quotations

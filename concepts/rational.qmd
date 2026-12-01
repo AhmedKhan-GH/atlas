@@ -1,0 +1,209 @@
+---
+id: rational
+title: Rational
+summary: An element of the field of quotients of the integers, constructed from equivalence classes with nonzero denominators.
+depends_on: [integer, equivalence-relation]
+related: [field]
+broader:
+root: false
+---
+
+## Everyday Introduction
+
+A **rational number** is an exact quantity written as a fraction of two whole numbers, which may be positive, negative or zero, except that the lower number cannot be zero. Different fractions can describe the same quantity: $1/2$ and $2/4$ give the same share, although their numbers differ. A rational number is the quantity itself rather than any one fraction used to write it, and collecting all fractions for the same quantity into one object gives exact rules for addition and multiplication. Every nonzero rational number also has another rational number whose product with it is one.
+
+## Prerequisites
+
+- [Integer](integer.qmd): An element of the additive completion of the natural numbers, constructed from equivalence classes of pairs.
+- [Equivalence Relation](equivalence-relation.qmd): A reflexive, symmetric and transitive relation that partitions a set into classes and defines a quotient set.
+
+## Formal Definition
+
+Let $\mathbb{Z}$ be the set of [integers](integer.qmd), with their addition $+$ and multiplication $\cdot$. Form the set of ordered pairs whose second integer is nonzero:
+
+$$
+\mathcal{P} = \{(p, q) : p, q \in \mathbb{Z},\ q \ne 0\}.
+$$
+
+Define a relation $\sim$ on $\mathcal{P}$ by
+
+$$
+(p, q) \sim (r, s) \quad\Longleftrightarrow\quad p \cdot s = q \cdot r.
+$$
+
+The relation $\sim$ is an [equivalence relation](equivalence-relation.qmd) on $\mathcal{P}$. Its equivalence classes form the quotient set $\mathcal{P}/{\sim}$.
+
+::: {#def-rational}
+## Rational numbers
+
+The set of **rational numbers** is
+
+$$
+\mathbb{Q} = \mathcal{P}/{\sim} = \{[(p, q)] : (p, q) \in \mathcal{P}\}.
+$$
+
+After the construction, the class $[(p, q)]$ is written $p/q$. Addition and multiplication on $\mathbb{Q}$ are defined by
+
+$$
+\frac{p}{q} + \frac{r}{s} = \frac{ps + qr}{qs},
+\qquad
+\frac{p}{q} \cdot \frac{r}{s} = \frac{pr}{qs},
+$$
+
+for all $p, q, r, s \in \mathbb{Z}$ with $q, s \ne 0$.
+:::
+
+## Explanation
+
+An element of $\mathbb{Q}$ is an entire equivalence class, and any pair in that class is a **representative** of the rational number. Thus $p/q = r/s$ means that $(p, q)$ and $(r, s)$ represent the same class, which holds exactly when $ps = qr$. The notation $p/q$ is available only after the class has been constructed, so it does not presuppose division of integers.
+
+### The relation is an equivalence relation
+
+Reflexivity follows from commutativity of integer multiplication, because $pq = qp$ gives $(p, q) \sim (p, q)$. Symmetry also follows from commutativity: if $(p, q) \sim (r, s)$, then $ps = qr$, so $rq = sp$, which gives $(r, s) \sim (p, q)$.
+
+For transitivity, suppose $(p, q) \sim (r, s)$ and $(r, s) \sim (t, u)$, so $ps = qr$ and $ru = st$. Multiplication and rearrangement give
+
+$$
+s(pu) = psu = qru = qst = s(qt).
+$$
+
+Since $s \ne 0$, cancellation in $\mathbb{Z}$ gives $pu = qt$, so $(p, q) \sim (t, u)$. The relation is reflexive, symmetric and transitive, and its classes partition $\mathcal{P}$.
+
+### The operations are well defined
+
+A rule on equivalence classes is **well defined** when every choice of representatives gives the same class. Both operation rules have nonzero denominators, because a product of nonzero integers is nonzero. It remains to prove that changing representatives does not change either result.
+
+Suppose $p/q = p'/q'$ and $r/s = r'/s'$, so $pq' = p'q$ and $rs' = r's$. For addition, the laws of integer arithmetic give
+
+$$
+\begin{aligned}
+(ps + qr)q's'
+&= psq's' + qrq's' \\
+&= (pq')ss' + (rs')qq' \\
+&= (p'q)ss' + (r's)qq' \\
+&= qs(p's' + q'r').
+\end{aligned}
+$$
+
+Hence $(ps + qr, qs) \sim (p's' + q'r', q's')$, so both choices of representatives give the same sum. For multiplication, the same two equations give
+
+$$
+(pr)(q's') = (pq')(rs') = (p'q)(r's) = (p'r')(qs).
+$$
+
+Hence $(pr, qs) \sim (p'r', q's')$, so both choices give the same product. Addition and multiplication therefore assign a unique rational number to each pair of rational numbers.
+
+### Nonzero rational numbers have inverses
+
+Write $0 = 0/1$ and $1 = 1/1$. The zero class has a simple test in terms of representatives:
+
+$$
+\frac{p}{q} = 0
+\quad\Longleftrightarrow\quad
+p \cdot 1 = q \cdot 0
+\quad\Longleftrightarrow\quad
+p = 0.
+$$
+
+Consequently, $p/q \ne 0$ exactly when $p \ne 0$. Both $p$ and $q$ are then nonzero, so $q/p$ is a rational number. It is a **multiplicative inverse** of $p/q$, written $(p/q)^{-1}$, because
+
+$$
+\frac{p}{q} \cdot \frac{q}{p} = \frac{pq}{qp} = 1,
+$$
+
+where $(pq, qp) \sim (1, 1)$ follows from $(pq) \cdot 1 = (qp) \cdot 1$. Every nonzero rational number therefore has a rational multiplicative inverse.
+
+## Examples
+
+::: {#exm-equivalent-fractions}
+## Equivalent fractions
+
+The equality rule is
+
+$$
+\frac{p}{q} = \frac{r}{s}
+\quad\Longleftrightarrow\quad
+ps = qr.
+$$
+
+For $1/2$ and $2/4$, the products are $1 \cdot 4 = 4$ and $2 \cdot 2 = 4$, so $(1, 2) \sim (2, 4)$ and $1/2 = 2/4$. The pair $(-2, -4)$ represents the same rational number as well, because $1 \cdot (-4) = -4 = 2 \cdot (-2)$.
+:::
+
+::: {#exm-rational-addition}
+## Addition with different representatives
+
+The addition rule is
+
+$$
+\frac{p}{q} + \frac{r}{s} = \frac{ps + qr}{qs}.
+$$
+
+Applying the rule to $1/2$ and $2/3$ gives
+
+$$
+\frac{1}{2} + \frac{2}{3}
+= \frac{1 \cdot 3 + 2 \cdot 2}{2 \cdot 3}
+= \frac{3 + 4}{6}
+= \frac{7}{6}.
+$$
+
+The representatives $2/4$ and $4/6$ give the same two rational numbers, and the rule now gives
+
+$$
+\frac{2}{4} + \frac{4}{6}
+= \frac{2 \cdot 6 + 4 \cdot 4}{4 \cdot 6}
+= \frac{28}{24}.
+$$
+
+The two sums agree because $28 \cdot 6 = 168 = 24 \cdot 7$, which proves $28/24 = 7/6$.
+:::
+
+::: {#exm-rational-multiplication}
+## Multiplication and simplification
+
+The multiplication rule is
+
+$$
+\frac{p}{q} \cdot \frac{r}{s} = \frac{pr}{qs}.
+$$
+
+Applying the rule gives
+
+$$
+\frac{3}{4} \cdot \left(-\frac{2}{5}\right)
+= \frac{3 \cdot (-2)}{4 \cdot 5}
+= \frac{-6}{20}.
+$$
+
+Since $(-6) \cdot 10 = -60 = 20 \cdot (-3)$, the product is $-3/10$.
+:::
+
+::: {#exm-rational-inverse}
+## A multiplicative inverse
+
+The inverse rule for $p \ne 0$ and $q \ne 0$ is
+
+$$
+\left(\frac{p}{q}\right)^{-1} = \frac{q}{p},
+\qquad
+\frac{p}{q} \cdot \frac{q}{p} = 1.
+$$
+
+For $-3/5$, the rule gives the representative $5/(-3)$. This representative equals $-5/3$, because $5 \cdot 3 = 15 = (-3) \cdot (-5)$. Multiplication confirms the inverse:
+
+$$
+\left(-\frac{3}{5}\right) \cdot \left(-\frac{5}{3}\right)
+= \frac{15}{15}
+= 1,
+$$
+
+where $15/15 = 1/1$ because $15 \cdot 1 = 15 \cdot 1$.
+:::
+
+## Related Concepts
+
+[Field](field.qmd): A set with addition and multiplication in which nonzero elements have multiplicative inverses. With the operations constructed here, $\mathbb{Q}$ is the first field in Atlas, while the field concept supplies the general laws without being a prerequisite for the construction.
+
+## References
+
+*Abstract Algebra*, 3rd ed., Section 7.5, “Rings of Fractions,” constructs fields of fractions and applies the construction to $\mathbb{Z}$ to obtain $\mathbb{Q}$ [@dummit2004abstract].

@@ -1,0 +1,157 @@
+---
+id: set
+title: Set
+summary: A collection of objects, with membership, ordered pairs and Cartesian products.
+depends_on: []
+related: []
+broader:
+root: true
+---
+
+## Everyday Introduction
+
+A **set** is a collection of objects considered as one whole, and each object in the collection is an **element** of the set. Sets let mathematics state exactly which objects a discussion concerns, from the coins in a purse to the possible outcomes of a coin toss. The basic statement is **membership**: an object either belongs to a set or does not belong to it.
+
+A set depends only on its elements, so changing the order of a list or writing an object twice does not create a different set. The collection containing red, green and blue stays the same when you list blue first or repeat red. A set can also have no elements at all.
+
+## Prerequisites
+
+None. Set is a primitive notion with no mathematical prerequisites.
+
+## Formal Definition
+
+Set and membership are primitive notions, so no earlier mathematical concepts define them. For an object $x$ and a set $A$, the notation $x \in A$ means that $x$ is an element of $A$, while $x \notin A$ denies membership. A set can itself be an element of another set.
+
+Equality between sets is governed by **extensionality**. *Naive Set Theory* states the axiom of extension as follows [@halmos1960naive, Section 1, p. 2]:
+
+> Two sets are equal if and only if they have the same elements.
+
+Thus sets $A$ and $B$ are equal exactly when every object belongs to both or to neither:
+
+$$
+A = B \iff \forall x\,(x \in A \iff x \in B).
+$$
+
+## Explanation
+
+### Subsets
+
+A set $A$ is a **subset** of a set $B$ when every element of $A$ is also an element of $B$:
+
+$$
+A \subseteq B \iff \forall x\,(x \in A \Rightarrow x \in B).
+$$
+
+The notation $A \subseteq B$ allows equality, and extensionality gives $A = B$ exactly when both $A \subseteq B$ and $B \subseteq A$ hold. Membership and inclusion make different assertions: $x \in A$ says that an object is an element of a set, while $A \subseteq B$ compares two sets.
+
+### The Empty Set
+
+The **empty set** $\varnothing$ has no elements:
+
+$$
+\forall x\,x \notin \varnothing.
+$$
+
+Extensionality makes the empty set unique because any two sets with no elements have exactly the same elements. For every set $A$, the inclusion $\varnothing \subseteq A$ holds. A counterexample would require an element of $\varnothing$ that does not belong to $A$, but no such element exists.
+
+### Listings and Set-Builder Notation
+
+Braces provide two ways to describe a set. An explicit list names elements between braces and separates entries with commas. Order and repetition do not matter:
+
+$$
+\{a, b\} = \{b, a\} = \{a, a, b\}.
+$$
+
+**Set-builder notation** selects the elements of an existing set $A$ that satisfy a condition $P(x)$:
+
+$$
+\{x \in A : P(x)\}.
+$$
+
+The colon reads “such that”, and $P(x)$ is true or false for each $x \in A$. An object $y$ belongs to the selected set exactly when it belongs to $A$ and satisfies the condition:
+
+$$
+y \in \{x \in A : P(x)\} \iff y \in A \land P(y).
+$$
+
+### Ordered Pairs
+
+The **ordered pair** $(a, b)$ has **first coordinate** $a$ and **second coordinate** $b$. Its defining property is
+
+$$
+(a, b) = (x, y) \iff a = x \land b = y.
+$$
+
+Thus $(a, b) \ne (b, a)$ when $a \ne b$. Coordinate order matters, and repeated coordinates are allowed: $(a, a)$ is an ordered pair whose first and second coordinates are both $a$.
+
+### Cartesian Products
+
+The **Cartesian product** of sets $A$ and $B$ is the set of all ordered pairs whose first coordinate belongs to $A$ and whose second coordinate belongs to $B$:
+
+$$
+A \times B = \{(a, b) : a \in A \land b \in B\}.
+$$
+
+Membership can be tested coordinate by coordinate:
+
+$$
+(x, y) \in A \times B \iff x \in A \land y \in B.
+$$
+
+If either $A$ or $B$ is empty, then $A \times B = \varnothing$, because no ordered pair can satisfy both membership requirements.
+
+## Examples
+
+::: {#exm-set-equality-and-subsets}
+## Set Equality and Subsets
+
+Let $a$, $b$ and $c$ be distinct objects, and define
+
+$$
+A = \{a, b\}, \qquad B = \{b, a, b\}, \qquad C = \{a, c\}.
+$$
+
+Determine all equalities and subset relations among $A$, $B$, $C$ and $\varnothing$.
+
+Extensionality gives $A = B$ because both sets have exactly $a$ and $b$ as elements. Consequently $A \subseteq B$ and $B \subseteq A$, and each set is a subset of itself.
+
+The element $b$ belongs to $A$ and $B$ but not to $C$, so $A \ne C$, $B \ne C$, $A \nsubseteq C$ and $B \nsubseteq C$. The element $c$ belongs to $C$ but not to $A$ or $B$, so $C \nsubseteq A$ and $C \nsubseteq B$.
+
+The empty set is a subset of $A$, $B$, $C$ and itself. It equals none of $A$, $B$ and $C$, because each of those sets has an element. None of $A$, $B$ and $C$ is a subset of $\varnothing$ for the same reason.
+:::
+
+::: {#exm-set-builder-colors}
+## Set-Builder Notation with Colors
+
+Let $A = \{\text{red}, \text{green}, \text{blue}, \text{yellow}\}$, and let $P(x)$ mean that the color $x$ has the letter “e” in its name. Evaluate $\{x \in A : P(x)\}$ by checking every element of $A$.
+
+The colors red, green and blue belong to $A$, and each name contains “e”, so all three belong to the selected set. Yellow also belongs to $A$, but its name does not contain “e”, so yellow is excluded. Therefore
+
+$$
+\{x \in A : P(x)\} = \{\text{red}, \text{green}, \text{blue}\}.
+$$
+:::
+
+::: {#exm-cartesian-product-pairs}
+## Cartesian Products and Coordinate Order
+
+Let $A = \{a, b\}$ and $B = \{c, d\}$, where $a$, $b$, $c$ and $d$ are distinct. Form every ordered pair with a first coordinate from $A$ and a second coordinate from $B$, then reverse the roles of the two sets:
+
+$$
+A \times B = \{(a, c), (a, d), (b, c), (b, d)\},
+$$
+
+$$
+B \times A = \{(c, a), (c, b), (d, a), (d, b)\}.
+$$
+
+The pair $(a, c)$ belongs to $A \times B$ because $a \in A$ and $c \in B$. It does not belong to $B \times A$ because $a \notin B$. The defining property of ordered pairs also gives $(a, c) \ne (c, a)$, because their first coordinates differ. Finally, $A \times \varnothing = \varnothing$ because no second coordinate can belong to $\varnothing$.
+:::
+
+## Related Concepts
+
+None.
+
+## References
+
+*Naive Set Theory* (1960), Section 1, “The Axiom of Extension”, for elements, membership, equality and subsets; Section 2, “The Axiom of Specification”, for set-builder notation; Section 3, “Unordered Pairs”, for the empty set; and Section 6, “Ordered Pairs”, for ordered pairs and Cartesian products [@halmos1960naive, Sections 1--3 and 6].

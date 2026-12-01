@@ -32,7 +32,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 from matplotlib import font_manager
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, Rectangle
 from matplotlib.path import Path as MPath
 
 from atlas.figures import save
@@ -42,7 +42,7 @@ OUTLINE = ROOT / "outlines" / "arithmetic-to-tensors-proposed.yml"
 CONCEPTS = ROOT / "outlines" / "arithmetic-to-tensors-concepts.yml"
 
 PAPER, INK, GREY = "#f8f5ee", "#211d17", "#6f6a62"
-EDGE = "#8a8378"
+PARCHMENT, RULE, EDGE = "#f3ede2", "#5c554b", "#7a7267"
 
 for f in font_manager.findSystemFonts(fontext="otf") + [
     str(p) for p in Path("/usr/local/texlive").glob("*/texmf-dist/fonts/opentype/public/ebgaramond/EBGaramond-*.otf")
@@ -72,7 +72,24 @@ class Node:
         self.patch = None
 
 
-def measure(fig, node: Node, size: float, subsize: float) -> None:
+def smart_wrap(text: str, width: int = 22) -> str:
+    """Wrap text into at most two balanced lines when it exceeds width."""
+    if len(text) <= width or "\n" in text:
+        return text
+    words = text.split()
+    if len(words) <= 1:
+        return text
+    best, best_score = text, 10**9
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        score = abs(len(a) - len(b)) + max(0, max(len(a), len(b)) - width) * 5
+        if score < best_score:
+            best_score = score
+            best = a + "\n" + b
+    return best
+
+
+def measure(fig, node: Node, size: float, subsize: float, pad_x: float = 0.28, pad_y: float = 0.18) -> None:
     r = fig.canvas.get_renderer()
     t = fig.text(0, 0, node.label, fontsize=size, ha="center", va="center", linespacing=1.05)
     bb = t.get_window_extent(r)
@@ -83,14 +100,14 @@ def measure(fig, node: Node, size: float, subsize: float) -> None:
         w = max(w, s.get_window_extent(r).width / fig.dpi)
         h += subsize / 72 * 1.1
         s.remove()
-    node.w, node.h = w + 0.28, h + 0.20
+    node.w, node.h = w + pad_x, h + pad_y
 
 
 def measure_label(fig, text: str, labelsize: float) -> tuple[float, float]:
     r = fig.canvas.get_renderer()
-    t = fig.text(0, 0, text, fontsize=labelsize, style="italic")
+    t = fig.text(0, 0, text, fontsize=labelsize, style="italic", ha="center", va="center", linespacing=0.95)
     bb = t.get_window_extent(r)
-    w, h = bb.width / fig.dpi + 0.12, bb.height / fig.dpi + 0.06
+    w, h = bb.width / fig.dpi + 0.14, bb.height / fig.dpi + 0.08
     t.remove()
     return w, h
 
@@ -380,11 +397,11 @@ def solve_x_coordinates(
             nu, nv = nodes[u], nodes[v]
             if (u, v) in h_map:
                 lw = h_labels[h_map[(u, v)]][0]
-                sep = nu.w / 2 + nv.w / 2 + max(0.65, lw + 0.46)
+                sep = nu.w / 2 + nv.w / 2 + max(0.75, lw + 0.56)
             elif nu.kind == "dummy" and nv.kind == "dummy":
-                sep = 0.34
+                sep = 0.78
             elif nu.kind == "dummy" or nv.kind == "dummy":
-                sep = nu.w / 2 + nv.w / 2 + 0.30
+                sep = nu.w / 2 + nv.w / 2 + 0.54
             else:
                 sep = nu.w / 2 + nv.w / 2 + gapx
             seps.append(seps[-1] + sep)
@@ -432,6 +449,7 @@ def layout_dag(
     edges: list[tuple[object, object, str]],
     labelsize: float,
     target_max_layers: int = 8,
+    max_row_nodes: int = 4,
     max_row_width: float = 11.0,
     gapx: float = 0.42,
     chan_h: float = 1.08,
@@ -448,9 +466,11 @@ def layout_dag(
 
     in_deg = {v: 0 for v in V}
     out_adj = {v: [] for v in V}
+    in_adj = {v: [] for v in V}
     for a, b in E:
         in_deg[b] += 1
         out_adj[a].append(b)
+        in_adj[b].append(a)
 
     def shift_and_tighten(base_L, v, sh, shifted_set):
         L2 = dict(base_L)
@@ -492,25 +512,66 @@ def layout_dag(
     if shifted:
         best_cr, best_cur, best_exp = optimise_layer_orders(V, E, best_L, trials=48)
 
+    def row_est_width(L_cand: dict, layer_idx: int) -> float:
+        reals = [v for v in V if L_cand[v] == layer_idx]
+        w = sum(nodes[v].w for v in reals) + gapx * max(0, len(reals) - 1)
+        for idx, (a, b) in enumerate(E):
+            if L_cand[a] == layer_idx and L_cand[b] == layer_idx:
+                w += max(0.65, label_dims[idx][0] + 0.46) - gapx
+        return w
+
     while max(best_L.values()) + 1 > target_max_layers:
         num_l = max(best_L.values()) + 1
         fold_cand = None
         for l in range(num_l - 1):
             merged_real = [v for v in V if best_L[v] in (l, l + 1)]
-            if len(merged_real) > 4:
-                continue
-            est_w = sum(nodes[v].w for v in merged_real) + gapx * max(0, len(merged_real) - 1)
-            for idx, (a, b) in enumerate(E):
-                if best_L[a] == l and best_L[b] == l + 1:
-                    est_w += max(0.65, label_dims[idx][0] + 0.46) - gapx
-            if est_w > max_row_width:
-                continue
-            L2 = {v: (val if val <= l else val - 1) for v, val in best_L.items()}
-            cr2, cur2, exp2 = optimise_layer_orders(V, E, L2, trials=32)
-            if cr2 <= best_cr:
-                key = (cr2, len(merged_real), est_w)
-                if fold_cand is None or key < fold_cand[0]:
-                    fold_cand = (key, L2, cr2, cur2, exp2)
+            if len(merged_real) <= max_row_nodes:
+                L2 = {v: (val if val <= l else val - 1) for v, val in best_L.items()}
+                est_w = row_est_width(L2, l)
+                if est_w <= max_row_width:
+                    cr2, cur2, exp2 = optimise_layer_orders(V, E, L2, trials=32)
+                    if cr2 <= best_cr:
+                        key = (cr2, len(merged_real), est_w)
+                        if fold_cand is None or key < fold_cand[0]:
+                            fold_cand = (key, L2, cr2, cur2, exp2)
+        if fold_cand is None:
+            # Try moving one flexible node to another feasible layer to enable a bounded merge
+            for v in V:
+                lo_l = max([best_L[p] for p in in_adj[v]], default=0)
+                hi_l = min([best_L[c] for c in out_adj[v]], default=num_l - 1)
+                for dest in range(lo_l, hi_l + 1):
+                    if dest == best_L[v]:
+                        continue
+                    L_mv = dict(best_L)
+                    L_mv[v] = dest
+                    used = sorted(set(L_mv.values()))
+                    remap = {old: idx for idx, old in enumerate(used)}
+                    L_mv = {k: remap[val] for k, val in L_mv.items()}
+                    nl_mv = max(L_mv.values()) + 1
+                    if any(sum(1 for u in V if L_mv[u] == li) > max_row_nodes for li in range(nl_mv)):
+                        continue
+                    if any(row_est_width(L_mv, li) > max_row_width for li in range(nl_mv)):
+                        continue
+                    if nl_mv < num_l:
+                        cr2, cur2, exp2 = optimise_layer_orders(V, E, L_mv, trials=24)
+                        if cr2 <= best_cr:
+                            key = (cr2, sum(1 for u in V if L_mv[u] == L_mv[v]), row_est_width(L_mv, L_mv[v]))
+                            if fold_cand is None or key < fold_cand[0]:
+                                fold_cand = (key, L_mv, cr2, cur2, exp2)
+                    else:
+                        for l in range(nl_mv - 1):
+                            merged_real = [u for u in V if L_mv[u] in (l, l + 1)]
+                            if len(merged_real) > max_row_nodes:
+                                continue
+                            L2 = {u: (val if val <= l else val - 1) for u, val in L_mv.items()}
+                            est_w = row_est_width(L2, l)
+                            if est_w > max_row_width:
+                                continue
+                            cr2, cur2, exp2 = optimise_layer_orders(V, E, L2, trials=24)
+                            if cr2 <= best_cr:
+                                key = (cr2, len(merged_real), est_w)
+                                if fold_cand is None or key < fold_cand[0]:
+                                    fold_cand = (key, L2, cr2, cur2, exp2)
         if fold_cand is None:
             break
         _, best_L, best_cr, best_cur, best_exp = fold_cand
@@ -622,9 +683,24 @@ def boxes_overlap(a, b) -> bool:
     return not (a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3])
 
 
-def place_labels_globally(nodes: dict, edges: list, polylines: list, label_dims: dict) -> list[tuple[float, float, tuple]]:
-    """Place all edge labels via coordinate-descent refinement so zero labels collide with boxes or each other."""
-    real_rects = [rect_of(n, 0.04) for n in nodes.values() if n.kind != "dummy"]
+def seg_hits_box(p1, p2, r) -> bool:
+    if max(p1[0], p2[0]) < r[0] or min(p1[0], p2[0]) > r[2] or max(p1[1], p2[1]) < r[1] or min(p1[1], p2[1]) > r[3]:
+        return False
+    if (r[0] <= p1[0] <= r[2] and r[1] <= p1[1] <= r[3]) or (r[0] <= p2[0] <= r[2] and r[1] <= p2[1] <= r[3]):
+        return True
+    corners = [(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])]
+    return any(seg_proper_intersect(p1, p2, corners[c], corners[(c + 1) % 4]) for c in range(4))
+
+
+def poly_hits_box(pts: list[tuple[float, float]], r) -> bool:
+    return any(seg_hits_box(pts[s], pts[s + 1], r) for s in range(len(pts) - 1))
+
+
+def place_labels_globally(
+    nodes: dict, edges: list, polylines: list, label_dims: dict, extra_rects: list | None = None
+) -> list[tuple[float, float, tuple]]:
+    """Place all edge labels via coordinate-descent refinement with hard box, arrowhead, and other-edge clearance."""
+    real_rects = [rect_of(n, 0.14) for n in nodes.values() if n.kind != "dummy"] + list(extra_rects or [])
     cands_per_edge = []
     for idx, (a, b, _) in enumerate(edges):
         lw, lh = label_dims[idx]
@@ -638,47 +714,64 @@ def place_labels_globally(nodes: dict, edges: list, polylines: list, label_dims:
         for p, q in zip(pts, pts[1:]):
             dists.append(dists[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
         tot = dists[-1]
+        p_start, p_end = pts[0], pts[-1]
         cands = []
-        for f in np.linspace(0.16, 0.84, 25):
+        offsets = (
+            (0.0, 0.0),
+            (-0.16, 0.0),
+            (0.16, 0.0),
+            (-0.32, 0.0),
+            (0.32, 0.0),
+            (0.0, 0.14),
+            (0.0, -0.14),
+            (-0.48, 0.0),
+            (0.48, 0.0),
+        )
+        for f in np.linspace(0.12, 0.88, 39):
             target = f * tot
             k = min(range(len(pts)), key=lambda j: abs(dists[j] - target))
             px, py = pts[k]
-            for dx in (0.0, -0.08, 0.08, -0.16, 0.16):
-                x, y = px + dx, py
+            for dx, dy in offsets:
+                x, y = px + dx, py + dy
                 box = (x - lw / 2, y - lh / 2, x + lw / 2, y + lh / 2)
                 if any(boxes_overlap(box, r) for r in real_rects):
                     continue
-                other_hits = sum(
-                    any(box[0] <= op[0] <= box[2] and box[1] <= op[1] <= box[3] for op in polylines[j])
-                    for j in range(len(edges))
-                    if j != idx
+                # Clearance from exit port and entry arrowhead
+                end_pad = (box[0] - 0.16, box[1] - 0.16, box[2] + 0.16, box[3] + 0.16)
+                end_hit = (
+                    (end_pad[0] <= p_start[0] <= end_pad[2] and end_pad[1] <= p_start[1] <= end_pad[3])
+                    or (end_pad[0] <= p_end[0] <= end_pad[2] and end_pad[1] <= p_end[1] <= end_pad[3])
                 )
-                cands.append((other_hits * 4.0 + abs(f - 0.5) * 2.5 + abs(dx) * 8.0, x, y, box))
+                # Clearance from all OTHER edge polylines
+                edge_pad = (box[0] - 0.08, box[1] - 0.06, box[2] + 0.08, box[3] + 0.06)
+                other_hits = sum(poly_hits_box(polylines[j], edge_pad) for j in range(len(edges)) if j != idx)
+                cost = other_hits * 5000.0 + (2000.0 if end_hit else 0.0) + abs(f - 0.5) * 3.0 + (abs(dx) + abs(dy)) * 14.0
+                cands.append((cost, x, y, box))
         if not cands:
             mx, my = pts[len(pts) // 2]
-            cands.append((100.0, mx, my, (mx - lw / 2, my - lh / 2, mx + lw / 2, my + lh / 2)))
+            cands.append((100000.0, mx, my, (mx - lw / 2, my - lh / 2, mx + lw / 2, my + lh / 2)))
         cands_per_edge.append(cands)
 
-    order = sorted(range(len(edges)), key=lambda i: len(cands_per_edge[i]))
+    order = sorted(range(len(edges)), key=lambda i: min(c[0] for c in cands_per_edge[i]) + len(cands_per_edge[i]) * 0.01)
     chosen: list = [None] * len(edges)
     for idx in order:
         best = None
         for base_cost, x, y, box in cands_per_edge[idx]:
             ov = sum(boxes_overlap(box, chosen[j][2]) for j in range(len(edges)) if chosen[j] is not None)
-            cost = ov * 10000.0 + base_cost
+            cost = ov * 100000.0 + base_cost
             if best is None or cost < best[0]:
                 best = (cost, (x, y, box))
         chosen[idx] = best[1]
 
-    for _ in range(6):
+    for _ in range(8):
         changed = False
         for idx in order:
             best = None
             for base_cost, x, y, box in cands_per_edge[idx]:
                 ov = sum(boxes_overlap(box, chosen[j][2]) for j in range(len(edges)) if j != idx)
-                pad_box = (box[0] - 0.04, box[1] - 0.03, box[2] + 0.04, box[3] + 0.03)
+                pad_box = (box[0] - 0.06, box[1] - 0.05, box[2] + 0.06, box[3] + 0.05)
                 near = sum(boxes_overlap(pad_box, chosen[j][2]) for j in range(len(edges)) if j != idx)
-                cost = ov * 10000.0 + near * 12.0 + base_cost
+                cost = ov * 100000.0 + near * 40.0 + base_cost
                 if best is None or cost < best[0]:
                     best = (cost, (x, y, box))
             if best[1] != chosen[idx]:
@@ -701,7 +794,7 @@ def seg_proper_intersect(p1, p2, p3, p4) -> bool:
 
 
 def count_geometry(nodes: dict, edges: list, polylines: list, labels: list) -> dict[str, int]:
-    """Count exact geometric edge-edge crossings, edge-box intersections, and label overlaps."""
+    """Count exact geometric edge-edge crossings, edge-box intersections, and label collisions."""
     real = {k: n for k, n in nodes.items() if n.kind != "dummy"}
     edge_crossings = 0
     for i in range(len(edges)):
@@ -718,39 +811,41 @@ def count_geometry(nodes: dict, edges: list, polylines: list, labels: list) -> d
     for i, (a, b, _) in enumerate(edges):
         pi = polylines[i]
         for k, n in real.items():
-            if k == a or k == b:
-                continue
-            r = rect_of(n, 0.0)
-            for s in range(len(pi) - 1):
-                p1, p2 = pi[s], pi[s + 1]
-                if max(p1[0], p2[0]) < r[0] or min(p1[0], p2[0]) > r[2] or max(p1[1], p2[1]) < r[1] or min(p1[1], p2[1]) > r[3]:
-                    continue
-                if (r[0] <= p1[0] <= r[2] and r[1] <= p1[1] <= r[3]) or (r[0] <= p2[0] <= r[2] and r[1] <= p2[1] <= r[3]):
-                    edge_box += 1
-                    break
-                corners = [(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])]
-                if any(seg_proper_intersect(p1, p2, corners[c], corners[(c + 1) % 4]) for c in range(4)):
-                    edge_box += 1
-                    break
+            if k != a and k != b and poly_hits_box(pi, rect_of(n, 0.0)):
+                edge_box += 1
     label_box = sum(boxes_overlap(labels[i][2], rect_of(n, 0.0)) for i in range(len(edges)) for n in real.values())
     label_label = sum(boxes_overlap(labels[i][2], labels[j][2]) for i, j in combinations(range(len(edges)), 2))
-    return dict(edge_crossings=edge_crossings, edge_box=edge_box, label_box=label_box, label_label=label_label)
+    label_other_edge = sum(
+        poly_hits_box(polylines[j], labels[i][2])
+        for i in range(len(edges))
+        for j in range(len(edges))
+        if i != j
+    )
+    return dict(
+        edge_crossings=edge_crossings,
+        edge_box=edge_box,
+        label_box=label_box,
+        label_label=label_label,
+        label_other_edge=label_other_edge,
+    )
 
 
 def draw_node(ax, n: Node, size: float, subsize: float, z: int = 3) -> None:
     colour = n.colour
     if n.kind == "concept":
         face, edge, txt, lw = PAPER, colour or INK, INK, 1.1
+    elif n.kind == "part" or not colour:
+        face, edge, txt, lw = PARCHMENT, RULE, INK, 1.1
     else:
         face, edge, txt, lw = tint(colour, 0.38), colour, INK, 1.4
-    n.patch = FancyBboxPatch(
+    n.patch = Rectangle(
         (n.x - n.w / 2, n.y - n.h / 2),
         n.w,
         n.h,
-        boxstyle="round,pad=0,rounding_size=0.07",
         fc=face,
         ec=edge,
         lw=lw,
+        joinstyle="miter",
         zorder=z,
     )
     ax.add_patch(n.patch)
@@ -796,8 +891,9 @@ def draw_graph_edges(ax, edges: list, polylines: list, labels: list, labelsize: 
             fontsize=labelsize,
             style="italic",
             color=GREY,
+            linespacing=0.95,
             zorder=5,
-            bbox=dict(boxstyle="round,pad=0.11", fc=PAPER, ec="none", alpha=0.95),
+            bbox=dict(boxstyle="square,pad=0.14", fc=PAPER, ec="none", alpha=0.98),
         )
 
 
@@ -851,8 +947,8 @@ def outline_index():
 
 
 def group_colours() -> dict:
-    book = yaml.safe_load(CONCEPTS.read_text())["book"]
-    return {p: g["colour"] for g in book["groups"] for p in g["parts"]}
+    book = yaml.safe_load(CONCEPTS.read_text()).get("book", {})
+    return {p: g["colour"] for g in book.get("groups", []) for p in g["parts"]}
 
 
 def chapter_map(n: int, spec: dict, chapters: dict, sections: dict) -> dict[str, int]:
@@ -879,7 +975,7 @@ def chapter_map(n: int, spec: dict, chapters: dict, sections: dict) -> dict[str,
                 key,
                 textwrap.fill(f"Chapter {link['chapter']}  {other['title']}", 20),
                 kind="chapter",
-                colour=colours[other_part],
+                colour=colours.get(other_part),
             )
             measure(fig, nd, SIZE - 1, SUB)
             nodes[key] = nd
@@ -909,20 +1005,27 @@ def chapter_map(n: int, spec: dict, chapters: dict, sections: dict) -> dict[str,
 
 def part_map(parts: dict) -> dict[str, int]:
     book = yaml.safe_load(CONCEPTS.read_text())["book"]
-    colours = group_colours()
-    SIZE, SUB, LAB = 14.5, 10.5, 11.2
+    SIZE, SUB, LAB = 24.5, 17.0, 18.0
     fig, ax = canvas(10, 10)
     nodes: dict[object, Node] = {}
     for k, p in parts.items():
         nums = [int(c["number"]) for c in p["chapters"]]
         nodes[k] = Node(
-            k, f"{k}  {textwrap.fill(p['title'], 20)}", f"chapters {nums[0]}–{nums[-1]}", "chapter", colours[k]
+            k, smart_wrap(f"{k}  {p['title']}", 21), f"chapters {nums[0]}–{nums[-1]}", "part"
         )
-        measure(fig, nodes[k], SIZE, SUB)
+        measure(fig, nodes[k], SIZE, SUB, pad_x=0.26, pad_y=0.14)
     edges = [tuple(e) for e in book["part_edges"]]
 
     chains, chan_bounds, label_dims = layout_dag(
-        fig, nodes, edges, LAB, target_max_layers=7, max_row_width=13.2, gapx=0.44, chan_h=0.92
+        fig,
+        nodes,
+        edges,
+        LAB,
+        target_max_layers=9,
+        max_row_nodes=3,
+        max_row_width=15.5,
+        gapx=0.46,
+        chan_h=0.84,
     )
     polylines = build_edge_polylines(nodes, edges, chains, chan_bounds)
     labels = place_labels_globally(nodes, edges, polylines, label_dims)
@@ -931,28 +1034,9 @@ def part_map(parts: dict) -> dict[str, int]:
     for nd in nodes.values():
         if nd.kind != "dummy":
             draw_node(ax, nd, SIZE, SUB)
-    draw_graph_edges(ax, edges, polylines, labels, LAB, colours)
+    draw_graph_edges(ax, edges, polylines, labels, LAB)
 
-    reals = [nd for nd in nodes.values() if nd.kind != "dummy"]
-    x0 = min(nd.x - nd.w / 2 for nd in reals)
-    y_top = max(nd.y + nd.h / 2 for nd in reals)
-    x = x0
-    leg_y = y_top + 0.48
-    for g in book["groups"]:
-        ax.add_patch(
-            FancyBboxPatch(
-                (x, leg_y - 0.13),
-                0.34,
-                0.26,
-                boxstyle="round,pad=0,rounding_size=0.05",
-                fc=tint(g["colour"], 0.38),
-                ec=g["colour"],
-                lw=1.2,
-            )
-        )
-        ax.text(x + 0.45, leg_y, g["name"], fontsize=12.5, va="center", color=INK)
-        x += 0.45 + 0.095 * len(g["name"]) + 0.55
-    finish(fig, ax, nodes, labels, "concepts-book", margin=0.25, extra=[(x0, leg_y - 0.2, x, leg_y + 0.25)])
+    finish(fig, ax, nodes, labels, "concepts-book", margin=0.22)
     return stats
 
 
@@ -963,7 +1047,10 @@ def main(argv: list[str]) -> None:
     want = [int(a) for a in argv if a != "book"]
     if do_book:
         st = part_map(parts)
-        print(f"concept map: book ({st['edge_crossings']} crossings, {st['edge_box']} box hits)")
+        print(
+            f"concept map: book ({st['edge_crossings']} crossings, {st['edge_box']} box hits, "
+            f"{st['label_other_edge']} label-edge hits, {st['label_box']} label-box hits, {st['label_label']} label-label hits)"
+        )
     if not argv or want:
         for n, s in spec["chapters"].items():
             if not want or n in want:

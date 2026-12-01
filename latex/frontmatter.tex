@@ -1,0 +1,40 @@
+% Replace Quarto's default title page with the volume's landing-page cover and the Atlas lockup page.
+\renewcommand{\maketitle}{%
+  \thispagestyle{empty}%
+  \AddToShipoutPictureBG*{\put(0,0){\includegraphics[width=\paperwidth,trim=0 4.35bp 0 4.35bp,clip]{latex/cover.pdf}}}%
+  \null\clearpage
+  \thispagestyle{empty}%
+  \AddToShipoutPictureFG*{\put(0,0){\parbox[b][\paperheight][c]{\paperwidth}{\centering
+    \includegraphics[width=68mm,trim=110bp 155bp 110bp 155bp,clip]{latex/sternbild-seal-lit.pdf}\\[0mm]
+    {\sternbilddisplay\fontsize{20}{24}\selectfont THE STERNBILD ORGANIZATION}\\[24mm]
+    \includegraphics[width=48mm]{latex/atlas-icon-minerals.pdf}\\[5.5mm]
+    {\sternbilddisplay\fontsize{20}{24}\selectfont PROJECT ATLAS}\vspace*{9mm}%
+  }}}%
+  \null\clearpage
+  \begingroup
+  \pagestyle{empty}
+  \rmfamily
+  \setlength{\parindent}{0pt}
+  \vspace*{20mm}
+  {\fontsize{9.5}{12}\selectfont\color{atlasmuted}{\addfontfeature{LetterSpace=8}\textsc{Project Atlas · \AtlasSeries}}}\\[4.5mm]
+  {\fontsize{28}{33}\selectfont\AtlasShortTitle}\\[1.5mm]
+  {\fontsize{15}{19}\selectfont\itshape\AtlasSubtitle}\\[4mm]
+  {\color{atlasrule}\rule{\textwidth}{0.4pt}}\\[5.5mm]
+  {\fontsize{10.5}{14}\selectfont\AtlasEdition\ · \AtlasStatus}\\[1.5mm]
+  {\fontsize{11}{14}\selectfont The Sternbild Organization}
+
+  \vfill
+  {\fontsize{9}{11.8}\selectfont\color{atlasmuted}
+  \setlength{\parskip}{6.5pt}
+  Published by The Sternbild Organization\\
+  Project Atlas
+
+  \AtlasNotice
+
+  Series: Project Atlas — \AtlasSeries\\
+  Volume: \emph{\AtlasFullTitle} (\AtlasStatus, \AtlasDisplayDate)\\
+  Typeset in EB Garamond and STIX Two Math using LuaLaTeX.
+  \par}
+  \clearpage
+  \endgroup
+}

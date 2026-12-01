@@ -43,11 +43,11 @@ export function noteReferences(notes: ReadonlyMap<string, Note>, places: Map<str
   };
 }
 
-/** Labelled equations and figures in a note's text, which the tomes number through the chapter. */
+/** Display equations and labelled figures and tables in a note's text, which the tomes number through the chapter. */
 export function countLabels(body: string): { eq: number; fig: number; tbl: number } {
   const text = prepare(body).replace(/^(`{3,}|~{3,})[\s\S]*?^\1/gm, "");
   return {
-    eq: (text.match(/^\s*\{#eq-[^}]*\}\s*$/gm) ?? []).length,
+    eq: (text.match(/^\s*\$\$\s*$/gm) ?? []).length / 2,
     fig: (text.match(/!\[[^\]]*\]\([^)]*\)\{#fig-[^}]*\}/g) ?? []).length,
     tbl: (text.match(/^:\s.*\{#tbl-[^}]*\}\s*$/gm) ?? []).length,
   };
