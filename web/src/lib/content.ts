@@ -84,6 +84,23 @@ export type Part = { number: string; title: string; chapters: Chapter[]; purpose
 
 export type Source = { code: string; reference: string };
 
+export type Frontmatter = {
+  series: string;
+  shortTitle: string;
+  subtitle: string;
+  edition: string;
+  status: string;
+  displayDate: string;
+  notice: string;
+};
+
+export type CoverSpec = {
+  figure: string;
+  shortTitle: string;
+  subtitle: string;
+  overshoot: number;
+};
+
 /**
  * A book. The original format lists notes in `chapters`; the parts format holds `parts`, whose chapters hold
  * `sections`. `chapters` stays empty in the parts format; use allChapters().
@@ -100,6 +117,9 @@ export type Volume = {
   sources: Source[];
   reading: string;
   languages: boolean;
+  frontmatter: Frontmatter | null;
+  cover: string | null;
+  coverOvershoot: number | null;
 };
 
 export type ShelfBook = { name: string; description: string };
@@ -113,10 +133,34 @@ export function atlasRoot(): string {
   return path.resolve(/*turbopackIgnore: true*/ process.env.ATLAS_ROOT ?? path.join(process.cwd(), ".."));
 }
 
-/** The cover image for a volume, public/covers/<name>.png, or null when the file does not exist. */
-export function coverSrc(name: string): string | null {
-  const file = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "covers", `${name}.png`);
-  return fs.existsSync(file) ? `/covers/${name}.png` : null;
+const COVER_TITLE_OVERSHOOT: Readonly<Record<string, number>> = {
+  algebra: 1,
+};
+
+const DEFAULT_VOLUME_COVERS: Readonly<Record<string, string>> = {
+  "verilog-systemverilog": "rtl-design",
+  "chip-design": "vlsi-design",
+  "arithmetic-to-tensors": "algebra",
+  "probability-and-statistics": "probability",
+  "interpretability-and-alignment": "interpretability",
+};
+
+/** Composed cover data for a volume when public/covers/figures/<figure>.svg exists. */
+export function coverSpec(volume: Volume): CoverSpec | null {
+  const candidates = [volume.cover, volume.name, DEFAULT_VOLUME_COVERS[volume.name]];
+  for (const key of candidates) {
+    if (!key) continue;
+    const file = path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "covers", "figures", `${key}.svg`);
+    if (fs.existsSync(file)) {
+      return {
+        figure: key,
+        shortTitle: volume.frontmatter?.shortTitle || volume.title,
+        subtitle: volume.frontmatter?.subtitle || volume.subtitle || "",
+        overshoot: volume.coverOvershoot ?? COVER_TITLE_OVERSHOOT[key] ?? 0,
+      };
+    }
+  }
+  return null;
 }
 
 type Raw = Record<string, unknown>;
@@ -288,6 +332,23 @@ function readChapter(raw: Raw): Chapter {
   };
 }
 
+function readFrontmatter(raw: unknown, file: string): Frontmatter | null {
+  if (raw === undefined || raw === null) return null;
+  if (!isMapping(raw)) throw new SourceError(`${file}: frontmatter must be a mapping`);
+  const fields = ["series", "short_title", "subtitle", "edition", "status", "display_date", "notice"] as const;
+  const missing = fields.filter((key) => !raw[key]);
+  if (missing.length) throw new SourceError(`${file}: frontmatter is missing ${missing.join(", ")}`);
+  return {
+    series: text(raw.series),
+    shortTitle: text(raw.short_title),
+    subtitle: text(raw.subtitle),
+    edition: text(raw.edition),
+    status: text(raw.status),
+    displayDate: text(raw.display_date),
+    notice: text(raw.notice),
+  };
+}
+
 export function readVolume(file: string): Volume {
   const data = readYaml(file) ?? {};
   if (!isMapping(data)) throw new SourceError(`${file}: a volume must be a mapping`);
@@ -313,6 +374,9 @@ export function readVolume(file: string): Volume {
       .map((raw) => ({ code: text(raw.code), reference: text(raw.reference) })),
     reading: textOr(data.reading).trim(),
     languages: Boolean(data.languages),
+    frontmatter: readFrontmatter(data.frontmatter, file),
+    cover: data.cover ? text(data.cover) : null,
+    coverOvershoot: data.cover_overshoot === undefined || data.cover_overshoot === null ? null : Number(data.cover_overshoot),
   };
 }
 

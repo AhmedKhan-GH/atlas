@@ -1,6 +1,6 @@
 # Volumes and Tomes
 
-Volumes under `volumes/<name>.yml` arrange notes and planned sections into ordered books, while `volumes/shelves.yml` groups those books onto shelves for the web home page. Together with vector covers in `latex/covers/` and PNG covers in `web/public/covers/`, these YAML files control both the book syllabus pages and the LuaLaTeX PDF tomes.
+Volumes under `volumes/<name>.yml` arrange notes and planned sections into ordered books, while `volumes/shelves.yml` groups those books onto shelves for the web home page. Together with figure-only artwork in `latex/covers/figures/` and `web/public/covers/figures/`, these YAML files compose both the web SVG covers and the LuaLaTeX PDF tomes.
 
 ## Volume Schemas
 
@@ -98,14 +98,14 @@ frontmatter:
 
 ## Cover Parity and Opening Sequence
 
-Every volume maintains strict 1:1 cover parity between print and web assets: each vector cover at `latex/covers/<name>.pdf` matches a raster cover at `web/public/covers/<name>.png`. `test_every_web_cover_has_a_vector_print_cover()` in `tests/test_tome.py` enforces exact stem equality between both directories across all seven current volumes.
+Every volume maintains strict 1:1 figure parity between print and web assets: each vector figure at `latex/covers/figures/<key>.pdf` matches a vector figure at `web/public/covers/figures/<key>.svg`. `test_every_figure_has_matching_web_svg_and_print_pdf()` in `tests/test_tome.py` enforces exact stem equality between both directories.
 
-When `latex/covers/<volume>.pdf` exists, `latex/frontmatter.tex` overrides `\maketitle` to emit a uniform three-page opening sequence before the table of contents, preface, and chapters:
+When `resolve_cover_key()` finds a figure PDF for the volume (`cover:` key or volume stem), `latex/frontmatter.tex` overrides `\maketitle` to emit a uniform three-page opening sequence before the table of contents, preface, and chapters:
 
-1. Full-bleed vector landing-page cover (`latex/cover.pdf`) on an empty page.
-2. Institutional lockup page with `latex/sternbild-seal-lit.pdf`, `latex/atlas-icon-minerals.pdf`, `SternbildDisplay-Regular.otf` for `THE STERNBILD ORGANIZATION`, and `AtlasDisplay-Regular.otf` for `PROJECT ATLAS`.
-3. Publisher page populated from the eight macros in `latex/metadata.tex`.
+1. Full-bleed composed cover over the `#181715` ground with the figure PDF, `IBM Plex Sans Condensed` title and from-line from `frontmatter`, imprint rule, and equal-cap-height hosted `sternbild-wordmark` and `atlas-wordmark`.
+2. Lockup page centering the hosted Sternbild logo and wordmark above the hosted Atlas logo and wordmark at equal cap height.
+3. Publisher page populated from the macros in `latex/metadata.tex`.
 
-`latex/fonts/` is ignored by Git and stays absent from the repository. During tome assembly, `atlas/fonts.py` fetches the two display `.otf` files and `COPYRIGHT-atlasdisplay.txt` from `STERNBILD_FONTS_DIR` or `https://ahmedkhan-gh.github.io/organization/assets/fonts/`, checks their pinned SHA-256 digests, caches them under `_build/fonts/`, and copies them into the staged `latex/fonts/` directory.
+`latex/brand/` and `latex/fonts/` are ignored by Git. During tome assembly, `atlas/assets.py` fetches the hosted SVG marks and `IBMPlexSansCondensed-Regular.ttf` from `STERNBILD_ASSETS_DIR` or `https://ahmedkhan-gh.github.io/organization/assets/`, verifies their SHA-256 digests under `_build/brand/`, converts the SVG marks to transparent PDFs, and copies them into the staged `latex/` folder.
 
-Volumes without a `latex/covers/<volume>.pdf` file skip `latex/frontmatter.tex` and use Quarto's standard title page instead.
+Volumes without a matching figure PDF skip `latex/frontmatter.tex` and use Quarto's standard title page instead.

@@ -9,10 +9,18 @@ from pathlib import Path
 
 import yaml
 
+from .assets import cover_text_x, ensure_latex_assets
 from .build import base_config, copy_shared, fresh_dir, has_references, write_qmd
-from .fonts import ensure_latex_fonts
 from .notes import Note, Volume, load_notes, read_volume
-from .text import figures_relative_to, keep_contents_together, label_display_equations, links_to_refs, shift_headings, style_vocabulary, unnumber_headings
+from .text import (
+    figures_relative_to,
+    keep_contents_together,
+    label_display_equations,
+    links_to_refs,
+    shift_headings,
+    style_vocabulary,
+    unnumber_headings,
+)
 
 
 def slug(text: str) -> str:
@@ -27,9 +35,33 @@ def latex_text(text: str) -> str:
     return "".join(replacements.get(character, character) for character in text)
 
 
-def write_frontmatter_metadata(volume: Volume, dest: Path) -> None:
+DEFAULT_VOLUME_COVERS: dict[str, str] = {
+    "verilog-systemverilog": "rtl-design",
+    "chip-design": "vlsi-design",
+    "arithmetic-to-tensors": "algebra",
+    "probability-and-statistics": "probability",
+    "interpretability-and-alignment": "interpretability",
+}
+
+
+def resolve_cover_key(root: Path, volume: Volume) -> str | None:
+    """Resolve the figure-only artwork key under latex/covers/figures/<key>.pdf."""
+    figures_dir = root / "latex" / "covers" / "figures"
+    for candidate in (volume.cover, volume.name, DEFAULT_VOLUME_COVERS.get(volume.name)):
+        if candidate and (figures_dir / f"{candidate}.pdf").is_file():
+            return candidate
+    return None
+
+
+def write_frontmatter_metadata(volume: Volume, dest: Path, cover_key: str) -> None:
     if volume.frontmatter is None:
-        raise SystemExit(f"Volume {volume.name}: frontmatter metadata is required when a cover is present")
+        raise SystemExit(f"Volume {volume.name}: frontmatter metadata is required when a cover figure is present")
+    title_x, subtitle_x = cover_text_x(
+        volume.frontmatter.short_title,
+        volume.frontmatter.subtitle,
+        cover_key,
+        volume.cover_overshoot,
+    )
     values = {
         "AtlasSeries": volume.frontmatter.series,
         "AtlasShortTitle": volume.frontmatter.short_title,
@@ -40,8 +72,11 @@ def write_frontmatter_metadata(volume: Volume, dest: Path) -> None:
         "AtlasNotice": volume.frontmatter.notice,
         "AtlasFullTitle": volume.title,
     }
-    macros = "\n".join(f"\\newcommand{{\\{name}}}{{{latex_text(value)}}}" for name, value in values.items())
-    (dest / "latex" / "metadata.tex").write_text(macros + "\n", encoding="utf-8")
+    lines = [f"\\newcommand{{\\{name}}}{{{latex_text(value)}}}" for name, value in values.items()]
+    lines.append(f"\\newcommand{{\\AtlasCoverFigure}}{{latex/covers/figures/{cover_key}.pdf}}")
+    lines.append(f"\\newcommand{{\\AtlasCoverTitleX}}{{{title_x}}}")
+    lines.append(f"\\newcommand{{\\AtlasCoverSubtitleX}}{{{subtitle_x}}}")
+    (dest / "latex" / "metadata.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def note_section(note: Note, notes: dict[str, Note], titles: dict[str, str], summaries: dict[str, str]) -> str:
@@ -77,12 +112,11 @@ def assemble(root: Path, volume: Volume) -> Path:
     summaries = {section.id: section.summary for chapter in volume.chapters for section in chapter.sections}
     dest = fresh_dir(root / "_build" / "tome" / volume.name)
     copy_shared(root, dest)
-    shutil.copytree(root / "latex", dest / "latex", ignore=shutil.ignore_patterns("fonts"))
-    ensure_latex_fonts(root, dest)
-    cover = root / "latex" / "covers" / f"{volume.name}.pdf"
-    if cover.exists():
-        shutil.copyfile(cover, dest / "latex" / "cover.pdf")
-        write_frontmatter_metadata(volume, dest)
+    shutil.copytree(root / "latex", dest / "latex")
+    cover_key = resolve_cover_key(root, volume)
+    if cover_key is not None:
+        ensure_latex_assets(root, dest)
+        write_frontmatter_metadata(volume, dest, cover_key)
 
     write_qmd(dest / "index.qmd", {}, "# Preface {.unnumbered}\n\n" + (volume.preface or f"This volume collects {sum(len(c.notes) for c in volume.chapters)} notes from Atlas."))
     chapters = ["index.qmd"]
@@ -103,7 +137,7 @@ def assemble(root: Path, volume: Volume) -> Path:
         chapters.append("references.qmd")
 
     config = base_config(root, "tome")
-    if cover.exists():
+    if cover_key is not None:
         pdf = config["format"]["pdf"]
         headers = pdf.get("include-in-header", [])
         headers = [headers] if isinstance(headers, str) else headers

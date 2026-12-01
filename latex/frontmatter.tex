@@ -1,14 +1,27 @@
-% Replace Quarto's default title page with the volume's landing-page cover and the Atlas lockup page.
+% Replace Quarto's default title page with the composed cover, the hosted Sternbild and Atlas lockup page, and the publisher page.
 \renewcommand{\maketitle}{%
   \thispagestyle{empty}%
-  \AddToShipoutPictureBG*{\put(0,0){\includegraphics[width=\paperwidth,trim=0 4.35bp 0 4.35bp,clip]{latex/cover.pdf}}}%
+  \AddToShipoutPictureBG*{\put(0,0){%
+    \resizebox{\paperwidth}{!}{%
+      \setlength{\unitlength}{1bp}%
+      \begin{picture}(504,711.3)(0,4.35)%
+        \put(0,0){{\color[HTML]{181715}\rule{504bp}{720bp}}}%
+        \put(0,0){\includegraphics[width=504bp,height=720bp]{\AtlasCoverFigure}}%
+        \put(\AtlasCoverTitleX,612){\hbox{\plexcondensed\fontsize{54bp}{58bp}\selectfont\color[HTML]{E8E0D0}\AtlasShortTitle}}%
+        \put(\AtlasCoverSubtitleX,588){\hbox{\plexcondensed\fontsize{13bp}{16bp}\selectfont\color[HTML]{C1BAAA}\AtlasSubtitle}}%
+        \put(54,81.75){{\color[HTML]{4B4945}\rule{396bp}{0.5bp}}}%
+        \put(54,53.896){\includegraphics[width=80.99bp,height=9.308bp]{latex/brand/sternbild-wordmark.pdf}}%
+        \put(414.965,54){\includegraphics[width=35.035bp,height=9.1bp]{latex/brand/atlas-wordmark.pdf}}%
+      \end{picture}%
+    }%
+  }}%
   \null\clearpage
   \thispagestyle{empty}%
   \AddToShipoutPictureFG*{\put(0,0){\parbox[b][\paperheight][c]{\paperwidth}{\centering
-    \includegraphics[width=68mm,trim=110bp 155bp 110bp 155bp,clip]{latex/sternbild-seal-lit.pdf}\\[0mm]
-    {\sternbilddisplay\fontsize{20}{24}\selectfont THE STERNBILD ORGANIZATION}\\[24mm]
-    \includegraphics[width=48mm]{latex/atlas-icon-minerals.pdf}\\[5.5mm]
-    {\atlasdisplay\fontsize{20}{24}\selectfont PROJECT ATLAS}\vspace*{9mm}%
+    \includegraphics[width=60mm,trim=0 95bp 0 95bp,clip]{latex/brand/sternbild-logo.pdf}\\[4mm]
+    \includegraphics[height=5.054mm]{latex/brand/sternbild-wordmark-ink.pdf}\\[24mm]
+    \includegraphics[width=48mm]{latex/brand/atlas-icon-minerals.pdf}\\[4mm]
+    \includegraphics[height=4.941mm]{latex/brand/atlas-wordmark-ink.pdf}\vspace*{9mm}%
   }}}%
   \null\clearpage
   \begingroup

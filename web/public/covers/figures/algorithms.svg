@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="504" height="720" viewBox="0 0 504 720">
+  <title>Atlas cover</title>
+  <g id="figure">
+    <line id="edge_8-4" data-name="edge 8-4" x1="245.754" y1="239.765" x2="154.246" y2="324.235" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_4-2" data-name="edge 4-2" x1="143.952" y1="337.474" x2="100.048" y2="418.526" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_2-1" data-name="edge 2-1" x1="93.778" y1="434.204" x2="72.222" y2="513.796" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_2-3" data-name="edge 2-3" x1="98.222" y1="434.204" x2="119.778" y2="513.796" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_4-6" data-name="edge 4-6" x1="152.048" y1="337.474" x2="195.952" y2="418.526" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_6-5" data-name="edge 6-5" x1="197.778" y1="434.204" x2="176.222" y2="513.796" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_6-7" data-name="edge 6-7" x1="202.222" y1="434.204" x2="223.778" y2="513.796" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_10-9" data-name="edge 10-9" x1="301.778" y1="434.204" x2="280.222" y2="513.796" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_12-14" data-name="edge 12-14" x1="360.048" y1="337.474" x2="403.952" y2="418.526" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_14-13" data-name="edge 14-13" x1="405.778" y1="434.204" x2="384.222" y2="513.796" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_14-15" data-name="edge 14-15" x1="410.222" y1="434.204" x2="431.778" y2="513.796" fill="none" stroke="#e8e0d0" stroke-width="1.75" stroke-miterlimit="10"/>
+    <line id="edge_8-12" data-name="edge 8-12" x1="258.246" y1="239.765" x2="349.754" y2="324.235" fill="none" stroke="#b38b59" stroke-width="2.1" stroke-miterlimit="10"/>
+    <line id="edge_12-10" data-name="edge 12-10" x1="351.952" y1="337.474" x2="308.048" y2="418.526" fill="none" stroke="#b38b59" stroke-width="2.1" stroke-miterlimit="10"/>
+    <line id="edge_10-11" data-name="edge 10-11" x1="306.222" y1="434.204" x2="327.778" y2="513.796" fill="none" stroke="#b38b59" stroke-width="2.1" stroke-miterlimit="10"/>
+    <circle id="node_8" data-name="node 8" cx="252" cy="234" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_4" data-name="node 4" cx="148" cy="330" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_2" data-name="node 2" cx="96" cy="426" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_1" data-name="node 1" cx="70" cy="522" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_3" data-name="node 3" cx="122" cy="522" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_6" data-name="node 6" cx="200" cy="426" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_5" data-name="node 5" cx="174" cy="522" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_7" data-name="node 7" cx="226" cy="522" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_12" data-name="node 12" cx="356" cy="330" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_10" data-name="node 10" cx="304" cy="426" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_9" data-name="node 9" cx="278" cy="522" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_11" data-name="node 11" cx="330" cy="522" r="5.5" fill="#b38b59"/>
+    <circle id="node_14" data-name="node 14" cx="408" cy="426" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_13" data-name="node 13" cx="382" cy="522" r="4.5" fill="#e8e0d0"/>
+    <circle id="node_15" data-name="node 15" cx="434" cy="522" r="4.5" fill="#e8e0d0"/>
+  </g>
+</svg>

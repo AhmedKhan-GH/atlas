@@ -5,13 +5,14 @@
 import { slugger } from "./attributes.ts";
 import {
   allChapters,
-  coverSrc,
+  coverSpec,
   defaultDescription,
   isPlanned,
   sections,
   sizeLabel,
   writtenSections,
   type Chapter,
+  type CoverSpec,
   type Note,
   type Section,
   type Shelf,
@@ -123,7 +124,7 @@ export type ShelfRow = {
   size: string;
   written: number;
   total: number;
-  cover: string | null;
+  cover: CoverSpec | null;
 };
 
 export type ShelfView = { title: string; books: ShelfRow[] };
@@ -145,7 +146,7 @@ export function shelfViews(shelves: Shelf[], volumes: Volume[], notes: ReadonlyM
             size: sizeLabel(volume),
             written: writtenSections(volume, notes),
             total: sections(volume).length,
-            cover: coverSrc(volume.name),
+            cover: coverSpec(volume),
           },
         ];
       }),

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, type CSSProperties } from "react";
 import { StatusItem } from "@compass-ui";
+import { Cover } from "@/components/cover";
 import { SourceGroups } from "@/components/source-groups";
 import { OnThisPage } from "@/components/on-this-page";
 import { SiteFrame } from "@/components/site-frame";
 import { bookView, type ChapterView, type LessonView } from "@/lib/books";
-import { atlasRoot, chapterCount, coverSrc, findVolume, loadNotes, plural, sections, writtenSections } from "@/lib/content";
+import { atlasRoot, chapterCount, coverSpec, findVolume, loadNotes, plural, sections, writtenSections } from "@/lib/content";
 import { renderInline, renderMarkdown } from "@/lib/markdown";
 import { groupSources, sourceAnchor } from "@/lib/sources";
 
@@ -32,7 +33,7 @@ export default async function BookPage({ params }: Props) {
     anchor: sourceAnchor(source.code),
   }));
   const groups = groupSources(rows);
-  const cover = coverSrc(volume.name);
+  const cover = coverSpec(volume);
   const known = new Set(volume.sources.map((source) => source.code));
   return (
     <SiteFrame
@@ -47,10 +48,7 @@ export default async function BookPage({ params }: Props) {
       <div className="atlas-page" data-contents="">
         <article className="atlas-main atlas-book" style={{ "--atlas-number-width": `${book.numberWidth}ch` } as CSSProperties}>
           <div className="atlas-book-head">
-            {cover && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="atlas-cover" src={cover} alt={volume.title} width={700} height={1000} />
-            )}
+            {cover && <Cover spec={cover} title={volume.title} />}
             <div className="atlas-book-intro">
               <h1 className="atlas-title">{volume.title}</h1>
               {volume.subtitle && <p className="atlas-subtitle">{volume.subtitle}</p>}

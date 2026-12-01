@@ -208,4 +208,4 @@ def tome_volume(volume: Volume) -> Volume | None:
         return None
     return Volume(name=volume.name, title=volume.title, path=volume.path, chapters=chapters,
                   subtitle=volume.subtitle, author=volume.author, preface=volume.preface,
-                  frontmatter=volume.frontmatter)
+                  frontmatter=volume.frontmatter, cover=volume.cover, cover_overshoot=volume.cover_overshoot)

@@ -47,6 +47,9 @@ test("puts each book on its shelf with its size and progress", () => {
     for (const book of shelf.books) {
       assert.match(book.size, /^\d+ chapters · \d+ sections$/);
       assert.ok(book.written >= 0 && book.written <= book.total);
+      assert.ok(book.cover !== null, `expected cover for ${book.name}`);
+      assert.ok(book.cover.shortTitle.length > 0);
+      assert.match(book.cover.subtitle, /^from /);
     }
   const fixture = readAtlas(FIXTURE);
   const row = shelfViews(fixture.shelves, fixture.volumes, fixture.notes)[0]!.books[0]!;

@@ -8,7 +8,7 @@ Every route under `web/src/app/` reads directly from disk on each request. The t
 
 | Route | View |
 |---|---|
-| `/` | Shelves index from `volumes/shelves.yml` with PNG covers (`/covers/<name>.png`), descriptions, chapter and section counts, and written-section progress bars. |
+| `/` | Shelves index from `volumes/shelves.yml` with composed SVG covers (`Cover`), descriptions, chapter and section counts, and written-section progress bars. |
 | `/books/[name]` | Volume syllabus with cover, preface, source table, parts, chapters, lessons, `V`/`SV` badges when `languages: true`, `planned` labels, and sticky `OnThisPage` rail. |
 | `/notes` | Alphabetical table of all notes with title, `type`, `tags`, and `created` date. |
 | `/notes/[id]` | Rendered note with book and section breadcrumb, metadata, section summary, KaTeX body, outgoing and incoming `Connections`, and `OnThisPage` outline. |

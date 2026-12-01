@@ -117,6 +117,8 @@ class Volume:
     reading: str = ""
     languages: bool = False
     frontmatter: Frontmatter | None = None
+    cover: str | None = None
+    cover_overshoot: float | None = None
 
     @property
     def all_chapters(self) -> list[Chapter]:
@@ -202,11 +204,15 @@ def read_volume(path: Path) -> Volume:
              for raw in data.get("parts") or []]
     sources = [Source(code=str(raw.get("code", "")), reference=str(raw.get("reference", "")))
                for raw in data.get("sources") or []]
+    cover_raw = data.get("cover")
+    overshoot_raw = data.get("cover_overshoot")
     return Volume(name=path.stem, title=str(data.get("title", path.stem)), path=path, chapters=chapters,
                   subtitle=data.get("subtitle"), author=data.get("author"),
                   preface=str(data.get("preface") or "").strip(), parts=parts, sources=sources,
                   reading=str(data.get("reading") or "").strip(), languages=bool(data.get("languages")),
-                  frontmatter=_read_frontmatter(data.get("frontmatter"), path))
+                  frontmatter=_read_frontmatter(data.get("frontmatter"), path),
+                  cover=str(cover_raw) if cover_raw else None,
+                  cover_overshoot=float(overshoot_raw) if overshoot_raw is not None else None)
 
 
 def _read_chapter(raw: dict) -> Chapter:

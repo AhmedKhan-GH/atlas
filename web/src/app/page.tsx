@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AtlasCounts } from "@/components/counts";
+import { Cover } from "@/components/cover";
 import { SiteFrame } from "@/components/site-frame";
 import { shelfViews } from "@/lib/books";
 import { readAtlas } from "@/lib/content";
@@ -33,16 +34,7 @@ export default function HomePage() {
                       href={`/books/${book.name}`}
                       className="atlas-book-row sb-row"
                     >
-                      {book.cover && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          className="atlas-cover"
-                          src={book.cover}
-                          alt={book.title}
-                          width={700}
-                          height={1000}
-                        />
-                      )}
+                      {book.cover && <Cover spec={book.cover} title={book.title} />}
                       <span className="atlas-book-body">
                         <span className="atlas-book-title sb-row-name">
                           {book.title}

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="504" height="720" viewBox="0 0 504 720">
+  <title>Atlas cover</title>
+  <g id="figure">
+    <path id="cut_die" data-name="cut die" d="M80.413 313.5 C83.061 306.659 86.099 300.028 89.5 293.632 L89.5 313.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-2" data-name="cut die" d="M71.262 345.5 C73.032 336.213 75.484 327.197 78.562 318.5 L89.5 318.5 L89.5 345.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-3" data-name="cut die" d="M70.318 350.883 C70.339 350.755 70.359 350.628 70.38 350.5 L89.5 350.5 L89.5 377.5 L68.002 377.5 C68.128 368.693 68.889 359.802 70.318 350.883 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-4" data-name="cut die" d="M70.353 409.5 C68.914 400.643 68.117 391.622 67.999 382.5 L89.5 382.5 L89.5 409.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-5" data-name="cut die" d="M78.568 441.5 C75.456 432.74 72.998 423.717 71.237 414.5 L89.5 414.5 L89.5 441.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-6" data-name="cut die" d="M89.5 466.316 C86.092 459.905 83.061 453.288 80.426 446.5 L89.5 446.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-7" data-name="cut die" d="M96.559 281.5 C102.69 271.834 109.688 262.8 117.435 254.5 L121.5 254.5 L121.5 281.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-8" data-name="cut die" d="M117.424 505.5 C109.643 497.147 102.669 488.103 96.584 478.5 L121.5 478.5 L121.5 505.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-9" data-name="cut die" d="M126.5 245.44 C134.828 237.676 143.868 230.687 153.5 224.576 L153.5 249.5 L126.5 249.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-10" data-name="cut die" d="M126.5 514.585 L126.5 510.5 L153.5 510.5 L153.5 535.444 C143.794 529.298 134.768 522.303 126.5 514.585 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-11" data-name="cut die" d="M165.656 217.5 C172.062 214.092 178.687 211.053 185.5 208.411 L185.5 217.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-12" data-name="cut die" d="M185.5 551.566 C178.645 548.913 172.022 545.881 165.65 542.5 L185.5 542.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-13" data-name="cut die" d="M190.5 206.554 C199.23 203.457 208.251 201.002 217.5 199.243 L217.5 217.5 L190.5 217.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-14" data-name="cut die" d="M190.5 553.419 L190.5 542.5 L217.5 542.5 L217.5 554.384 L193.296 554.384 C192.36 554.069 191.428 553.747 190.5 553.419 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-15" data-name="cut die" d="M222.5 198.363 C231.323 196.936 240.34 196.14 249.5 196.017 L249.5 217.5 L222.5 217.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <rect id="cut_die-16" data-name="cut die" x="222.5" y="542.5" width="27" height="11.884" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-17" data-name="cut die" d="M254.5 217.5 L254.5 196.017 C263.66 196.14 272.677 196.936 281.5 198.363 L281.5 217.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <rect id="cut_die-18" data-name="cut die" x="254.5" y="542.5" width="27" height="11.884" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-19" data-name="cut die" d="M286.5 217.5 L286.5 199.243 C295.749 201.002 304.77 203.457 313.5 206.554 L313.5 217.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-20" data-name="cut die" d="M286.5 554.384 L286.5 542.5 L313.5 542.5 L313.5 553.419 C312.572 553.747 311.64 554.069 310.704 554.384 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-21" data-name="cut die" d="M318.5 217.5 L318.5 208.411 C325.313 211.053 331.938 214.092 338.344 217.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-22" data-name="cut die" d="M318.5 551.566 L318.5 542.5 L338.35 542.5 C331.978 545.881 325.355 548.913 318.5 551.566 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-23" data-name="cut die" d="M350.5 249.5 L350.5 224.576 C360.132 230.687 369.172 237.676 377.5 245.44 L377.5 249.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-24" data-name="cut die" d="M350.5 535.444 L350.5 510.5 L377.5 510.5 L377.5 514.585 C369.232 522.303 360.206 529.298 350.5 535.444 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-25" data-name="cut die" d="M382.5 281.5 L382.5 254.5 L386.565 254.5 C394.312 262.8 401.31 271.834 407.441 281.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-26" data-name="cut die" d="M382.5 505.5 L382.5 478.5 L407.416 478.5 C401.331 488.103 394.357 497.147 386.576 505.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-27" data-name="cut die" d="M414.5 313.5 L414.5 293.632 C417.901 300.028 420.939 306.659 423.587 313.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-28" data-name="cut die" d="M414.5 345.5 L414.5 318.5 L425.438 318.5 C428.516 327.197 430.968 336.213 432.738 345.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-29" data-name="cut die" d="M414.5 377.5 L414.5 350.5 L433.62 350.5 C433.641 350.628 433.661 350.755 433.682 350.883 C435.111 359.802 435.872 368.693 435.998 377.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-30" data-name="cut die" d="M414.5 409.5 L414.5 382.5 L436.001 382.5 C435.883 391.622 435.086 400.643 433.647 409.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-31" data-name="cut die" d="M414.5 441.5 L414.5 414.5 L432.763 414.5 C431.002 423.717 428.544 432.74 425.432 441.5 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="cut_die-32" data-name="cut die" d="M414.5 466.316 L414.5 446.5 L423.574 446.5 C420.939 453.288 417.908 459.905 414.5 466.316 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <path id="wafer" d="M312 562.384 C401.587 532.912 456.505 442.739 441.581 349.617 C426.657 256.495 346.31 188 252 188 C157.69 188 77.343 256.495 62.419 349.617 C47.495 442.739 102.413 532.912 192 562.384 Z" fill="none" stroke="#6a655a" stroke-width="0.75" stroke-miterlimit="10"/>
+    <rect id="die" x="94.5" y="286.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-2" data-name="die" x="94.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-3" data-name="die" x="94.5" y="350.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-4" data-name="die" x="94.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-5" data-name="die" x="94.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-6" data-name="die" x="94.5" y="446.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-7" data-name="die" x="126.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-8" data-name="die" x="126.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-9" data-name="die" x="126.5" y="318.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-10" data-name="die" x="126.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-11" data-name="die" x="126.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-12" data-name="die" x="126.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-13" data-name="die" x="126.5" y="446.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-14" data-name="die" x="126.5" y="478.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-15" data-name="die" x="158.5" y="222.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-16" data-name="die" x="158.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-17" data-name="die" x="158.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-18" data-name="die" x="158.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-19" data-name="die" x="158.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-20" data-name="die" x="158.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-21" data-name="die" x="158.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-22" data-name="die" x="158.5" y="446.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-23" data-name="die" x="158.5" y="478.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-24" data-name="die" x="158.5" y="510.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-25" data-name="die" x="190.5" y="222.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-26" data-name="die" x="190.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-27" data-name="die" x="190.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-28" data-name="die" x="190.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-29" data-name="die" x="190.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-30" data-name="die" x="190.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-31" data-name="die" x="190.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-32" data-name="die" x="190.5" y="446.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-33" data-name="die" x="190.5" y="478.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-34" data-name="die" x="190.5" y="510.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-35" data-name="die" x="222.5" y="222.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-36" data-name="die" x="222.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-37" data-name="die" x="222.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-38" data-name="die" x="222.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-39" data-name="die" x="222.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-40" data-name="die" x="222.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-41" data-name="die" x="222.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-42" data-name="die" x="222.5" y="446.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-43" data-name="die" x="222.5" y="478.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-44" data-name="die" x="222.5" y="510.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-45" data-name="die" x="254.5" y="222.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-46" data-name="die" x="254.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-47" data-name="die" x="254.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="bronze_die" data-name="bronze die" x="254.5" y="318.5" width="27" height="27" fill="#b38b59"/>
+    <rect id="die-48" data-name="die" x="254.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-49" data-name="die" x="254.5" y="382.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-50" data-name="die" x="254.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-51" data-name="die" x="254.5" y="446.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-52" data-name="die" x="254.5" y="478.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-53" data-name="die" x="254.5" y="510.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-54" data-name="die" x="286.5" y="222.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-55" data-name="die" x="286.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-56" data-name="die" x="286.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-57" data-name="die" x="286.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-58" data-name="die" x="286.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-59" data-name="die" x="286.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-60" data-name="die" x="286.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-61" data-name="die" x="286.5" y="446.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-62" data-name="die" x="286.5" y="478.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-63" data-name="die" x="286.5" y="510.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-64" data-name="die" x="318.5" y="222.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-65" data-name="die" x="318.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-66" data-name="die" x="318.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-67" data-name="die" x="318.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-68" data-name="die" x="318.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-69" data-name="die" x="318.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-70" data-name="die" x="318.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-71" data-name="die" x="318.5" y="446.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-72" data-name="die" x="318.5" y="478.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-73" data-name="die" x="318.5" y="510.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-74" data-name="die" x="350.5" y="254.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-75" data-name="die" x="350.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-76" data-name="die" x="350.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-77" data-name="die" x="350.5" y="350.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-78" data-name="die" x="350.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-79" data-name="die" x="350.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-80" data-name="die" x="350.5" y="446.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-81" data-name="die" x="350.5" y="478.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-82" data-name="die" x="382.5" y="286.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-83" data-name="die" x="382.5" y="318.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-84" data-name="die" x="382.5" y="350.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+    <rect id="die-85" data-name="die" x="382.5" y="382.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-86" data-name="die" x="382.5" y="414.5" width="27" height="27" fill="none" stroke="#e8e0d0" stroke-width="1.15" stroke-miterlimit="10"/>
+    <rect id="die-87" data-name="die" x="382.5" y="446.5" width="27" height="27" fill="none" stroke="#6a655a" stroke-miterlimit="10"/>
+  </g>
+</svg>
