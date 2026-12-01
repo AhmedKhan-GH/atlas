@@ -13,7 +13,7 @@ concepts/        canonical concept pages, their template and shared notation
 volumes/         one .yml file per tome: chapters and the notes in each
 figures/         scripts that draw figures into figures/out (SVG for the site, PDF for the tomes)
 references.bib   the bibliography every note cites from
-latex/           the tome style, fonts, vector covers and the Sternbild–Atlas lockup
+latex/           the tome style, vector covers and the Sternbild–Atlas lockup
 quarto/          Quarto settings for the tomes (and the old Quarto site)
 atlas/           the Python package that checks the sources and builds the tomes
 web/             the site: a Next.js app that reads volumes/ and notes/ directly

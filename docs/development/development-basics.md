@@ -13,7 +13,7 @@ sequenceDiagram
     participant W as Next.js Web App
     participant M as Sternbild Docs and MkDocs
     D->>P: uv sync, atlas check, pytest
-    P-->>D: sources and 43 tests pass
+    P-->>D: sources and 46 tests pass
     D->>W: npm run check and npm run build
     W-->>D: types, 31 tests, and build pass
     D->>M: sternbild-docs check-headings
@@ -52,7 +52,7 @@ The table lists the tools needed for local development, tests, PDF tomes, and do
     uv run atlas check
     ```
 
-3. Run all 43 Python unit tests across the five files in `tests/`.
+3. Run all 46 Python unit tests across the five files in `tests/`.
 
     ```bash
     uv run pytest
@@ -104,8 +104,6 @@ The Python suite checks note and volume validation, heading and equation transfo
     npm --prefix web run dev
     ```
 
-    The `predev` hook runs `npm run assets`, which checks `SHA256SUMS` and syncs Sternbild `1.0.0` assets into `web/public/sternbild/`.
-
 4. Create a production build and serve it on the same port.
 
     ```bash
@@ -155,7 +153,7 @@ The Python suite checks note and volume validation, heading and equation transfo
 
 ## Result
 
-`uv run atlas check` prints `check: ok`, `uv run pytest` passes all 43 tests, and `npm --prefix web run check` passes type checks and all 31 web tests. Zero documentation headings fail `sternbild-docs check-headings`, and MkDocs writes the static site to `build/docs-site` with exit code 0.
+`uv run atlas check` prints `check: ok`, `uv run pytest` passes all 46 tests, and `npm --prefix web run check` passes type checks and all 31 web tests. Zero documentation headings fail `sternbild-docs check-headings`, and MkDocs writes the static site to `build/docs-site` with exit code 0.
 
 ## Errors
 
@@ -164,6 +162,6 @@ The Python suite checks note and volume validation, heading and equation transfo
 | `atlas check` exits 1 | Invalid ID, broken link, cycle in `depends_on`, or absent note for a non-planned section | Fix each reported `file: message` entry and rerun `uv run atlas check` |
 | `atlas tome` skips a volume | Every section in a `parts` volume still carries `status: planned` | Update written section entries to `draft` or `written` in `volumes/<name>.yml` |
 | Quarto not found | Quarto binary is absent from `PATH` and `~/.local/bin/quarto` | Install Quarto and rerun `uv run atlas site` or `uv run atlas tome` |
-| `sync-assets.mjs` throws checksum error | File inside `web/vendor/sternbild/1.0.0/` differs from `SHA256SUMS` | Restore the clean vendored files and rerun `npm --prefix web run assets` |
+| `atlas tome` reports `SHA256 mismatch` | Fetched font file differs from the digest pinned in `atlas/fonts.py` | Check `STERNBILD_FONTS_DIR` or network source and remove stale files in `_build/fonts/` |
 | Heading check exits 1 | Heading breaks Title Case, starts with an article, or holds a colon | Rewrite the heading as a Title Case noun phrase without articles or colons |
 | Strict build fails on link or anchor | Internal link targets an absent page or heading anchor | Fix the target path or heading anchor in Markdown and rebuild |

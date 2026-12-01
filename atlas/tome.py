@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from .build import base_config, copy_shared, fresh_dir, has_references, write_qmd
+from .fonts import ensure_latex_fonts
 from .notes import Note, Volume, load_notes, read_volume
 from .text import figures_relative_to, keep_contents_together, label_display_equations, links_to_refs, shift_headings, style_vocabulary, unnumber_headings
 
@@ -76,7 +77,8 @@ def assemble(root: Path, volume: Volume) -> Path:
     summaries = {section.id: section.summary for chapter in volume.chapters for section in chapter.sections}
     dest = fresh_dir(root / "_build" / "tome" / volume.name)
     copy_shared(root, dest)
-    shutil.copytree(root / "latex", dest / "latex")
+    shutil.copytree(root / "latex", dest / "latex", ignore=shutil.ignore_patterns("fonts"))
+    ensure_latex_fonts(root, dest)
     cover = root / "latex" / "covers" / f"{volume.name}.pdf"
     if cover.exists():
         shutil.copyfile(cover, dest / "latex" / "cover.pdf")

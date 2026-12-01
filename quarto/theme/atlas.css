@@ -1,8 +1,8 @@
-/* Atlas in the Sternbild learn theme, set as Compass sets it: roles from vendor/sternbild/1.0.0 and themes/,
+/* Atlas in the Sternbild learn theme, set as Compass sets it: roles from Sternbild 1.0.0 and theme/themes/,
    a 48 px top bar with a 32 px mark beside the wordmark, ruled rows, and a 15/22 px text face. */
-@font-face { font-family: "Atlas Display"; src: url("fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: "Sternbild Display"; src: url("../vendor/sternbild/1.0.0/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "IBM Plex Sans Condensed"; src: url("../vendor/sternbild/1.0.0/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atlas Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Sternbild Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Condensed"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 
 html, body { background: var(--sb-background-app); }
 body {

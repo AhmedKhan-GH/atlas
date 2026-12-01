@@ -1,12 +1,33 @@
+import io
 from pathlib import Path
 
+import pytest
 import yaml
 
+import atlas.fonts as fonts
 from atlas.notes import load_notes, read_volume
 from atlas.tome import assemble, chapter_overview
 
 
-def test_tome_uses_the_volumes_landing_page_cover(tmp_path):
+def _make_fixture_fonts(folder: Path) -> tuple[dict[str, bytes], dict[str, str]]:
+    folder.mkdir(parents=True, exist_ok=True)
+    payloads = {
+        "SternbildDisplay-Regular.otf": b"fake-sternbild-otf",
+        "AtlasDisplay-Regular.otf": b"fake-atlas-otf",
+        "COPYRIGHT-atlasdisplay.txt": b"fake-copyright\n",
+    }
+    hashes = {}
+    for name, data in payloads.items():
+        (folder / name).write_bytes(data)
+        hashes[name] = fonts.sha256_bytes(data)
+    return payloads, hashes
+
+
+def test_tome_uses_the_volumes_landing_page_cover(tmp_path, monkeypatch):
+    payloads, hashes = _make_fixture_fonts(tmp_path / "font-mirror")
+    monkeypatch.setattr(fonts, "LATEX_FONTS", hashes)
+    monkeypatch.setenv("STERNBILD_FONTS_DIR", str(tmp_path / "font-mirror"))
+
     (tmp_path / "quarto").mkdir()
     (tmp_path / "quarto" / "tome.yml").write_text(
         "format:\n  pdf:\n    include-in-header: latex/preamble.tex\n", encoding="utf-8"
@@ -36,6 +57,66 @@ def test_tome_uses_the_volumes_landing_page_cover(tmp_path):
     metadata = (dest / "latex" / "metadata.tex").read_text(encoding="utf-8")
     assert "\\newcommand{\\AtlasShortTitle}{Book}" in metadata
     assert "\\newcommand{\\AtlasNotice}{Draft notice.}" in metadata
+    for name, data in payloads.items():
+        assert (tmp_path / "_build" / "fonts" / name).read_bytes() == data
+        assert (dest / "latex" / "fonts" / name).read_bytes() == data
+
+
+def test_ensure_latex_fonts_rejects_sha256_mismatch(tmp_path, monkeypatch):
+    _, hashes = _make_fixture_fonts(tmp_path / "font-mirror")
+    (tmp_path / "font-mirror" / "AtlasDisplay-Regular.otf").write_bytes(b"corrupted-font")
+    monkeypatch.setenv("STERNBILD_FONTS_DIR", str(tmp_path / "font-mirror"))
+
+    dest = tmp_path / "_build" / "tome" / "book"
+    with pytest.raises(ValueError, match="SHA256 mismatch"):
+        fonts.ensure_latex_fonts(tmp_path, dest, fonts=hashes)
+
+    assert not (tmp_path / "_build" / "fonts" / "AtlasDisplay-Regular.otf").exists()
+    assert not (dest / "latex" / "fonts" / "AtlasDisplay-Regular.otf").exists()
+
+
+def test_ensure_latex_fonts_downloads_and_reuses_cache(tmp_path, monkeypatch):
+    payloads, hashes = _make_fixture_fonts(tmp_path / "remote-data")
+    monkeypatch.delenv("STERNBILD_FONTS_DIR", raising=False)
+    requested: list[str] = []
+
+    class _Response(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self.close()
+
+    def fake_urlopen(url: str, timeout: int = 30):
+        requested.append(url)
+        name = url.rsplit("/", 1)[-1]
+        return _Response(payloads[name])
+
+    monkeypatch.setattr(fonts.urllib.request, "urlopen", fake_urlopen)
+
+    dest_one = tmp_path / "_build" / "tome" / "first"
+    fonts.ensure_latex_fonts(tmp_path, dest_one, fonts=hashes)
+    assert requested == [f"{fonts.FONTS_BASE_URL}/{name}" for name in hashes]
+    for name, data in payloads.items():
+        assert (dest_one / "latex" / "fonts" / name).read_bytes() == data
+
+    dest_two = tmp_path / "_build" / "tome" / "second"
+    fonts.ensure_latex_fonts(tmp_path, dest_two, fonts=hashes)
+    assert len(requested) == len(hashes)
+    for name, data in payloads.items():
+        assert (dest_two / "latex" / "fonts" / name).read_bytes() == data
+
+
+def test_latex_fonts_pins_expected_files():
+    assert set(fonts.LATEX_FONTS) == {
+        "SternbildDisplay-Regular.otf",
+        "AtlasDisplay-Regular.otf",
+        "COPYRIGHT-atlasdisplay.txt",
+    }
+    assert fonts.FONTS_BASE_URL == "https://ahmedkhan-gh.github.io/organization/assets/fonts"
+    for digest in fonts.LATEX_FONTS.values():
+        assert len(digest) == 64
+        assert all(ch in "0123456789abcdef" for ch in digest)
 
 
 def test_every_web_cover_has_a_vector_print_cover():

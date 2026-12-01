@@ -10,7 +10,7 @@ Development covers Python environment setup, source validation, figure generatio
 flowchart LR
     py["Python and atlas CLI"] -->|check, figures, pytest| pyout["Validated Sources and Figures"]
     pyout -->|site and tome| pub["Quarto Site and PDF Tomes"]
-    web["Next.js Web App (web/)"] -->|assets, check, build| webapp["Live Server (127.0.0.1:4410)"]
+    web["Next.js Web App (web/)"] -->|check and build| webapp["Live Server (127.0.0.1:4410)"]
     docs["Markdown Sources (docs/)"] -->|check-headings and mkdocs| docsite["Docs Site (build/docs-site)"]
 ```
 
@@ -18,7 +18,7 @@ Local development and verification paths across Python tools, the Next.js web ap
 
 ## Python and Publishing Workflow
 
-`pyproject.toml` configures the `atlas` Python package (`requires-python >=3.12`) with `pyyaml`, `matplotlib`, and `pytest` managed via `uv`. Contributors validate sources with `uv run atlas check`, run all 43 tests with `uv run pytest`, and generate figures with `uv run atlas figures`. When Quarto and a TeX distribution exist locally, `atlas site` and `atlas tome` build static HTML and PDF books. [Development Basics](development-basics.md) lists all requirements and commands.
+`pyproject.toml` configures the `atlas` Python package (`requires-python >=3.12`) with `pyyaml`, `matplotlib`, and `pytest` managed via `uv`. Contributors validate sources with `uv run atlas check`, run all 46 tests with `uv run pytest`, and generate figures with `uv run atlas figures`. When Quarto and a TeX distribution exist locally, `atlas site` and `atlas tome` build static HTML and PDF books. [Development Basics](development-basics.md) lists all requirements and commands.
 
 ## Web Application and Documentation
 

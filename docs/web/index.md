@@ -29,10 +29,8 @@ Every App Router page in `web/src/app/` exports `export const dynamic = "force-d
 
 Atlas shares Compass's interface design through self-contained vendored files under `web/vendor/` so `web/` builds without Compass on disk. `web/vendor/compass-ui/` holds the vendored UI primitives, shell chrome, keyboard helpers, and `learn` and `dark` theme stylesheets, while `web/vendor/compass-ui/index.ts` exports the subset that Atlas consumes.
 
-`web/src/app/layout.tsx` loads `@fontsource/source-code-pro`, `katex/dist/katex.min.css`, the Compass stylesheets, and `/sternbild/design/1.0.0/sternbild.css`. `DEFAULT_THEME` defaults to the light `learn` theme, and `THEME_SCRIPT` applies the stored `compass:theme` preference before first paint. `ThemeSwitch` in `SiteFrame` switches between `learn` and `dark`.
+`web/src/app/layout.tsx` loads `@fontsource/source-code-pro`, `katex/dist/katex.min.css`, the Compass stylesheets, and `https://ahmedkhan-gh.github.io/organization/design/1.0.0/sternbild.css`. `DEFAULT_THEME` defaults to the light `learn` theme, and `THEME_SCRIPT` applies the stored `compass:theme` preference before first paint. `ThemeSwitch` in `SiteFrame` switches between `learn` and `dark`.
 
-## Asset Checksum Synchronization
+## Central Brand Assets
 
-`web/scripts/sync-assets.mjs` manages the pinned Sternbild `1.0.0` release in `web/vendor/sternbild/1.0.0/`. The script executes automatically through `predev` and `prebuild`, and contributors can invoke it directly with `npm run assets` inside `web/`.
-
-Before any copy occurs, `sync-assets.mjs` reads `SHA256SUMS` from `web/vendor/sternbild/1.0.0/`, computes the SHA-256 digest of every listed file, and throws an error on any mismatch. After verification passes, it copies `sternbild.css` and `tokens.json` into `web/public/sternbild/design/1.0.0/` and copies fonts into `web/public/sternbild/assets/fonts/` so the stylesheet's relative `../../assets/fonts/` URLs resolve cleanly. Git ignores `web/public/sternbild/`.
+Atlas loads the Sternbild `1.0.0` design tokens and webfonts from the central `organization` host instead of vendored copies. `web/src/app/layout.tsx` links `https://ahmedkhan-gh.github.io/organization/design/1.0.0/sternbild.css`, which resolves `SternbildDisplay-Regular.woff2` and `IBMPlexSansCondensed-Regular.ttf` from the same host. `web/src/components/site.css` loads `AtlasDisplay-Regular.woff2` from `https://ahmedkhan-gh.github.io/organization/assets/fonts/AtlasDisplay-Regular.woff2`.

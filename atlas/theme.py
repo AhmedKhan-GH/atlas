@@ -1,21 +1,20 @@
 """The look of the site: the Sternbild learn theme (as in Compass) added to the site's Quarto config, with the
-vendored release, the theme files and the Atlas icon copied next to the pages."""
+central Sternbild 1.0.0 stylesheet referenced by URL and the local theme files copied next to the pages."""
 
 from __future__ import annotations
 
 import shutil
 from pathlib import Path
 
-VENDOR = "vendor/sternbild/1.0.0"
+STERNBILD_CSS = "https://ahmedkhan-gh.github.io/organization/design/1.0.0/sternbild.css"
 THEME = "theme"
 
 
 def install_theme(root: Path, dest: Path) -> None:
-    """Copy the vendored release and the theme files into the built site."""
-    for name in ("vendor", THEME):
-        source = root / "quarto" / name
-        if source.is_dir():
-            shutil.copytree(source, dest / name)
+    """Copy the Quarto theme files into the built site."""
+    source = root / "quarto" / THEME
+    if source.is_dir():
+        shutil.copytree(source, dest / THEME)
 
 
 def apply_theme(config: dict) -> dict:
@@ -31,8 +30,12 @@ def apply_theme(config: dict) -> dict:
     existing = html.get("css") or []
     existing = [existing] if isinstance(existing, str) else list(existing)
     html["theme"] = {"light": [f"{THEME}/atlas-light.scss"], "dark": [f"{THEME}/atlas-dark.scss"]}
-    html["css"] = [f"{VENDOR}/sternbild.css", f"{VENDOR}/themes/learn.css", f"{VENDOR}/themes/dark.css",
-                   f"{THEME}/atlas.css"] + existing
+    html["css"] = [
+        STERNBILD_CSS,
+        f"{THEME}/themes/learn.css",
+        f"{THEME}/themes/dark.css",
+        f"{THEME}/atlas.css",
+    ] + existing
     html["include-in-header"] = [f"{THEME}/head.html"]
     config["format"] = {**(config.get("format") or {}), "html": html}
     return config

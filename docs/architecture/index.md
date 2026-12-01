@@ -54,7 +54,7 @@ Data flow from repository sources through Python validation and build modules an
 
 ## Repository Layout
 
-The repository keeps source content at the top level and isolates generated build artifacts under `_build/`, `figures/out/`, and `web/public/sternbild/`. The table summarizes each active product path in the workspace.
+The repository keeps source content at the top level and isolates generated build artifacts under `_build/` and `figures/out/`. The table summarizes each active product path in the workspace.
 
 | Path | Role |
 |---|---|
@@ -66,14 +66,14 @@ The repository keeps source content at the top level and isolates generated buil
 | `site/` | Static product landing page deployed to GitHub Pages. |
 | `atlas/` | Python package (`atlas` CLI) for validation, figure execution, static site assembly, and PDF tomes. |
 | `web/` | Next.js web application (`@atlas/web`) that reads repository sources per request. |
-| `quarto/` | Base Quarto settings (`site.yml`, `tome.yml`), stylesheets, and Sternbild `1.0.0` web theme assets. |
-| `latex/` | Tome preamble, opening-page template, lockup PDFs, display font, and vector PDF covers. |
-| `tests/` | Python `pytest` test suite (43 tests across 5 files). |
-| `_build/` | Gitignored directory for assembled Quarto sites, tome projects, and compiled PDFs. |
+| `quarto/` | Base Quarto settings (`site.yml`, `tome.yml`), stylesheets, and local light and dark theme assets. |
+| `latex/` | Tome preamble, opening-page template, lockup PDFs, and vector PDF covers. |
+| `tests/` | Python `pytest` test suite (46 tests across 5 files). |
+| `_build/` | Gitignored directory for cached LaTeX fonts, assembled Quarto sites, tome projects, and compiled PDFs. |
 
 ## `atlas/` Python Modules
 
-The `atlas` package declares a single CLI entry point (`atlas = "atlas.cli:main"`) in `pyproject.toml` and splits validation, content models, figure generation, and Quarto assembly across 12 modules. [Publishing Pipeline](publishing-pipeline.md) describes how these modules execute in sequence.
+The `atlas` package declares a single CLI entry point (`atlas = "atlas.cli:main"`) in `pyproject.toml` and splits validation, content models, figure generation, font fetching, and Quarto assembly across 13 modules. [Publishing Pipeline](publishing-pipeline.md) describes how these modules execute in sequence.
 
 | Module | Responsibility |
 |---|---|
@@ -85,10 +85,11 @@ The `atlas` package declares a single CLI entry point (`atlas = "atlas.cli:main"
 | `atlas/check.py` | Source validator (`check`, `check_concepts`, `check_section`) for IDs, links, shelves, and the concept dependency graph. |
 | `atlas/text.py` | Quarto Markdown transforms for tomes: equation labels, contents page-break guards, vocabulary tables, figure paths, cross-references, and heading shifts. |
 | `atlas/figures.py` | Dual-format `save(fig, name)` helper and `render_all(root)` runner with headless `MPLBACKEND=Agg`. |
+| `atlas/fonts.py` | Build-time LaTeX font fetcher with SHA-256 verification and `_build/fonts/` caching. |
 | `atlas/build.py` | Shared Quarto assembly helpers: `_build/`-guarded `fresh_dir`, shared asset copies, config loader, and Quarto invocation. |
-| `atlas/theme.py` | Sternbild `1.0.0` light and dark theme installation and Quarto website theme configuration. |
+| `atlas/theme.py` | Sternbild `1.0.0` URL theme configuration and local Quarto theme installation. |
 | `atlas/site.py` | Static Quarto website assembler for notes, backlinks, concepts, books, type lists, and a Mermaid note map. |
-| `atlas/tome.py` | Quarto book assembler for preface, chapter files, chapter overviews, bibliography, cover copies, and LaTeX metadata macros. |
+| `atlas/tome.py` | Quarto book assembler for preface, chapter files, chapter overviews, bibliography, cover copies, font staging, and LaTeX metadata macros. |
 
 ## Dual-Engine Parity
 

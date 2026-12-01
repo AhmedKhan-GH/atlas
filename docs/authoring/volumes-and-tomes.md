@@ -106,4 +106,6 @@ When `latex/covers/<volume>.pdf` exists, `latex/frontmatter.tex` overrides `\mak
 2. Institutional lockup page with `latex/sternbild-seal-lit.pdf`, `latex/atlas-icon-minerals.pdf`, `SternbildDisplay-Regular.otf` for `THE STERNBILD ORGANIZATION`, and `AtlasDisplay-Regular.otf` for `PROJECT ATLAS`.
 3. Publisher page populated from the eight macros in `latex/metadata.tex`.
 
+`latex/fonts/` is ignored by Git and stays absent from the repository. During tome assembly, `atlas/fonts.py` fetches the two display `.otf` files and `COPYRIGHT-atlasdisplay.txt` from `STERNBILD_FONTS_DIR` or `https://ahmedkhan-gh.github.io/organization/assets/fonts/`, checks their pinned SHA-256 digests, caches them under `_build/fonts/`, and copies them into the staged `latex/fonts/` directory.
+
 Volumes without a `latex/covers/<volume>.pdf` file skip `latex/frontmatter.tex` and use Quarto's standard title page instead.
