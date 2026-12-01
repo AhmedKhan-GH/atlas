@@ -1,5 +1,6 @@
 /* Atlas in the Sternbild learn theme, set as Compass sets it: roles from vendor/sternbild/1.0.0 and themes/,
    a 48 px top bar with a 32 px mark beside the wordmark, ruled rows, and a 15/22 px text face. */
+@font-face { font-family: "Atlas Display"; src: url("fonts/AtlasDisplay-Regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: "Sternbild Display"; src: url("../vendor/sternbild/1.0.0/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans Condensed"; src: url("../vendor/sternbild/1.0.0/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 
@@ -28,8 +29,9 @@ a:hover { color: var(--sb-accent-hover); text-decoration-color: var(--sb-accent)
 .navbar-brand-container { margin: 0; padding: 0; height: 48px; align-items: center; gap: var(--sb-space-3); margin-right: var(--sb-space-6); }
 .navbar-brand { display: inline-flex; align-items: center; gap: var(--sb-space-3); margin: 0; padding: 0; text-decoration: none; }
 .navbar-brand img, .navbar-logo { width: 32px; height: 32px; max-height: 32px; }
-.navbar-title, .navbar-brand .navbar-title { font-family: var(--sb-font-family-display); font-size: var(--sb-font-size-heading); letter-spacing: var(--sb-tracking-app-wordmark);
-          line-height: 1; text-transform: uppercase; color: var(--sb-text); }
+.navbar-title, .navbar-brand .navbar-title { font-family: "Atlas Display", var(--sb-font-family-display); font-size: var(--sb-font-size-heading);
+          letter-spacing: 0; padding-left: 0; font-kerning: normal; font-variant-ligatures: common-ligatures;
+          font-feature-settings: "liga" 1, "kern" 1; font-synthesis: none; line-height: 1; text-transform: uppercase; color: var(--sb-text); }
 .navbar .nav-link, .navbar .menu-text { font-size: var(--sb-app-font-size-ui); color: var(--sb-text-muted); text-decoration: none; padding: 0 var(--sb-space-3); }
 .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--sb-text); }
 .navbar .nav-link.active .menu-text { text-decoration: underline; text-underline-offset: 8px; text-decoration-color: var(--sb-accent); }

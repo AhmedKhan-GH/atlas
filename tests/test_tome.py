@@ -57,14 +57,20 @@ def test_frontmatter_uses_the_current_atlas_lockup():
 
 def test_sternbild_display_is_reserved_for_lockups():
     root = Path(__file__).resolve().parent.parent
-    uses = []
+    sternbild_uses = []
+    atlas_uses = []
     for path in (root / "latex").glob("*.tex"):
         for line in path.read_text(encoding="utf-8").splitlines():
-            if "\\sternbilddisplay" in line and "\\newfontfamily" not in line:
-                uses.append(line)
-    assert len(uses) == 2
-    assert any("THE STERNBILD ORGANIZATION" in line for line in uses)
-    assert any("PROJECT ATLAS" in line for line in uses)
+            if "\\newfontfamily" in line:
+                continue
+            if "\\sternbilddisplay" in line:
+                sternbild_uses.append(line)
+            if "\\atlasdisplay" in line:
+                atlas_uses.append(line)
+    assert len(sternbild_uses) == 1
+    assert "THE STERNBILD ORGANIZATION" in sternbild_uses[0]
+    assert len(atlas_uses) == 1
+    assert "PROJECT ATLAS" in atlas_uses[0]
 
 
 def test_every_covered_volume_has_complete_frontmatter():

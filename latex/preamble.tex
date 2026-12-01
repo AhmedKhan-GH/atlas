@@ -1,12 +1,13 @@
 % The Sternbild tome style, added to every volume's preamble.
-% EB Garamond sets all book, part and chapter titles. Sternbild Display is reserved for the
-% institutional and project lockups in frontmatter.tex. Paths are relative to the assembled book.
+% EB Garamond sets all book, part and chapter titles. Sternbild Display and Atlas Display
+% are reserved for the institutional and project lockups in frontmatter.tex. Paths are relative to the assembled book.
 \usepackage{xcolor,eso-pic,needspace,longtable,booktabs,array,fvextra}
 \fvset{breaklines=true,breakanywhere=true,breakindent=1em}
 \setlength{\emergencystretch}{2em}
 \definecolor{atlasrule}{HTML}{8A8378}
 \definecolor{atlasmuted}{HTML}{5A544C}
 \newfontfamily\sternbilddisplay{SternbildDisplay-Regular.otf}[Path=latex/fonts/, LetterSpace=6]
+\newfontfamily\atlasdisplay{AtlasDisplay-Regular.otf}[Path=latex/fonts/, Ligatures=Common, Kerning=On, LetterSpace=0]
 \setkomafont{disposition}{\rmfamily}
 \setkomafont{chapter}{\rmfamily\bfseries\LARGE}
 \setkomafont{chapterprefix}{\rmfamily\mdseries\large}

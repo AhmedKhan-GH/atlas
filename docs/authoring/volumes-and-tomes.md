@@ -103,7 +103,7 @@ Every volume maintains strict 1:1 cover parity between print and web assets: eac
 When `latex/covers/<volume>.pdf` exists, `latex/frontmatter.tex` overrides `\maketitle` to emit a uniform three-page opening sequence before the table of contents, preface, and chapters:
 
 1. Full-bleed vector landing-page cover (`latex/cover.pdf`) on an empty page.
-2. Institutional lockup page with `latex/sternbild-seal-lit.pdf`, `latex/atlas-icon-minerals.pdf`, and `SternbildDisplay-Regular.otf` reserved exclusively for the two lockup titles.
+2. Institutional lockup page with `latex/sternbild-seal-lit.pdf`, `latex/atlas-icon-minerals.pdf`, `SternbildDisplay-Regular.otf` for `THE STERNBILD ORGANIZATION`, and `AtlasDisplay-Regular.otf` for `PROJECT ATLAS`.
 3. Publisher page populated from the eight macros in `latex/metadata.tex`.
 
 Volumes without a `latex/covers/<volume>.pdf` file skip `latex/frontmatter.tex` and use Quarto's standard title page instead.

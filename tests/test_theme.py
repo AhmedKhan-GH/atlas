@@ -18,6 +18,7 @@ def test_vendored_release_and_theme_files_are_installed(tmp_path):
     assert (tmp_path / "vendor/sternbild/1.0.0/sternbild.css").exists()
     assert (tmp_path / "vendor/sternbild/1.0.0/fonts/OFL-ibmplexsanscondensed.txt").exists()
     assert (tmp_path / "theme/atlas-icon-minerals.svg").exists()
+    assert (tmp_path / "theme/fonts/AtlasDisplay-Regular.woff2").exists()
 
 
 def test_shelf_links_can_be_prefixed_for_the_home_page():

@@ -1,8 +1,28 @@
 /*
  * Atlas in the Sternbild learn theme, set as Compass sets it. Roles only, as in vendor/compass-ui/styles.css: no raw
- * colour and no --sb-palette-* name. The display face is kept for the ATLAS wordmark; every heading uses the text
+ * colour and no --sb-palette-* name. Atlas Display is kept for the ATLAS wordmark; every heading uses the text
  * face in its own case.
  */
+
+@font-face {
+  font-family: "Atlas Display";
+  src: url("/fonts/AtlasDisplay-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.atlas-frame .sb-wordmark-link.brand .sb-wordmark,
+.sb-wordmark-link.brand .sb-wordmark {
+  font-family: "Atlas Display", var(--sb-font-family-display);
+  letter-spacing: 0;
+  padding-left: 0;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-feature-settings: "liga" 1, "kern" 1;
+  font-synthesis: none;
+  text-transform: uppercase;
+}
 
 /* The frame: Compass's window, scrolling as a document. Both bars stay in view. */
 
