@@ -1,4 +1,5 @@
 site_name: Atlas
+site_url: https://ahmedkhan-gh.github.io/atlas/docs/
 docs_dir: docs
 site_dir: build/docs-site
 # Broken anchors fail the strict build too, like broken links.

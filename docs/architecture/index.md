@@ -63,7 +63,7 @@ The repository keeps source content at the top level and isolates generated buil
 | `volumes/` | Volume outlines (`*.yml`) and the shelf index (`shelves.yml`). |
 | `figures/` | Matplotlib scripts (`*.py`) and generated SVG and PDF files in `figures/out/`. |
 | `references.bib` | Shared BibTeX bibliography for web pages, static Quarto HTML, and PDF tomes. |
-| `sources/` | Reference textbook and paper PDFs organized by domain folder. |
+| `site/` | Static product landing page deployed to GitHub Pages. |
 | `atlas/` | Python package (`atlas` CLI) for validation, figure execution, static site assembly, and PDF tomes. |
 | `web/` | Next.js web application (`@atlas/web`) that reads repository sources per request. |
 | `quarto/` | Base Quarto settings (`site.yml`, `tome.yml`), stylesheets, and Sternbild `1.0.0` web theme assets. |

@@ -65,7 +65,7 @@ Every canonical concept page copies `concepts/TEMPLATE.md` and presents seven le
 4. `## Explanation`: Clarifies the definition and its parts in accordance with `STYLE.md` and `concepts/NOTATION.md`.
 5. `## Examples`: States the rules of each example in `::: {#exm-...}` blocks and works at least one example completely.
 6. `## Related Concepts`: Links only declared `related` targets as illustrations that never act as prerequisites.
-7. `## References`: Cites sources from `sources/` and `references.bib` with `[@key]`, with a page number for any quoted definition.
+7. `## References`: Cites works from `references.bib` with `[@key]`, with a page number for any quoted definition.
 
 ## Shared Mathematical Notation
 
