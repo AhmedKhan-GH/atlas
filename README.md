@@ -152,3 +152,19 @@ npm run build   # a production build; npm start serves it on the same port
 ```
 
 Building the tomes needs [Quarto](https://quarto.org) and a TeX distribution with LuaLaTeX (MacTeX or TinyTeX). `atlas build` stops if `check` finds a problem.
+
+### Documentation
+
+```sh
+uv run --no-project --python 3.12 \
+  --with "git+https://github.com/AhmedKhan-GH/organization@docs-v2.3.2#subdirectory=packages/sternbild-docs" \
+  sternbild-docs check-headings
+
+uv run --no-project --python 3.12 \
+  --with mkdocs==1.6.1 \
+  --with mkdocs-material==9.8.1 \
+  --with mkdocs-awesome-nav==3.3.0 \
+  --with pymdown-extensions==13.1 \
+  --with "git+https://github.com/AhmedKhan-GH/organization@docs-v2.3.2#subdirectory=packages/sternbild-docs" \
+  mkdocs build --strict -d build/docs-site
+```
