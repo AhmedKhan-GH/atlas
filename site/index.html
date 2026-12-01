@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas</title>
+<meta name="description" content="The central knowledge base for the organization, exhaustively exploring a broad range of curated subjects and resources.">
+<meta name="theme-color" content="#12110f">
+<link rel="canonical" href="https://ahmedkhan-gh.github.io/atlas/">
+<link rel="icon" href="https://ahmedkhan-gh.github.io/organization/assets/atlas-icon-minerals-32.png" sizes="32x32">
+<link rel="icon" href="https://ahmedkhan-gh.github.io/organization/assets/atlas-icon-minerals.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://ahmedkhan-gh.github.io/organization/assets/atlas-icon-minerals-180.png">
+<meta property="og:title" content="Atlas">
+<meta property="og:description" content="The central knowledge base for the organization, exhaustively exploring a broad range of curated subjects and resources.">
+<meta name="twitter:card" content="summary">
+<style>
+  @font-face { font-family: "Sternbild Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Plex Condensed"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Source Code Pro"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SourceCodePro-Regular.ttf") format("truetype"); font-display: swap; }
+
+  /* Sternbild dark palette. */
+  :root {
+    --night: #12110f;
+    --deep: #1c1b18;
+    --ground: #181715;
+    --plate: #272622;
+    --plate-hover: #312f2b;
+    --rule: #5a5751;
+    --rule-faint: #36342f;
+    --parchment: #f0e9db;
+    --secondary: #d0c9ba;
+    --faint: #a49d8f;
+    --bronze: #b38b59;
+    --bronze-hover: #c49b68;
+    --max: 1160px;
+    --display: "Sternbild Display", "Plex Condensed", sans-serif;
+    --text: "Plex Condensed", -apple-system, "Helvetica Neue", sans-serif;
+    --mono: "Source Code Pro", ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ground); color: var(--parchment); font: 17px/1.65 var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  code { font: 0.88em var(--mono); color: var(--parchment); overflow-wrap: anywhere; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px 11px; font: 14px/1 var(--text);
+         letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  .btn-ghost { color: var(--parchment); background: var(--plate); border: 1px solid var(--rule); border-radius: 4px; }
+  .btn-ghost:hover { background: var(--plate-hover); border-color: var(--faint); }
+  .btn .gh { width: 16px; height: 16px; flex: none; margin-top: -1px; }
+
+  /* Hero */
+  header.hero { position: relative; overflow: hidden; padding: 92px 0 96px; text-align: center;
+                background: linear-gradient(180deg, var(--night) 0%, var(--ground) 78%); }
+  header.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 520px; pointer-events: none;
+                        background: linear-gradient(180deg, rgba(232, 224, 208, .055), rgba(232, 224, 208, 0) 100%); }
+  .aura { position: absolute; left: 50%; top: 0; width: 1600px; height: 980px; transform: translateX(-50%); pointer-events: none; }
+  .beam-layer { will-change: opacity; animation: beam-breathe var(--beam-cycle) ease-in-out var(--beam-phase) infinite; }
+  @keyframes beam-breathe { 0%, 100% { opacity: .58; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .beam-layer { animation: none; opacity: .8; } }
+  .hero .wrap { position: relative; }
+  .hero-mark { width: 136px; height: 136px; margin: 0 auto 26px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
+  .hero h1 { font: clamp(44px, 10.5vw, 116px)/1 var(--display); letter-spacing: .16em; padding-left: .16em; margin: 0 auto;
+             font-weight: normal; text-transform: uppercase; text-shadow: 0 18px 44px rgba(0, 0, 0, .55); }
+  .tagline { font: clamp(15px, 2vw, 22px)/1.4 var(--display); letter-spacing: .2em; padding-left: .2em; text-transform: uppercase;
+             color: var(--secondary); margin: 22px auto 26px; max-width: 980px; text-wrap: balance; }
+  .lede { color: var(--secondary); font-size: clamp(17px, 1.9vw, 20px); max-width: 720px; margin: 0 auto 36px; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  /* Sections */
+  section { padding: 72px 0 0; scroll-margin-top: 84px; }
+  section:first-child { padding-top: 24px; }
+  section > .wrap { border-top: 1px solid var(--rule-faint); padding-top: 64px; }
+  .label { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .label::before { content: ""; width: 28px; height: 1px; background: var(--bronze); }
+  .eyebrow { font: 13px/1 var(--text); letter-spacing: .26em; color: var(--bronze); text-transform: uppercase; }
+  h2 { font: clamp(24px, 3vw, 36px)/1.2 var(--text); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 18px; font-weight: normal; }
+  .intro { color: var(--secondary); max-width: 760px; margin: 0 0 36px; font-size: 18px; }
+
+  /* Ruled plates */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .plate { background: var(--deep); border: 1px solid var(--rule-faint); border-radius: 4px; padding: 28px 30px; min-width: 0; }
+  .plate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px;
+                margin-bottom: 18px; border-bottom: 1px solid var(--rule-faint); }
+  .plate h3 { font: 18px/1.25 var(--text); letter-spacing: .12em; text-transform: uppercase; margin: 0; font-weight: normal; color: var(--parchment); }
+  .plate-meta { font: 12px/1 var(--mono); letter-spacing: .04em; color: var(--bronze); white-space: nowrap; }
+  .plate p { margin: 0; color: var(--secondary); font-size: 16.5px; line-height: 1.65; }
+
+  /* Volume list inside shelf plates */
+  .volumes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .volumes li { padding-top: 18px; border-top: 1px solid var(--rule-faint); min-width: 0; }
+  .volumes li:first-child { padding-top: 0; border-top: 0; }
+  .vol-head { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
+  .vol-title { font-size: 17px; line-height: 1.35; color: var(--parchment); }
+  .vol-slug { font: 12px/1.3 var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+  .vol-desc { margin: 0; color: var(--secondary); font-size: 15.5px; line-height: 1.6; }
+
+  /* Footer */
+  footer { margin-top: 120px; border-top: 1px solid var(--rule-faint); background: var(--night); padding: 44px 0 56px; color: var(--faint); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .house { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--secondary); }
+  .house img { height: 44px; width: auto; }
+  .house-url { font: 15px/1 var(--text); letter-spacing: .04em; color: var(--faint); }
+  .house:hover .house-url { color: var(--bronze-hover); }
+  footer .links { display: flex; gap: 22px; flex-wrap: wrap; font: 12px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
+  footer a:hover { color: var(--parchment); }
+
+  @media (max-width: 760px) {
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    header.hero { padding: 64px 0 72px; }
+    section { padding-top: 56px; }
+    section > .wrap { padding-top: 48px; }
+    .plate { padding: 22px 20px; }
+    .wrap { padding: 0 18px; }
+    footer { margin-top: 84px; }
+  }
+</style>
+<script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
+<script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-product-header.js"></script>
+</head>
+<body>
+<sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
+
+<sternbild-product-header name="Atlas" home="#top" icon="https://ahmedkhan-gh.github.io/organization/assets/atlas-icon-minerals.svg">
+  <a href="docs/">Docs</a>
+  <a href="https://github.com/AhmedKhan-GH/atlas" data-icon="github" aria-label="Source">Source</a>
+</sternbild-product-header>
+
+<header class="hero" id="top">
+  <svg class="aura aura-defs" viewBox="0 0 1600 980" aria-hidden="true">
+    <defs>
+      <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#e8e0d0" stop-opacity=".12"/>
+        <stop offset=".5" stop-color="#e8e0d0" stop-opacity=".092"/>
+        <stop offset="1" stop-color="#e8e0d0" stop-opacity=".055"/>
+      </linearGradient>
+      <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
+        <stop offset="0" stop-color="#6a655a" stop-opacity=".55"/><stop offset=".5" stop-color="#6a655a"/><stop offset="1" stop-color="#6a655a" stop-opacity=".55"/>
+      </linearGradient>
+      <filter id="beam-light" filterUnits="userSpaceOnUse" x="-60" y="-40" width="1720" height="1000" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="wide"/>
+        <feComponentTransfer in="wide" result="glow"><feFuncA type="linear" slope=".85"/></feComponentTransfer>
+        <feMerge><feMergeNode in="glow"/><feMergeNode in="soft"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <svg class="aura beam-layer" viewBox="0 0 1600 980" aria-hidden="true" style="--beam-cycle:13.2s;--beam-phase:-7.1s"><polygon points="798.8,840.9 99.9,-26.5 192.3,-93.5 801.2,839.1" fill="url(#beam)" filter="url(#beam-light)"/></svg>
+  <svg class="aura beam-layer" viewBox="0 0 1600 980" aria-hidden="true" style="--beam-cycle:9.6s;--beam-phase:-3.3s"><polygon points="798.6,840.5 461.2,-44.9 554.0,-75.1 801.4,839.5" fill="url(#beam)" filter="url(#beam-light)"/></svg>
+  <svg class="aura beam-layer" viewBox="0 0 1600 980" aria-hidden="true" style="--beam-cycle:11.7s;--beam-phase:-9.2s"><polygon points="798.5,840.0 753.5,-60.0 846.5,-60.0 801.5,840.0" fill="url(#beam)" filter="url(#beam-light)"/></svg>
+  <svg class="aura beam-layer" viewBox="0 0 1600 980" aria-hidden="true" style="--beam-cycle:14s;--beam-phase:-1.4s"><polygon points="798.6,839.5 1046.0,-75.1 1138.8,-44.9 801.4,840.5" fill="url(#beam)" filter="url(#beam-light)"/></svg>
+  <svg class="aura beam-layer" viewBox="0 0 1600 980" aria-hidden="true" style="--beam-cycle:8.8s;--beam-phase:-4.8s"><polygon points="798.8,839.1 1407.7,-93.5 1500.1,-26.5 801.2,840.9" fill="url(#beam)" filter="url(#beam-light)"/></svg>
+  <svg class="aura" viewBox="0 0 1600 980" aria-hidden="true">
+    <g fill="none" stroke="#6a655a" stroke-width="1.5" vector-effect="non-scaling-stroke">
+      <line x1="0" y1="840.5" x2="1600" y2="840.5" stroke="url(#horizon)"/>
+      <path d="M 530 840 A 270 270 0 0 1 1070 840"/>
+      <path d="M 250 840 A 550 550 0 0 1 1350 840" stroke-opacity=".86"/>
+      <path d="M -30 840 A 830 830 0 0 1 1630 840" stroke-opacity=".72"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <img class="hero-mark" src="https://ahmedkhan-gh.github.io/organization/assets/atlas-icon-minerals.svg" alt="Atlas" width="136" height="136">
+    <h1>Atlas</h1>
+    <p class="tagline">Open Knowledge Ecosystem</p>
+    <p class="lede">The central knowledge base for the organization, exhaustively exploring a broad range of curated subjects and resources.</p>
+    <div class="actions">
+      <a class="btn btn-ghost" href="docs/">Docs</a>
+      <a class="btn btn-ghost gh-btn" href="https://github.com/AhmedKhan-GH/atlas"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Source</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="architecture">
+    <div class="wrap">
+      <div class="label eyebrow">Architecture</div>
+      <h2>Notes and Tomes</h2>
+      <p class="intro">Knowledge is written once as Quarto Markdown notes (<code>notes/*.qmd</code>), one idea per file, with typed links, LaTeX math, bibliography citations, and generated figures. From those notes, Atlas builds two outputs.</p>
+      <div class="grid-2">
+        <article class="plate">
+          <div class="plate-head">
+            <h3>Web Site</h3>
+            <span class="plate-meta">web/</span>
+          </div>
+          <p>Browse notes by tag, by type, on a map of their links, or by full-text search. The site reads volumes and notes directly and links planned sections once their notes exist.</p>
+        </article>
+        <article class="plate">
+          <div class="plate-head">
+            <h3>PDF Tomes</h3>
+            <span class="plate-meta">volumes/*.yml</span>
+          </div>
+          <p>Volumes arrange chosen notes into chapters and render them to PDF through Quarto and LuaLaTeX. Links between notes in the same volume become cross-references, and tomes print only sections that have notes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="shelves">
+    <div class="wrap">
+      <div class="label eyebrow">Catalog</div>
+      <h2>Shelves</h2>
+      <p class="intro">Seven volumes are organized across four shelves in <code>volumes/shelves.yml</code>.</p>
+      <div class="grid-2">
+        <article class="plate">
+          <div class="plate-head">
+            <h3>Hardware</h3>
+            <span class="plate-meta">2 volumes</span>
+          </div>
+          <ul class="volumes">
+            <li>
+              <div class="vol-head">
+                <span class="vol-title">RTL Design from Gates to Systems</span>
+                <code class="vol-slug">verilog-systemverilog</code>
+              </div>
+              <p class="vol-desc">Describe and verify digital hardware in Verilog and SystemVerilog, from the simplest circuit to a system on chip built around a RISC-V processor.</p>
+            </li>
+            <li>
+              <div class="vol-head">
+                <span class="vol-title">VLSI Design from Transistors to Tapeout</span>
+                <code class="vol-slug">chip-design</code>
+              </div>
+              <p class="vol-desc">Design a chip and get it made, from how a transistor works to testing the finished chip.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="plate">
+          <div class="plate-head">
+            <h3>Mathematics</h3>
+            <span class="plate-meta">3 volumes</span>
+          </div>
+          <ul class="volumes">
+            <li>
+              <div class="vol-head">
+                <span class="vol-title">Algebra from Arithmetic to Tensors</span>
+                <code class="vol-slug">arithmetic-to-tensors</code>
+              </div>
+              <p class="vol-desc">Mathematics behind engineering and machine learning, from whole numbers to tensors.</p>
+            </li>
+            <li>
+              <div class="vol-head">
+                <span class="vol-title">Probability from Sampling to Inference</span>
+                <code class="vol-slug">probability-and-statistics</code>
+              </div>
+              <p class="vol-desc">Probability and statistics, from the rules of probability to telling causes apart from correlations.</p>
+            </li>
+            <li>
+              <div class="vol-head">
+                <span class="vol-title">Set Theory from Proofs to Incompleteness</span>
+                <code class="vol-slug">set-theory</code>
+              </div>
+              <p class="vol-desc">Set theory, category theory, the theory of computation, and logic, from writing a proof to Gödel's incompleteness theorems.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="plate">
+          <div class="plate-head">
+            <h3>Computer Science</h3>
+            <span class="plate-meta">1 volume</span>
+          </div>
+          <ul class="volumes">
+            <li>
+              <div class="vol-head">
+                <span class="vol-title">Algorithms from Euclid to Satisfiability</span>
+                <code class="vol-slug">algorithms</code>
+              </div>
+              <p class="vol-desc">Design and analyze algorithms and data structures, from Euclid's algorithm to satisfiability solvers.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="plate">
+          <div class="plate-head">
+            <h3>Machine Learning</h3>
+            <span class="plate-meta">1 volume</span>
+          </div>
+          <ul class="volumes">
+            <li>
+              <div class="vol-head">
+                <span class="vol-title">Interpretability from Circuits to Safety</span>
+                <code class="vol-slug">interpretability-and-alignment</code>
+              </div>
+              <p class="vol-desc">Study what happens inside language models and make them safe, from how a transformer works to arguing that a model is safe to deploy.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="house" href="https://sternbild.org"><img src="https://ahmedkhan-gh.github.io/organization/assets/sternbild-lockup.svg" alt="Sternbild"><span class="house-url">sternbild.org</span></a>
+    <div class="links">
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/AhmedKhan-GH/atlas">Source ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
