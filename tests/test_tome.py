@@ -155,7 +155,9 @@ def test_publisher_page_uses_only_template_macros():
     frontmatter = (root / "latex" / "frontmatter.tex").read_text(encoding="utf-8")
     for name in ("AtlasSeries", "AtlasShortTitle", "AtlasSubtitle", "AtlasEdition", "AtlasStatus", "AtlasDisplayDate", "AtlasNotice", "AtlasFullTitle"):
         assert f"\\{name}" in frontmatter
-    assert "Published by The Sternbild Organization" in frontmatter
+    assert "Published by Sternbild Organization, Inc." in frontmatter
+    assert "The Sternbild Organization" not in frontmatter
+    assert "{\\fontsize{11}{14}\\selectfont Sternbild Organization}" in frontmatter
     assert "Interpretability" not in frontmatter
 
 
