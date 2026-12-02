@@ -79,6 +79,7 @@
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
   /* Sections */
+  main { padding-bottom: 120px; }
   section { padding: 72px 0 0; scroll-margin-top: 84px; }
   section:first-child { padding-top: 24px; }
   section > .wrap { border-top: 1px solid var(--rule-faint); padding-top: 64px; }
@@ -106,30 +107,21 @@
   .vol-slug { font: 12px/1.3 var(--mono); color: var(--faint); overflow-wrap: anywhere; }
   .vol-desc { margin: 0; color: var(--secondary); font-size: 15.5px; line-height: 1.6; }
 
-  /* Footer */
-  footer { margin-top: 120px; border-top: 1px solid var(--rule-faint); background: var(--night); padding: 44px 0 56px; color: var(--faint); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
-  .house { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--secondary); }
-  .house img { height: 44px; width: auto; }
-  .house-url { font: 15px/1 var(--text); letter-spacing: .04em; color: var(--faint); }
-  .house:hover .house-url { color: var(--bronze-hover); }
-  footer .links { display: flex; gap: 22px; flex-wrap: wrap; font: 12px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
-  footer a:hover { color: var(--parchment); }
-
   @media (max-width: 760px) {
     .grid-2 { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
     header.hero { padding: 64px 0 72px; }
+    main { padding-bottom: 84px; }
     section { padding-top: 56px; }
     section > .wrap { padding-top: 48px; }
     .plate { padding: 22px 20px; }
     .wrap { padding: 0 18px; }
-    footer { margin-top: 84px; }
   }
 </style>
 <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
 <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-product-header.js"></script>
+<script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-footer.js"></script>
 </head>
 <body>
 <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
@@ -303,15 +295,7 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a class="house" href="https://sternbild.org"><img src="https://ahmedkhan-gh.github.io/organization/assets/sternbild-lockup.svg" alt="Sternbild"><span class="house-url">sternbild.org</span></a>
-    <div class="links">
-      <a href="docs/">Docs</a>
-      <a href="https://github.com/AhmedKhan-GH/atlas">Source ↗</a>
-    </div>
-  </div>
-</footer>
+<sternbild-footer data-product="atlas" data-home="#top"><a href="#top">Atlas</a> &middot; &copy; 2026 Sternbild Organization</sternbild-footer>
 
 </body>
 </html>
