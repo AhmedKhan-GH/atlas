@@ -5,7 +5,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-export const ASSETS_BASE_URL = "https://ahmedkhan-gh.github.io/organization/assets";
+export const ASSETS_BASE_URL = "https://sternbild-org.github.io/organization/assets";
 
 export const BRAND_SVGS = {
   "sternbild-logo.svg": "dccea146746ea5a196092ee0b918c4720369b179be3a84889962960db50637ca",

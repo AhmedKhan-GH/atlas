@@ -16,4 +16,4 @@ is kept in local storage under Compass's key, `compass:theme`, because `theme.ts
 
 The Sternbild `1.0.0` design tokens (`sternbild.css`) and display/text fonts (`AtlasDisplay-Regular.woff2`,
 `SternbildDisplay-Regular.woff2`, and `IBMPlexSansCondensed-Regular.ttf`) are not vendored here; the web app loads them
-directly from `https://ahmedkhan-gh.github.io/organization/`.
+directly from `https://sternbild-org.github.io/organization/`.

@@ -106,6 +106,6 @@ When `resolve_cover_key()` finds a figure PDF for the volume (`cover:` key or vo
 2. Lockup page centering the hosted Sternbild logo and wordmark above the hosted Atlas logo and wordmark at equal cap height.
 3. Publisher page populated from the macros in `latex/metadata.tex`.
 
-`latex/brand/` and `latex/fonts/` are ignored by Git. During tome assembly, `atlas/assets.py` fetches the hosted SVG marks and `IBMPlexSansCondensed-Regular.ttf` from `STERNBILD_ASSETS_DIR` or `https://ahmedkhan-gh.github.io/organization/assets/`, verifies their SHA-256 digests under `_build/brand/`, converts the SVG marks to transparent PDFs, and copies them into the staged `latex/` folder.
+`latex/brand/` and `latex/fonts/` are ignored by Git. During tome assembly, `atlas/assets.py` fetches the hosted SVG marks and `IBMPlexSansCondensed-Regular.ttf` from `STERNBILD_ASSETS_DIR` or `https://sternbild-org.github.io/organization/assets/`, verifies their SHA-256 digests under `_build/brand/`, converts the SVG marks to transparent PDFs, and copies them into the staged `latex/` folder.
 
 Volumes without a matching figure PDF skip `latex/frontmatter.tex` and use Quarto's standard title page instead.

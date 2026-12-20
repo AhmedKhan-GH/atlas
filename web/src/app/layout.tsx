@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* The pinned Sternbild release: the roles, the display and text faces, loaded from organization. */}
         {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href="https://ahmedkhan-gh.github.io/organization/design/1.0.0/sternbild.css" />
+        <link rel="stylesheet" href="https://sternbild-org.github.io/organization/design/1.0.0/sternbild.css" />
       </head>
       <body>{children}</body>
     </html>

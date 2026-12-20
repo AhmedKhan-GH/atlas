@@ -11,7 +11,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ASSETS_BASE_URL = "https://ahmedkhan-gh.github.io/organization/assets"
+ASSETS_BASE_URL = "https://sternbild-org.github.io/organization/assets"
 
 BRAND_SVGS: dict[str, str] = {
     "sternbild-logo.svg": "dccea146746ea5a196092ee0b918c4720369b179be3a84889962960db50637ca",

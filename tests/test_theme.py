@@ -45,9 +45,9 @@ def test_theme_files_are_installed_without_vendored_sternbild(tmp_path, monkeypa
     assert (dest / "theme/themes/learn.css").exists()
     assert (dest / "theme/themes/dark.css").exists()
     atlas_css = (dest / "theme/atlas.css").read_text(encoding="utf-8")
-    assert "https://ahmedkhan-gh.github.io/organization/assets/fonts/AtlasDisplay-Regular.woff2" in atlas_css
-    assert "https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2" in atlas_css
-    assert "https://ahmedkhan-gh.github.io/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf" in atlas_css
+    assert "https://sternbild-org.github.io/organization/assets/fonts/AtlasDisplay-Regular.woff2" in atlas_css
+    assert "https://sternbild-org.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2" in atlas_css
+    assert "https://sternbild-org.github.io/organization/assets/fonts/IBMPlexSansCondensed-Regular.ttf" in atlas_css
 
 
 def test_shelf_links_can_be_prefixed_for_the_home_page():

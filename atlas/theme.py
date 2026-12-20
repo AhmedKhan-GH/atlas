@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .assets import ensure_quarto_brand_assets
 
-STERNBILD_CSS = "https://ahmedkhan-gh.github.io/organization/design/1.0.0/sternbild.css"
+STERNBILD_CSS = "https://sternbild-org.github.io/organization/design/1.0.0/sternbild.css"
 THEME = "theme"
 BRAND_ICON = f"{THEME}/brand/atlas-icon-minerals.svg"
 
